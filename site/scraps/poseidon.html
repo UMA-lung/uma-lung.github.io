@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POSEIDON試験 — 1次治療 durvalumab ± tremelimumab + 化学療法（IV期 EGFR/ALK野生型NSCLC） — Scraps — LungAtlas</title>
+<meta name="description" content="AI自動生成のドラフト。POSEIDON試験（IV期NSCLC 1次治療 durvalumab ± tremelimumab + 化学療法）の整理メモ。LungAtlas Scraps。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --surface2: #f0f4f1;
+  --border: #d4e0d6;
+  --border2: #b8cfbb;
+  --green-dark: #0d5c3a;
+  --green-mid: #1a7a4e;
+  --green-light: #e4f0e8;
+  --green-pale: #f0f7f2;
+  --blue-dark: #0c3d6e;
+  --blue-light: #e3edf8;
+  --purple-dark: #3b2d7a;
+  --purple-light: #eeebfb;
+  --amber-dark: #6b3d00;
+  --amber-light: #fdf0d8;
+  --red-dark: #6b1c1c;
+  --red-light: #fce8e8;
+  --text: #111a14;
+  --text2: #3d5042;
+  --text3: #6b8070;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+
+.scrap-banner {
+  background: #fff8e1;
+  border-bottom: 1px solid #f59e0b;
+  color: var(--amber-dark);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding: 12px 28px;
+  text-align: left;
+}
+.scrap-banner strong { font-weight: 600; }
+
+.scrap-summary {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.75;
+  background: var(--green-pale);
+  border-left: 3px solid var(--green-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px;
+  margin: 14px 0 20px;
+}
+
+.scrap-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.scrap-body h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin: 28px 0 10px;
+}
+.scrap-body p { margin: 0 0 14px; }
+.scrap-body ul, .scrap-body ol { margin: 0 0 14px 20px; }
+.scrap-body .sub { font-weight: 600; color: var(--text); margin: 18px 0 8px; }
+
+.scrap-refs {
+  margin: 32px 0 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.scrap-refs h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.scrap-refs ol { margin: 0 0 0 18px; font-size: 13px; color: var(--text2); line-height: 1.8; }
+.scrap-refs li { margin-bottom: 10px; }
+.scrap-refs a { color: var(--green-dark); }
+
+.comp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+.comp-table th { padding: 9px 12px; background: var(--surface2); font-weight: 600; color: var(--text); border: 1px solid var(--border); text-align: left; }
+.comp-table td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text2); line-height: 1.5; vertical-align: top; }
+.comp-table tr:nth-child(even) td { background: #f8fbf9; }
+.comp-table td:first-child { font-weight: 600; color: var(--text); }
+.comp-table .num { font-family: var(--mono); text-align: center; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
+.stat { background: var(--green-pale); border-radius: 8px; padding: 11px 14px; }
+.stat-val { font-size: 18px; font-weight: 600; color: var(--green-dark); font-family: var(--mono); }
+.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+.stat-vs { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+.gl-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 14px; }
+.gl-item { display: flex; align-items: flex-start; gap: 8px; border-radius: 8px; padding: 10px 13px; font-size: 12px; line-height: 1.65; }
+.gl-jp { background: var(--green-light); color: var(--green-dark); }
+.gl-us { background: var(--blue-light); color: var(--blue-dark); }
+.gl-eu { background: var(--purple-light); color: var(--purple-dark); }
+.gl-warn { background: var(--amber-light); color: var(--amber-dark); }
+.gl-red { background: var(--red-light); color: var(--red-dark); }
+.gl-flag { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+.note-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 13px;
+  color: var(--text2);
+  font-size: 12.5px;
+  line-height: 1.7;
+  margin: 8px 0 14px;
+}
+.coi-note {
+  display: inline-block;
+  margin: 4px 0 14px;
+  background: var(--amber-light);
+  color: var(--amber-dark);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+.tox-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 14px; }
+.tox {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text2);
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin: 22px 0 12px;
+}
+.breadcrumb a { color: var(--text3); text-decoration: none; }
+.breadcrumb a:hover { color: var(--green-dark); }
+.breadcrumb .sep { margin: 0 6px; color: var(--border2); }
+
+.scrap-h1 {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--green-dark);
+  margin: 6px 0 4px;
+}
+
+.scrap-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+.scrap-meta a { color: var(--green-dark); }
+
+.scrap-footer {
+  margin-top: 44px;
+  border-top: 1px solid var(--border);
+  padding: 22px 0 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+  .wrap { padding: 0 18px; }
+  .stat-row { grid-template-columns: 1fr; }
+  #lungatlas-nav .nav-links { display: none; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<!-- ===== ナビゲーション（共通nav.htmlを流用） ===== -->
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<!-- ===== AIドラフトバナー（ナビ直下） ===== -->
+<div class="scrap-banner">
+  ⚠️ このページはAI自動生成のドラフトです。管理人（医師）による内容確認は行っていません。記載された情報は不正確・不完全な可能性があります。臨床判断の根拠として使用しないでください。
+</div>
+
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="/lungatlas/index.html">LungAtlas</a>
+    <span class="sep">›</span>
+    <a href="/lungatlas/scraps/index.html">Scraps</a>
+    <span class="sep">›</span>
+    <span>POSEIDON試験</span>
+  </nav>
+
+  <h1 class="scrap-h1">POSEIDON試験 — 1次治療 durvalumab ± tremelimumab + 化学療法（IV期 EGFR/ALK野生型NSCLC）</h1>
+
+  <p class="scrap-summary">治療歴なしIV期EGFR/ALK野生型NSCLCで、tremelimumab限定コース+durvalumab+化学療法がPFS・OSを改善した第3相試験。5年OS率15.7% vs 6.8%。durvalumab+化学のみではOS有意差なし。</p>
+
+  <div class="scrap-meta">
+    <span>公開日：2026年6月29日</span>
+    <span>更新日：2026年6月29日</span>
+    <span>対象論文：
+      <a href="https://doi.org/10.1200/JCO.22.00975" target="_blank" rel="noopener">JCO 2023（PMID 36327426）</a> ／
+      <a href="https://doi.org/10.1016/j.jtho.2024.09.1381" target="_blank" rel="noopener">JTO 2025（PMID <!-- 要確認 -->）</a>
+    </span>
+  </div>
+
+  <article class="scrap-body">
+
+    <!-- ===== セクション1：試験概要 ===== -->
+    <h2>1. 試験概要</h2>
+    <p>POSEIDON試験（NCT03164616）は、治療歴のないIV期（metastatic）EGFR/ALK野生型NSCLCに対し、tremelimumab（抗CTLA-4抗体）+ durvalumab（抗PD-L1抗体）+ 化学療法（T+D+CT）、durvalumab + 化学療法（D+CT）、化学療法単独（CT）の3群を比較した国際共同・第3相・非盲検・無作為化試験。CTLA-4阻害を「限定コース」で上乗せする戦略が特徴。</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>デザイン</td><td>第3相・国際・非盲検・3腕・無作為化（1:1:1）</td></tr>
+        <tr><td>対象</td><td>treatment-naive <strong>EGFR/ALK野生型</strong> metastatic（stage IV）NSCLC</td></tr>
+        <tr><td>症例数</td><td>1013例（T+D+CT / D+CT / CT に1:1:1）</td></tr>
+        <tr><td>T+D+CT群</td><td>tremelimumab（限定コース）+ durvalumab + プラチナ併用化学療法4サイクル → durvalumab維持（+ 5回目tremelimumab）</td></tr>
+        <tr><td>D+CT群</td><td>durvalumab + プラチナ併用化学療法4サイクル → durvalumab維持</td></tr>
+        <tr><td>CT群</td><td>プラチナ併用化学療法（最大6サイクル）</td></tr>
+        <tr><td>主要評価項目</td><td>D+CT の PFS・OS（vs CT）</td></tr>
+        <tr><td>key secondary</td><td>T+D+CT の PFS・OS（vs CT、alpha-controlled）</td></tr>
+        <tr><td>層別化因子</td><td>PD-L1 TC（≥50% vs &lt;50%）・病期（IVA vs IVB）・組織型（扁平 vs 非扁平）</td></tr>
+        <tr><td>スポンサー</td><td>AstraZeneca（製薬会社スポンサー試験）</td></tr>
+        <tr><td>試験登録番号</td><td>NCT03164616</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 要確認: tremelimumab・durvalumabの具体的用量、tremelimumab投与回数（5回目の追加投与含む）はJCO 2023 Methodsより確認 -->
+    <div class="coi-note">Funded by AstraZeneca</div>
+
+    <!-- ===== セクション2：有効性 — 主要結果 ===== -->
+    <h2>2. 有効性 — 主要結果</h2>
+
+    <p class="sub">D+CT vs CT（主要評価項目、JCO 2023）</p>
+    <!-- 要確認: PFS中央値・HR（D+CT vs CT）の正確な数値はJCO 2023より確認 -->
+    <!-- 要確認: OS中央値（D+CT / CT 各群）はJCO 2023より確認 -->
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">PFS 改善</div>
+        <div class="stat-label">D+CT vs CT（主要評価項目）</div>
+        <div class="stat-vs">HR・中央値 <!-- 要確認: JCO 2023 --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">OS 未到達</div>
+        <div class="stat-label">D+CT vs CT OS有意差なし</div>
+        <div class="stat-vs">改善傾向だが有意水準に未到達</div>
+      </div>
+    </div>
+
+    <p class="sub">T+D+CT vs CT（key secondary、alpha-controlled、JCO 2023）</p>
+    <!-- 要確認: PFS中央値・HR（T+D+CT vs CT）の正確な数値はJCO 2023より確認 -->
+    <!-- 要確認: OS中央値（T+D+CT / CT 各群）はJCO 2023 primary時点の数値を確認 -->
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">PFS 改善</div>
+        <div class="stat-label">T+D+CT vs CT（alpha-controlled）</div>
+        <div class="stat-vs">HR・中央値 <!-- 要確認: JCO 2023 --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">OS 改善</div>
+        <div class="stat-label">T+D+CT vs CT（有意差あり）</div>
+        <div class="stat-vs">HR・中央値 <!-- 要確認: JCO 2023 --></div>
+      </div>
+    </div>
+
+    <p class="sub">5年長期OS（JTO 2025、median follow-up 63.4か月）</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">HR 0.76</div>
+        <div class="stat-label">T+D+CT vs CT（OS、JTO 2025）</div>
+        <div class="stat-vs">95%CI 0.64–0.89</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">15.7%</div>
+        <div class="stat-label">5年OS率 T+D+CT群</div>
+        <div class="stat-vs">vs CT群 6.8%</div>
+      </div>
+    </div>
+
+    <p>tremelimumabの「限定コース」追加により、長期（5年）にわたるOS benefit が持続した。一方、D+CT（tremelimumabなし）ではOSの有意改善は示されなかった。</p>
+
+    <!-- 要確認: ORR・DoRはJCO 2023より確認 -->
+
+    <!-- ===== セクション3：PD-L1発現別サブグループ ===== -->
+    <h2>3. PD-L1発現別サブグループ</h2>
+
+    <p>PD-L1発現別のサブグループ解析（Brief Report, JTO 2024）：</p>
+
+    <div class="gl-list">
+      <div class="gl-item gl-us">
+        <span class="gl-flag">結果</span>
+        <span>T+D+CTはITT集団でOS・PFSを有意改善（承認の根拠）。</span>
+      </div>
+      <div class="gl-item gl-eu">
+        <span class="gl-flag">探索的</span>
+        <span>PD-L1低発現／陰性サブグループでも T+D+CT のbenefit傾向が観察された。</span>
+      </div>
+      <div class="gl-item gl-eu">
+        <span class="gl-flag">考察</span>
+        <span>PD-L1低/陰性腫瘍は抗PD-(L)1療法への一次耐性を示しやすいとされ、CTLA-4阻害の上乗せがこの集団で意義を持つ可能性が議論されている。</span>
+      </div>
+    </div>
+
+    <!-- 要確認: PD-L1サブグループ別（<1% / 1-49% / ≥50%）の具体的HRはJTO 2024 Brief Reportより確認 -->
+    <!-- 要確認: PD-L1サブグループ論文（JTO 2024）のPMID/DOIを追記 -->
+
+    <!-- ===== セクション4：安全性 ===== -->
+    <h2>4. 安全性</h2>
+
+    <p>tremelimumab（抗CTLA-4）追加により免疫関連有害事象が増加しうる。</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>T+D+CT</th><th>D+CT</th><th>CT</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Grade 3/4 有害事象</td>
+          <td><!-- 要確認: JCO 2023より --></td>
+          <td><!-- 要確認 --></td>
+          <td><!-- 要確認 --></td>
+        </tr>
+        <tr>
+          <td>治療関連有害事象による中止</td>
+          <td><!-- 要確認 --></td>
+          <td><!-- 要確認 --></td>
+          <td><!-- 要確認 --></td>
+        </tr>
+        <tr>
+          <td>irAE（大腸炎・肝炎・内分泌障害等）</td>
+          <td><!-- 要確認: CTLA-4追加群で増加 --></td>
+          <td><!-- 要確認 --></td>
+          <td><!-- 要確認 --></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 要確認: 各有害事象の具体的発現率（%）はJCO 2023 Tableより確認 -->
+    <!-- 要確認: 治療関連死亡の各群発現率はJCO 2023より確認 -->
+
+    <div class="tox-row">
+      <span class="tox">irAE（大腸炎）</span>
+      <span class="tox">irAE（肝炎）</span>
+      <span class="tox">irAE（内分泌障害）</span>
+      <span class="tox">肺臓炎</span>
+      <span class="tox">infusion reaction</span>
+    </div>
+
+    <p>患者報告アウトカム（PRO, QLQ-C30/LC13）では、T+D+CTはCTと比べ症状・機能・QoLの悪化を遅延させたと報告されている（Lung Cancer 2023）。</p>
+
+    <!-- ===== セクション5：位置づけと注意点 ===== -->
+    <h2>5. 位置づけと注意点</h2>
+
+    <div class="gl-list">
+      <div class="gl-us">
+        <span class="gl-flag">位置づけ</span>
+        <span>IV期NSCLC 1次治療における「化学療法 + PD-L1阻害 + CTLA-4阻害」の選択肢。CTLA-4阻害を限定コースで用いる点がCheckMate 9LA（nivolumab + ipilimumab + 化学療法2サイクル）と類似のコンセプト。</span>
+      </div>
+      <div class="gl-item gl-eu">
+        <span class="gl-flag">解釈</span>
+        <span>D+CT（CTLA-4なし）ではOS有意差が出なかったことから、本レジメンのOS benefitはtremelimumabの寄与が大きいと解釈される。</span>
+      </div>
+      <div class="gl-item gl-eu">
+        <span class="gl-flag">考察</span>
+        <span>PD-L1低/陰性での benefit 傾向は、この集団での治療選択において考慮されうる。</span>
+      </div>
+      <div class="gl-item gl-warn">
+        <span class="gl-flag">注意</span>
+        <span>非盲検試験である点（OS以外のエンドポイント解釈に留意）。</span>
+      </div>
+      <div class="gl-item gl-red">
+        <span class="gl-flag">注意</span>
+        <span>EGFR/ALK陽性は対象外。これらの患者には適用されない。</span>
+      </div>
+      <div class="gl-item gl-jp">
+        <span class="gl-flag">国内</span>
+        <span>国内承認状況：<!-- 要確認: PMDA確認。本レジメンの国内承認有無を確認 --></span>
+      </div>
+      <div class="gl-item gl-warn">
+        <span class="gl-flag">注意</span>
+        <span>KEYNOTE-189（pembrolizumab + 化学療法）・CheckMate 9LA等との直接比較試験はなく、レジメン間比較は間接比較に留まる。</span>
+      </div>
+    </div>
+
+  </article>
+
+  <section class="scrap-refs">
+    <h2>関連文献</h2>
+    <ol>
+      <li>Johnson ML, Cho BC, Luft A, et al; POSEIDON Investigators. Durvalumab With or Without Tremelimumab in Combination With Chemotherapy as First-Line Therapy for Metastatic Non-Small-Cell Lung Cancer: The Phase III POSEIDON Study. <em>J Clin Oncol.</em> 2023;41(6):1213-1227. PMID: 36327426 / DOI: <a href="https://doi.org/10.1200/JCO.22.00975" target="_blank" rel="noopener">10.1200/JCO.22.00975</a></li>
+      <li>Peters S, Cho BC, Luft AV, et al. Durvalumab With or Without Tremelimumab in Combination With Chemotherapy in First-Line Metastatic NSCLC: Five-Year Overall Survival Outcomes From the Phase 3 POSEIDON Trial. <em>J Thorac Oncol.</em> 2025;20(1):76-93. PMID: <!-- 要確認 --> / DOI: <a href="https://doi.org/10.1016/j.jtho.2024.09.1381" target="_blank" rel="noopener">10.1016/j.jtho.2024.09.1381</a></li>
+    </ol>
+  </section>
+
+  <footer class="scrap-footer">
+    <div><strong>Lung</strong>Atlas — Scraps</div>
+    <div>AI自動生成ドラフト。臨床判断の根拠として使用しないでください。最終更新 2026年6月29日</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

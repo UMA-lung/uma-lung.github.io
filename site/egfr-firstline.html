@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGFR変異陽性NSCLC 1次治療選択ガイド — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+.crumb span{color:var(--green-mid)}
+.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.updated::before{content:'↻';font-size:12px}
+.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
+.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
+
+/* Patient scenarios */
+.dec-grid { margin-bottom: 24px; border-top: 1px solid var(--border); }
+.dec-card { border-bottom: 1px solid var(--border); }
+.dec-head { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 230px) auto; gap: 12px; align-items: start; padding: 12px 4px; cursor: pointer; }
+.dec-head::-webkit-details-marker { display: none; }
+.dec-head:hover { background: var(--surface2); }
+.dec-head::after { content: '+'; color: var(--green-dark); font: 600 17px/1.4 var(--mono); }
+.dec-card[open] .dec-head::after { content: '−'; }
+.dec-title { display: block; font-size: 15px; font-weight: 600; }
+.dec-sub { display: block; margin-top: 3px; color: var(--text3); font-size: 12px; }
+.rec-badge { color: var(--green-dark); font-size: 12px; font-weight: 600; text-align: right; }
+.dec-body { padding: 0 4px 15px; }
+.dec-reason, .dec-evidence, .dec-caution { font-size: 13px; line-height: 1.75; margin-bottom: 10px; }
+.dec-evidence { padding-top: 9px; border-top: 1px solid var(--border); }
+.dec-caution { padding: 8px 12px; border-left: 2px solid var(--amber-dark); background: var(--amber-light); color: var(--amber-dark); }
+
+/* FLOW */
+.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
+.flow-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.flow-step:last-child{border-bottom:none}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.step-detail{font-size:12px;color:var(--text2);line-height:1.65}
+.branch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.branch-item{font-size:11px;font-weight:500;padding:4px 10px;border-radius:8px;cursor:default}
+.bi-green{background:var(--green-light);color:var(--green-dark)}
+.bi-blue{background:var(--blue-light);color:var(--blue-dark)}
+.bi-amber{background:var(--amber-light);color:var(--amber-dark)}
+
+/* INFO / NOTE */
+.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
+.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
+.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
+.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
+.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
+.comp-table tr:nth-child(even) td{background:#f8fbf9}
+
+/* NEXT ROW */
+.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
+.next-btn:hover{background:#cce8d4}
+
+/* TRIAL LINK */
+.trial-link{font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;font-family:var(--mono)}
+.trial-link:hover{opacity:.7}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-weight:600;color:var(--text)}
+.footer-logo span{color:var(--green-mid)}
+
+.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
+.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
+.meta-val{color:var(--text2)}
+.meta-val a{color:var(--green-dark);text-decoration:none}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:20px 18px 40px}
+  .comp-table{font-size:11px}
+  .nav-links{display:none}
+}
+
+/* Navigation and tables for this guide */
+.main [id] { scroll-margin-top: 64px; }
+.main .lead { max-width: 66ch; border-bottom: 0; margin-bottom: 0; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.quick-links a, .mobile-toc a, .trial-references a { color: var(--green-dark); }
+.mobile-toc { display: none; }
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+.comparison-note { max-width: 67ch; margin: 0 0 12px; color: var(--text2); font-size: 13px; }
+.comparison-note strong { color: var(--green-dark); margin-inline-end: .55em; }
+.main .comparison-scroll { margin-bottom: 8px; border: 0; }
+.comparison-scroll:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+.comparison-scroll .comp-table { min-width: 620px; margin-bottom: 0; font-size: 13px; }
+.comparison-scroll :is(th, td) { border-width: 0 0 1px; }
+.comparison-scroll tbody th { background: transparent; }
+.comparison-table td:nth-child(n+3) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-detail { display: block; color: var(--text3); font-size: 11px; margin-top: 3px; }
+.table-key { font-size: 12px; color: var(--text3); margin: 7px 0 16px; }
+.trial-references > div { display: grid; grid-template-columns: minmax(82px, 1fr) minmax(0, 4fr); gap: 4px 12px; padding: 7px 0; border-block-start: 1px solid var(--border); }
+.trial-references dt { font: 600 13px/1.5 var(--mono); }
+.trial-references dd { display: flex; flex-wrap: wrap; gap: 3px 16px; font-size: 13px; }
+
+@media (max-width: 768px) {
+  .mobile-toc { display: block; margin: 10px 0 15px; border-block: 1px solid var(--border); }
+  .mobile-toc summary { padding: 8px 0; color: var(--green-dark); font-weight: 600; cursor: pointer; }
+  .mobile-toc nav { padding: 0 0 10px 18px; font-size: 13px; }
+  .mobile-toc ul ul { margin-left: 19px; }
+  .mobile-toc a { display: inline-block; padding-block: 3px; }
+  .dec-head { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; }
+  .dec-head::after { grid-area: 1 / 2 / span 2 / 3; }
+  .rec-badge { text-align: left; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div>
+    <nav aria-label="このページの目次">
+      <a class="sb-item" href="#summary">3試験の治療成績</a>
+      <a class="sb-sub" href="#safety">有害事象と投与方法</a>
+      <a class="sb-item" href="#decision">患者背景別の検討</a>
+      <a class="sb-sub" href="#burden-high">PS良好・腫瘍量が多い</a>
+      <a class="sb-sub" href="#burden-low">PS良好・腫瘍量が少ない</a>
+      <a class="sb-sub" href="#brain-metastases">脳転移がある</a>
+      <a class="sb-sub" href="#older-patients">高齢・PS境界例</a>
+      <a class="sb-sub" href="#l858r">L858R変異</a>
+      <a class="sb-sub" href="#vte-risk">VTE・出血リスク</a>
+      <a class="sb-sub" href="#exon20-insertion">EGFR exon 20挿入変異</a>
+      <a class="sb-item" href="#flow">治療を選ぶ手順</a>
+      <a class="sb-item" href="#sequencing">1次治療後の選択肢</a>
+      <a class="sb-item" href="#references">試験の原著論文</a>
+    </nav>
+    <div class="sb-head" style="margin-top:12px">関連ページ</div>
+    <a class="sb-sub" href="driver-positive.html">変異陽性 概要</a>
+    <a class="sb-sub" href="driver-negative.html">変異陰性 免疫療法</a>
+    <div class="sb-head" style="margin-top:12px">試験詳細ページ</div>
+    <a class="sb-sub" href="flaura.html">FLAURA 詳細</a>
+    <a class="sb-sub" href="mariposa.html">MARIPOSA 詳細</a>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › 変異陽性NSCLC › <span>EGFR 1次治療選択ガイド</span></div>
+    <div class="updated">最終更新 2026年12月16日（誌面・引用・比較表を整理）</div>
+    <h1 class="art-h1">EGFR変異陽性NSCLC<br>1次治療選択ガイド</h1>
+    <p class="lead">EGFR exon 19欠失またはL858R変異を有する進行非小細胞肺癌について、FLAURA、FLAURA2、MARIPOSAの治療成績と有害事象を整理する。治療選択では、試験対象と解析の限界を確認し、患者背景や治療目標を考慮する。</p>
+    <nav class="quick-links" aria-label="主要セクション">
+      <a href="#summary">試験結果の比較</a>
+      <a href="#decision">患者背景別の検討</a>
+      <a href="#references">試験の原著論文</a>
+    </nav>
+
+    <details class="mobile-toc">
+      <summary>このページの目次</summary>
+      <nav aria-label="モバイルの目次">
+        <ul>
+          <li><a href="#summary">3試験の治療成績</a></li>
+          <li><a href="#safety">有害事象と投与方法</a></li>
+          <li><a href="#decision">患者背景別の検討</a>
+            <ul>
+              <li><a href="#burden-high">PS良好・腫瘍量が多い</a></li>
+              <li><a href="#burden-low">PS良好・腫瘍量が少ない</a></li>
+              <li><a href="#brain-metastases">脳転移がある</a></li>
+              <li><a href="#older-patients">高齢・PS境界例</a></li>
+              <li><a href="#l858r">L858R変異</a></li>
+              <li><a href="#vte-risk">VTE・出血リスク</a></li>
+              <li><a href="#exon20-insertion">EGFR exon 20挿入変異</a></li>
+            </ul>
+          </li>
+          <li><a href="#flow">治療を選ぶ手順</a></li>
+          <li><a href="#sequencing">1次治療後の選択肢</a></li>
+          <li><a href="#references">試験の原著論文</a></li>
+        </ul>
+      </nav>
+    </details>
+
+    <h2 class="sec-h2" id="summary">3試験の治療成績</h2>
+    <p class="comparison-note" id="efficacy-note"><strong>比較の前提</strong> 各行は同じ試験内の治療群と対照群の比較。比較対象、患者背景、追跡期間、クロスオーバーの設計は試験ごとに異なる。FLAURA2とMARIPOSAの併用レジメンには直接比較試験がない。</p>
+    <!-- 出典：FLAURA PFS Soria et al., NEJM 2018（PMID 29151359）；OS Ramalingam et al., NEJM 2020（PMID 31751012）および ESMO 2019 LBA5。FLAURA2 PFS Planchard et al., NEJM 2023（Table 2）；OS Jänne et al., NEJM 2026（Fig. 1A）。MARIPOSA PFS Cho et al., NEJM 2024（PMID 38924756）；OS Yang et al., NEJM 2025（PMID 40923797、Fig. 1）。 -->
+    <div class="table-scroll comparison-scroll" role="region" aria-label="3試験の治療成績の表" tabindex="0">
+      <table class="comp-table comparison-table" aria-describedby="efficacy-note">
+        <thead>
+          <tr>
+            <th scope="col">試験</th>
+            <th scope="col">治療群 / 対照群</th>
+            <th scope="col">OS中央値（月）</th>
+            <th scope="col">PFS中央値（月）</th>
+            <th scope="col">3年OS率</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a class="trial-link" href="flaura.html">FLAURA</a></th>
+            <td>オシメルチニブ単剤<span class="table-detail">対照群：ゲフィチニブまたはエルロチニブ</span></td>
+            <td>38.6 / 31.8<span class="table-detail">HR 0.80</span></td>
+            <td>18.9 / 10.2<span class="table-detail">HR 0.46</span></td>
+            <td>54% / 44%</td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="trial-link" href="https://doi.org/10.1056/NEJMoa2510308" target="_blank" rel="noopener">FLAURA2</a></th>
+            <td>オシメルチニブ＋白金製剤＋ペメトレキセド<span class="table-detail">対照群：オシメルチニブ単剤</span></td>
+            <td>47.5 / 37.6<span class="table-detail">HR 0.77、p = 0.02</span></td>
+            <td>25.5 / 16.7<span class="table-detail">HR 0.62</span></td>
+            <td>63% / 51%</td>
+          </tr>
+          <tr>
+            <th scope="row"><a class="trial-link" href="mariposa.html">MARIPOSA</a></th>
+            <td>アミバンタマブ＋ラゼルチニブ<span class="table-detail">対照群：オシメルチニブ単剤</span></td>
+            <td>未到達 / 36.7<span class="table-detail">HR 0.75、p = 0.005</span></td>
+            <td>23.7 / 16.6<span class="table-detail">HR 0.70</span></td>
+            <td>60% / 51%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-key">OS＝全生存期間、PFS＝無増悪生存期間、HR＝ハザード比。</p>
+
+    <h3 class="sec-h3" id="safety">有害事象と投与方法</h3>
+    <p class="comparison-note" id="safety-note">有害事象の集計時点や治療中止の定義は試験ごとに異なる。数値は各報告の治療群と対照群を示す。</p>
+    <div class="table-scroll comparison-scroll" role="region" aria-label="有害事象と投与方法の表" tabindex="0">
+      <table class="comp-table safety-table" aria-describedby="safety-note">
+        <thead>
+          <tr>
+            <th scope="col">項目</th>
+            <th scope="col">FLAURA<br>オシメルチニブ単剤</th>
+            <th scope="col">FLAURA2<br>オシメルチニブ＋化学療法</th>
+            <th scope="col">MARIPOSA<br>アミバンタマブ＋ラゼルチニブ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Grade 3以上の有害事象</th><td>42% / 47%</td><td>70% / 34%</td><td>80% / 52%</td></tr>
+          <tr>
+            <th scope="row">有害事象による治療中止</th>
+            <td>15% / 18%<span class="table-detail">試験治療の中止</span></td>
+            <td>12% / 7%<span class="table-detail">オシメルチニブの中止</span></td>
+            <td>10% / 3%<span class="table-detail">治療関連有害事象による全薬剤の中止（初回報告）</span></td>
+          </tr>
+          <tr><th scope="row">治療時に確認する有害事象</th><td>間質性肺疾患、QTc延長</td><td>好中球減少、悪心・嘔吐など</td><td>皮膚障害、投与時反応、静脈血栓塞栓症（VTE）</td></tr>
+          <tr><th scope="row">試験治療の投与方法</th><td>経口</td><td>経口＋化学療法の点滴</td><td>アミバンタマブの点滴＋ラゼルチニブの経口投与</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sec-h3" id="references">試験の原著論文</h3>
+    <dl class="trial-references">
+      <div><dt>FLAURA</dt><dd><a href="https://doi.org/10.1056/NEJMoa1713137" target="_blank" rel="noopener">PFS初回報告（NEJM 2018）</a><a href="https://doi.org/10.1056/NEJMoa1913662" target="_blank" rel="noopener">OS最終解析（NEJM 2020）</a></dd></div>
+      <div><dt>FLAURA2</dt><dd><a href="https://doi.org/10.1056/NEJMoa2306434" target="_blank" rel="noopener">PFS初回報告（NEJM 2023）</a><a href="https://doi.org/10.1056/NEJMoa2510308" target="_blank" rel="noopener">OS最終解析（NEJM 2026）</a></dd></div>
+      <div><dt>MARIPOSA</dt><dd><a href="https://doi.org/10.1056/NEJMoa2403614" target="_blank" rel="noopener">PFS初回報告（NEJM 2024）</a><a href="https://doi.org/10.1056/NEJMoa2503001" target="_blank" rel="noopener">OS最終解析（NEJM 2025）</a></dd></div>
+    </dl>
+    <p class="table-key">試験資金提供：FLAURA・FLAURA2はAstraZeneca、MARIPOSAはJanssen Research and Development。</p>
+
+    <!-- ② 患者背景別選択ガイド -->
+    <h2 class="sec-h2" id="decision">患者背景別の検討</h2>
+    <p class="comparison-note">患者背景ごとに、検討する治療、根拠となる試験、適用時の注意点を示す。項目を開くと詳細を確認できる。</p>
+
+    <div class="dec-grid">
+
+      <!-- PS良好・腫瘍量多 -->
+      <details class="dec-card" id="burden-high">
+        <summary class="dec-head">
+          <span>
+            <span class="dec-title">PS 0–1で、腫瘍量が多い、または症状がある</span>
+            <span class="dec-sub">多発肝転移や骨転移があり、早期の腫瘍縮小を重視する場合</span>
+          </span>
+          <span class="rec-badge">オシメルチニブ＋化学療法を検討</span>
+        </summary>
+        <div class="dec-body">
+          <p class="dec-reason">症状があり、腫瘍縮小を重視する場合は、患者の全身状態と化学療法への忍容性を踏まえて併用療法を検討する。</p>
+          <div class="dec-evidence">
+            <strong>FLAURA2 OS最終解析：</strong>OS中央値は併用群47.5か月、単剤群37.6か月（HR 0.77、p = 0.02）。3年OS率は63%と51%。<br>
+            <strong>PS別の解析：</strong>PS 0とPS 1の結果はサブグループ解析として解釈する。
+          </div>
+          <div class="dec-caution">
+            <strong>注意点：</strong>OS最終解析でGrade 3以上の有害事象は併用群70%、単剤群34%。好中球減少、悪心、脱毛などを説明し、制吐薬やG-CSFなどの支持療法の必要性を患者ごとに検討する。
+          </div>
+          <div class="trial-meta-row">
+            <div class="trial-meta-item"><span class="meta-label">DOI</span><span class="meta-val"><a href="https://doi.org/10.1056/NEJMoa2510308" target="_blank" rel="noopener">10.1056/NEJMoa2510308</a>（NEJM 2026、OS最終解析）</span></div>
+            <div class="trial-meta-item"><span class="meta-label">国内承認</span><span class="meta-val">あり（2024年承認）</span></div>
+            <div class="trial-meta-item"><span class="meta-label">推奨対象</span><span class="meta-val">exon 19欠失 / L858R・PS 0–1・非扁平上皮</span></div>
+            <div class="trial-meta-item"><span class="meta-label">注意点</span><span class="meta-val">化学療法への忍容性を事前に評価する</span></div>
+          </div>
+        </div>
+      </details>
+
+      <!-- PS良好・腫瘍量少・TPS高 -->
+      <details class="dec-card" id="burden-low">
+        <summary class="dec-head">
+          <span>
+            <span class="dec-title">PS 0で、腫瘍量が少なく無症状</span>
+            <span class="dec-sub">化学療法に伴う有害事象や通院負担を抑えたい場合</span>
+          </span>
+          <span class="rec-badge">オシメルチニブ単剤を検討</span>
+        </summary>
+        <div class="dec-body">
+          <p class="dec-reason">無症状で腫瘍量が少ない場合は、併用療法で期待される効果と有害事象を比較し、化学療法や通院の負担について患者の希望を確認する。</p>
+          <div class="dec-evidence">
+            <strong>FLAURA OS最終解析：</strong>OS中央値はオシメルチニブ群38.6か月、対照群31.8か月（HR 0.80）。Grade 3以上の有害事象は42%と47%。<br>
+            <strong>FLAURA2 PS別の解析：</strong>PS 0とPS 1の治療効果の違いは、探索的なサブグループ解析として解釈する。
+          </div>
+          <div class="dec-caution">
+            <strong>進行後の治療：</strong>1次治療で単剤を用いた後の選択肢は、<a href="#sequencing">1次治療後の選択肢</a>を参照。
+          </div>
+          <div class="trial-meta-row">
+            <div class="trial-meta-item"><span class="meta-label">PMID</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/31751012/" target="_blank" rel="noopener">31751012（OS最終解析）</a></span></div>
+            <div class="trial-meta-item"><span class="meta-label">国内承認</span><span class="meta-val">あり（タグリッソ®）</span></div>
+            <div class="trial-meta-item"><span class="meta-label">FLAURAの主な試験対象</span><span class="meta-val">exon 19欠失またはL858R変異・PS 0–1</span></div>
+            <div class="trial-meta-item"><span class="meta-label">注意点</span><span class="meta-val">QTc延長・間質性肺疾患（定期モニタリング）</span></div>
+          </div>
+          <div style="margin-top:12px"><a href="flaura.html" class="next-btn">FLAURA 試験詳細 →</a></div>
+        </div>
+      </details>
+
+      <!-- 脳転移あり -->
+      <details class="dec-card" id="brain-metastases">
+        <summary class="dec-head">
+          <span>
+            <span class="dec-title">脳転移がある</span>
+            <span class="dec-sub">症候性または無症候性の脳転移・軟膜播種リスク</span>
+          </span>
+          <span class="rec-badge">併用療法を検討する際の試験データ</span>
+        </summary>
+        <div class="dec-body">
+          <p class="dec-reason">脳転移がある場合は、頭蓋内病変への効果と全身の治療成績を確認する。試験ごとに対象患者と評価項目が異なる。</p>
+          <div class="dec-evidence">
+            <strong>FLAURA2の脳転移ありサブグループ：</strong>OS中央値は併用群40.9か月、単剤群29.7か月（HR 0.72）。<br>
+            <strong>MARIPOSAの頭蓋内評価：</strong>頭蓋内PFS中央値は24.9か月と22.2か月（HR 0.82）。頭蓋内奏効率は両群とも77%。<br>
+            <strong>オシメルチニブ単剤（FLAURA）：</strong>頭蓋内奏効率91%。安定した脳転移では単剤も選択肢。
+          </div>
+          <div class="dec-caution">
+            <strong>活動性脳転移：</strong>いずれの試験でも活動性脳転移は除外されており、実臨床への一般化には注意が必要。定位放射線療法（SRS）との組み合わせも検討。
+          </div>
+        </div>
+      </details>
+
+      <!-- 高齢・PS境界 -->
+      <details class="dec-card" id="older-patients">
+        <summary class="dec-head">
+          <span>
+            <span class="dec-title">高齢、PS境界例、臓器機能低下</span>
+            <span class="dec-sub">腎機能や合併症を踏まえ、化学療法への忍容性を評価する場合</span>
+          </span>
+          <span class="rec-badge">オシメルチニブ単剤を検討</span>
+        </summary>
+        <div class="dec-body">
+          <p class="dec-reason">高齢者では、年齢に加えて全身状態、臓器機能、合併症を評価する。アミバンタマブ＋ラゼルチニブを検討する場合はVTEリスクも確認する。</p>
+          <div class="dec-evidence">
+            <strong>FLAURA2 年齢サブグループ：</strong>65歳以上と65歳未満の比較は、探索的なサブグループ解析として扱う。<br>
+            <strong>MARIPOSA 高齢者：</strong>年齢別のOSの結果はサブグループ解析であり、年齢のみで治療を決める根拠にはならない。
+          </div>
+          <div class="dec-caution">
+            <strong>PS 2以上：</strong>いずれの試験もPS 0–1が対象。PS 2以上では、単剤を選ぶ場合も慎重に経過を観察する。化学療法やアミバンタマブの併用に関する試験データは限られる。
+          </div>
+        </div>
+      </details>
+
+      <!-- L858R変異 -->
+      <details class="dec-card" id="l858r">
+        <summary class="dec-head">
+          <span>
+            <span class="dec-title">L858R変異（exon21点変異）</span>
+            <span class="dec-sub">変異型別に報告された試験結果を参照する場合</span>
+          </span>
+          <span class="rec-badge">変異型別のサブグループ解析</span>
+        </summary>
+        <div class="dec-body">
+          <p class="dec-reason">MARIPOSAとFLAURA2では、変異型別のサブグループ結果が報告されている。L858R変異を有する患者で併用療法を検討する際には、これらの推定値に加え、有害事象と患者背景を確認する。</p>
+          <div class="dec-evidence">
+            <strong>MARIPOSAの変異型別解析：</strong>PFSのHRはL858R群0.58（95% CI 0.37–0.91）、exon 19欠失群0.76。各HRはそれぞれの変異型における試験群と対照群の比較。<br>
+            <strong>FLAURA2のL858R群：</strong>PFS初回報告では、化学療法併用群でPFSが長かった。
+          </div>
+          <div class="dec-caution">
+            サブグループの推定値には不確実性がある。治療選択では、変異型に加えて全身状態や合併症も考慮する。
+          </div>
+          <div class="trial-meta-row">
+            <div class="trial-meta-item"><span class="meta-label">PMID</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/40923797/" target="_blank" rel="noopener">40923797</a></span></div>
+            <div class="trial-meta-item"><span class="meta-label">国内承認</span><span class="meta-val">あり（2025年3月）</span></div>
+            <div class="trial-meta-item"><span class="meta-label">推奨対象</span><span class="meta-val">exon 19欠失 / L858R・PS 0–1・VTEリスク評価済み</span></div>
+            <div class="trial-meta-item"><span class="meta-label">注意点</span><span class="meta-val">静脈血栓塞栓症（VTE）、投与時反応、皮膚障害</span></div>
+          </div>
+          <div style="margin-top:12px"><a href="mariposa.html" class="next-btn">MARIPOSA 試験詳細 →</a></div>
+        </div>
+      </details>
+
+      <!-- VTEリスク高 -->
+      <details class="dec-card" id="vte-risk">
+        <summary class="dec-head">
+          <span>
+            <span class="dec-title">VTEの既往、出血リスク、抗凝固療法の可否</span>
+            <span class="dec-sub">静脈血栓塞栓症の既往がある場合や、抗凝固療法が難しい場合</span>
+          </span>
+          <span class="rec-badge">アミバンタマブ併用の適否を慎重に検討</span>
+        </summary>
+        <div class="dec-body">
+          <p class="dec-reason">アミバンタマブ＋ラゼルチニブではGrade 3以上のVTEが約4–5%に発生する。VTEリスクを事前に評価し、VTE既往や抗凝固療法が困難な患者では本レジメンの選択を慎重に検討する。</p>
+          <div class="dec-evidence">
+            <strong>MARIPOSA VTE：</strong>Grade 3以上のVTEはアミバンタマブ＋ラゼルチニブ群で約4～5%、オシメルチニブ群で1%未満。<br>
+            VTEリスク評価・予防戦略を検討。予防的抗凝固療法は出血リスク、併用薬、患者背景、施設方針を踏まえて個別判断。
+          </div>
+        </div>
+      </details>
+
+      <!-- exon20挿入 -->
+      <details class="dec-card" id="exon20-insertion">
+        <summary class="dec-head">
+          <span>
+            <span class="dec-title">EGFR exon 20挿入変異</span>
+            <span class="dec-sub">exon 19欠失 / L858R とは治療戦略が異なる</span>
+          </span>
+          <span class="rec-badge">PAPILLON（アミバンタマブ＋化療）</span>
+        </summary>
+        <div class="dec-body">
+          <p class="dec-reason">EGFR exon 20挿入変異では、PAPILLONに基づいてアミバンタマブ＋白金製剤＋ペメトレキセドを1次治療の選択肢として検討する。</p>
+          <div class="dec-evidence">
+            <strong>PAPILLON（NEJM 2023）：</strong>アミバンタマブ＋化療 vs 化療単独。PFS HR 0.40。ORR 57% vs 21%。日本・米国・欧州ガイドラインで2025年に新規推奨。
+          </div>
+          <div class="trial-meta-row">
+            <div class="trial-meta-item"><span class="meta-label">PMID</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/37870976/" target="_blank" rel="noopener">37870976</a></span></div>
+            <div class="trial-meta-item"><span class="meta-label">国内承認</span><span class="meta-val">あり</span></div>
+            <div class="trial-meta-item"><span class="meta-label">推奨対象</span><span class="meta-val">EGFR exon 20挿入変異・未治療・PS 0–1</span></div>
+            <div class="trial-meta-item"><span class="meta-label">注意点</span><span class="meta-val">PAPILLONの対象はEGFR exon 20挿入変異。投与時反応と血液毒性に注意。</span></div>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- ③ 意思決定フロー -->
+    <h2 class="sec-h2" id="flow">治療を選ぶ手順</h2>
+    <div class="flow-card">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">変異型の確認</div>
+          <div class="step-detail">遺伝子検査の結果から、exon 19欠失、L858R変異、exon 20挿入変異、その他の変異を区別する。</div>
+          <div class="branch">
+            <span class="branch-item bi-green">exon 19欠失 / L858R → 以下のフローへ</span>
+            <span class="branch-item bi-amber">exon20挿入 → PAPILLON（別ページ）</span>
+            <span class="branch-item bi-blue">非典型変異 → アファチニブ等</span>
+          </div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">PS・年齢・腫瘍量・合併症の評価</div>
+          <div class="step-detail">PS、年齢、腎機能、腫瘍量、多発転移やVTE既往の有無を確認する。PS 2以上では試験データが限られる。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">脳転移の有無を確認</div>
+          <div class="step-detail">MRIで頭蓋内病変を評価する。試験成績は<a href="#brain-metastases">脳転移がある場合</a>を参照。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">変異型（L858R か exon19del か）</div>
+          <div class="step-detail">変異型別のサブグループ解析を参照し、治療効果の推定に伴う不確実性を考慮する。</div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">患者の価値観と治療目標の共有</div>
+          <div class="step-detail">期待される効果と有害事象、通院の頻度、日常生活や就労への影響を説明し、治療で重視する点を患者と共有する。</div>
+          <div class="branch">
+            <span class="branch-item bi-green">有害事象・通院負担を抑えたい場合：オシメルチニブ単剤を検討</span>
+            <span class="branch-item bi-blue">PS良好で化学療法の併用が可能な場合：FLAURA2の結果を参照</span>
+            <span class="branch-item bi-amber">化学療法を含まない併用療法を検討する場合：MARIPOSAの結果を参照</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ 耐性後のシーケンス -->
+    <h2 class="sec-h2" id="sequencing">1次治療後の選択肢</h2>
+
+    <p class="comparison-note">1次治療ごとに、増悪後にみられる主な耐性機序と、2次治療の選択肢や試験で検討された治療を整理する。</p>
+
+    <table class="comp-table" style="margin-top:14px">
+      <thead>
+        <tr>
+          <th>1次治療</th>
+          <th>主な耐性機序</th>
+          <th scope="col">2次治療の選択肢・試験で検討された治療</th>
+          <th>注意点</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>オシメルチニブ単剤</strong></td>
+          <td>MET増幅（約20%）<br>C797S変異<br>HER2増幅<br>KRAS変異</td>
+          <td>アミバンタマブ＋化療<br>（MARIPOSA-2）<br>オシメルチニブ継続＋白金製剤＋ペメトレキセド（<a href="https://pubmed.ncbi.nlm.nih.gov/41139117/" target="_blank" rel="noopener">COMPEL</a>。1次治療のオシメルチニブ投与後に中枢神経系以外で増悪した患者が対象）<!-- 出典：Peled et al., ESMO Open 2025、PMID 41139117、抄録 Methods。国内承認・保険適用の位置づけは要確認。 --><br><strong>ABCP（IMpower150 / ATTLAS）</strong></td>
+          <td>耐性機序の評価を今後の治療選択に活かす。ABCPの根拠は下記の試験結果を参照。</td>
+        </tr>
+        <tr>
+          <td><strong>オシメルチニブ＋化療<br>（FLAURA2）</strong></td>
+          <td>検討中</td>
+          <td>アミバンタマブ系<br>（詳細エビデンス不十分）</td>
+          <td>化療歴があるため選択肢が限定される可能性</td>
+        </tr>
+        <tr>
+          <td><strong>アミバンタマブ＋ラゼルチニブ<br>（MARIPOSA）</strong></td>
+          <td>MET増幅<br>EGFR増幅<br>EGFR exon20挿入</td>
+          <td>白金製剤ベース化学療法<br>（化療＋アミバンタマブも試験中）</td>
+          <td>アミバンタマブ投与後の治療は検討中（MARIPOSA-2の対象外）。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="warn-box"><strong>FLAURA2レジメン後：</strong>2次治療の最適なレジメンは確立していない。FLAURA2の併用療法後にMARIPOSA-2のレジメン（アミバンタマブ＋化学療法）を用いる治療順序の有効性は未検証。</div>
+
+    <h3 class="sec-h3" style="margin-top:24px">EGFR-TKI耐性後のABCP（IMpower150レジメン）</h3>
+    <details class="dec-card" id="abcp" style="margin-bottom:16px">
+      <summary class="dec-head">
+        <span>
+          <span class="dec-title">アテゾリズマブ＋ベバシズマブ＋カルボプラチン＋パクリタキセル（ABCP）</span>
+          <span class="dec-sub">EGFR-TKI耐性後に検討される化学免疫療法レジメンの一つ — IMpower150探索的解析とATTLAS試験が根拠</span>
+        </span>
+        <span class="rec-badge">TKI耐性後の選択肢</span>
+      </summary>
+      <div class="dec-body">
+        <p class="dec-reason">EGFR変異陽性NSCLCではICI単剤の効果は一般に限定的。ABCPはEGFR-TKI耐性後に検討される化学免疫療法レジメンの一つ。根拠はIMpower150探索的解析およびATTLAS試験。ICI単剤ではなく、抗VEGF薬・化学療法との併用として評価された点に注意。ベバシズマブ（抗VEGF抗体）がTKI耐性後に変化した免疫抑制的腫瘍微小環境を改善し、免疫療法の効果を引き出す機序が提唱されている。TKI耐性後に再生検でPD-L1発現・TMBが上昇するという知見とも合致する。</p>
+        <div class="dec-evidence">
+          <strong>IMpower150 EGFR/ALKサブグループ（最終OS解析, JTO 2021）：</strong>ABCP群のPFS中央値 9.7か月 vs BCP群 6.1か月（HR 0.59, 95% CI 0.37–0.94）。EGFR/ALK変異陽性例を含む代表的な大規模免疫療法試験。<br>
+          <strong><a href="https://doi.org/10.1200/JCO.23.01891" target="_blank" rel="noopener">ATTLAS（KCSG-LU19-04、JCO 2024）</a>：</strong>EGFR/ALK TKI耐性後の患者を対象に、ABCPと白金製剤＋ペメトレキセドを比較した第III相試験。PFSのHRは0.62（95% CI 0.45–0.86）。L858R群とT790M非獲得例の結果はサブグループ解析として解釈する。
+        </div>
+        <div class="dec-caution">
+          <strong>注意点：</strong>4剤同時投与による毒性（出血・高血圧・末梢神経障害・irAE）の管理が複雑。喀血リスクのある中心型扁平上皮や抗凝固療法中の患者ではベバシズマブが使いにくい。中国人集団を対象としたIMpower151では有意差が示されず、人種・地域差の可能性も指摘されている。日本では限定的な使用にとどまる。
+        </div>
+      </div>
+    </details>
+
+    <div class="info-box">
+      <strong>ABCPの位置づけ：</strong>オシメルチニブ単剤→耐性のシーケンスにおいて、MARIPOSA-2（アミバンタマブ＋化療）と並ぶ選択肢。アミバンタマブ系が使いにくい場合や、ベバシズマブ併用が適する症例（脳転移予防効果も報告：新規脳転移までの時間 HR 0.68）でABCPを検討する。ただし日本での実臨床使用は限定的で、エビデンスの確実性も施設により評価が分かれる。
+    </div>
+
+    <div class="next-row">
+      <a class="next-btn" href="driver-positive.html">← 変異陽性 概要ページへ</a>
+      <a class="next-btn" href="driver-negative.html">→ 変異陰性 免疫療法へ</a>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo">LungAtlas</span>
+  <a href="about.html">このサイトについて</a>
+</footer>
+
+<script>
+function openLinkedScenario() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.matches('details.dec-card')) target.open = true;
+}
+window.addEventListener('hashchange', openLinkedScenario);
+openLinkedScenario();
+</script>
+</body>
+</html>

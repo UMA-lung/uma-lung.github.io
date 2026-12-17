@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPO計算ツール — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf9f6; --surface: #ffffff; --surface2: #f4f2ec;
+  --border: #e3e1da; --border2: #d3d1c7;
+  --green-dark: #0d5c3a; --green-mid: #1a7a4e;
+  --green-light: #e4f0e8; --green-pale: #f0f7f2;
+  --blue-dark: #0c3d6e; --blue-light: #e3edf8;
+  --amber-dark: #6b3d00; --amber-light: #fdf0d8;
+  --red-dark: #6b1c1c; --red-light: #fce8e8;
+  --text: #1a1a18; --text2: #57564f; --text3: #8a8880;
+  --font: 'Inter', sans-serif; --mono: 'JetBrains Mono', monospace;
+  --radius: 10px; --radius-lg: 14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+
+.layout { display: flex; min-height: calc(100vh - 52px); }
+.sidebar { width: 220px; flex-shrink: 0; background: var(--surface); border-right: 1px solid var(--border); padding: 20px 0; position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto; }
+.sb-section { margin-bottom: 4px; }
+.sb-head { font-size: 10px; font-weight: 600; letter-spacing: .07em; color: var(--text3); padding: 8px 18px 4px; text-transform: uppercase; }
+.sb-item { display: block; padding: 8px 18px; font-size: 12.5px; color: var(--text2); text-decoration: none; border-left: 2px solid transparent; transition: all .15s; line-height: 1.4; }
+.sb-item:hover { background: var(--green-pale); color: var(--green-dark); }
+.sb-item.active { background: var(--green-light); color: var(--green-dark); font-weight: 500; border-left-color: var(--green-mid); }
+.sb-sub { display: block; padding: 5px 18px 5px 30px; font-size: 11.5px; color: var(--text3); text-decoration: none; }
+.sb-sub:hover { color: var(--green-dark); font-weight: 500; }
+
+.main { flex: 1; padding: 28px 36px 60px; max-width: 1060px; }
+.crumb { font-size: 11.5px; color: var(--text3); margin-bottom: 10px; }
+.crumb a { color: var(--text3); text-decoration: none; }
+.crumb span { color: var(--green-mid); }
+.updated { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 500; color: var(--green-dark); background: var(--green-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+.updated::before { content: '↻'; font-size: 12px; }
+.art-h1 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
+.art-sub { font-size: 13px; color: var(--text3); margin-bottom: 10px; }
+.lead { font-size: 13px; color: var(--text2); line-height: 1.75; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.sec-h2 { font-size: 14px; font-weight: 600; color: var(--text); margin: 28px 0 12px; display: flex; align-items: center; gap: 8px; }
+.sec-h2::before { content: ''; display: block; width: 3px; height: 15px; background: var(--green-mid); border-radius: 2px; flex-shrink: 0; }
+
+.note-box, .info-box, .warn-box { border-radius: 0 8px 8px 0; padding: 10px 13px; font-size: 12.5px; line-height: 1.75; margin: 10px 0; }
+.note-box { background: var(--green-light); border-left: 3px solid var(--green-mid); color: var(--green-dark); }
+.info-box { background: var(--blue-light); border-left: 3px solid #2d6db5; color: var(--blue-dark); }
+.warn-box { background: var(--amber-light); border-left: 3px solid #d97a00; color: var(--amber-dark); }
+
+.ref-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 18px; font-size: 12px; color: var(--text2); line-height: 1.8; }
+.ref-list ol { padding-left: 18px; }
+.ref-list a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
+.ref-list a:hover { text-decoration: underline; }
+
+.footer { background: var(--surface); border-top: 1px solid var(--border); padding: 18px 36px; font-size: 12px; color: var(--text3); display: flex; align-items: center; justify-content: space-between; }
+.footer-logo { font-weight: 600; color: var(--text); }
+.footer-logo span { color: var(--green-mid); }
+
+/* === tool layout === */
+.tool-grid { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; margin-top: 4px; }
+.input-col { min-width: 0; }
+.result-sticky { position: sticky; top: 72px; }
+
+/* Method toggle */
+.method-toggle { display: inline-flex; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 3px; gap: 2px; }
+.method-btn { font-size: 12px; font-weight: 500; color: var(--text2); background: transparent; border: none; border-radius: 6px; padding: 5px 14px; cursor: pointer; font-family: var(--font); transition: all .15s; }
+.method-btn.active { background: var(--surface); color: var(--green-dark); box-shadow: 0 1px 3px rgba(0,0,0,.12); font-weight: 600; }
+
+/* Inputs */
+.input-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.input-group { display: flex; flex-direction: column; gap: 4px; }
+.input-label { font-size: 11.5px; font-weight: 500; color: var(--text2); }
+.input-label .opt { font-weight: 400; color: var(--text3); font-size: 10.5px; }
+.input-field { font-size: 14px; font-family: var(--mono); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; width: 100%; transition: border-color .15s; }
+.input-field:focus { outline: none; border-color: var(--green-mid); box-shadow: 0 0 0 2px rgba(26,122,78,.1); }
+
+/* Lung panels */
+.lung-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 14px; }
+.lung-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 13px 13px; }
+.lung-title { font-size: 11px; font-weight: 600; color: var(--text3); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 10px; }
+
+.pneu-btn { display: block; width: 100%; font-size: 11.5px; font-weight: 500; color: var(--amber-dark); background: var(--amber-light); border: 1px solid #e8c87a; border-radius: 7px; padding: 6px 10px; cursor: pointer; margin-bottom: 10px; transition: background .12s; font-family: var(--font); text-align: left; }
+.pneu-btn:hover { background: #f5e5b0; }
+
+/* Lobe toggle */
+.lobe-toggle { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 8px; background: var(--surface2); cursor: pointer; width: 100%; margin-bottom: 4px; transition: background .12s; border: 1px solid transparent; }
+.lobe-toggle:hover { background: var(--green-light); border-color: var(--border); }
+.lobe-toggle.lobe-partial { border-color: var(--border2); }
+.lobe-toggle.lobe-full { background: var(--green-light); border-color: var(--green-mid); }
+.lobe-cb { width: 15px; height: 15px; accent-color: var(--green-mid); cursor: pointer; flex-shrink: 0; }
+.lobe-name { font-size: 12.5px; font-weight: 600; color: var(--text); flex: 1; }
+.lobe-badge { font-family: var(--mono); font-size: 10.5px; color: var(--green-dark); background: var(--green-light); padding: 2px 7px; border-radius: 10px; flex-shrink: 0; }
+.lobe-badge.full { background: var(--green-mid); color: #fff; }
+
+/* Segment chips */
+.seg-area { padding: 3px 0 8px 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+.seg-chip { display: inline-flex; align-items: center; font-size: 11px; font-family: var(--mono); color: var(--text2); background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer; user-select: none; transition: all .12s; }
+.seg-chip:hover { border-color: var(--green-mid); color: var(--green-dark); }
+.seg-chip.sel { background: var(--green-mid); color: #fff; border-color: var(--green-dark); }
+
+.pneu-warn-inline { background: var(--amber-light); border-left: 3px solid #d97a00; border-radius: 0 6px 6px 0; padding: 7px 11px; font-size: 11.5px; color: var(--amber-dark); margin: 6px 0 0; line-height: 1.65; }
+
+/* Result card */
+.result-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.result-card-head { background: var(--green-dark); color: #fff; padding: 11px 15px; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; }
+.method-tag { font-size: 10px; background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.result-body { padding: 15px; }
+.result-empty { font-size: 12px; color: var(--text3); text-align: center; padding: 22px 0; line-height: 1.9; }
+.ppo-row { display: flex; align-items: baseline; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--surface2); }
+.ppo-label { font-size: 11.5px; color: var(--text3); }
+.ppo-val { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--green-dark); }
+.ppo-val.warn { color: #b86000; }
+.ppo-val.danger { color: var(--red-dark); }
+.ppo-divider { height: 1px; background: var(--border); margin: 8px 0; }
+.ratio-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--text3); padding: 4px 0; }
+.ratio-val { font-family: var(--mono); font-size: 12px; color: var(--text2); }
+.risk-banner { border-radius: 7px; padding: 9px 12px; font-size: 11.5px; line-height: 1.65; margin-top: 12px; }
+.risk-banner.low { background: var(--blue-light); color: var(--blue-dark); }
+.risk-banner.mid { background: var(--amber-light); color: var(--amber-dark); }
+.risk-banner.high { background: var(--red-light); color: var(--red-dark); }
+.pneu-note-card { background: var(--amber-light); border: 1px solid #e8c87a; border-radius: 7px; padding: 8px 11px; font-size: 11px; color: var(--amber-dark); line-height: 1.65; margin-top: 10px; }
+.result-caption { font-size: 10.5px; color: var(--text3); text-align: center; padding-top: 12px; line-height: 1.65; border-top: 1px solid var(--surface2); margin-top: 12px; }
+
+/* Reset & error */
+.btn-reset { font-size: 12.5px; color: var(--text3); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 18px; cursor: pointer; font-family: var(--font); transition: background .12s; margin-top: 6px; }
+.btn-reset:hover { background: var(--surface2); }
+.err-msg { font-size: 12px; color: #b71c1c; padding: 4px 0; min-height: 18px; }
+
+/* Caveats collapsible */
+.caveat-details { border: 1px solid var(--border); border-radius: var(--radius-lg); margin-top: 24px; overflow: hidden; }
+.caveat-details summary { padding: 12px 16px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface2); list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.caveat-details summary::after { content: '▶'; font-size: 10px; color: var(--text3); transition: transform .2s; }
+.caveat-details[open] summary::after { transform: rotate(90deg); }
+.caveat-details summary::-webkit-details-marker { display: none; }
+.caveat-body { padding: 14px 16px; }
+
+.hidden { display: none; }
+
+@media (max-width: 980px) {
+  .tool-grid { grid-template-columns: 1fr; }
+  .result-sticky { position: static; }
+  .input-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 20px 16px 40px; max-width: 100%; }
+  .lung-grid { grid-template-columns: 1fr; }
+  .input-grid { grid-template-columns: 1fr; }
+  .footer { padding: 16px; display: block; line-height: 1.8; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="sb-section">
+    <div class="sb-head">PPO 計算ツール</div>
+    <a class="sb-item active" href="#calculator">計算ツール</a>
+    <a class="sb-item" href="#caveats">計算方法の注意</a>
+    <a class="sb-item" href="#references">参考文献</a>
+  </div>
+  <div class="sb-section" style="margin-top:16px">
+    <div class="sb-head">関連ページ</div>
+    <a class="sb-sub" href="/lungatlas/preop-pulmonary.html">術前呼吸機能評価</a>
+    <a class="sb-sub" href="/lungatlas/lung-surgery.html">肺癌外科手術（総論）</a>
+    <a class="sb-sub" href="/lungatlas/anatomy.html">肺の外科解剖</a>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="crumb"><a href="/lungatlas/index.html#surgery">外科治療</a> › <a href="/lungatlas/preop-pulmonary.html">術前呼吸機能評価</a> › <span>PPO計算ツール</span></div>
+  <div class="updated">2026年6月24日更新</div>
+  <h1 class="art-h1">術後予測呼吸機能（PPO）計算ツール</h1>
+  <p class="art-sub">区域カウント法による PPO FEV1・PPO DLCO の概算</p>
+  <p class="lead">区域カウント法（segment counting method）を用いた PPO（predicted postoperative）呼吸機能の概算ツール。日本呼吸器外科学会GL 2021（CQ5）に記載された算出式を使用する。<strong>教育・概算用であり、臨床判断の代替ではない。</strong>詳細な評価や境界領域症例は<a href="/lungatlas/preop-pulmonary.html" style="color:var(--green-dark)">術前呼吸機能評価ページ</a>を参照のこと。</p>
+
+  <section id="calculator">
+    <h2 class="sec-h2">計算ツール</h2>
+
+    <div class="tool-grid">
+      <!-- 左列：入力 + 区域選択 -->
+      <div class="input-col">
+
+        <!-- 区域法切り替え -->
+        <div style="margin-bottom:16px">
+          <div style="font-size:11.5px;font-weight:500;color:var(--text2);margin-bottom:6px">区域カウント法（分母）</div>
+          <div class="method-toggle">
+            <button type="button" class="method-btn active" id="btn-18">18区域法</button>
+            <button type="button" class="method-btn" id="btn-19">19区域法</button>
+          </div>
+          <div style="font-size:11px;color:var(--text3);margin-top:5px;line-height:1.6" id="method-desc">
+            右10 ＋ 左8（S1+2を1区域と計上）。Ali MK et al. 1980 の原典かつ日本GL 2021（CQ5）採用。
+          </div>
+        </div>
+
+        <!-- 術前検査値 -->
+        <div style="font-size:12.5px;font-weight:600;margin-bottom:8px">術前検査値</div>
+        <div class="input-grid">
+          <div class="input-group">
+            <label class="input-label" for="fev1">術前 FEV1（L）</label>
+            <input class="input-field" type="number" id="fev1" min="0.1" max="8" step="0.01" placeholder="例: 2.50">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="pct_fev1">術前 %FEV1（%）</label>
+            <input class="input-field" type="number" id="pct_fev1" min="1" max="200" step="0.1" placeholder="例: 85.0">
+          </div>
+          <div class="input-group">
+            <label class="input-label" for="pct_dlco">術前 %DLCO（%）<span class="opt"> 任意</span></label>
+            <input class="input-field" type="number" id="pct_dlco" min="1" max="200" step="0.1" placeholder="例: 78.0">
+          </div>
+        </div>
+
+        <!-- 切除部位 -->
+        <div style="font-size:12.5px;font-weight:600;margin-bottom:6px">切除部位</div>
+        <div style="font-size:11.5px;color:var(--text3);margin-bottom:10px">葉ボタンで葉単位、区域チップで区域単位に選択。選択と同時に自動計算。</div>
+
+        <div class="lung-grid">
+          <!-- 右肺 -->
+          <div class="lung-panel">
+            <div class="lung-title">右肺（全10区域）</div>
+            <button type="button" class="pneu-btn" id="btn-right-pneu">▲ 右全摘（全10区域を選択）</button>
+
+            <label class="lobe-toggle" id="toggle-ru">
+              <input type="checkbox" class="lobe-cb" id="lobe-ru" data-lobe="ru">
+              <span class="lobe-name">右上葉</span>
+              <span class="lobe-badge" id="badge-ru">0/3</span>
+            </label>
+            <div class="seg-area" id="segs-ru">
+              <span class="seg-chip" data-lobe="ru" data-seg="S1">S1</span>
+              <span class="seg-chip" data-lobe="ru" data-seg="S2">S2</span>
+              <span class="seg-chip" data-lobe="ru" data-seg="S3">S3</span>
+            </div>
+
+            <label class="lobe-toggle" id="toggle-rm">
+              <input type="checkbox" class="lobe-cb" id="lobe-rm" data-lobe="rm">
+              <span class="lobe-name">右中葉</span>
+              <span class="lobe-badge" id="badge-rm">0/2</span>
+            </label>
+            <div class="seg-area" id="segs-rm">
+              <span class="seg-chip" data-lobe="rm" data-seg="S4">S4</span>
+              <span class="seg-chip" data-lobe="rm" data-seg="S5">S5</span>
+            </div>
+
+            <label class="lobe-toggle" id="toggle-rl">
+              <input type="checkbox" class="lobe-cb" id="lobe-rl" data-lobe="rl">
+              <span class="lobe-name">右下葉</span>
+              <span class="lobe-badge" id="badge-rl">0/5</span>
+            </label>
+            <div class="seg-area" id="segs-rl">
+              <span class="seg-chip" data-lobe="rl" data-seg="S6">S6</span>
+              <span class="seg-chip" data-lobe="rl" data-seg="S7">S7</span>
+              <span class="seg-chip" data-lobe="rl" data-seg="S8">S8</span>
+              <span class="seg-chip" data-lobe="rl" data-seg="S9">S9</span>
+              <span class="seg-chip" data-lobe="rl" data-seg="S10">S10</span>
+            </div>
+
+            <div class="pneu-warn-inline hidden" id="pneu-warn-right">
+              右全摘予定：区域カウント法は不正確になりうる。灌流シンチグラフィによる評価を推奨（日本GL 2021）。
+            </div>
+          </div>
+
+          <!-- 左肺 -->
+          <div class="lung-panel">
+            <div class="lung-title" id="left-lung-title">左肺（全8区域）</div>
+            <button type="button" class="pneu-btn" id="btn-left-pneu">▲ 左全摘（全区域を選択）</button>
+
+            <label class="lobe-toggle" id="toggle-lu">
+              <input type="checkbox" class="lobe-cb" id="lobe-lu" data-lobe="lu">
+              <span class="lobe-name">左上葉固有区</span>
+              <span class="lobe-badge" id="badge-lu">0/2</span>
+            </label>
+            <!-- 18区域法: S1+2, S3 ／ 19区域法: S1, S2, S3 -->
+            <div class="seg-area" id="segs-lu">
+              <span class="seg-chip" data-lobe="lu" data-seg="S1+2">S1+2</span>
+              <span class="seg-chip" data-lobe="lu" data-seg="S3">S3</span>
+            </div>
+
+            <label class="lobe-toggle" id="toggle-ll">
+              <input type="checkbox" class="lobe-cb" id="lobe-ll" data-lobe="ll">
+              <span class="lobe-name">左舌区</span>
+              <span class="lobe-badge" id="badge-ll">0/2</span>
+            </label>
+            <div class="seg-area" id="segs-ll">
+              <span class="seg-chip" data-lobe="ll" data-seg="S4">S4</span>
+              <span class="seg-chip" data-lobe="ll" data-seg="S5">S5</span>
+            </div>
+
+            <label class="lobe-toggle" id="toggle-lb">
+              <input type="checkbox" class="lobe-cb" id="lobe-lb" data-lobe="lb">
+              <span class="lobe-name">左下葉</span>
+              <span class="lobe-badge" id="badge-lb">0/4</span>
+            </label>
+            <div class="seg-area" id="segs-lb">
+              <span class="seg-chip" data-lobe="lb" data-seg="S6">S6</span>
+              <span class="seg-chip" data-lobe="lb" data-seg="S8">S8</span>
+              <span class="seg-chip" data-lobe="lb" data-seg="S9">S9</span>
+              <span class="seg-chip" data-lobe="lb" data-seg="S10">S10</span>
+            </div>
+
+            <div class="pneu-warn-inline hidden" id="pneu-warn-left">
+              左全摘予定：区域カウント法は不正確になりうる。灌流シンチグラフィによる評価を推奨（日本GL 2021）。
+            </div>
+          </div>
+        </div><!-- /lung-grid -->
+
+        <p class="err-msg" id="err-msg"></p>
+        <button type="button" class="btn-reset" id="btn-reset">リセット</button>
+
+      </div><!-- /input-col -->
+
+      <!-- 右列：sticky 結果カード -->
+      <div class="result-col">
+        <div class="result-sticky">
+          <div class="result-card">
+            <div class="result-card-head">
+              <span>計算結果</span>
+              <span class="method-tag" id="rc-method-tag">18区域法</span>
+            </div>
+            <div class="result-body">
+              <div class="result-empty" id="rc-empty">
+                FEV1・%FEV1 を入力し<br>切除部位を選択すると<br>自動で表示されます
+              </div>
+              <div class="hidden" id="rc-data">
+                <div class="ppo-row">
+                  <span class="ppo-label">PPO FEV1</span>
+                  <span class="ppo-val" id="rc-fev1">—</span>
+                </div>
+                <div class="ppo-row">
+                  <span class="ppo-label">PPO %FEV1</span>
+                  <span class="ppo-val" id="rc-pct">—</span>
+                </div>
+                <div class="ppo-row" id="rc-dlco-row">
+                  <span class="ppo-label">PPO %DLCO</span>
+                  <span class="ppo-val" id="rc-dlco">—</span>
+                </div>
+                <div class="ppo-divider"></div>
+                <div class="ratio-row">
+                  <span>切除区域数</span>
+                  <span class="ratio-val" id="rc-segs">—</span>
+                </div>
+                <div class="ratio-row">
+                  <span>残存率</span>
+                  <span class="ratio-val" id="rc-ratio">—</span>
+                </div>
+                <div id="rc-risk"></div>
+                <div class="pneu-note-card hidden" id="rc-pneu">
+                  全摘予定例：区域カウント法は不正確になりうる。灌流シンチグラフィによる評価を推奨（日本GL 2021 CQ5）。
+                </div>
+                <div class="result-caption">区域カウント法による概算。<br>臨床判断の代替ではありません。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /result-col -->
+    </div><!-- /tool-grid -->
+  </section>
+
+  <!-- 計算方法の注意（折りたたみ） -->
+  <details class="caveat-details" id="caveats">
+    <summary>計算方法の限界・注意事項</summary>
+    <div class="caveat-body">
+      <div class="note-box">
+        <strong>18区域法と19区域法の違い：</strong>区域カウント法の分母には 18 と 19 の2つの慣習がある。18区域法（右10＋左8）は Ali MK et al. 1980 を起源とし、日本GL 2021（CQ5）が採用する。左 S1 と S2 を S1+2 として1区域と数える。19区域法（右10＋左9）は S1・S2 を別々に計上した場合の値で、Brunelli A et al. 2009（ERS/ESTS ガイドライン）等で参照されることがある。いずれも概算であり、使用した方法を明記することが重要。
+      </div>
+      <div class="warn-box">
+        <strong>機能的区域数について：</strong>計算式の y は機能的（換気されている）区域数を指す。無気肺・腫瘍による気道閉塞区域は術前から機能していないため、PPO の低下は式の予測より小さくなりうる。補正の要否は術者が個別に判断すること。
+      </div>
+      <div class="note-box">
+        <strong>区域切除・楔状切除の限界：</strong>日本GL 2021（CQ5）は区域切除・楔状切除後の PPO 予測について十分なエビデンスがないと明記している。区域切除では実測値が式の予測より低くなる傾向があり、楔状切除では約5%の FEV1 低下が報告されている。
+      </div>
+      <div class="warn-box">
+        <strong>全摘例：</strong>肺全摘予定例では気道閉塞・肺血流障害により区域カウント法は不正確になりうる。日本GL 2021 は換気・血流シンチグラフィによる灌流割合ベースの算出を推奨している。
+      </div>
+    </div>
+  </details>
+
+  <!-- 参考文献 -->
+  <section id="references" style="margin-top:24px">
+    <h2 class="sec-h2">参考文献</h2>
+    <div class="ref-list">
+      <ol>
+        <li>日本呼吸器外科学会ガイドライン検討委員会. 肺癌手術症例に対する術前呼吸機能評価のガイドライン. 2021年5月.（CQ5：算出式 / CQ6–8：リスク層別化）</li>
+        <li>Ali MK, Mountain CF, Ewer MS, Johnston D, Haynie TP. Predicting loss of pulmonary function after pulmonary resection for bronchogenic carcinoma. <em>Chest.</em> 1980;77(3):337–42.<!-- PMID 要確認 --> <span style="color:var(--text3)">（18区域法の原典：右10＋左8区域、S1+2を1区域として計上）</span></li>
+        <li>Brunelli A, Charloux A, Bolliger CT, et al. ERS/ESTS clinical guidelines on fitness for radical therapy in lung cancer patients (surgery and chemo-radiotherapy). <em>Eur J Cardiothorac Surg.</em> 2009;36(2):181–184. <a href="https://pubmed.ncbi.nlm.nih.gov/19553108/" target="_blank" rel="noopener">PMID 19553108</a> <span style="color:var(--text3)">（19区域法を含む PPO 算出法の解説）</span></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+</div><!-- /layout -->
+
+<footer class="footer">
+  <div class="footer-logo"><span>Lung</span>Atlas</div>
+  <div>医療専門職向け教育資料。診療判断には最新ガイドラインと原著論文を確認してください。</div>
+</footer>
+
+<script>
+// =====================================================================
+// PPO Calculator — 区域カウント法
+// PPO = preop × (1 − y/z)
+// 出典: 日本GL 2021 CQ5 / Ali MK et al. Chest 1980;77:337-42
+// =====================================================================
+
+var currentZ = 18;
+var RIGHT_LOBES = ['ru', 'rm', 'rl'];
+var LEFT_LOBES  = ['lu', 'll', 'lb'];
+var ALL_LOBES   = RIGHT_LOBES.concat(LEFT_LOBES);
+
+// 葉ごとの区域数（区域法別）
+var LOBE_TOTAL = {
+  18: { ru: 3, rm: 2, rl: 5, lu: 2, ll: 2, lb: 4 },
+  19: { ru: 3, rm: 2, rl: 5, lu: 3, ll: 2, lb: 4 }
+};
+
+function segsOf(lobeId) {
+  return Array.from(document.querySelectorAll('#segs-' + lobeId + ' .seg-chip'));
+}
+function selectedSegsOf(lobeId) {
+  return segsOf(lobeId).filter(function(c) { return c.classList.contains('sel'); });
+}
+function countY() {
+  return ALL_LOBES.reduce(function(s, id) { return s + selectedSegsOf(id).length; }, 0);
+}
+function countSide(lobes) {
+  return lobes.reduce(function(s, id) { return s + selectedSegsOf(id).length; }, 0);
+}
+function rightTotal() {
+  return RIGHT_LOBES.reduce(function(s, id) { return s + LOBE_TOTAL[currentZ][id]; }, 0);
+}
+function leftTotal() {
+  return LEFT_LOBES.reduce(function(s, id) { return s + LOBE_TOTAL[currentZ][id]; }, 0);
+}
+
+function updateLobeBadge(lobeId) {
+  var sel = selectedSegsOf(lobeId).length;
+  var tot = LOBE_TOTAL[currentZ][lobeId];
+  var badge = document.getElementById('badge-' + lobeId);
+  var toggle = document.getElementById('toggle-' + lobeId);
+  var lCb = document.getElementById('lobe-' + lobeId);
+  badge.textContent = sel + '/' + tot;
+  badge.classList.toggle('full', sel === tot && tot > 0);
+  toggle.classList.toggle('lobe-full', sel === tot && tot > 0);
+  toggle.classList.toggle('lobe-partial', sel > 0 && sel < tot);
+  if (sel === 0) { lCb.checked = false; lCb.indeterminate = false; }
+  else if (sel === tot) { lCb.checked = true; lCb.indeterminate = false; }
+  else { lCb.checked = false; lCb.indeterminate = true; }
+}
+
+function updateAllBadges() {
+  ALL_LOBES.forEach(function(id) { updateLobeBadge(id); });
+}
+
+function updatePneuWarnings() {
+  var rSel = countSide(RIGHT_LOBES);
+  var lSel = countSide(LEFT_LOBES);
+  var isPneuR = rSel > 0 && rSel === rightTotal();
+  var isPneuL = lSel > 0 && lSel === leftTotal();
+  document.getElementById('pneu-warn-right').classList.toggle('hidden', !isPneuR);
+  document.getElementById('pneu-warn-left').classList.toggle('hidden', !isPneuL);
+  document.getElementById('rc-pneu').classList.toggle('hidden', !(isPneuR || isPneuL));
+}
+
+function autoCalc() {
+  updateAllBadges();
+  updatePneuWarnings();
+  tryCalc();
+}
+
+// 区域チップのクリック
+function bindChipClick(chip) {
+  chip.addEventListener('click', function() {
+    this.classList.toggle('sel');
+    autoCalc();
+  });
+}
+
+function setupChipListeners() {
+  document.querySelectorAll('.seg-chip').forEach(function(chip) { bindChipClick(chip); });
+}
+
+// 葉チェックボックス
+document.querySelectorAll('.lobe-cb').forEach(function(cb) {
+  cb.addEventListener('change', function() {
+    var lobeId = this.getAttribute('data-lobe');
+    var check = this.checked;
+    segsOf(lobeId).forEach(function(chip) { chip.classList.toggle('sel', check); });
+    autoCalc();
+  });
+});
+
+// 18 / 19 区域法の切り替え
+function switchMethod(z) {
+  currentZ = z;
+  document.getElementById('btn-18').classList.toggle('active', z === 18);
+  document.getElementById('btn-19').classList.toggle('active', z === 19);
+  document.getElementById('rc-method-tag').textContent = z + '区域法';
+  document.getElementById('left-lung-title').textContent = z === 18 ? '左肺（全8区域）' : '左肺（全9区域）';
+  document.getElementById('method-desc').textContent = z === 18
+    ? '右10 ＋ 左8（S1+2を1区域と計上）。Ali MK et al. 1980 の原典かつ日本GL 2021（CQ5）採用。'
+    : '右10 ＋ 左9（S1・S2を個別に計上）。ERS/ESTS GL（Brunelli 2009）等で参照される。';
+
+  // 左上葉固有区のチップを再構築
+  var luArea = document.getElementById('segs-lu');
+  var prevSel = selectedSegsOf('lu').map(function(c) { return c.getAttribute('data-seg'); });
+  luArea.innerHTML = '';
+  var luSegs = z === 18 ? ['S1+2', 'S3'] : ['S1', 'S2', 'S3'];
+  luSegs.forEach(function(seg) {
+    var chip = document.createElement('span');
+    chip.className = 'seg-chip';
+    chip.setAttribute('data-lobe', 'lu');
+    chip.setAttribute('data-seg', seg);
+    chip.textContent = seg;
+    // 選択状態の引き継ぎ（S1+2→S1,S2、S1+S2→S1+2）
+    var shouldSel = false;
+    if (z === 19 && prevSel.indexOf('S1+2') >= 0 && (seg === 'S1' || seg === 'S2')) shouldSel = true;
+    else if (z === 18 && seg === 'S1+2' && prevSel.indexOf('S1') >= 0 && prevSel.indexOf('S2') >= 0) shouldSel = true;
+    else if (prevSel.indexOf(seg) >= 0) shouldSel = true;
+    if (shouldSel) chip.classList.add('sel');
+    bindChipClick(chip);
+    luArea.appendChild(chip);
+  });
+
+  autoCalc();
+}
+
+document.getElementById('btn-18').addEventListener('click', function() { switchMethod(18); });
+document.getElementById('btn-19').addEventListener('click', function() { switchMethod(19); });
+
+// 全摘ショートカット
+document.getElementById('btn-right-pneu').addEventListener('click', function() {
+  RIGHT_LOBES.forEach(function(id) {
+    segsOf(id).forEach(function(chip) { chip.classList.add('sel'); });
+  });
+  autoCalc();
+});
+document.getElementById('btn-left-pneu').addEventListener('click', function() {
+  LEFT_LOBES.forEach(function(id) {
+    segsOf(id).forEach(function(chip) { chip.classList.add('sel'); });
+  });
+  autoCalc();
+});
+
+// リセット
+document.getElementById('btn-reset').addEventListener('click', function() {
+  document.getElementById('fev1').value = '';
+  document.getElementById('pct_fev1').value = '';
+  document.getElementById('pct_dlco').value = '';
+  ALL_LOBES.forEach(function(id) {
+    segsOf(id).forEach(function(chip) { chip.classList.remove('sel'); });
+  });
+  document.getElementById('err-msg').textContent = '';
+  document.getElementById('rc-data').classList.add('hidden');
+  document.getElementById('rc-empty').classList.remove('hidden');
+  autoCalc();
+});
+
+// 計算
+function round2(v) { return Math.round(v * 100) / 100; }
+function round1(v) { return Math.round(v * 10) / 10; }
+
+function tryCalc() {
+  var fev1Str = document.getElementById('fev1').value.trim();
+  var pctStr  = document.getElementById('pct_fev1').value.trim();
+  var dlcoStr = document.getElementById('pct_dlco').value.trim();
+  var fev1 = parseFloat(fev1Str);
+  var pct  = parseFloat(pctStr);
+  var dlco = parseFloat(dlcoStr);
+  var y = countY();
+
+  var hasFev1 = fev1Str !== '' && !isNaN(fev1) && fev1 > 0;
+  var hasPct  = pctStr  !== '' && !isNaN(pct)  && pct  > 0;
+  var hasDlco = dlcoStr !== '' && !isNaN(dlco) && dlco > 0;
+
+  if (!hasFev1 || !hasPct || y === 0) {
+    document.getElementById('rc-data').classList.add('hidden');
+    document.getElementById('rc-empty').classList.remove('hidden');
+    document.getElementById('err-msg').textContent = '';
+    return;
+  }
+
+  document.getElementById('err-msg').textContent = '';
+  var ratio    = 1 - y / currentZ;
+  var ppoFev1L = round2(fev1 * ratio);
+  var ppoPct   = round1(pct  * ratio);
+  var ppoDlco  = hasDlco ? round1(dlco * ratio) : null;
+
+  var fev1El = document.getElementById('rc-fev1');
+  fev1El.textContent = ppoFev1L.toFixed(2) + ' L';
+  fev1El.className = 'ppo-val';
+
+  var pctEl = document.getElementById('rc-pct');
+  pctEl.textContent = ppoPct.toFixed(1) + ' %';
+  pctEl.className = 'ppo-val' + (ppoPct < 30 ? ' danger' : ppoPct < 60 ? ' warn' : '');
+
+  var dlcoRow = document.getElementById('rc-dlco-row');
+  if (hasDlco) {
+    dlcoRow.classList.remove('hidden');
+    var dlcoEl = document.getElementById('rc-dlco');
+    dlcoEl.textContent = ppoDlco.toFixed(1) + ' %';
+    dlcoEl.className = 'ppo-val' + (ppoDlco < 30 ? ' danger' : ppoDlco < 60 ? ' warn' : '');
+  } else {
+    dlcoRow.classList.add('hidden');
+  }
+
+  document.getElementById('rc-segs').textContent = y + ' / ' + currentZ;
+  document.getElementById('rc-ratio').textContent = (ratio * 100).toFixed(1) + ' %';
+
+  // リスク目安（日本GL 2021 CQ6-8）
+  var riskLevel;
+  if (hasDlco) {
+    if (ppoPct < 30 || ppoDlco < 30)      riskLevel = 2;
+    else if (ppoPct < 60 || ppoDlco < 60) riskLevel = 1;
+    else                                   riskLevel = 0;
+  } else {
+    if (ppoPct < 30)      riskLevel = 2;
+    else if (ppoPct < 60) riskLevel = 1;
+    else                  riskLevel = 0;
+  }
+  var dlcoNote = hasDlco ? '' : '（DLCO 未評価）';
+
+  var riskHtml;
+  if (riskLevel === 0) {
+    riskHtml = '<div class="risk-banner low"><strong>平均的なリスク' + dlcoNote + '</strong><br>PPO %FEV1 ≥60% かつ PPO %DLCO ≥60%（日本GL 2021 CQ6）。追加の運動負荷試験は通常不要とされる。</div>';
+  } else if (riskLevel === 1) {
+    riskHtml = '<div class="risk-banner mid"><strong>リスク上昇の可能性' + dlcoNote + '</strong><br>PPO %FEV1 または %DLCO が &lt;60%（≥30%）。シャトル歩行試験・階段昇降試験等を考慮（日本GL 2021 CQ7）。</div>';
+  } else {
+    riskHtml = '<div class="risk-banner high"><strong>リスク高い可能性' + dlcoNote + '</strong><br>PPO %FEV1 または %DLCO が &lt;30%。心肺運動負荷試験（CPET）等での慎重な適応判断が必要（日本GL 2021 CQ8）。</div>';
+  }
+  document.getElementById('rc-risk').innerHTML = riskHtml;
+
+  document.getElementById('rc-empty').classList.add('hidden');
+  document.getElementById('rc-data').classList.remove('hidden');
+}
+
+// 入力値変更で自動計算
+['fev1', 'pct_fev1', 'pct_dlco'].forEach(function(id) {
+  document.getElementById(id).addEventListener('input', function() { tryCalc(); });
+});
+
+// 初期化
+setupChipListeners();
+updateAllBadges();
+</script>
+
+</body>
+</html>

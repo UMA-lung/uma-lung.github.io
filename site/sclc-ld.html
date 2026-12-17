@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>限局型小細胞肺癌（LD-SCLC）治療 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+.crumb span{color:var(--green-mid)}
+.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.updated::before{content:'↻';font-size:12px}
+.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
+.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
+
+/* SUMMARY TABLE */
+.summary-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
+.st-header{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;background:var(--surface2);border-bottom:1px solid var(--border)}
+.st-cell{padding:10px 14px;font-size:12px;font-weight:600;color:var(--text);border-right:1px solid var(--border)}
+.st-cell:last-child{border-right:none}
+.st-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--border)}
+.st-row:last-child{border-bottom:none}
+.st-row:nth-child(even){background:#f8fbf9}
+.st-d{padding:10px 14px;font-size:12px;color:var(--text2);border-right:1px solid var(--border);line-height:1.5}
+.st-d:last-child{border-right:none}
+.highlight-cell{background:var(--green-light);color:var(--green-dark);font-weight:600}
+.warn-cell{background:var(--red-light);color:var(--red-dark)}
+.neutral-cell{color:var(--text3)}
+
+/* DECISION CARDS */
+.dec-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.dec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.dec-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.dec-head:hover{background:var(--surface2)}
+.dec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
+.ic-green{background:var(--green-light);color:var(--green-dark)}
+.ic-blue{background:var(--blue-light);color:var(--blue-dark)}
+.ic-amber{background:var(--amber-light);color:var(--amber-dark)}
+.ic-red{background:var(--red-light);color:var(--red-dark)}
+.ic-purple{background:var(--purple-light);color:var(--purple-dark)}
+.dec-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.dec-sub{font-size:12px;color:var(--text3);line-height:1.5}
+.rec-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-left:auto;flex-shrink:0;white-space:nowrap}
+.rb-green{background:var(--green-light);color:var(--green-dark)}
+.rb-blue{background:var(--blue-light);color:var(--blue-dark)}
+.rb-amber{background:var(--amber-light);color:var(--amber-dark)}
+.dec-body{padding:16px 20px;display:none}
+.dec-body.open{display:block}
+.dec-reason{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.dec-evidence{background:var(--green-pale);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.dec-caution{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--amber-dark);line-height:1.7}
+.tox-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tox{font-size:11px;background:var(--red-light);color:var(--red-dark);padding:3px 10px;border-radius:10px}
+
+/* FLOW */
+.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
+.flow-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.flow-step:last-child{border-bottom:none}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.step-detail{font-size:12px;color:var(--text2);line-height:1.65}
+.branch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.branch-item{font-size:11px;font-weight:500;padding:4px 10px;border-radius:8px;cursor:default}
+.bi-green{background:var(--green-light);color:var(--green-dark)}
+.bi-blue{background:var(--blue-light);color:var(--blue-dark)}
+.bi-amber{background:var(--amber-light);color:var(--amber-dark)}
+
+/* INFO / NOTE */
+.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
+.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
+.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
+.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
+.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
+.comp-table tr:nth-child(even) td{background:#f8fbf9}
+.comp-table .best{color:var(--green-dark);font-weight:600}
+.comp-table .worst{color:var(--red-dark)}
+.comp-table .mid{color:var(--amber-dark)}
+
+/* NEXT ROW */
+.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
+.next-btn:hover{background:#cce8d4}
+
+/* TRIAL LINK */
+.trial-link{font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;font-family:var(--mono)}
+.trial-link:hover{opacity:.7}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-weight:600;color:var(--text)}
+.footer-logo span{color:var(--green-mid)}
+
+.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
+.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
+.meta-val{color:var(--text2)}
+.meta-val a{color:var(--green-dark);text-decoration:none}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:20px 18px 40px}
+  .comp-table{font-size:11px}
+  .nav-links{display:none}
+  .summary-table .st-header,.summary-table .st-row{grid-template-columns:1fr 1fr}
+}
+
+/* STAT CARD */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--green-pale);border-radius:8px;padding:10px 13px}
+.stat-val{font-size:17px;font-weight:600;color:var(--green-dark);font-family:var(--mono)}
+.stat-label{font-size:10.5px;color:var(--text3);margin-top:2px;line-height:1.4}
+.stat-vs{font-size:11px;color:var(--text2);margin-top:2px}
+.coi-bar{background:#FFF3CD;border:1px solid #e8d28a;border-radius:var(--radius);padding:10px 14px;margin-bottom:22px;font-size:12px;color:var(--amber-dark);line-height:1.7}
+.coi-bar strong{font-weight:600}
+.ref-list{list-style:none;counter-reset:ref-counter;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.ref-list li{counter-increment:ref-counter;display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--text2);line-height:1.65}
+.ref-list li::before{content:'[' counter(ref-counter) ']';font-family:var(--mono);font-size:10.5px;color:var(--green-dark);font-weight:600;flex-shrink:0;padding-top:1px;min-width:28px}
+.ref-list a{color:var(--green-mid);text-decoration:none}
+.ref-list a:hover{text-decoration:underline}
+@media(max-width:768px){.stat-row{grid-template-columns:1fr 1fr}}
+
+/* TRIAL REF BLOCK */
+.trial-ref-block{margin:12px 0 28px 0;display:flex;flex-direction:column;gap:8px}
+.trial-ref-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trial-ref-name{font-weight:bold;font-size:.95em;min-width:100px;color:#1a1a1a}
+.trial-ref-btn{display:inline-block;padding:4px 12px;border-radius:5px;text-decoration:none;font-size:.85em;font-weight:bold;transition:opacity .2s}
+.trial-ref-btn:hover{opacity:.8}
+.trial-ref-btn.detail{background:#0d5c3a;color:#fff}
+.trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div>
+    <a class="sb-item active" href="#overview">治療方針の概要</a>
+    <a class="sb-item" href="#chemoradiation">化学放射線療法</a>
+    <a class="sb-item" href="#rt-schedule">放射線：分割・タイミング</a>
+    <a class="sb-item" href="#pci">予防的全脳照射（PCI）</a>
+    <a class="sb-item" href="#immuno">免疫地固め療法</a>
+    <a class="sb-item" href="#surgery">外科の役割</a>
+    <a class="sb-item" href="#guidelines">ガイドライン比較</a>
+    <div class="sb-head" style="margin-top:12px">関連ページ</div>
+    <a class="sb-sub" href="/lungatlas/sclc-overview.html">SCLC 総論</a>
+    <a class="sb-sub" href="/lungatlas/sclc-ed.html">進展型（ED-SCLC）</a>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › SCLC › <span>限局型（LD-SCLC）</span></div>
+    <div class="updated">最終更新 2026年7月8日 — 免疫地固め療法（ADRIATIC）追加</div>
+    <h1 class="art-h1">限局型小細胞肺癌<br>（LD-SCLC）治療</h1>
+    <p class="lead">限局型小細胞肺癌に対する化学放射線療法、放射線分割・タイミング、予防的全脳照射、免疫地固め療法、外科の役割について、原著試験データに基づき整理する。</p>
+
+    <h2 class="sec-h2" id="overview">治療方針の概要</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="chemoradiation">化学放射線療法</h2>
+
+    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">限局型SCLC（LD-SCLC）は病変が放射線照射野に収まる病期であり、化学放射線療法（cCRT）による根治が治療目標となる。化学療法単独では胸部の局所制御が不十分で再発が多く、胸部放射線療法（TRT）の早期同時併用がLD-SCLCの標準治療として確立している。</p>
+
+    <div class="note-box"><strong>エビデンスの根拠（Pignon 1992）：</strong>16のランダム化試験の個別患者データによるメタ解析で、胸部放射線療法の併用が化学療法単独と比べ3年全生存を約5.4%改善することが示された。これによりcCRTがLD-SCLCの標準治療として確立した。</div>
+
+    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">放射線療法と同時に行う化学療法はシスプラチン+エトポシド（CDDP+ETP、PE療法）が標準レジメンである。通常4サイクル（3サイクルも許容される）が実施される。</p>
+
+    <div class="info-box"><strong>早期同時併用の原則：</strong>胸部放射線療法は化学療法のサイクル1〜2に同時に開始することが原則である。放射線の線量・分割方法・タイミングの詳細は <a href="#rt-schedule">放射線：分割・タイミング</a> セクションで扱う。</div>
+
+    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">cCRTの対象は、組織または細胞学的に確認されたLD-SCLCで、病変が放射線照射野に収まり、全身状態（PS）が良好な患者である。I/II期の一部では手術が選択肢となる場合もあるが、外科的役割の詳細は <a href="#surgery">外科の役割</a> セクションに譲る。</p>
+
+    <div class="warn-box">cCRTは食道炎・骨髄抑制・放射線肺臓炎などの毒性を伴う。cCRT完了後に病勢進行（PD）がなければ、免疫地固め療法（デュルバルマブ）が新たな標準となった（→ <a href="#immuno">免疫地固め療法セクション</a> 参照）。</div>
+
+    <!-- 出典 -->
+    <h3 class="sec-h3">出典</h3>
+    <ol class="ref-list">
+      <li>Pignon JP, et al. A meta-analysis of thoracic radiotherapy for small-cell lung cancer. <em>N Engl J Med.</em> 1992;327:1618-1624. <a href="https://doi.org/10.1056/NEJM199212033272302" target="_blank" rel="noopener">doi:10.1056/NEJM199212033272302</a> PMID 1331787</li>
+    </ol>
+
+    <h2 class="sec-h2" id="rt-schedule">放射線：分割・タイミング</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="pci">予防的全脳照射（PCI）</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="immuno">免疫地固め療法</h2>
+
+    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">LD-SCLCでは根治的cCRT（±奏効例へのPCI）が標準だが、多くが再発する。ADRIATIC試験はcCRT後にPDがなかった患者へのデュルバルマブ地固めがOS・PFSを有意に改善することを示し、2025年3月に「根治的化学放射線療法後の維持療法」として本邦でも承認された。CRT後PDなしLD-SCLCへの免疫療法として本邦初の承認である。</p>
+
+    <div class="info-box"><strong>国内承認（2025/3/27）：</strong>デュルバルマブ（イミフィンジ）が「限局型小細胞肺癌における根治的化学放射線療法後の維持療法」として承認。用法：1500mg 4週ごと（Q4W）。CRT後PDなしLD-SCLCへの免疫療法として本邦初。ADRIATIC試験に基づく。</div>
+
+    <!-- ADRIATIC 詳細 -->
+    <h3 class="sec-h3" id="adriatic">ADRIATIC</h3>
+    <div class="flow-card">
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-val">HR 0.73</div>
+          <div class="stat-label">OS ハザード比</div>
+          <div class="stat-vs">98.321%CI 0.54–0.98、p=0.01 ※</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">55.9ヶ月</div>
+          <div class="stat-label">中央値 OS（デュルバルマブ群）</div>
+          <div class="stat-vs">vs 33.4ヶ月（プラセボ群）</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">HR 0.76</div>
+          <div class="stat-label">PFS ハザード比</div>
+          <div class="stat-vs">97.195%CI 0.59–0.98、p=0.02 ※</div>
+        </div>
+      </div>
+      <p style="font-size:10.5px;color:var(--text3);margin:-4px 0 12px;line-height:1.5">※ CIは中間解析のα調整値（通常の95%CIではない）。追跡期間中央値 37.2ヶ月。</p>
+
+      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">試験デザイン</p>
+      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
+        <li>第3相、ランダム化、二重盲検、プラセボ対照</li>
+        <li>対象：I-III期LD-SCLC（I/II期は手術不能例のみ）、根治的cCRT（プラチナ+エトポシド、放射線はCT2サイクル終了までに開始）後にPDなし（CR/PR/SD）、WHO PS0-1、cCRT完了後42日以内</li>
+        <li>介入群：デュルバルマブ 1500mg Q4W、最長24ヶ月</li>
+        <li>対照群：プラセボ Q4W。※デュルバルマブ+トレメリムマブ群は盲検維持のため本報告に含まれず</li>
+        <li>層別化因子：病期（I/II vs III）、PCIの有無</li>
+        <li>主要評価項目：OS、PFS（第1回計画中間解析、データカットオフ2024/1/15）</li>
+      </ul>
+
+      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">患者背景</p>
+      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
+        <li>登録数：デュルバルマブ群264例、プラセボ群266例</li>
+        <li>年齢中央値：両群62歳</li>
+        <li>Stage III：87.5% vs 87.2%（Stage I/II は各約13%）</li>
+        <li>放射線分割：QD 73.9%/70.3%、BID 26.1%/29.7%</li>
+        <li>PCI施行：両群53.8%</li>
+      </ul>
+
+      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">有効性データ（中間解析）</p>
+      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
+        <li>OS：55.9ヶ月（95%CI 37.3-NR） vs 33.4ヶ月（95%CI 25.5-39.9）、HR 0.73（98.321%CI 0.54–0.98）、p=0.01</li>
+        <li>OS率：24ヶ月 68.0% vs 58.5%、36ヶ月 56.5% vs 47.6%</li>
+        <li>PFS：16.6ヶ月（95%CI 10.2-28.2） vs 9.2ヶ月（95%CI 7.4-12.9）、HR 0.76（97.195%CI 0.59–0.98）、p=0.02</li>
+        <li>PFS率：24ヶ月 46.2% vs 34.2%</li>
+        <li>サブグループ解析（放射線分割別・PCI別・病期別のOS-HR）：転記精度の確認が未完了のため現時点では値を掲載しない。原著 Figure 1B（NEJM 2024;391:1318）の直接照合後に追記予定【要原著照合】。</li>
+      </ul>
+
+      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">安全性データ</p>
+      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
+        <li>Grade3以上有害事象：24.4% vs 24.2%（両群同等）</li>
+        <li>肺臓炎 Grade3/4：3.1%（8/262） vs 2.6%（7/265）、致死例：デュルバルマブ群1例</li>
+        <li>肺臓炎 全Grade：38.2%（100/262） vs 30.2%（80/265）【付録Table S3ベース・要原著確認】</li>
+        <li>治療中止に至ったAE：16.4%（43/262） vs 10.6%（28/265）</li>
+        <li>致死的AE：2.7%（7/262） vs 1.9%（5/265）</li>
+      </ul>
+
+      <div class="trial-meta-row">
+        <div class="trial-meta-item"><span class="meta-label">スポンサー</span><span class="meta-val">AstraZeneca</span></div>
+        <div class="trial-meta-item"><span class="meta-label">NCT番号</span><span class="meta-val">NCT03703297</span></div>
+        <div class="trial-meta-item"><span class="meta-label">DOI</span><span class="meta-val"><a href="https://doi.org/10.1056/NEJMoa2404873" target="_blank" rel="noopener">10.1056/NEJMoa2404873 ↗</a></span></div>
+      </div>
+    </div>
+
+    <div class="warn-box">cCRT後の投与のため放射線肺臓炎/肺臓炎が最重要AE。Grade3/4は両群同等（3.1% vs 2.6%）だが致死例が報告されており、投与中の呼吸器症状・画像モニタリングが必要。</div>
+
+    <div class="note-box">ADRIATICはcCRT後LD-SCLCの地固めでOS・PFSを改善した初の第3相二重盲検RCT（対照プラセボ、直接比較）。本報告はデュルバルマブ群 vs プラセボ群の中間解析。デュルバルマブ+トレメリムマブ群は盲検維持のため未報告。OS/PFSのCIは中間解析のα調整値（通常の95%CIではない）。サブグループ別（放射線分割・PCI・病期）のハザード比は原著Figure 1Bの直接照合後に追記予定。COI: スポンサーはAstraZeneca。</div>
+
+    <!-- COI開示 -->
+    <div class="coi-bar">
+      <strong>スポンサー（COI）：</strong>ADRIATICはAstraZenecaが資金提供・試験実施。著者の多くがスポンサーとの利益相反を開示している。
+    </div>
+
+    <!-- 出典 -->
+    <h3 class="sec-h3">出典</h3>
+    <ol class="ref-list">
+      <li>Spigel DR, et al. Durvalumab after chemoradiotherapy in limited-stage small-cell lung cancer (ADRIATIC): a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial. <em>N Engl J Med.</em> 2024;391:1313-1327. doi: <a href="https://doi.org/10.1056/NEJMoa2404873" target="_blank" rel="noopener">10.1056/NEJMoa2404873</a>（ADRIATIC、NCT03703297）</li>
+    </ol>
+
+    <h2 class="sec-h2" id="surgery">外科の役割</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="guidelines">ガイドライン比較</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo"><span>lung</span>atlas</span>
+  <span>Built on trials, not textbooks. — lungatlas.io</span>
+</footer>
+
+<script>
+// スムーズスクロール
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>

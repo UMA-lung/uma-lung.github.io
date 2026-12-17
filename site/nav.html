@@ -1,0 +1,338 @@
+<style>
+#lungatlas-nav {
+  background: #fff;
+  border-bottom: 1px solid #e3e1da;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Inter', sans-serif;
+}
+#lungatlas-nav .nav-logo {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a18;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+#lungatlas-nav .nav-logo span { color: #0d5c3a; }
+#lungatlas-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+#lungatlas-nav .nav-links a {
+  font-size: 12.5px;
+  color: #8a8880;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all .15s;
+  white-space: nowrap;
+}
+#lungatlas-nav .nav-links a:hover {
+  background: #f4f2ec;
+  color: #0d5c3a;
+}
+#lungatlas-nav .nav-links a.active {
+  color: #0d5c3a;
+  font-weight: 500;
+  background: #eef4ef;
+}
+
+/* ドロップダウン */
+#lungatlas-nav .nav-dropdown {
+  position: relative;
+}
+#lungatlas-nav .nav-dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+#lungatlas-nav .nav-dropdown > a::after {
+  content: '▾';
+  font-size: 10px;
+  color: #8a8880;
+}
+#lungatlas-nav .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: #fff;
+  border: 1px solid #e3e1da;
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 200px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+  z-index: 2000;
+}
+#lungatlas-nav .nav-dropdown:hover .dropdown-menu,
+#lungatlas-nav .nav-dropdown:focus-within .dropdown-menu {
+  display: block;
+}
+#lungatlas-nav .dropdown-menu a {
+  display: block;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: #57564f;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background .12s;
+  white-space: nowrap;
+}
+#lungatlas-nav .dropdown-menu a:hover {
+  background: #f4f2ec;
+  color: #0d5c3a;
+}
+#lungatlas-nav .dropdown-menu a.active {
+  color: #0d5c3a;
+  font-weight: 500;
+  background: #eef4ef;
+}
+#lungatlas-nav .dropdown-divider {
+  height: 1px;
+  background: #e3e1da;
+  margin: 4px 6px;
+}
+#lungatlas-nav .dropdown-soon {
+  display: block;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #8a8880;
+  cursor: default;
+}
+#lungatlas-nav .dropdown-soon span {
+  font-size: 10px;
+  background: #fdf0d8;
+  color: #6b3d00;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  font-weight: 500;
+}
+#lungatlas-nav .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+#lungatlas-nav .lang-btn {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #e3e1da;
+  background: #fff;
+  color: #8a8880;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .15s;
+  font-family: 'Inter', sans-serif;
+}
+#lungatlas-nav .lang-btn:hover {
+  border-color: #0d5c3a;
+  color: #0d5c3a;
+}
+#lungatlas-nav .lang-btn.active {
+  background: #eef4ef;
+  color: #0d5c3a;
+  border-color: #b8d9c5;
+}
+
+/* =============================================
+   ハンバーガーボタン
+   ============================================= */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  margin-left: auto;
+  border-radius: 6px;
+}
+.nav-hamburger:hover { background: rgba(255,255,255,0.1); }
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #1a1a18;
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+/* ×アイコン（開いた状態） */
+.nav-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.is-open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* =============================================
+   モバイルナビメニュー
+   ============================================= */
+@media (max-width: 768px) {
+  /* モバイルナビの開閉・ハンバーガー表示制御は mobile.css を唯一の正とする。
+     以下は mobile.css に同名定義がない .nav-dropdown 系のみ残置。 */
+  #lungatlas-nav .nav-links.is-open { max-height: min(75vh, calc(100dvh - 60px)); overflow-y:auto; flex-wrap:nowrap; align-items:stretch; }
+  #lungatlas-nav .nav-links.is-open > * { flex-shrink:0; }
+  #lungatlas-nav .nav-dropdown {
+    position: static;
+    display: block;
+    background: rgba(0,0,0,0.2);
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+  }
+  #lungatlas-nav .nav-dropdown a { padding: 10px 20px 10px 36px; font-size: 14px; }
+}
+
+/* =============================================
+   グローバル：テーブル横スクロールラッパー
+   ============================================= */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.25rem;
+  border-radius: 4px;
+}
+@media (max-width: 768px) {
+  .table-scroll {
+    border: 1px solid #e0e0e0;
+  }
+}
+
+/* =============================================
+   グローバル：モバイルでの最小フォントサイズ底上げ
+   ============================================= */
+@media (max-width: 768px) {
+  .comp-table td,
+  .comp-table th,
+  .surgery-table td,
+  .surgery-table th {
+    font-size: max(12px, 0.75rem) !important;
+  }
+  .tc-label { font-size: 11px !important; }
+  .sb-head  { font-size: 11px !important; }
+
+  /* or-nurse-lung-surgery.html の画像はみ出し防止 */
+  .step-img img { max-width: 100% !important; }
+}
+
+.disclaimer-footer {
+  background: var(--amber-light, #fdf0d8);
+  border-top: 1px solid #e8c87a;
+  padding: 12px 28px;
+  font-size: 11px;
+  color: var(--amber-dark, #6b3d00);
+  line-height: 1.7;
+}
+@media (min-width:769px) and (max-width:1060px) {
+  #lungatlas-nav { padding-inline: 10px; }
+  #lungatlas-nav .nav-links > a, #lungatlas-nav .nav-dropdown > a { padding-inline: 5px; font-size: 12px; }
+  html.journal #lungatlas-nav .nav-links > a, html.journal #lungatlas-nav .nav-dropdown > a { padding-inline: 4px; }
+}
+@media (min-width:769px) {
+  #lungatlas-nav #nav-chemo + .dropdown-menu, #lungatlas-nav #nav-ae + .dropdown-menu { left:auto; right:0; }
+}
+</style>
+
+<nav id="lungatlas-nav" aria-label="メインナビゲーション">
+  <a class="nav-logo" href="/lungatlas/index.html"><span>lung</span>atlas</a>
+
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="メニューを開く" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="nav-links">
+
+    <!-- 胸腔内解剖 -->
+    <div class="nav-dropdown">
+      <a id="nav-anatomy" href="/lungatlas/index.html#anatomy">胸腔内解剖</a>
+      <div class="dropdown-menu">
+        <a id="nav-astra" href="/lungatlas/astra-iab.html">3D解剖アトラス</a>
+        <a id="nav-anatomy-page" href="/lungatlas/anatomy.html">肺の外科解剖</a>
+        <span class="dropdown-soon">CT画像診断<span>近日公開</span></span>
+      </div>
+    </div>
+
+    <!-- 疫学・病期分類 -->
+    <div class="nav-dropdown">
+      <a id="nav-basics" href="/lungatlas/index.html#basics">疫学・病期分類</a>
+      <div class="dropdown-menu">
+        <a id="nav-tnm-staging" href="/lungatlas/tnm-staging.html">TNM分類 第9版</a>
+        <span class="dropdown-soon">EGFR/ALK 疫学<span>近日公開</span></span>
+        <a id="nav-epidemiology" href="/lungatlas/epidemiology.html">肺癌 疫学（総論）</a>
+      </div>
+    </div>
+
+    <!-- 外科治療 -->
+    <div class="nav-dropdown">
+      <a id="nav-surgery" href="/lungatlas/index.html#surgery">外科治療</a>
+      <div class="dropdown-menu">
+        <a id="nav-surgery-overview" href="/lungatlas/lung-surgery.html">肺癌外科手術（総論）</a>
+        <a id="nav-preop-pulm" href="/lungatlas/preop-pulmonary.html">術前呼吸機能評価</a>
+        <a id="nav-lymph-nodes" href="/lungatlas/lymph-nodes.html">IASLCリンパ節マップ</a>
+        <div class="dropdown-divider"></div>
+        <span class="dropdown-soon">VATS 肺葉切除術<span>近日公開</span></span>
+        <span class="dropdown-soon">肺区域切除術<span>近日公開</span></span>
+        <span class="dropdown-soon">縦隔郭清<span>近日公開</span></span>
+        <div class="dropdown-divider"></div>
+        <a id="nav-or-nurse" href="/lungatlas/or-nurse-lung-surgery.html">肺手術ナビ for OR Nurses</a>
+      </div>
+    </div>
+
+    <!-- 薬物療法 -->
+    <div class="nav-dropdown">
+      <a id="nav-chemo" href="/lungatlas/index.html#chemo">薬物療法</a>
+      <div class="dropdown-menu">
+        <a id="nav-nsclc-overview" href="/lungatlas/nsclc-overview.html">NSCLC 総論</a>
+        <a id="nav-driver-neg" href="/lungatlas/driver-negative.html" style="padding-left:28px">└ 変異陰性 NSCLC</a>
+        <a id="nav-driver-pos" href="/lungatlas/driver-positive.html" style="padding-left:28px">└ 変異陽性 NSCLC</a>
+        <a id="nav-egfr" href="/lungatlas/egfr-firstline.html" style="padding-left:44px">└ EGFR 1次治療選択ガイド</a>
+        <div class="dropdown-divider"></div>
+        <a id="nav-sclc-overview" href="/lungatlas/sclc-overview.html">SCLC 総論</a>
+        <a id="nav-sclc-ld" href="/lungatlas/sclc-ld.html" style="padding-left:28px">└ 限局型（LD-SCLC）</a>
+        <a id="nav-sclc-ed" href="/lungatlas/sclc-ed.html" style="padding-left:28px">└ 進展型（ED-SCLC）</a>
+        <a id="nav-periop" href="/lungatlas/perioperative.html">周術期薬物療法</a>
+        <a id="nav-adjuvant" href="/lungatlas/adjuvant.html">術後補助療法</a>
+        <a id="nav-adaura" href="/lungatlas/adaura.html" style="padding-left:28px">└ ADAURA 詳細</a>
+        <span class="dropdown-soon">耐性後の戦略<span>近日公開</span></span>
+      </div>
+    </div>
+
+    <!-- 副作用・合併症 -->
+    <div class="nav-dropdown">
+      <a id="nav-ae" href="/lungatlas/index.html#ae">副作用・合併症</a>
+      <div class="dropdown-menu">
+        <a id="nav-ae-management" href="/lungatlas/ae-management.html">レジメン別 AE管理</a>
+        <a id="nav-irae" href="/lungatlas/irae.html">免疫関連有害事象（irAE）</a>
+        <span class="dropdown-soon">間質性肺炎合併肺癌<span>近日公開</span></span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <a id="nav-about" href="/lungatlas/about.html">About</a>
+
+    <!-- Scraps -->
+    <a id="nav-scraps" href="/lungatlas/scraps/index.html">Scraps</a>
+
+  </div>
+
+  <div class="nav-right" id="nav-lang-switch">
+    <!-- 言語切り替えは各ページがここに挿入 -->
+  </div>
+</nav>
+
+<div class="disclaimer-footer">
+  <strong>医療従事者向け免責事項：</strong>本サイトの情報は教育・学習目的であり、個別の診療判断の根拠として使用しないでください。最新のガイドラインおよび原著論文を必ず参照してください。<br>
+  <strong>AI使用ポリシー：</strong>本サイトのコンテンツはAIを用いて作成・整理されています。医学的内容は著者が監修していますが、誤りが含まれる可能性があります。
+</div>

@@ -1,0 +1,76 @@
+@media (max-width: 768px) {
+  .nav-hamburger { display: flex !important; }
+
+  #lungatlas-nav .nav-links {
+    display: none !important;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    background: #1a1a18;
+    padding: 8px 0 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1000;
+  }
+  #lungatlas-nav .nav-links.is-open {
+    display: flex !important;
+  }
+  #lungatlas-nav .nav-links > a,
+  #lungatlas-nav .nav-links > .nav-item > a {
+    padding: 12px 20px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  #lungatlas-nav .nav-item { position: static; }
+  #lungatlas-nav .dropdown-menu {
+    position: static !important;
+    display: block !important;
+    background: rgba(0,0,0,0.2);
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  #lungatlas-nav .dropdown-menu a {
+    padding: 10px 20px 10px 36px;
+    font-size: 14px;
+  }
+  .comp-table td, .comp-table th,
+  .surgery-table td, .surgery-table th {
+    font-size: max(12px, 0.75rem) !important;
+  }
+  .step-img img { max-width: 100% !important; }
+  .table-scroll { border: 1px solid #e0e0e0; }
+}
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px; height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  margin-left: auto;
+  border-radius: 6px;
+}
+.nav-hamburger:hover { background: rgba(255,255,255,0.1); }
+.nav-hamburger span {
+  display: block;
+  width: 22px; height: 2px;
+  background: #1a1a18;
+  border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.nav-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.is-open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.25rem;
+  border-radius: 4px;
+}

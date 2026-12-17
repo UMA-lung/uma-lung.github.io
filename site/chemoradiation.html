@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化学放射線療法（III期NSCLC） — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+.crumb span{color:var(--green-mid)}
+.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.updated::before{content:'↻';font-size:12px}
+.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
+.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
+
+/* INFO / NOTE / WARN */
+.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
+.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
+.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
+.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
+.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
+.comp-table tr:nth-child(even) td{background:#f8fbf9}
+.comp-table .best{color:var(--green-dark);font-weight:600}
+.comp-table .worst{color:var(--red-dark)}
+.comp-table .mid{color:var(--amber-dark)}
+
+/* STAT ROW */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.stat-label{font-size:11px;color:var(--text3);font-weight:500;margin-bottom:4px}
+.stat-val{font-size:17px;font-weight:600;color:var(--green-dark);font-family:var(--mono)}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* REFERENCES */
+.ref-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ref-list li{font-size:12px;color:var(--text2);line-height:1.7;padding-left:28px;position:relative}
+.ref-list li::before{position:absolute;left:0;top:0;font-weight:600;color:var(--text3)}
+.ref-list li:nth-child(1)::before{content:'1.'}
+.ref-list li:nth-child(2)::before{content:'2.'}
+.ref-list li:nth-child(3)::before{content:'3.'}
+.ref-list li:nth-child(4)::before{content:'4.'}
+.ref-list li:nth-child(5)::before{content:'5.'}
+.ref-list li:nth-child(6)::before{content:'6.'}
+.ref-list li:nth-child(7)::before{content:'7.'}
+.ref-list li:nth-child(8)::before{content:'8.'}
+.ref-list li:nth-child(9)::before{content:'9.'}
+.ref-list li:nth-child(10)::before{content:'10.'}
+.ref-list li:nth-child(11)::before{content:'11.'}
+.ref-list li:nth-child(12)::before{content:'12.'}
+.ref-pending{display:inline-block;font-size:10px;background:var(--amber-light);color:var(--amber-dark);padding:1px 6px;border-radius:4px;margin-left:4px;font-weight:500}
+
+/* NEXT ROW */
+.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
+.next-btn:hover{background:#cce8d4}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-weight:600;color:var(--text)}
+.footer-logo span{color:var(--green-mid)}
+
+/* HERO BANNER (cm816スタイル流用) */
+.hero-banner{background:linear-gradient(135deg,var(--green-dark) 0%,var(--green-mid) 100%);color:#fff;border-radius:var(--radius-lg);padding:22px 26px;margin-bottom:16px}
+.hero-message{font-size:15px;font-weight:600;line-height:1.5;margin-bottom:10px}
+.hero-sub{font-size:12.5px;color:rgba(255,255,255,0.85);line-height:1.8}
+/* STAT ROW (cm816スタイル流用) */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:var(--green-pale);border-radius:8px;padding:11px 14px}
+.stat-vs{font-size:11px;color:var(--text2);margin-top:2px}
+/* PACIFIC-2 陰性セクション */
+.neg-section{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin:28px 0 14px}
+.neg-section>.sec-h2{margin-top:0}
+.neg-badge{display:inline-block;font-size:11px;font-weight:600;background:var(--red-light);color:var(--red-dark);padding:2px 10px;border-radius:12px;margin-left:8px}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:20px 18px 40px}
+  .comp-table{font-size:11px}
+  .nav-links{display:none}
+  .stat-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div>
+    <a class="sb-item active" href="#overview">位置づけ</a>
+    <a class="sb-item" href="#regimen">レジメン選択（同時 vs 逐次）</a>
+    <a class="sb-item" href="#pacific-design">PACIFIC試験：デザイン</a>
+    <a class="sb-item" href="#pacific-regimen">許容レジメン</a>
+    <a class="sb-item" href="#pacific-efficacy">PACIFIC試験：有効性</a>
+    <a class="sb-item" href="#pacific-subgroup">サブグループ解析</a>
+    <a class="sb-item" href="#pacific-safety">安全性</a>
+    <a class="sb-item" href="#pacific2">durvalumab同時併用の試み</a>
+    <a class="sb-item" href="#guidelines">ガイドライン比較</a>
+    <a class="sb-item" href="#japan">国内承認情報</a>
+    <a class="sb-item" href="#references">文献</a>
+    <div class="sb-head" style="margin-top:12px">関連ページ</div>
+    <a class="sb-sub" href="/lungatlas/nsclc-overview.html">NSCLC 総論</a>
+    <a class="sb-sub" href="/lungatlas/perioperative.html">周術期薬物療法</a>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › NSCLC › <span>化学放射線療法</span></div>
+    <div class="updated">最終更新 2026年7月 — 位置づけ・レジメン選択・PACIFIC本体・PACIFIC-2・ガイドライン比較・国内承認情報 公開</div>
+    <h1 class="art-h1">局所進行NSCLC（III期・切除不能）<br>化学放射線療法（CRT）</h1>
+    <p class="lead">切除不能III期NSCLCに対する根治的化学放射線療法（CRT）の概要と、cCRT後のデュルバルマブ地固め療法（PACIFIC試験）について、公表データに基づき整理する。疫学・病期分類の詳細は <a href="/lungatlas/nsclc-overview.html" style="color:var(--green-dark);font-weight:500">NSCLC総論</a> を参照。</p>
+
+    <div class="hero-banner">
+      <div class="hero-message">切除不能III期NSCLC — 根治的CRT の要点</div>
+      <div class="hero-sub">
+        ① cCRT後のデュルバルマブ地固め療法（PACIFICレジメン）が標準治療<br>
+        ② cCRTはOSを有意に改善するが食道毒性が増加する<br>
+        ③ PACIFIC-2（cCRT中の同時併用）は主要評価項目未達（陰性）
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">HR 0.84</div>
+        <div class="stat-label">cCRT vs sCRT — OS（メタアナリシス）</div>
+        <div class="stat-vs">95%CI 0.74–0.95, p=0.004 [1]</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">HR 0.68</div>
+        <div class="stat-label">PACIFIC — OS主解析（2018）</div>
+        <div class="stat-vs">99.73%CI 0.47–0.997, p=0.0025 [3]</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">42.9%</div>
+        <div class="stat-label">PACIFIC — 5年OS率（durvalumab）</div>
+        <div class="stat-vs">vs 33.4%（プラセボ）[5]</div>
+      </div>
+    </div>
+
+    <!-- ========== 位置づけ ========== -->
+    <h2 class="sec-h2" id="overview">位置づけ</h2>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      肺癌のI–II期では手術（±術後補助療法）が主軸となるのに対し、切除不能III期は局所にとどまりながらも手術が困難な状態であり、根治的CRTが中心的な治療選択肢となる。IV期（遠隔転移）では全身薬物療法が主体となる点とも異なる。
+    </p>
+
+    <div class="info-box">
+      <strong>切除可能IIIA期について：</strong>切除可能な一部のIIIA期では手術アプローチも検討され、術前・術後の薬物療法が行われる場合がある（<a href="/lungatlas/perioperative.html" style="color:var(--blue-dark);font-weight:500">周術期薬物療法のページ</a>参照）。本ページは切除不能III期のCRTを中心に扱う。
+    </div>
+
+    <!-- ========== レジメン選択 ========== -->
+    <h2 class="sec-h2" id="regimen">レジメン選択：同時併用 vs 逐次</h2>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      根治的CRTには化学療法と放射線療法を同時に行う<strong>同時併用（concurrent CRT, cCRT）</strong>と、時間をずらして行う<strong>逐次併用（sequential CRT, sCRT）</strong>がある。6件のランダム化比較試験（計1,205例）を対象とした個別患者データメタアナリシス（Aupérin 2010）が、現在cCRTが標準治療とされる主要根拠である。
+    </p>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>比較項目</th>
+          <th>同時併用（cCRT）</th>
+          <th>逐次（sCRT）</th>
+          <th>備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>全生存期間（OS）</td>
+          <td class="best">良好（HR 0.84、95%CI 0.74–0.95、p=0.004）</td>
+          <td>対照</td>
+          <td>cCRTが有意に良好</td>
+        </tr>
+        <tr>
+          <td>3年生存率</td>
+          <td class="best">23.8%</td>
+          <td>18.1%</td>
+          <td>絶対差 +5.7%</td>
+        </tr>
+        <tr>
+          <td>5年生存率</td>
+          <td class="best">15.1%</td>
+          <td>10.6%</td>
+          <td>絶対差 +4.5%</td>
+        </tr>
+        <tr>
+          <td>局所制御</td>
+          <td class="best">HR 0.77（95%CI 0.62–0.95）, p=0.01</td>
+          <td>対照</td>
+          <td>OSベネフィットの主因</td>
+        </tr>
+        <tr>
+          <td>遠隔転移</td>
+          <td>HR 1.04（95%CI 0.86–1.25）</td>
+          <td>対照</td>
+          <td>p=0.69、有意差なし</td>
+        </tr>
+        <tr>
+          <td>急性食道毒性（Grade 3–4）</td>
+          <td class="worst">18%（RR 4.9、p<0.001）</td>
+          <td>4%</td>
+          <td>cCRTで有意に増加</td>
+        </tr>
+        <tr>
+          <td>急性肺毒性</td>
+          <td>RR 0.69（95%CI 0.42–1.12）</td>
+          <td>対照</td>
+          <td>p=0.13、有意差なし</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 出典: Aupérin A, et al. J Clin Oncol 2010;28(13):2181-2190, PMID 20351327 -->
+
+    <div class="note-box">
+      <strong>臨床的意義：</strong>cCRTは局所制御の改善を通じてOSを有意に改善するが、急性食道毒性が明確に増加する。患者の全身状態・治療忍容性を考慮したレジメン選択が必要。PS不良例・高齢者等でsCRTが選択される具体的基準は本メタアナリシスには記載なし。
+    </div>
+
+    <div class="warn-box">
+      <strong>エビデンスの限界：</strong>対象となった6件の試験はいずれも2003年以前に登録完了したもの。より新しいレジメン・薬剤（白金製剤ベースの現行cCRTレジメン等）での直接比較試験のエビデンスは本メタアナリシスの対象外。
+    </div>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-top:14px">
+      なお、PACIFIC試験（デュルバルマブ地固め）はcCRT後の患者のみを組み入れ対象としており（下記参照）、sCRT後の患者に対するデュルバルマブ地固めの効果は別途PACIFIC-5試験・PACIFIC-6試験で検証されている（本サイトでは今後追加予定）。
+    </p>
+
+    <!-- ========== PACIFIC：デザイン ========== -->
+    <h2 class="sec-h2" id="pacific-design">PACIFIC試験：デザイン</h2>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      PACIFIC試験は、白金製剤ベースcCRTを2サイクル以上施行し増悪のない切除不能Stage III NSCLCを対象に、デュルバルマブ地固め療法の有効性・安全性を検証した第3相二重盲検プラセボ対照国際共同試験である。
+    </p>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>試験デザイン</td>
+          <td>第3相、二重盲検、プラセボ対照、国際共同RCT</td>
+        </tr>
+        <tr>
+          <td>対象患者</td>
+          <td>白金製剤ベースcCRTを2サイクル以上施行し増悪のない切除不能Stage III NSCLC、WHO PS 0–1、PD-L1発現問わず（All-comers）</td>
+        </tr>
+        <tr>
+          <td>主な除外基準</td>
+          <td>PD-1/PD-L1抗体治療歴、CRTによるGrade 2以上肺臓炎、活動性自己免疫疾患等</td>
+        </tr>
+        <tr>
+          <td>介入群</td>
+          <td>デュルバルマブ 10 mg/kg Q2W、最大12ヶ月間 静注（476例）</td>
+        </tr>
+        <tr>
+          <td>対照群</td>
+          <td>プラセボ 同スケジュール（237例）</td>
+        </tr>
+        <tr>
+          <td>ランダム化比</td>
+          <td>2:1</td>
+        </tr>
+        <tr>
+          <td>層別化因子</td>
+          <td>年齢（65歳未満/以上）、性別、喫煙歴</td>
+        </tr>
+        <tr>
+          <td>主要評価項目</td>
+          <td>PFS（BICR判定）、OS</td>
+        </tr>
+        <tr>
+          <td>副次評価項目</td>
+          <td>12/18ヶ月PFS率、ORR、DoR、TTDM、安全性、QoL</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 出典: Antonia SJ, et al. N Engl J Med 2017;377(20):1919-1929, PMID 28885881 -->
+
+    <!-- ========== PACIFIC：許容レジメン ========== -->
+    <h2 class="sec-h2" id="pacific-regimen">許容された化学療法レジメン</h2>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      PACIFIC試験は、特定の薬剤・用量を統一した単一の「レジメン」を規定した試験ではない。
+      組み入れ基準として、以下の要件を満たす同時化学放射線療法（cCRT）を受けていることを
+      求めている。
+    </p>
+
+    <h3 class="sec-h3">許容された薬剤の組み合わせ</h3>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>薬剤クラス</th>
+          <th>薬剤</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>白金製剤</td>
+          <td>シスプラチンまたはカルボプラチン</td>
+        </tr>
+        <tr>
+          <td>併用薬剤（いずれか1剤以上）</td>
+          <td>エトポシド、ビンブラスチン、ビノレルビン、タキサン系（パクリタキセルまたはドセタキセル）、ペメトレキセド</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      <strong>具体的な用量・投与スケジュールは規定されていない：</strong>原著論文・プロトコルには薬剤ごとの
+      mg/m²等の用量記載はなく、各施設の基準（local practice）に従うとされている[2]。
+      実臨床でのレジメン選択の目安として本試験の記載を用いることはできない。
+    </p>
+
+    <h3 class="sec-h3">cCRTの適格要件</h3>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>規定内容</th>
+          <th>出典</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>最低施行サイクル数</td>
+          <td>白金製剤ベースの同時化学放射線療法を2サイクル以上</td>
+          <td>NEJM 2017 Methods[2]</td>
+        </tr>
+        <tr>
+          <td>放射線総線量</td>
+          <td>54–66 Gy（プロトコル改訂後：60 Gy ±10%）</td>
+          <td>NEJM 2017 Methods／プロトコル[2]</td>
+        </tr>
+        <tr>
+          <td>肺線量制限</td>
+          <td>平均肺線量 &lt;20 Gy かつ/または V20 &lt;35%</td>
+          <td>NEJM 2017 Methods[2]</td>
+        </tr>
+        <tr>
+          <td>治験薬投与開始までの期間</td>
+          <td>最終放射線照射日から1–42日以内（当初1–14日から改訂）</td>
+          <td>NEJM 2017 Methods[2]</td>
+        </tr>
+        <tr>
+          <td>導入化学療法（cCRT開始前）</td>
+          <td>許容（実際の組み入れ患者の26.8%が施行）</td>
+          <td>NEJM 2017 Table 1[2]</td>
+        </tr>
+        <tr>
+          <td>地固め化学療法（RT後の追加化学療法）</td>
+          <td>許可されない</td>
+          <td>プロトコル[2]</td>
+        </tr>
+        <tr>
+          <td>逐次CRT（sequential CRT）</td>
+          <td>除外基準に該当</td>
+          <td>プロトコル[2]</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      放射線療法の1回線量・分割回数について本文に明確な規定の記載はなく、断定しない。
+    </p>
+
+    <div class="note-box">
+      PACIFIC試験は薬剤・用量を統一した単一レジメンではなく、上記要件を満たす
+      「各施設の標準的な同時cCRT」を適格基準とした点に注意。実臨床でのレジメン選択は
+      本試験の対象外であり、施設ごとのプロトコルに従う。
+    </div>
+
+    <!-- ========== PACIFIC：有効性 ========== -->
+    <h2 class="sec-h2" id="pacific-efficacy">PACIFIC試験：有効性（PFS/OS）</h2>
+
+    <h3 class="sec-h3">有効性データの推移（データカットオフ別）</h3>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>解析時点</th>
+          <th>PFS中央値<br>（durvalumab vs プラセボ）</th>
+          <th>PFS HR（95%CI）</th>
+          <th>OS中央値<br>（durvalumab vs プラセボ）</th>
+          <th>OS HR（95%CI）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>原著・PFS主解析<br><span style="font-size:11px;color:var(--text3)">カットオフ 2017-02-13</span></td>
+          <td class="best">16.8 vs 5.6ヶ月</td>
+          <td>0.52（0.42–0.65）<br>p&lt;0.001</td>
+          <td>未到達（両群とも）</td>
+          <td>未算出</td>
+        </tr>
+        <tr>
+          <td>OS主解析<br><span style="font-size:11px;color:var(--text3)">カットオフ 2018-03-22</span></td>
+          <td class="best">17.2 vs 5.6ヶ月</td>
+          <td>0.51（0.41–0.63）</td>
+          <td class="best">未到達 vs 28.7ヶ月</td>
+          <td>0.68（99.73%CI 0.47–0.997）<br>p=0.0025</td>
+        </tr>
+        <tr>
+          <td>4年フォロー（探索的）<br><span style="font-size:11px;color:var(--text3)">カットオフ 2020-03-20</span></td>
+          <td>16.9 vs 5.6ヶ月</td>
+          <td>0.55（0.44–0.67）</td>
+          <td>47.5 vs 29.1ヶ月</td>
+          <td>0.71（0.57–0.88）</td>
+        </tr>
+        <tr>
+          <td>5年フォロー（探索的）<br><span style="font-size:11px;color:var(--text3)">カットオフ 2021-01-11</span></td>
+          <td>16.9 vs 5.6ヶ月</td>
+          <td>0.55（0.45–0.68）</td>
+          <td>47.5 vs 29.1ヶ月</td>
+          <td>0.72（0.59–0.89）</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 出典:
+      原著PFS: Antonia SJ, et al. N Engl J Med 2017;377:1919-1929 (PMID 28885881)
+      OS主解析: Antonia SJ, et al. N Engl J Med 2018;379:2342-2350 (PMID 30280658)
+      4年: Faivre-Finn C, et al. J Thorac Oncol 2021;16(5):860-867 (PMID 33476803)
+      5年: Spigel DR, et al. J Clin Oncol 2022;40(12):1301-1311 (PMID 35108059)
+    -->
+
+    <div class="note-box">
+      4年・5年フォローアップはいずれも事前規定された探索的解析（exploratory）であり、確証的解析ではない。
+    </div>
+
+    <h3 class="sec-h3">Landmark生存率</h3>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>時点</th>
+          <th>PFS率（durvalumab vs プラセボ）</th>
+          <th>OS率（durvalumab vs プラセボ）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>24ヶ月</td>
+          <td>—</td>
+          <td class="best">66.3% vs 55.6%（p=0.005）</td>
+        </tr>
+        <tr>
+          <td>48ヶ月（4年）</td>
+          <td class="best">35.3% vs 19.5%</td>
+          <td class="best">49.6% vs 36.3%</td>
+        </tr>
+        <tr>
+          <td>60ヶ月（5年）</td>
+          <td class="best">33.1% vs 19.0%</td>
+          <td class="best">42.9% vs 33.4%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="sec-h3">奏効率（ORR）</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>解析時点</th>
+          <th>durvalumab群</th>
+          <th>プラセボ群</th>
+          <th>p値</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>原著（2017）</td>
+          <td class="best">28.4%</td>
+          <td>16.0%</td>
+          <td>p&lt;0.001</td>
+        </tr>
+        <tr>
+          <td>5年フォロー（2022）</td>
+          <td class="best">29.8%</td>
+          <td>18.3%</td>
+          <td>— <span class="ref-pending">解析時点差異の原因要確認</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 要確認: ORR数値が解析時点により異なる（28.4% vs 29.8%）。差異の原因未確認 -->
+
+    <p style="font-size:12.5px;color:var(--text2);line-height:1.75">
+      DoR中央値：未到達 vs 13.8ヶ月（原著時点）。5年時点でも奏効者の約半数で奏効が持続（Spigel 2022）。
+    </p>
+
+    <!-- ========== サブグループ ========== -->
+    <h2 class="sec-h2" id="pacific-subgroup">サブグループ解析</h2>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      原著では35の事前規定サブグループにおいてPFSの改善は概ね一貫していた。PD-L1発現（25%未満 vs 25%以上）はいずれもデュルバルマブ群で良好な結果が示された（事前規定）。
+    </p>
+
+    <div class="warn-box">
+      <strong>PD-L1 &lt;1%サブグループ（事後解析・探索的）：</strong><br>
+      OS HR 1.05（95%CI 0.69–1.62）（4年時点）→ 1.15（95%CI 0.75–1.75）（5年時点）。CIが1をまたぐため、このサブグループにおける効果の有無は不明確。Spigel 2022論文では、腫瘍組織回収率の問題やCRT後のPD-L1発現変化等の限界が明示されている。本サブグループの解釈については国内外添付文書の記載表現との対応を要確認。
+    </div>
+
+    <!-- ========== 安全性 ========== -->
+    <h2 class="sec-h2" id="pacific-safety">安全性</h2>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>安全性指標</th>
+          <th>durvalumab群</th>
+          <th>プラセボ群</th>
+          <th>備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Grade 3以上AE（原著）</td>
+          <td>29.9%</td>
+          <td>26.1%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Grade 3以上AE（OS解析）</td>
+          <td>30.5%</td>
+          <td>26.1%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>免疫関連AE（全Grade・全原因、OS解析）</td>
+          <td class="mid">66.7%</td>
+          <td>49.1%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>肺臓炎/放射線肺臓炎（全Grade、原著）</td>
+          <td class="mid">33.9%</td>
+          <td>24.8%</td>
+          <td>Grade 3以上 3.4% vs 2.6%</td>
+        </tr>
+        <tr>
+          <td>AEによる投与中止</td>
+          <td class="mid">15.4%</td>
+          <td>9.8%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>全死因死亡率（原著）</td>
+          <td>4.4%</td>
+          <td>6.4%</td>
+          <td>治療関連死数は別途要確認</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 出典: 原著安全性: Antonia SJ, et al. N Engl J Med 2017;377:1919-1929 (PMID 28885881)
+         OS解析安全性: Antonia SJ, et al. N Engl J Med 2018;379:2342-2350 (PMID 30280658)
+    -->
+    <!-- 要確認: 治療関連死亡数。原著(2017)には全死因死亡率のみ記載。4年・5年フォロー論文では安全性データの更新なし -->
+
+    <div class="info-box">
+      4年・5年フォローアップ論文（Faivre-Finn 2021、Spigel 2022）では安全性データの更新は報告されていない。
+    </div>
+
+    <div class="neg-section">
+
+    <!-- ========== PACIFIC-2 ========== -->
+    <h2 class="sec-h2" id="pacific2">durvalumab同時併用の試み（PACIFIC-2）<span class="neg-badge">結果：陰性（主要評価項目未達）</span></h2>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      PACIFICレジメン（cCRT<em>後</em>の地固め）とは異なり、PACIFIC-2試験ではcCRT<em>開始時</em>からデュルバルマブを同時投与した場合の有効性・安全性が検証された（Bradley JD, et al. <em>J Clin Oncol</em> 2025）。結果は陰性であり、CRT後の地固め療法が本設定における標準治療であることを支持する。
+    </p>
+
+    <h3 class="sec-h3">試験デザイン</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>試験デザイン</td>
+          <td>第3相、二重盲検、プラセボ対照</td>
+        </tr>
+        <tr>
+          <td>データカットオフ</td>
+          <td>2023年9月7日</td>
+        </tr>
+        <tr>
+          <td>対象患者</td>
+          <td>切除不能Stage III NSCLC、WHO PS 0–1</td>
+        </tr>
+        <tr>
+          <td>介入群</td>
+          <td>デュルバルマブ 1500 mg Q4W をcCRT開始時から同時投与、cCRT終了後も最大12ヶ月継続（219例）</td>
+        </tr>
+        <tr>
+          <td>対照群</td>
+          <td>cCRT＋プラセボ 同スケジュール（109例）</td>
+        </tr>
+        <tr>
+          <td>ランダム化比</td>
+          <td>2:1（計328例）</td>
+        </tr>
+        <tr>
+          <td>層別化因子</td>
+          <td>年齢（65歳未満/以上）、病期（IIIA vs IIIB/C）</td>
+        </tr>
+        <tr>
+          <td>主要評価項目</td>
+          <td>PFS</td>
+        </tr>
+        <tr>
+          <td>副次評価項目</td>
+          <td>OS、ORR、安全性</td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 出典: Bradley JD, et al. J Clin Oncol 2025;43(33):3610-3621, DOI 10.1200/JCO-25-00036 -->
+
+    <h3 class="sec-h3">有効性結果</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>評価項目</th>
+          <th>durvalumab群</th>
+          <th>プラセボ群</th>
+          <th>HR（95%CI）</th>
+          <th>p値</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PFS中央値（主要）</td>
+          <td>13.8ヶ月</td>
+          <td>9.4ヶ月</td>
+          <td>0.85（0.65–1.12）</td>
+          <td>0.247（有意差なし）</td>
+        </tr>
+        <tr>
+          <td>OS中央値</td>
+          <td>36.4ヶ月</td>
+          <td>29.5ヶ月</td>
+          <td>1.03（0.78–1.39）</td>
+          <td>0.823（有意差なし）</td>
+        </tr>
+        <tr>
+          <td>ORR</td>
+          <td colspan="4">原著アブストラクト・主要図表に明記なし <span class="ref-pending">要確認</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      事前規定のサブグループ（年齢、性別、人種、喫煙歴、病期、組織型、PD-L1発現、EGFR変異状況、放射線照射野等）でも、主要解析と同様に一貫した改善は見られなかった。
+    </p>
+
+    <div class="warn-box">
+      <strong>安全性データについて（Erratum確認待ち）：</strong>本論文には2026年1月付の訂正（Erratum、DOI: 10.1200/JCO-25-03012）が存在する。安全性データを含む可能性があるため、正式な数値確定までは参考情報として扱ってください。以下に抽出した数値はErratum反映前のものであり、今後修正される可能性があります。<br>
+      <span style="font-size:11.5px;margin-top:8px;display:block">
+        参考（未確定）：治療関連Grade 3/4 AE：durvalumab群41.6% vs プラセボ群47.2% ／ 治療関連死：durvalumab群2例(0.9%) vs プラセボ群2例(1.9%) ／ AEによる投与中止：durvalumab群42% vs プラセボ群34%（durvalumab群で高い）
+      </span>
+    </div>
+    <!-- 要確認: Grade3/4 AE・治療関連死がdurvalumab群で低い点（方向性の逆転）、Erratum内容確認後に数値を更新すること -->
+    <!-- 要確認: ASCO Publications記事では致死的AE(全原因)発生率13.7%（durvalumab群）との記載あり。原著ページ番号確認要 -->
+
+    <div class="note-box">
+      <strong>PACIFICレジメンの位置づけ：</strong>PACIFIC-2が陰性に終わったことで、cCRT<em>後</em>のデュルバルマブ地固め療法（PACIFICレジメン）が切除不能III期NSCLCの標準治療であることが改めて支持された。cCRT中の同時投与は現時点では標準ではない。
+    </div>
+
+    </div><!-- /.neg-section -->
+
+    <!-- ========== ガイドライン ========== -->
+    <h2 class="sec-h2" id="guidelines">ガイドライン比較</h2>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:14px">
+      日本肺癌学会2025年版・NCCN v7.2025・ESMOの3ガイドラインはいずれも、根治的cCRT後のデュルバルマブ地固め療法を標準治療として推奨している。PD-L1発現に関する扱いに相違点がある（下表参照）。
+    </p>
+
+    <h3 class="sec-h3">3ガイドライン比較</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>日本肺癌学会2025年版</th>
+          <th>NCCN v7.2025</th>
+          <th>ESMO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>デュルバルマブ地固め</td>
+          <td class="best">強く推奨<br><span style="font-size:11px;color:var(--text3)">推奨度1、エビデンスB</span></td>
+          <td class="best">Category 1</td>
+          <td class="best">Grade I, A<br><span style="font-size:11px;color:var(--text3)">ESMO-MCBS score 4</span></td>
+        </tr>
+        <tr>
+          <td>PD-L1発現による制限</td>
+          <td>なし<br><span style="font-size:11px;color:var(--text3)">効果の違いは明らかでないと明記</span></td>
+          <td>なし</td>
+          <td class="worst"><strong>PD-L1≥1%に限定</strong><br><span style="font-size:11px;color:var(--red-dark)">EMA承認適応に準拠（post-hoc解析が根拠）</span></td>
+        </tr>
+        <tr>
+          <td>オシメルチニブ地固め<br>（EGFR陽性）</td>
+          <td class="mid">弱く推奨<br><span style="font-size:11px;color:var(--text3)">推奨度2、エビデンスB（2025年新設）</span></td>
+          <td class="best">Category 1</td>
+          <td><span class="ref-pending">要確認</span></td>
+        </tr>
+        <tr>
+          <td>同時 vs 逐次CRT</td>
+          <td class="best">同時併用を強く推奨<br><span style="font-size:11px;color:var(--text3)">推奨度1、エビデンスA</span></td>
+          <td><span class="ref-pending">原文未確認<br>（一般に同時が標準）</span></td>
+          <td><span class="ref-pending">原文未確認</span></td>
+        </tr>
+        <tr>
+          <td>異なる薬剤への<br>地固め化学療法</td>
+          <td>行わないよう勧められる</td>
+          <td>推奨されない<br><span style="font-size:11px;color:var(--text3)">肺臓炎リスク懸念</span></td>
+          <td><span class="ref-pending">要確認</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <!-- 出典:
+      日本肺癌学会: 肺癌診療ガイドライン2025年版 CQ37-43
+      NCCN: Guidelines Insights NSCLC v7.2025, J Natl Compr Canc Netw 2025;23(9)（二次情報経由、原文PDF未確認）
+      ESMO: Clinical Practice Guideline eUpdate, Ann Oncol（二次情報経由、原文PDF未確認）
+    -->
+
+    <div class="warn-box">
+      <strong>PD-L1発現とESMO推奨の相違点：</strong>ESMOは欧州医薬品庁（EMA）承認の適応に従い、デュルバルマブ地固め療法をPD-L1発現≥1%の患者に限定して推奨している。この1%カットオフはpost-hoc（事後）サブグループ解析に基づくものであり、日本肺癌学会・NCCNはPD-L1発現による制限を設けていない。実地診療における適応判断に直接影響するため注意が必要。
+    </div>
+
+    <h3 class="sec-h3">同時 vs 逐次CRT（日本肺癌学会CQ38）</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:10px">
+      日本肺癌学会ガイドライン2025年版CQ38では、PS0-1患者に対する同時CRTを強く推奨（推奨度1、エビデンスA）。根拠試験として国内試験（Furuse 1999、MVP療法下でOS中央値16.5 vs 13.3ヶ月）、RTOG9410試験（Curran 2011、OS HR 0.812）、およびAupérin 2010メタアナリシス（OS HR 0.84）が引用されている。詳細は<a href="#regimen" style="color:var(--green-dark);font-weight:500">レジメン選択セクション</a>を参照。
+    </p>
+
+    <div class="info-box">
+      <strong>EGFR遺伝子変異陽性例について（CQ42、2025年新設）：</strong>EGFR ex19del/L858R陽性の切除不能III期NSCLCに対し、同時CRT後にオシメルチニブによる維持療法を行う選択肢がある（LAURA試験：PFS HR 0.16、p&lt;0.001、中央値39.1 vs 5.6ヶ月）。日本肺癌学会2025年版で弱く推奨（推奨度2、エビデンスB）として新設されたCQ。本ページはデュルバルマブ地固めを中心に扱うため、LAURA試験の詳細は別途ページ化予定。
+    </div>
+
+    <!-- ========== 国内承認 ========== -->
+    <h2 class="sec-h2" id="japan">国内承認情報</h2>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>承認日</td>
+          <td>2018年7月2日</td>
+        </tr>
+        <tr>
+          <td>適応</td>
+          <td>切除不能な局所進行の非小細胞肺癌における根治的化学放射線療法後の維持療法</td>
+        </tr>
+        <tr>
+          <td>位置づけ</td>
+          <td>本邦初の抗PD-L1抗体として承認</td>
+        </tr>
+        <tr>
+          <td>承認根拠</td>
+          <td>PACIFIC試験のPFSデータに基づく承認</td>
+        </tr>
+        <tr>
+          <td>出典</td>
+          <td>アストラゼネカ プレスリリース（2018年7月2日）、最適使用推進ガイドライン デュルバルマブ（平成30年8月策定）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ========== 文献 ========== -->
+    <h2 class="sec-h2" id="references">文献</h2>
+
+    <ol class="ref-list">
+      <li>
+        Aupérin A, Le Péchoux C, Rolland E, et al. Meta-analysis of concomitant versus sequential radiochemotherapy in locally advanced non-small-cell lung cancer.
+        <em>J Clin Oncol</em> 2010;28(13):2181–2190.
+        DOI: <a href="https://doi.org/10.1200/JCO.2009.26.2543" style="color:var(--green-dark)">10.1200/JCO.2009.26.2543</a>
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/20351327/" style="color:var(--green-dark)">20351327</a>
+      </li>
+      <li>
+        Antonia SJ, Villegas A, Daniel D, et al. (PACIFIC). Durvalumab after chemoradiotherapy in stage III non-small-cell lung cancer.
+        <em>N Engl J Med</em> 2017;377(20):1919–1929.
+        DOI: <a href="https://doi.org/10.1056/NEJMoa1709937" style="color:var(--green-dark)">10.1056/NEJMoa1709937</a>
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/28885881/" style="color:var(--green-dark)">28885881</a>
+      </li>
+      <li>
+        Antonia SJ, Villegas A, Daniel D, et al. (PACIFIC). Overall survival with durvalumab after chemoradiotherapy in stage III NSCLC.
+        <em>N Engl J Med</em> 2018;379(24):2342–2350.
+        DOI: <a href="https://doi.org/10.1056/NEJMoa1809697" style="color:var(--green-dark)">10.1056/NEJMoa1809697</a>
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/30280658/" style="color:var(--green-dark)">30280658</a>
+      </li>
+      <li>
+        Faivre-Finn C, Vicente D, Kurata T, et al. (PACIFIC). Four-year survival with durvalumab after chemoradiotherapy in stage III NSCLC — an update from the PACIFIC trial.
+        <em>J Thorac Oncol</em> 2021;16(5):860–867.
+        DOI: <a href="https://doi.org/10.1016/j.jtho.2020.12.015" style="color:var(--green-dark)">10.1016/j.jtho.2020.12.015</a>
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/33476803/" style="color:var(--green-dark)">33476803</a>
+      </li>
+      <li>
+        Spigel DR, Faivre-Finn C, Gray JE, et al. (PACIFIC). Five-year survival outcomes from the PACIFIC trial: durvalumab after chemoradiotherapy in stage III NSCLC.
+        <em>J Clin Oncol</em> 2022;40(12):1301–1311.
+        DOI: <a href="https://doi.org/10.1200/JCO.21.01308" style="color:var(--green-dark)">10.1200/JCO.21.01308</a>
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/35108059/" style="color:var(--green-dark)">35108059</a>
+      </li>
+      <li>
+        Bradley JD, Sugawara S, Lee KH, et al. (PACIFIC-2). Durvalumab with chemoradiotherapy for locally advanced, unresectable, stage III NSCLC: the phase 3 randomized PACIFIC-2 trial.
+        <em>J Clin Oncol</em> 2025;43(33):3610–3621.
+        DOI: <a href="https://doi.org/10.1200/JCO-25-00036" style="color:var(--green-dark)">10.1200/JCO-25-00036</a>
+        — PMID: <span class="ref-pending">要確認</span>
+        （Erratum: DOI <a href="https://doi.org/10.1200/JCO-25-03012" style="color:var(--green-dark)">10.1200/JCO-25-03012</a>、2026年1月）
+      </li>
+      <li>
+        Furuse K, Fukuoka M, Kawahara M, et al. Phase III study of concurrent versus sequential thoracic radiotherapy in combination with mitomycin, vindesine, and cisplatin in unresectable stage III non-small-cell lung cancer.
+        <em>J Clin Oncol</em> 1999;17(9):2692–2699.
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/10561343/" style="color:var(--green-dark)">10561343</a>
+      </li>
+      <li>
+        Curran WJ Jr, Paulus R, Langer CJ, et al. (RTOG 9410). Sequential vs. concurrent chemoradiation for stage III non-small cell lung cancer: randomized phase III trial RTOG 9410.
+        <em>J Natl Cancer Inst</em> 2011;103(19):1452–1460.
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/21903745/" style="color:var(--green-dark)">21903745</a>
+      </li>
+      <li>
+        Lu S, Casarini I, Kato T, et al. (LAURA). Osimertinib after definitive chemoradiotherapy in patients with unresectable stage III EGFR-mutated NSCLC.
+        <em>N Engl J Med</em> 2024;391(7):585–597.
+        — PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38828946/" style="color:var(--green-dark)">38828946</a>
+        ※EGFR変異陽性例に対するオシメルチニブ地固めの参考として
+      </li>
+      <li>
+        肺癌診療ガイドライン2025年版（CQ37–43）.
+        日本肺癌学会. 2025.
+        URL: <a href="https://www.haigan.gr.jp/publication/guideline/examination/2025/" style="color:var(--green-dark)">haigan.gr.jp/publication/guideline/examination/2025/</a>
+      </li>
+      <li>
+        NCCN Guidelines Insights: Non-Small Cell Lung Cancer, Version 7.2025.
+        <em>J Natl Compr Canc Netw</em> 2025;23(9).
+        URL: <a href="https://jnccn.org/view/journals/jnccn/23/9/article-p354.xml" style="color:var(--green-dark)">jnccn.org/view/journals/jnccn/23/9/article-p354.xml</a>
+        ※購読制、二次情報経由での参照
+      </li>
+      <li>
+        ESMO Clinical Practice Guideline eUpdate: Early and locally advanced non-small-cell lung cancer (durvalumab consolidation).
+        <em>Ann Oncol</em>.
+        URL: <a href="https://www.annalsofoncology.org/article/S0923-7534(20)39865-3/fulltext" style="color:var(--green-dark)">annalsofoncology.org（S0923-7534(20)39865-3）</a>
+        ※購読制、二次情報経由での参照
+      </li>
+    </ol>
+
+    <div class="next-row" style="margin-top:32px">
+      <a class="next-btn" href="/lungatlas/nsclc-overview.html">NSCLC 総論 →</a>
+      <a class="next-btn" href="/lungatlas/perioperative.html">周術期薬物療法 →</a>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo"><span>lung</span>atlas</span>
+  <span>Built on trials, not textbooks. — lungatlas.io</span>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>

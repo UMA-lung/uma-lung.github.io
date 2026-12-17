@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMPOWER-Lung 3試験 — 1次治療 cemiplimab + 化学療法 vs 化学療法（進行NSCLC、PD-L1問わず） — Scraps — LungAtlas</title>
+<meta name="description" content="AI自動生成のドラフト。LungAtlas Scraps。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --surface2: #f0f4f1;
+  --border: #d4e0d6;
+  --border2: #b8cfbb;
+  --green-dark: #0d5c3a;
+  --green-mid: #1a7a4e;
+  --green-light: #e4f0e8;
+  --green-pale: #f0f7f2;
+  --blue-dark: #0c3d6e;
+  --blue-light: #e3edf8;
+  --purple-dark: #3b2d7a;
+  --purple-light: #eeebfb;
+  --amber-dark: #6b3d00;
+  --amber-light: #fdf0d8;
+  --text: #111a14;
+  --text2: #3d5042;
+  --text3: #6b8070;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+
+.scrap-banner {
+  background: #fff8e1;
+  border-bottom: 1px solid #f59e0b;
+  color: var(--amber-dark);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding: 12px 28px;
+  text-align: left;
+}
+.scrap-banner strong { font-weight: 600; }
+
+.scrap-summary {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.75;
+  background: var(--green-pale);
+  border-left: 3px solid var(--green-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px;
+  margin: 14px 0 20px;
+}
+
+.scrap-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.scrap-body h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin: 28px 0 10px;
+}
+.scrap-body p { margin: 0 0 14px; }
+.scrap-body ul, .scrap-body ol { margin: 0 0 14px 20px; }
+.scrap-body .sub { font-weight: 600; color: var(--text); margin: 18px 0 8px; }
+
+.scrap-refs {
+  margin: 32px 0 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.scrap-refs h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.scrap-refs ol { margin: 0 0 0 18px; font-size: 13px; color: var(--text2); line-height: 1.8; }
+.scrap-refs li { margin-bottom: 10px; }
+.scrap-refs a { color: var(--green-dark); }
+
+.comp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+.comp-table th { padding: 9px 12px; background: var(--surface2); font-weight: 600; color: var(--text); border: 1px solid var(--border); text-align: left; }
+.comp-table td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text2); line-height: 1.5; vertical-align: top; }
+.comp-table tr:nth-child(even) td { background: #f8fbf9; }
+.comp-table td:first-child { font-weight: 600; color: var(--text); }
+.comp-table .num { font-family: var(--mono); text-align: center; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
+.stat { background: var(--green-pale); border-radius: 8px; padding: 11px 14px; }
+.stat-val { font-size: 18px; font-weight: 600; color: var(--green-dark); font-family: var(--mono); }
+.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+.stat-vs { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+.gl-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 14px; }
+.gl-item { display: flex; align-items: flex-start; gap: 8px; border-radius: 8px; padding: 10px 13px; font-size: 12px; line-height: 1.65; }
+.gl-jp { background: var(--green-light); color: var(--green-dark); }
+.gl-us { background: var(--blue-light); color: var(--blue-dark); }
+.gl-eu { background: var(--purple-light); color: var(--purple-dark); }
+.gl-warn { background: var(--amber-light); color: var(--amber-dark); }
+.gl-flag { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin: 22px 0 12px;
+}
+.breadcrumb a { color: var(--text3); text-decoration: none; }
+.breadcrumb a:hover { color: var(--green-dark); }
+.breadcrumb .sep { margin: 0 6px; color: var(--border2); }
+
+.scrap-h1 {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--green-dark);
+  margin: 6px 0 4px;
+}
+
+.scrap-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+.scrap-meta a { color: var(--green-dark); }
+
+.scrap-footer {
+  margin-top: 44px;
+  border-top: 1px solid var(--border);
+  padding: 22px 0 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+  .wrap { padding: 0 18px; }
+  .stat-row { grid-template-columns: 1fr; }
+  #lungatlas-nav .nav-links { display: none; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<!-- ===== ナビゲーション（共通nav.htmlを流用） ===== -->
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<!-- ===== AIドラフトバナー（ナビ直下） ===== -->
+<div class="scrap-banner">
+  ⚠️ このページはAI自動生成のドラフトです。管理人（医師）による内容確認は行っていません。記載された情報は不正確・不完全な可能性があります。臨床判断の根拠として使用しないでください。
+</div>
+
+<div class="wrap">
+
+  <!-- パンくずリスト -->
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="/lungatlas/index.html">LungAtlas</a>
+    <span class="sep">›</span>
+    <a href="/lungatlas/scraps/index.html">Scraps</a>
+    <span class="sep">›</span>
+    <span>EMPOWER-Lung 3試験</span>
+  </nav>
+
+  <!-- 記事タイトル -->
+  <h1 class="scrap-h1">EMPOWER-Lung 3試験 — 1次治療 cemiplimab + 化学療法 vs 化学療法（進行NSCLC、PD-L1問わず）</h1>
+
+  <!-- 一言サマリー -->
+  <p class="scrap-summary">治療歴なしstage III/IV・EGFR/ALK/ROS1陰性NSCLCで、cemiplimab + プラチナ化学療法が化学療法単独を上回るOS・PFSを示した第3相試験。PD-L1問わず有効。OS中央値21.9 vs 13.0か月。</p>
+
+  <!-- メタ情報行：公開日・更新日・対象論文 -->
+  <div class="scrap-meta">
+    <span>公開日：2026年6月24日</span>
+    <span>更新日：2026年6月24日</span>
+    <span>対象論文：
+      PMID <!-- 要確認 -->
+      ／ DOI <a href="https://doi.org/10.1038/s41591-022-01977-y" target="_blank" rel="noopener">10.1038/s41591-022-01977-y</a>（Nat Med 2022 Primary）
+      ／ PMID <a href="https://pubmed.ncbi.nlm.nih.gov/37348996/" target="_blank" rel="noopener">37348996</a> <!-- 要確認: Letter等のPMIDと本体PMIDを区別して確認 -->
+      ／ DOI <a href="https://doi.org/10.1016/j.jtho.2023.03.008" target="_blank" rel="noopener">10.1016/j.jtho.2023.03.008</a>（JTO 2023 2年フォロー・final OS）
+    </span>
+  </div>
+
+  <!-- 本文エリア -->
+  <article class="scrap-body">
+
+    <h2>1. 試験概要</h2>
+
+    <p>EMPOWER-Lung 3試験（NCT03409614）は、治療歴のないstage III/IV・EGFR/ALK/ROS1陰性のNSCLCに対し、cemiplimab（抗PD-1抗体）+ プラチナ併用化学療法を、プラセボ + 化学療法と比較した国際共同・第3相・二重盲検・プラセボ対照試験（2部構成のPart 2）。EMPOWER-Lung 1（cemiplimab単剤・PD-L1≥50%）の化学免疫療法版にあたり、<strong>PD-L1発現を問わず</strong>組み入れた点が特徴。</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>デザイン</td><td>第3相・国際・二重盲検・プラセボ対照・無作為化（2:1）。2部構成のPart 2</td></tr>
+        <tr><td>対象</td><td>treatment-naive stage III/IV NSCLC・<strong>EGFR/ALK/ROS1陰性</strong>・扁平/非扁平両方・<strong>PD-L1問わず</strong></td></tr>
+        <tr><td>症例数</td><td>466例（cemiplimab+chemo 312例 / placebo+chemo 154例）</td></tr>
+        <tr><td>患者背景</td><td>非扁平 57.1%・stage IV 85.2%</td></tr>
+        <tr><td>試験群</td><td>cemiplimab 350mg Q3W（最大108週）+ プラチナ併用化学療法4サイクル（非扁平はペメトレキセド維持）</td></tr>
+        <tr><td>対照群</td><td>placebo Q3W + 同化学療法</td></tr>
+        <tr><td>主要評価項目</td><td>OS</td></tr>
+        <tr><td>副次評価項目</td><td>PFS、ORR（盲検下独立中央判定）</td></tr>
+        <tr><td>層別化因子</td><td>組織型・PD-L1発現</td></tr>
+        <tr><td>スポンサー</td><td>Regeneron Pharmaceuticals / Sanofi（製薬会社スポンサー試験）</td></tr>
+        <tr><td>試験登録番号</td><td>NCT03409614</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 有効性 — OS・PFS</h2>
+
+    <p class="sub">Primary解析（Nat Med 2022）</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">HR 0.71</div>
+        <div class="stat-label">OS：cemiplimab+chemo vs placebo+chemo</div>
+        <div class="stat-vs">p=0.014。OS中央値 21.9 vs 13.0か月</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">HR 0.56</div>
+        <div class="stat-label">PFS（Primary解析）</div>
+        <div class="stat-vs">PFS中央値 8.2 vs 5.0か月</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">43.3%</div>
+        <div class="stat-label">ORR：cemiplimab+chemo</div>
+        <div class="stat-vs">vs 22.7%。DoR中央値 15.6 vs 7.3か月</div>
+      </div>
+    </div>
+
+    <p class="sub">2年フォロー（JTO 2023、protocol-specified final OS、291イベント後）</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val"><!-- 要確認 --></div>
+        <div class="stat-label">OS中央値（updated）：cemiplimab+chemo</div>
+        <div class="stat-vs"><!-- 要確認: JTO 2023より確認 --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-val"><!-- 要確認 --></div>
+        <div class="stat-label">OS HR（updated）</div>
+        <div class="stat-vs"><!-- 要確認: JTO 2023より確認 --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">benefit 維持</div>
+        <div class="stat-label">2年フォロー所見</div>
+        <div class="stat-vs">組織型・PD-L1別サブグループ解析を含む</div>
+      </div>
+    </div>
+
+    <p>OS・PFSいずれもcemiplimab併用群が有意に優れ、PD-L1発現を問わず benefit が示された。最終OS解析（2年フォロー）でも benefit は維持された。</p>
+
+    <!-- 要確認: 2年フォロー時点のOS中央値・HR・OS率はJTO 2023より確認 -->
+    <!-- 要確認: PD-L1別（<1% / 1-49% / ≥50%）・組織型別サブグループのOS HRはJTO 2023より確認 -->
+
+    <h2>3. 安全性</h2>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>cemiplimab+chemo</th><th>placebo+chemo</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Grade ≥3 有害事象</td><td>43.6%</td><td>31.4%</td></tr>
+        <tr><td>irAE（甲状腺・肺臓炎・皮膚等）</td><td><!-- 要確認: Nat Med 2022より --></td><td><!-- 要確認 --></td></tr>
+        <tr><td>治療中止に至った有害事象</td><td><!-- 要確認 --></td><td><!-- 要確認 --></td></tr>
+      </tbody>
+    </table>
+
+    <p>cemiplimab併用群でGrade≥3有害事象が増加（43.6% vs 31.4%）したが、忍容可能とされる。化学療法の既知毒性にirAEが加わる。</p>
+
+    <!-- 要確認: 各有害事象の具体的発現率（%）はNat Med 2022 Tableより確認 -->
+    <!-- 要確認: 治療関連死亡の各群発現率はNat Med 2022より確認 -->
+
+    <h2>4. 位置づけと注意点</h2>
+
+    <div class="gl-list">
+      <div class="gl-item gl-jp">
+        <span class="gl-flag">1</span>
+        <span>進行NSCLC（EGFR/ALK/ROS1陰性）1次治療における化学免疫療法（化学療法 + PD-1単剤）の選択肢。KEYNOTE-189（非扁平）・KEYNOTE-407（扁平）と同じカテゴリーで、cemiplimabベース</span>
+      </div>
+      <div class="gl-item gl-jp">
+        <span class="gl-flag">2</span>
+        <span><strong>PD-L1問わず benefit</strong>。EMPOWER-Lung 1（単剤、PD-L1≥50%限定）と異なり、本試験はPD-L1低発現〜陰性も対象</span>
+      </div>
+      <div class="gl-item gl-eu">
+        <span class="gl-flag">3</span>
+        <span>cemiplimabは単剤（EMPOWER-Lung 1）と化学併用（本試験）の両方で扁平・非扁平に有効性を示した薬剤。pembrolizumabに次ぐ位置づけ</span>
+      </div>
+      <div class="gl-item gl-eu">
+        <span class="gl-flag">4</span>
+        <span><strong>局所進行（stage III、根治的化学放射線療法不適）も組み入れ</strong>。stage IV限定のKEYNOTE-189/407と対象がやや異なる</span>
+      </div>
+      <div class="gl-item gl-warn">
+        <span class="gl-flag">5</span>
+        <span>KEYNOTE-189/407との直接比較試験はなく、薬剤・レジメン選択は間接比較に留まる</span>
+      </div>
+      <div class="gl-item gl-warn">
+        <span class="gl-flag">6</span>
+        <span>二重ICIレジメン（CheckMate 9LA・227・POSEIDON）との直接比較もなし</span>
+      </div>
+      <div class="gl-item gl-warn">
+        <span class="gl-flag">7</span>
+        <span>EGFR/ALK/ROS1陽性は対象外</span>
+      </div>
+      <div class="gl-item gl-jp">
+        <span class="gl-flag">8</span>
+        <span>cemiplimabの国内承認状況（NSCLC化学併用）：<!-- 要確認: PMDA確認。本邦でのNSCLC適応の有無を確認 --></span>
+      </div>
+    </div>
+
+  </article>
+
+  <!-- 関連文献リスト -->
+  <section class="scrap-refs">
+    <h2>関連文献</h2>
+    <ol>
+      <li>Gogishvili M, Melkadze T, Makharadze T, et al. Cemiplimab plus chemotherapy versus chemotherapy alone in non-small cell lung cancer: a randomized, controlled, double-blind phase 3 trial. <em>Nat Med.</em> 2022;28(11):2374-2380. PMID: <!-- 要確認 --> / DOI: <a href="https://doi.org/10.1038/s41591-022-01977-y" target="_blank" rel="noopener">10.1038/s41591-022-01977-y</a></li>
+      <li>Makharadze T, Gogishvili M, Melkadze T, et al. Cemiplimab Plus Chemotherapy Versus Chemotherapy Alone in Advanced NSCLC: 2-Year Follow-Up From the Phase 3 EMPOWER-Lung 3 Part 2 Trial. <em>J Thorac Oncol.</em> 2023;18(6):755-768. PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37348996/" target="_blank" rel="noopener">37348996</a> <!-- 要確認: Letter等のPMIDと本体PMIDを区別して確認 --> / DOI: <a href="https://doi.org/10.1016/j.jtho.2023.03.008" target="_blank" rel="noopener">10.1016/j.jtho.2023.03.008</a></li>
+    </ol>
+  </section>
+
+  <footer class="scrap-footer">
+    <div><strong>Lung</strong>Atlas — Scraps</div>
+    <div>AI自動生成ドラフト。臨床判断の根拠として使用しないでください。最終更新 2026年6月24日</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

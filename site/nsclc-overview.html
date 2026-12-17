@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>非小細胞肺癌（NSCLC）総論 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+.crumb span{color:var(--green-mid)}
+.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.updated::before{content:'↻';font-size:12px}
+.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
+.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
+
+/* SUMMARY TABLE */
+.summary-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
+.st-header{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;background:var(--surface2);border-bottom:1px solid var(--border)}
+.st-cell{padding:10px 14px;font-size:12px;font-weight:600;color:var(--text);border-right:1px solid var(--border)}
+.st-cell:last-child{border-right:none}
+.st-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--border)}
+.st-row:last-child{border-bottom:none}
+.st-row:nth-child(even){background:#f8fbf9}
+.st-d{padding:10px 14px;font-size:12px;color:var(--text2);border-right:1px solid var(--border);line-height:1.5}
+.st-d:last-child{border-right:none}
+.highlight-cell{background:var(--green-light);color:var(--green-dark);font-weight:600}
+.warn-cell{background:var(--red-light);color:var(--red-dark)}
+.neutral-cell{color:var(--text3)}
+
+/* DECISION CARDS */
+.dec-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.dec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.dec-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.dec-head:hover{background:var(--surface2)}
+.dec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
+.ic-green{background:var(--green-light);color:var(--green-dark)}
+.ic-blue{background:var(--blue-light);color:var(--blue-dark)}
+.ic-amber{background:var(--amber-light);color:var(--amber-dark)}
+.ic-red{background:var(--red-light);color:var(--red-dark)}
+.ic-purple{background:var(--purple-light);color:var(--purple-dark)}
+.dec-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.dec-sub{font-size:12px;color:var(--text3);line-height:1.5}
+.rec-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-left:auto;flex-shrink:0;white-space:nowrap}
+.rb-green{background:var(--green-light);color:var(--green-dark)}
+.rb-blue{background:var(--blue-light);color:var(--blue-dark)}
+.rb-amber{background:var(--amber-light);color:var(--amber-dark)}
+.dec-body{padding:16px 20px;display:none}
+.dec-body.open{display:block}
+.dec-reason{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.dec-evidence{background:var(--green-pale);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.dec-caution{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--amber-dark);line-height:1.7}
+.tox-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tox{font-size:11px;background:var(--red-light);color:var(--red-dark);padding:3px 10px;border-radius:10px}
+
+/* FLOW */
+.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
+.flow-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.flow-step:last-child{border-bottom:none}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.step-detail{font-size:12px;color:var(--text2);line-height:1.65}
+.branch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.branch-item{font-size:11px;font-weight:500;padding:4px 10px;border-radius:8px;cursor:default}
+.bi-green{background:var(--green-light);color:var(--green-dark)}
+.bi-blue{background:var(--blue-light);color:var(--blue-dark)}
+.bi-amber{background:var(--amber-light);color:var(--amber-dark)}
+
+/* INFO / NOTE */
+.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
+.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
+.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
+.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
+.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
+.comp-table tr:nth-child(even) td{background:#f8fbf9}
+.comp-table .best{color:var(--green-dark);font-weight:600}
+.comp-table .worst{color:var(--red-dark)}
+.comp-table .mid{color:var(--amber-dark)}
+
+/* NEXT ROW */
+.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
+.next-btn:hover{background:#cce8d4}
+
+/* TRIAL LINK */
+.trial-link{font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;font-family:var(--mono)}
+.trial-link:hover{opacity:.7}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-weight:600;color:var(--text)}
+.footer-logo span{color:var(--green-mid)}
+
+.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
+.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
+.meta-val{color:var(--text2)}
+.meta-val a{color:var(--green-dark);text-decoration:none}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:20px 18px 40px}
+  .comp-table{font-size:11px}
+  .nav-links{display:none}
+  .summary-table .st-header,.summary-table .st-row{grid-template-columns:1fr 1fr}
+}
+
+/* TRIAL REF BLOCK */
+.trial-ref-block{margin:12px 0 28px 0;display:flex;flex-direction:column;gap:8px}
+.trial-ref-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trial-ref-name{font-weight:bold;font-size:.95em;min-width:100px;color:#1a1a1a}
+.trial-ref-btn{display:inline-block;padding:4px 12px;border-radius:5px;text-decoration:none;font-size:.85em;font-weight:bold;transition:opacity .2s}
+.trial-ref-btn:hover{opacity:.8}
+.trial-ref-btn.detail{background:#0d5c3a;color:#fff}
+.trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div>
+    <a class="sb-item active" href="#epidemiology">疫学・組織型分布</a>
+    <a class="sb-item" href="#pathology">病理・診断</a>
+    <a class="sb-item" href="#biomarker">バイオマーカー検査</a>
+    <a class="sb-item" href="#staging">病期分類</a>
+    <a class="sb-item" href="#treatment-map">治療体系マップ</a>
+    <div class="sb-head" style="margin-top:12px">関連ページ</div>
+    <a class="sb-sub" href="/lungatlas/driver-negative.html">変異陰性 NSCLC</a>
+    <a class="sb-sub" href="/lungatlas/driver-positive.html">変異陽性 NSCLC</a>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › NSCLC › <span>総論</span></div>
+    <div class="updated">最終更新 2026年7月 — 骨格作成中（臨床データ未流し込み）</div>
+    <h1 class="art-h1">非小細胞肺癌（NSCLC）<br>総論</h1>
+    <p class="lead">非小細胞肺癌の疫学・組織型・病理診断・バイオマーカー検査・病期分類の概要と、病期別治療（手術・周術期薬物療法・化学放射線療法・IV期薬物療法）への導入をまとめる。</p>
+
+    <h2 class="sec-h2" id="epidemiology">疫学・組織型分布</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="pathology">病理・診断</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="biomarker">バイオマーカー検査</h2>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="staging">病期分類</h2>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:12px">
+      肺癌のTNM病期分類（第9版）の詳細は <a href="/lungatlas/tnm-staging.html" style="color:var(--green-dark);font-weight:500">TNM分類 第9版ページ</a> を参照。
+    </p>
+    <!-- 要確認：vaultから流し込み -->
+
+    <h2 class="sec-h2" id="treatment-map">治療体系マップ</h2>
+
+    <p style="font-size:12.5px;font-weight:600;color:var(--text);margin:14px 0 8px">早期（I–II期・一部IIIA）</p>
+    <div class="next-row" style="margin-top:0">
+      <a href="/lungatlas/lung-surgery.html" class="next-btn">肺癌外科手術（総論）→</a>
+      <a href="/lungatlas/adjuvant.html" class="next-btn">術後補助療法 →</a>
+    </div>
+
+    <p style="font-size:12.5px;font-weight:600;color:var(--text);margin:18px 0 8px">局所進行（III期）</p>
+    <div class="next-row" style="margin-top:0">
+      <a href="/lungatlas/perioperative.html" class="next-btn">周術期薬物療法 →</a>
+      <a href="/lungatlas/chemoradiation.html" class="next-btn">化学放射線療法（根治的CRT・PACIFIC地固め等）→</a>
+    </div>
+
+    <p style="font-size:12.5px;font-weight:600;color:var(--text);margin:18px 0 8px">IV期（進行・転移）</p>
+    <div class="next-row" style="margin-top:0">
+      <a href="/lungatlas/driver-negative.html" class="next-btn">変異陰性 NSCLC →</a>
+      <a href="/lungatlas/driver-positive.html" class="next-btn">変異陽性 NSCLC →</a>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo"><span>lung</span>atlas</span>
+  <span>Built on trials, not textbooks. — lungatlas.io</span>
+</footer>
+
+<script>
+// スムーズスクロール
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,3909 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>右上葉の立体解剖 — LungAtlas</title>
+<meta name="description" content="右上葉（RUL）の区域気管支 B1/B2/B3 と右肺門〜A6/A4+5レベルの気管支・肺動脈・上肺静脈を回転・ズームできる教育用3D模式モデル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<!--
+  ============================================================================
+  右上葉 3D解剖モデル（区域気管支）
+  ----------------------------------------------------------------------------
+  座標系: 右手系。X=左右（患者右が -X 方向）, Y=上下（頭側 +Y）,
+          Z=前後（腹側 +Z）。単位は任意（cm相当）。
+          原点は右上葉支起始部付近（carina_r を [0,0,0] とする）。
+
+  【重要・免責】
+  本ファイルの座標値・形状は「教育用の模式値・標準型・個人差あり」であり、
+  実測CADや実CTの三次元再構成ではありません。区域気管支 B1/B2/B3 の
+  分岐や区域 S1/S2/S3 の広がりには個人差があります。静脈の形状は検討中。要確認。
+  ============================================================================
+-->
+<style>
+:root {
+  --bg: #faf9f6;          /* 生成り・紙色 */
+  --surface: #ffffff;
+  --surface2: #f4f2ec;
+  --border: #e3e1da;      /* 中性グレー罫線 */
+  --border2: #d3d1c7;
+  --ink: #1a1a18;         /* 炭黒・本文 */
+  --text: #1a1a18;
+  --text2: #57564f;
+  --text3: #8a8880;
+  --accent: #0d5c3a;      /* 緑・差し色 */
+  --serif: 'Source Serif 4', 'Noto Serif JP', serif;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+
+  /* 区域カラー */
+  --s1: #0d5c3a;
+  --s2: #3a6ea5;
+  --s3: #a5683a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+
+header.page-head { margin-bottom: 16px; }
+
+header.page-head h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+
+header.page-head p.lead {
+  margin-top: 6px;
+  color: var(--text2);
+  font-size: 14px;
+}
+
+/* 3Dビューポート */
+#viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 360px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg);
+  touch-action: none;
+}
+
+#viewport canvas { display: block; }
+
+/* 凡例（右上） */
+#legend {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  backdrop-filter: blur(2px);
+  user-select: none;
+}
+#legend .legend-title {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+#legend .legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+#legend .legend-row:hover { background: var(--surface2); }
+#legend .legend-row.dim { opacity: 0.4; }
+#legend .legend-row.layer[aria-pressed="false"] { opacity: 0.42; }
+#legend .legend-row.layer[aria-pressed="false"] .legend-name b { text-decoration: line-through; }
+#legend .chip {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  flex: 0 0 auto;
+}
+#legend .legend-name { color: var(--text); }
+#legend .legend-name b { font-weight: 600; }
+#legend .legend-name .sub { color: var(--text3); }
+#legend .legend-toggle {
+  margin-top: 8px;
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--text2);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+#legend .legend-toggle:hover { background: #ece9e1; }
+#legend .legend-toggle.off { color: var(--text3); }
+
+/* ツールチップ */
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  background: var(--ink);
+  color: #f7f6f2;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 6px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  transition: opacity 0.08s ease;
+}
+#tooltip .tt-jp { font-weight: 600; }
+#tooltip .tt-en { color: #c9c7bf; font-family: var(--mono); font-size: 11px; }
+#tooltip .tt-code { color: #8ee7ff; font-family: var(--mono); font-size: 11px; font-weight: 700; }
+
+/* 3D空間に追従するラベル */
+.anchor-label {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba(250,249,246,0.82);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.anchor-label.sub {
+  font-size: 10.5px;
+  color: var(--text2);
+  background: rgba(250,249,246,0.7);
+  padding: 0 4px;
+}
+
+/* 操作ヒント */
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  letter-spacing: 0.02em;
+}
+
+/* 脚注 */
+footer.note {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.6;
+}
+#views{display:flex;gap:8px;align-items:center;margin-left:auto}
+.lookbar select,#views button{font:500 14px var(--font);padding:8px 10px;border:1px solid #426070;border-radius:8px;cursor:pointer;color:#edf8f7;background:#1a3444;color-scheme:dark}
+#views button{background:#d6f3e8;color:#134333;border-color:transparent}
+#views button:hover{background:#bdebdc}
+.lookbar select:focus-visible,#views button:focus-visible{outline:2px solid #81e6d8;outline-offset:2px}
+.lookbar{gap:10px;flex-wrap:wrap}
+@media(max-width:640px){#views{order:3;width:100%}#preset{flex:1;min-width:0}#views button{white-space:nowrap}}
+#build-state{position:absolute;bottom:14px;left:16px;color:var(--accent);font-size:14px}
+@media(max-width:620px){
+  .wrap{padding:16px 10px}
+  #views button{font-size:12px;padding:6px 8px}
+  #viewport{min-height:440px}
+  #legend{transform:scale(.72);transform-origin:top right;right:4px;top:4px}
+}
+ .wrap{max-width:1190px}
+.stage{border:1px solid #233c49;border-radius:18px;overflow:hidden;background:#102330}
+.lookbar,.brand,.looks{display:flex;align-items:center}
+.lookbar{justify-content:space-between;padding:12px 18px;border-bottom:1px solid #ffffff17}
+.brand{color:#ecf6f3;font-size:19px;font-weight:600;gap:9px;letter-spacing:.03em}
+#viewport{border:none;border-radius:0;aspect-ratio:1.74;min-height:455px}
+#viewport[data-finish=night]{background:radial-gradient(ellipse at 44% 45%,#2a4858 0%,#172e3d 47%,#091721 100%)}
+#viewport[data-finish=paper]{background:radial-gradient(ellipse at 44% 45%,#fff,#eef2f1)}
+#viewport[data-finish=night] #legend{--text:#eef6fa;--text3:#a5bdc6;--surface2:#294555;background:#0c202ed9;border-color:#98cada35;backdrop-filter:blur(14px);box-shadow:0 10px 30px #04142032}
+#legend{top:18px;right:18px;padding:16px;border-radius:14px}
+#legend .legend-row{padding:5px 3px}
+#legend .chip{border-radius:50%}
+#build-state{color:#e0f6f1}
+@media(max-width:640px){.lookbar{padding:8px}.looks button{padding:6px 8px;font-size:12px}.brand{gap:4px;font-size:16px}#legend{top:6px;right:6px;transform:scale(.64);padding:10px}#viewport{min-height:465px}}
+@media(max-width:640px){.brand small{display:none}#legend{top:auto;bottom:4px;transform-origin:bottom right;transform:scale(.66);display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:12px}#legend .legend-row[data-layer=bronchus]{grid-column:2;grid-row:1}#legend .legend-title{display:none}#legend .legend-row{padding:2px 3px}}
+</style>
+  <link rel="stylesheet" href="mobile.css">
+
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<script>
+if (location.protocol !== 'file:') {
+  fetch('nav.html').then(r=>r.ok?r.text():'').then(h=>{
+    document.getElementById('nav-placeholder').innerHTML=h;
+    const script=document.createElement('script');
+    script.src='mobile.js';
+    document.head.appendChild(script);
+  }).catch(()=>console.warn('ナビゲーションを取得できませんでした'));
+}
+</script>
+<!-- 参考：『肺切除術』。接触範囲・奥行きは要確認。 -->
+
+<div class="wrap">
+  <header class="page-head">
+    <h1>右上葉の立体解剖</h1>
+    <!-- 出典: 『肺切除術』図55 左上 -->
+    <p class="lead">右上葉肺静脈　<strong>Iab型（肺尖・中心静脈型）</strong>　<span>『肺切除術』図55に基づく模式図</span></p>
+  </header>
+
+  <!-- 出典: 『気管支鏡テキスト』図Ⅲ-1-1、肺外気管支。断面の扁平度・色は模式値。 -->
+  <div class="stage">
+  <div class="lookbar">
+    <span class="brand"><svg viewBox="0 0 42 34" width="36" height="31" aria-hidden="true">
+      <path d="M21 3v10l-7 6m7-6 7 6" stroke="#9cd2c2" fill="none" stroke-width="3" stroke-linecap="round"/>
+      <path d="M15 7C9 8 3 19 3 27Q3 33 11 30L16 28Q19 27 18 20L18 11Q18 6 15 7" fill="#f09a92"/>
+      <path d="M27 7C33 8 39 19 39 27Q39 33 31 30L26 28Q23 27 24 20L24 11Q24 6 27 7" fill="#82c9df"/>
+      <circle cx="13" cy="21" r="1.6" fill="#133843"/><circle cx="29" cy="21" r="1.6" fill="#133843"/>
+      <path d="M18 23q3 4 6 0" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </svg> Astra <small style="font-size:.55em;color:#98cfc8">Arc</small></span>
+    <div id="views" role="group" aria-label="視点と表示">
+      <select id="preset" aria-label="視点と表示を選ぶ">
+        <option value="" disabled selected>視点・表示を選ぶ</option>
+        <optgroup label="方向">
+          <option value="0">腹側</option><option value="3">背側</option><option value="2">葉間側</option>
+          <option value="5">縦隔側</option><option value="1">頭側</option><option value="4">尾側</option>
+        </optgroup>
+        <optgroup label="表示する構造">
+          <option value="pv">静脈のみ</option><option value="vessels">肺実質を隠す</option>
+        </optgroup>
+        <optgroup label="拡大">
+          <option value="6">肺静脈の分岐</option><option value="9">中心静脈の起始</option>
+          <option value="11">V2の分岐</option><option value="8">中心静脈とV2t</option>
+          <option value="7">A2とB2</option><option value="10">膜様部を背側から</option>
+        </optgroup>
+      </select>
+      <button type="button" id="reset-view">全体に戻す</button>
+    </div>
+    <select id="finish" aria-label="質感と背景"><option value="night">深色</option><option value="paper">白背景</option><option value="plain">標準色</option></select>
+  </div>
+  <div id="viewport">
+    <div id="build-state" role="status">静脈の連続曲面を計算中…</div>
+    <script>
+    setTimeout(()=>{
+      const status=document.getElementById('build-state');
+      if(!status.hidden) status.textContent='読み込み中です。表示されない場合は通信とWebGLの設定をご確認ください。';
+    },15000);
+    </script>
+    <div id="legend">
+      <div class="legend-title">Segments</div>
+      <div class="legend-row" data-region="S1">
+        <span class="chip" style="background:var(--s1)"></span>
+        <span class="legend-name"><b>S<sup>1</sup></b> 尖区 <span class="sub">apical</span></span>
+      </div>
+      <div class="legend-row" data-region="S2">
+        <span class="chip" style="background:var(--s2)"></span>
+        <span class="legend-name"><b>S<sup>2</sup></b> 後区 <span class="sub">posterior</span></span>
+      </div>
+      <div class="legend-row" data-region="S3">
+        <span class="chip" style="background:var(--s3)"></span>
+        <span class="legend-name"><b>S<sup>3</sup></b> 前区 <span class="sub">anterior</span></span>
+      </div>
+
+      <div class="legend-title" style="margin-top:10px">Layers</div>
+      <!-- 表示レイヤーのトグル（既定すべてON）。 -->
+      <div class="legend-row layer" data-layer="bronchus" aria-pressed="true">
+        <span class="chip" style="background:#c9a89a"></span>
+        <span class="legend-name"><b>気管支 B</b></span>
+      </div>
+      <div class="legend-row layer" data-layer="artery" aria-pressed="true">
+        <span class="chip" style="background:#c0392b"></span>
+        <span class="legend-name"><b>肺動脈 A</b></span>
+      </div>
+      <div class="legend-row layer" data-layer="vein" aria-pressed="true">
+        <span class="chip" style="background:#1c9ecb"></span>
+        <span class="legend-name"><b>肺静脈 V</b></span>
+      </div>
+      <div class="legend-row layer" data-layer="parenchyma" aria-pressed="true">
+        <span class="chip" style="background:#e3a2a0"></span>
+        <span class="legend-name"><b>肺実質</b></span>
+      </div>
+      <!-- 位置検証用デバッグ軸線（既定OFF）。BI=黄・葉間動脈=シアンの中心線、貫通区間は赤。 -->
+      <div class="legend-row layer" data-layer="debug" aria-pressed="false">
+        <span class="chip" style="background:linear-gradient(90deg,#ffd000 50%,#00d0ff 50%)"></span>
+        <span class="legend-name"><b>デバッグ軸</b> <span class="sub">axes</span></span>
+      </div>
+    </div>
+    <div id="tooltip"></div>
+  </div>
+
+  </div><div class="hint">ドラッグ＝回転 ／ ホイール＝ズーム ／ 右ドラッグ＝パン ／ クリック＝区域を選択</div>
+
+  <footer class="note">
+    本モデルは教育用の模式表現です。A2・中心静脈・V2tの走行と周囲との距離は検討中です。実CTの三次元再構成ではありません。区域気管支の分岐には個人差があります。なお気管支の分岐形状は space colonization アルゴリズムによる生成であり、実際の分岐数・走行とは異なります。<br>
+    肺動脈は標準型（前幹から A¹・A³、上行動脈 Asc.A² として A²）で描いています。右上葉動脈の起始・分岐は個人差が大きく、A² には Rec.A²（A¹側から反回）、A³の別起始などの変異があります。本モデルは代表的な一型です。<br>
+    肺動脈本幹は上葉支の前面を通り、上葉支に沿って外側〜下方へ葉間肺動脈として下行します。上行動脈(Asc.A²)は葉間から頭側のB²方向へ立ち上がる枝として描いています。前幹・上行動脈の起始位置は標準型を示し、走行・分岐には個人差があります。<br>
+    上肺静脈はIab型（肺尖・中心静脈型、V¹＋central veinとしてのV²をもつ代表型）で描いています。前面ではV¹が肺尖から下行し、V³がその下を走り、V¹/V³の間へcentral vein(V²)が後方から入る構造を模式化しています。<br>
+    中枢気管支（気管〜気管分岐部〜右主気管支〜中間気管支幹）を追加しました。走行は肺切除術等の標準的記載に基づく模式で、下葉支・左主気管支は断端のみ示しています。<br>
+    位置関係把握のため中葉気管支（B⁴/B⁵）・中葉肺動脈（A⁴/A⁵）を簡略に追加しました（区域レベルまで）。<br>
+    形状の参照図　『呼吸器外科手術解剖イラスト』本文 pp.4、8–11、16–17（右肺静脈・腹側像・葉間像）。血管の幅と厚みは模式値です。<br>
+    <div class="last-updated">最終更新：2026年12月16日</div>
+  </footer>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ---------------------------------------------------------------------------
+// 幾何データ（監修値・標準型 / 教育用模式値・個人差あり）
+// 座標系: X=左右(患者右 -X), Y=上下(頭側 +Y), Z=前後(腹側 +Z)。単位=任意(cm相当)
+// ---------------------------------------------------------------------------
+const NODES = {
+  carina_r:    [ 0.0, 0.0,  0.0],  // 右主気管支起始（接線・原点の基準）
+  rul_orifice: [-1.2, 0.3,  0.2],  // 右上葉支起始
+  rul_stem:    [-2.14, 0.65, 0.38], // 上葉支幹（少し延長＝三又を少し末梢へ・共通幹を長く）。3区域の成長起点
+};
+
+// 区域の代表点（凡例/ラベル/ホバー判定用）。center は a/b サブ領域中心の中間。
+//   color=区域色（凡例/ハイライト用）。実際の散布は下の SUBREGIONS で方向づけする。
+//   分岐形状はアルゴリズム生成で center 以外の座標は監修値ではない。
+const SEGMENTS = {
+  S1: { center: [-2.74, 2.67,  1.13], color: 0x0d5c3a,
+        jp: 'B¹ 尖区支', en: 'S¹ apical' },   // 尖区
+  S2: { center: [-3.54, 1.28, -1.53], color: 0x3a6ea5,
+        jp: 'B² 後区支', en: 'S² posterior' }, // 後区
+  S3: { center: [-3.28, 0.48,  2.42], color: 0xa5683a,
+        jp: 'B³ 前区支', en: 'S³ anterior' },  // 前区
+};
+
+// 気管支の色（粘膜色の単色チューブ）
+const MUCOSA_COL = 0xc9a89a;   // 気管支壁（粘膜）
+
+function v3(name) { const p = NODES[name]; return new THREE.Vector3(p[0], p[1], p[2]); }
+
+// ---------------------------------------------------------------------------
+// シーン初期化
+// ---------------------------------------------------------------------------
+const viewport = document.getElementById('viewport');
+const tooltip  = document.getElementById('tooltip');
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xfaf9f6); // paper 色
+
+const camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 200);
+camera.position.set(6, 5, 9);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+viewport.appendChild(renderer.domElement);
+
+// ライティング（軟骨の節の凹凸を陰影で立てる。黒潰れ防止に環境光は強め）
+scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+const dir1 = new THREE.DirectionalLight(0xffffff, 0.85);  // 斜め上前方（主光・節を立てる）
+dir1.position.set(4, 8, 7);
+scene.add(dir1);
+const dirF = new THREE.DirectionalLight(0xffffff, 0.35);  // 前方フィル
+dirF.position.set(1, 2, 9);
+scene.add(dirF);
+const dir2 = new THREE.DirectionalLight(0xffffff, 0.28);  // 背側フィル
+dir2.position.set(-6, -2, -5);
+scene.add(dir2);
+
+// モデル全体を載せるグループ。配置後に bounding box から中心を原点へ移動する。
+const root = new THREE.Group();
+scene.add(root);
+
+// OrbitControls
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.target.set(0, 0, 0);
+controls.minDistance = 4;
+controls.maxDistance = 30;
+
+// ---------------------------------------------------------------------------
+// 気管支ツリー生成（space colonization algorithm / 空間コロニー法）。
+//   幹から各区域のアトラクター点群へ枝を再帰成長させ、密で有機的な分岐樹を得る。
+//   ★分岐形状はアルゴリズム生成であり、実際の分岐数・走行とは異なる（教育用模式）。
+// ---------------------------------------------------------------------------
+// 調整用パラメータ（樹形の密度・太さ・再現性をここで集約）
+const CONFIG = {
+  seed:                20260724, // 乱数シード（固定＝毎回同じ樹形）
+  attractorsPerSub:    3,        // 各サブ領域(a/b)のアトラクター数（少数＝1本に収束）
+  subSpread:           0.6,      // サブ領域の散布半径（狭め＝1本の亜区域枝に収束）
+  bifFactor:           0.35,     // a/b 分岐点の位置係数（rul_stem→サブ中心距離×係数＝中枢寄り）
+  influenceRadius:     0.95,     // アトラクターが枝を引き寄せる範囲
+  killDistance:        0.45,     // 到達とみなす距離（大きめ＝少数点で早く終端）
+  segmentLength:       0.30,     // 1成長ステップの枝長（粗め）
+  maxIterations:       40,       // 最大反復（末梢の細枝が伸びる前に停止）
+  maxDepth:            10,       // 枝の最大世代（幹＋区域＋亜区域で到達する深さ）
+  baseRadius:          0.36,     // 幹の半径
+  falloff:             0.86,     // 世代ごとの半径減衰（radius = base*falloff^depth）
+  minRadius:           0.02,     // 末梢の下限半径
+  radialSegments:      8,        // 円柱の分割（マージ前提で控えめ）
+  SHOW_BRONCHUS_LABELS: false,   // 気管支の区域ラベル(B1/B2/B3) 常時表示（false＝ホバーのみ）
+  SHOW_SUBLABELS:      false,    // 亜区域(a/b)ラベルの常時表示（false＝ホバーのみ）
+
+  // --- 肺動脈(A) ---------------------------------------------------------
+  arteryRadiusFactor:  0.75,     // 動脈半径 = 対応区域気管支 × この係数（末梢へ先細り）
+  SHOW_ARTERY_LABELS:  false,    // 動脈の区域ラベル(A1/A2/A3) 常時表示（false＝ホバーのみ）
+  SHOW_ARTERY_SUBLABELS: false,  // 亜区域動脈(A1a 等)ラベルの常時表示（false＝ホバーのみ）
+  SHOW_TRUNK_LABELS:   false,    // 幹の分岐点ラベル（前幹/上行動脈）常時表示（false＝ホバーのみ）
+  SHOW_DEBUG_AXES:     false,    // 位置検証用デバッグ軸線（BI/葉間動脈の中心線・貫通ハイライト）既定OFF
+  trunkRadiusOrigin:   0.55,     // 本幹起始（縦隔側）の半径（最も太い）
+  trunkRadiusDistal:   0.40,     // 葉間下行の終端の半径（やや細く）
+
+  // 注: 血管メッシュの滑らかさ・分割数は CONFIG.SWEEP（buildSweptTube）に集約した。
+
+  // --- 相対配置（中間気管支幹の中心線 BI_CENTERLINE 基準）: 後で微調整可 ----
+  interlobarOffsetFactor: 1.05,  // 葉間動脈オフセット距離 =(中間気管支幹半径+葉間動脈半径)×これ（接触・非貫通）
+  interlobarTStart:       0.36,  // 葉間下行部の開始 t（上葉支起始の少し尾側。中葉枝との距離を確保）
+  interlobarExtend:       0.5,   // BI 末端(bi_distal)から下行断端までの接線方向の延長長さ
+  // 葉間動脈のオフセット方向を下行パラメータ s(0=上端,1=下端)で回転させる（腹側→外側）。
+  //   接線に直交射影して単位化。極端に背側(-Z)へ回り込ませないよう背側成分を上限で抑制。
+  interlobarOffsetDirTop:    [ 0, 0, 1],    // s=0(上端,A²/中葉動脈レベル): 腹側(+Z)寄り
+  interlobarOffsetDirBottom: [-1, 0, 0.15], // s=1(下端,A⁶/中葉以降レベル): 外側(-X)寄り（腹側成分わずかに残す）
+  interlobarDorsalCap:       0.15,          // オフセット方向の背側(-Z)成分の上限（これ以上背側へ回さない）
+  // 本幹上流(ta_origin)→下行部本体 の接続平滑化。下行部先頭 N 点を、両端の接線を一致させた
+  //   3次エルミート曲線上へ再配置して接続点の角張り(逆くの字・U字)を除去する。Z(腹側クリアランス)は
+  //   オフセット由来を一定量残して BI との貫通を回避する。密度・強度は下記パラメータで調整可能。
+  interlobarBlendN:       8,     // 平滑化する下行部先頭点数。増やすとPA本幹→葉間への折れがさらに目立たない
+  interlobarConnectTan0:  0.68,  // 接続エルミート: 上流側(precede→ta_origin)接線の強さ（×接続弦長）
+  interlobarConnectTan1:  0.82,  // 接続エルミート: 下行側(本体先頭)接線の強さ（×接続弦長）
+  interlobarBlendVentral: 0.62,  // 先頭点で残す腹側クリアランス比（0=エルミートZのみ/1=純オフセットZ）。貫通回避用
+  interlobarGentleArc: [-0.28, -0.05, 0.18], // 葉間PA下行部へ足す浅い弧。端点0・中央最大で棒状直線を避ける
+  ML_BRONCHUS: {                 // 中葉支（相対配置）: BI 中心線の中枢寄りから前下方へ分岐
+    originT: 0.56,               // BI_CENTERLINE 上の中葉支起始 t。A4+5 が見える高さに寄せる
+    originVentral: 0.92,         // 起始の腹側オフセット = 中間気管支幹半径×これ（前側面から出す）
+    stem: [-0.56, -0.34, 0.66],  // 起始→中葉支幹（前下方＝外側-X・尾側-Y・腹側+Z）
+    b4:   [-0.88, -0.24, 0.20],  // 中葉支幹→B⁴（外側・やや前下）
+    b5:   [ 0.18, -0.42, 0.48],  // 中葉支幹→B⁵（内側・前下）
+  },
+  ML_ARTERY: {                   // 中葉動脈（相対配置）: 起始は葉間動脈の「葉間裂に面する側」から分岐
+    fissureDir:    [-0.92, -0.08, 0.20], // 起始面の向き＝葉間裂側（外側-X 主体・中葉側へ少し腹側）
+    fissureFactor: 0.88,           // 起始を葉間動脈中心から葉間裂側へ押し出す量（×葉間動脈半径）
+    ventralLift:   0.26,           // 起始直後に腹側(+Z・中葉方向)へ立ち上げる量
+    tipDir:        [-0.74, 0.02, 0.36],  // A⁴/A⁵ を B⁴/B⁵ の外側〜前方へ逃がす方向（伴走・非貫通）
+  },
+};
+
+// ===========================================================================
+// 【解剖パラメータ集約】CONFIG.ANATOMY — 「見た目に効く数値」はここに1箇所集約する。
+//   Masa と対話しながら微調整するため、他所に数値をハードコードしない。DIR_* は正規化前の
+//   方向ベクトル（コード側で normalize）。各定数の「増やすとどう動くか」を必ずコメントに残す。
+// ===========================================================================
+CONFIG.ANATOMY = {
+  UNIT_CM: 1.45,          // 1 unit ≒ 1.45 cm（R_BI 0.45 ↔ 半径0.65cm 換算）。表示スケールの基準
+
+  // ---- 中枢気管支：半径（増やすと該当気管支が太くなる）----
+  R_TRACHEA: 0.69,        // 気管
+  R_RMB:     0.52,        // 右主気管支
+  R_BI:      0.45,        // 中間気管支幹（基準）
+  R_RUL:     0.45,        // 右上葉支
+  R_ML:      0.31,        // 中葉支
+
+  // ---- 中枢気管支：長さ（unit）----
+  LEN_TRACHEA_DRAW: 1.60, // 描画する気管の長さ（増やすと画面上方へ伸びる）
+  LEN_RMB:          1.38, // carina→上葉支起始（≒2cm）。減らすと上葉支分岐が頭側へ上がる
+  LEN_BI:           2.40, // 上葉支起始→BI下方基準点。中葉支起始は ML_BRONCHUS.originT で中枢寄りに指定
+  LEN_RUL:          1.30, // 上葉支起始→B1/B2/B3 三分岐部。減らすと三分岐が中枢寄り
+  LEN_ML:           0.90, // 中葉支→B4/B5 分岐部
+
+  // ---- 中枢気管支：方向（正規化前・世界軸 X=左右[右-] Y=頭側+ Z=腹側+）----
+  DIR_RMB: [-0.45, -0.89,  0.00],  // 気管軸から約27°。Y成分を負に大きくすると立つ
+  DIR_BI:  [-0.25, -0.95, -0.08],  // やや背側へ下行
+  DIR_RUL: [-0.96,  0.16, -0.08],  // ほぼ真外側、わずかに頭側・背側
+  DIR_ML:  [-0.70, -0.25,  0.66],  // 外側かつ腹側
+
+  // ---- 肺動脈 本幹 ----
+  PA_TRUNK_Y_OFFSET:  -0.22, // 上葉支起始レベルからの上下差。0に近づけるほど頭側へ上がる ★調整の主役
+  PA_TRUNK_CLEARANCE:  1.05, // 気管支との離隔係数（(R_bronchus + R_artery) × この値）
+  R_PA_TRUNK:      0.48,     // 本幹起始（縦隔側・最も太い）
+  R_PA_INTERLOBAR: 0.34,     // 葉間下行部
+  R_PA_DISTAL:     0.26,     // A7-10 断端（最も細い）
+
+  // ---- 前幹 truncus anterior ----
+  TR_SUP_Y_OFFSET: 0.10,           // 上葉支起始レベルとのY差（|値| ≤ 0.2 を保つ）
+  TR_SUP_RUL_T: 0.43,              // 前幹終末(A1側)を上葉支中心線のどこへ寄せるか（0=上葉支起始, 1=三分岐部）
+  TR_SUP_CLEARANCE: 0.46,          // 上葉支から前幹終末を前方へ逃がす量（×R_TR_SUP）。小さいほど上葉気管支に寄る
+  TR_SUP_ARC_T: 0.26,              // 本幹→A1+3 の弧が上葉支へ寄り始める位置
+  R_TR_SUP:   0.32,
+  R_A1: 0.21,   // A1 起始半径（走行・長さは伴走対象 B1 から決まる）
+  R_A3: 0.21,   // A3 起始半径（走行・長さは伴走対象 B3 から決まる）
+
+  // ---- 葉間動脈からの分枝（t は葉間動脈の下行パラメータ 0=上端 1=下方断端）----
+  // 参照: 『肺切除術』の右上葉切除術・右S6切除術の葉間肺動脈図。
+  T_ASC_A2:    0.20,               // Asc.A2 起始位置（葉間動脈中心線上の t）
+  R_ASC_A2:    0.15,               // Asc.A2 起始半径（他より細い）
+
+  T_A45:       0.30,               // A4+5 起始位置（A6 とほぼ同レベル）
+  R_A45:       0.16,               // A4+5 共通幹の起始半径
+  A45_SPLIT_AT:0.62,               // 共通幹の何割で A4/A5 に分岐（救出版では中葉支に寄せすぎない）
+  R_A4: 0.11, R_A5: 0.11,
+
+  T_A6:        0.28,               // A6 起始位置（Asc.A2 のすぐ末梢）
+  R_A6:        0.17,               // A6 起始半径（断端のみ）
+
+  // ---- 伴走（区域動脈は対応気管支に伴走する。走行方向・長さは気管支から決まる）----
+  ACCOMPANY_CLEARANCE: 1.12,   // 気管支との離隔。1.0で接触、大きくすると離れる（貫通回避）
+  ACCOMPANY_SPAN:      0.85,   // 気管支中心線のどこまで伴走するか（1.0で末端まで）
+  ACCOMPANY_S0_MAX:    0.12,   // 伴走開始位置の上限。0に近いほど気管支の起始から寄り添う（§2）
+  BLEND_LANDING_ADVANCE: 0.22, // 着地点を気管支に沿って何unit末梢へ前進させ、曲がる距離を確保する（§3-2）
+  // 葉間分枝の起始導出方式（固定tは気管支位置と無関係でズレるため最近傍導出へ・§4）。
+  A45_ORIGIN_MODE: 'fixed_t',  // 'nearest_to_ML' | 'fixed_t'（fallback=T_A45）
+  A6_ORIGIN_MODE:  'fixed_t',  // 'nearest_to_B6' | 'fixed_t'（fallback=T_A6）
+  // PA本幹の中枢端X（§5）と A7-10 打ち切り（§6）。
+  PA_TRUNK_MEDIAL_MARGIN: 0.00, // 本幹中枢端の X = carina.x + この値（正で内側・負で外側へ引っ込む）
+  PA_DISTAL_TRUNCATE: true,     // false で従来どおり末端まで描く（1行で戻せる）
+  PA_DISTAL_END_T:    0.90,     // 葉間動脈中心線をこの t で打ち切り断端化
+  // 各動脈が「対応する気管支のどちら側を走るか」（正規化前・T に直交射影して使用）。
+  OFFSET_A1:     [ 0.00,  0.14,  0.99],  // B1の腹側（少し頭側）
+  OFFSET_A3:     [ 0.00, -0.28,  0.96],  // B3の腹側やや尾側
+  OFFSET_ASC_A2: [ 0.00, -0.50, -0.87],  // B2の尾側背側（葉間から上行してくる側）
+  OFFSET_A45:    [ 0.00,  0.55, -0.84],  // 中葉支の頭側やや背側（葉間側）
+  OFFSET_A6:     [ 0.00,  0.30, -0.95],  // B6の背側
+
+  // ---- 共通 ----
+  TAPER_END_RATIO: 0.28,  // 各枝の末端半径 = 起始半径 × この値。末端の丸い塊(ブロブ)を防ぐ
+};
+
+// スイープ（可変半径管）生成パラメータ。滑らかさ・分割数・分岐部処理を集約。
+CONFIG.SWEEP = {
+  // 分割数: N = clamp(round(len × RESAMPLE_PER_UNIT), RESAMPLE_MIN, RESAMPLE_MAX)。短い枝でも下限を確保しカクつきを防ぐ。
+  RESAMPLE_MIN:      96,   // どんなに短い枝でもこの分割数を下回らない
+  RESAMPLE_MAX:      320,  // 上限
+  RESAMPLE_PER_UNIT: 96,   // 中心線長1unitあたりの点数（増やすと縦に滑らか＝角が小さくなる）
+  RADIAL_SEG: 32,         // 断面リングの分割数（減らさない）
+  CAP_RINGS: 8,           // 半球キャップのリング数（端の丸みの分割）
+  // 平滑化: centripetal Catmull-Rom 補間→弧長等間隔リサンプル後、Laplacian 平滑化（両端固定）。
+  //   Chaikin は反復で曲線が痩せ分岐位置がずれるため廃止。
+  LAPLACIAN_ITER:   16,    // Laplacian 平滑化の反復回数（角のカクつきを消す。増やすと滑らか）
+  LAPLACIAN_LAMBDA: 0.32,  // 1反復の移動割合 P_i += λ((P_{i-1}+P_{i+1})/2 − P_i)
+  // 分岐部: 3次エルミートの移行区間で親→子を C1連続に接続（局所的な半径増加は一切しない）。
+  JUNCTION_EMBED:  0.30,   // 子枝の始点を親の管腔内へ食い込ませる深さ（親半径比・浅く）
+  JUNCTION_TANGENT_BLEND: 0.60, // 子枝の初期接線を親接線へ寄せる割合
+  // 伴走動脈の移行区間（親分岐点→気管支上の最近傍着地点 L）。接線の大きさを弦長に比例させて
+  //   膨らみ（弓状アーチ）を防ぐ。BLEND_SPAN（子枝長比率指定）は廃止。
+  BLEND_TANGENT_SCALE: 0.70, // 小さいほど直線的に着地。大きいと膨らむ（アーチの原因）
+  BLEND_SAMPLES:       24,   // 移行区間の分割数
+  BLEND_MIN_LEN:       0.35, // Hermite接線の大きさ計算に使う弦長の下限（短い移行のカスプ防止・§3-1）
+};
+
+// ===========================================================================
+// 中枢気道スケルトン: carina アンカーから ANATOMY の DIR_*/LEN_* で各分岐点を算出する。
+//   carina の絶対座標は維持（不動アンカー）。ここで得た点を BI_PTS/NODES/CENTRAL_PTS の
+//   単一の出典とし、中枢が動けば末梢（葉間動脈・中葉・space colonization）も追随する。
+// ===========================================================================
+const _AN = CONFIG.ANATOMY;
+const _nrm = (a) => new THREE.Vector3(a[0], a[1], a[2]).normalize();
+const SKEL = {};
+SKEL.carina     = new THREE.Vector3(0.5, 2.0, 0.3);                                      // アンカー（不動）
+SKEL.tracheaTop = SKEL.carina.clone().addScaledVector(_nrm([0.04, 1, 0]), _AN.LEN_TRACHEA_DRAW); // 気管上端
+SKEL.rmbMid     = SKEL.carina.clone().addScaledVector(_nrm(_AN.DIR_RMB), _AN.LEN_RMB * 0.5);      // 右主気管支中点
+SKEL.rulTakeoff = SKEL.carina.clone().addScaledVector(_nrm(_AN.DIR_RMB), _AN.LEN_RMB);   // 上葉支起始点(=rul_takeoff)
+SKEL.biEnd      = SKEL.rulTakeoff.clone().addScaledVector(_nrm(_AN.DIR_BI), _AN.LEN_BI);  // BI下方基準点
+SKEL.biDistal   = SKEL.biEnd.clone().addScaledVector(_nrm(_AN.DIR_BI), _AN.LEN_BI * 0.33);// 下方断端(bi_distal)
+SKEL.trifurc    = SKEL.rulTakeoff.clone().addScaledVector(_nrm(_AN.DIR_RUL), _AN.LEN_RUL);// B1/B2/B3 三分岐部
+SKEL.lmbEnd     = SKEL.carina.clone().addScaledVector(_nrm([0.9, -0.6, 0]), _AN.LEN_RMB); // 左主気管支断端(参考)
+SKEL.mlStem     = SKEL.biEnd.clone().addScaledVector(_nrm(_AN.DIR_ML), _AN.LEN_ML);       // 中葉支三分岐部
+
+// 既存アクセサ NODES を算出スケルトンへ接続（rul_orifice=上葉支起始点, rul_stem=三分岐部）。
+NODES.rul_orifice = [SKEL.rulTakeoff.x, SKEL.rulTakeoff.y, SKEL.rulTakeoff.z];
+NODES.rul_stem    = [SKEL.trifurc.x,    SKEL.trifurc.y,    SKEL.trifurc.z];
+
+// ---------------------------------------------------------------------------
+// 相対配置の基準線 BI_CENTERLINE（右主気管支〜中間気管支幹の中心線）と、その上の
+//   「腹側方向」を返すフレーム。葉間肺動脈・中葉支/中葉動脈はこの基準線からの相対配置で
+//   生成し、基準線が変わっても追従する（肺切除術の層構造: 腹側→背側 で 前幹→葉間動脈→
+//   中間気管支幹 を構造的に保証し、動脈が気管支を貫通しないようにする）。BI_CENTERLINE の
+//   中心線は下の CENTRAL_PTS と同一の3点（rul_takeoff→bi_end→bi_distal）を単一の出典として共有する。
+//   救出版では中葉支起始を ML_BRONCHUS.originT で別指定し、bi_end は下方断端へ向かう基準点として使う。
+// ---------------------------------------------------------------------------
+const BI_PTS = {
+  rul_takeoff: [SKEL.rulTakeoff.x, SKEL.rulTakeoff.y, SKEL.rulTakeoff.z],  // 上葉支分岐部（基準線始点）
+  bi_end:      [SKEL.biEnd.x,      SKEL.biEnd.y,      SKEL.biEnd.z],        // BI下方基準点
+  bi_distal:   [SKEL.biDistal.x,   SKEL.biDistal.y,   SKEL.biDistal.z],    // bi_end から下方の断端（下行下端）
+};
+const BI_CENTERLINE = new THREE.CatmullRomCurve3(
+  [BI_PTS.rul_takeoff, BI_PTS.bi_end, BI_PTS.bi_distal].map(p => new THREE.Vector3(p[0], p[1], p[2])),
+  false, 'catmullrom', 0.5);
+// 基準線上 t（弧長比 0..1）での { 点 p, 接線 T, 腹側方向 v }。v は +Z を接線に直交射影した単位ベクトル。
+function biFrame(t) {
+  const tc = Math.min(1, Math.max(0, t));
+  const p = BI_CENTERLINE.getPointAt(tc);
+  const T = BI_CENTERLINE.getTangentAt(tc).normalize();
+  const v = new THREE.Vector3(0, 0, 1).addScaledVector(T, -T.z).normalize();   // 腹側(+Z)を接線に直交化
+  return { p, T, v };
+}
+// 基準線上で指定点に最も近い弧長パラメータ t を返す（bi_end 等の制御点の t を得るため）。
+function biParamOf(target) {
+  let best = Infinity, bt = 0;
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200, d = BI_CENTERLINE.getPointAt(t).distanceTo(target);
+    if (d < best) { best = d; bt = t; }
+  }
+  return bt;
+}
+
+// 相対配置に用いる代表半径（接するが貫通しない距離の算出用）。
+const R_BI = CONFIG.ANATOMY.R_BI;                                              // 中間気管支幹の代表半径
+const R_ART_INTERLOBAR = CONFIG.ANATOMY.R_PA_INTERLOBAR;                       // 葉間動脈の代表半径
+const INTERLOBAR_OFFSET = (R_BI + R_ART_INTERLOBAR) * CONFIG.ANATOMY.PA_TRUNK_CLEARANCE;  // 離隔距離（接触・非貫通）
+
+// 葉間動脈のオフセット方向（接線 T に直交・単位）を、下行パラメータ s(0=上端,1=下端)で
+//   腹側(+Z)→外側(-X)へ滑らかに回す。極端な背側(-Z)回り込みは背側成分上限で抑制する。
+function interlobarOffsetDir(T, s) {
+  const top = new THREE.Vector3().fromArray(CONFIG.interlobarOffsetDirTop);
+  const bot = new THREE.Vector3().fromArray(CONFIG.interlobarOffsetDirBottom);
+  const d = top.lerp(bot, Math.min(1, Math.max(0, s)));   // 腹側→外側を線形補間
+  d.addScaledVector(T, -d.dot(T));                        // 接線成分を除去（Tに直交化）
+  if (d.z < -CONFIG.interlobarDorsalCap) {                // 背側(-Z)へ回り込みすぎないよう上限で抑制
+    d.z = -CONFIG.interlobarDorsalCap;
+    d.addScaledVector(T, -d.dot(T));                      // 抑制後に再直交化
+  }
+  return d.normalize();
+}
+
+// 本幹上流の終点（前幹分岐部 ta_origin）と、その手前点（precede）。スケルトン追従で算出する。
+//   本幹軸の高さ trunkY = Y(上葉支起始点) + PA_TRUNK_Y_OFFSET。葉間下行部の始点 _itTop から
+//   縦隔側(+X)・腹側(+Z)へ戻り、trunkY の高さに ta_origin/precede を置く（右主気管支の腹側を横切る）。
+const PA_TRUNK_Y = SKEL.rulTakeoff.y + _AN.PA_TRUNK_Y_OFFSET;
+const _fTop = biFrame(CONFIG.interlobarTStart);
+const _itTop = _fTop.p.clone().addScaledVector(interlobarOffsetDir(_fTop.T, 0), INTERLOBAR_OFFSET);
+const PA_TA_ORIGIN = [_itTop.x + 0.55, PA_TRUNK_Y,        _itTop.z + 0.45];  // 前幹分岐部（葉間始点の縦隔腹側）
+const PA_PRECEDE   = [_itTop.x + 1.15, PA_TRUNK_Y + 0.05, _itTop.z + 0.55];  // その手前（さらに縦隔側）
+
+// 葉間肺動脈の下行部中心線 = BI_CENTERLINE 各点 + 回転オフセット方向×INTERLOBAR_OFFSET。
+//   気管支に伴走しつつオフセット方向を腹側(上端)→外側(下端)へ緩やかに回す（構造的に非貫通）。
+//   さらに先頭 interlobarBlendN 点を上流終点 ta_origin へ収束させ、本幹→下行部の接続点で
+//   進行方向(接線)が急変しないよう平滑化する（U字反転の除去）。
+const INTERLOBAR_DESC = [];
+{
+  const tA = CONFIG.interlobarTStart, N = 12;
+  const full = [];                            // 純オフセット下行部（伴走規則そのまま）
+  for (let i = 0; i <= N; i++) {
+    const s = i / N;                          // 下行パラメータ 0..1
+    const f = biFrame(tA + (1 - tA) * s);
+    const p = f.p.clone().addScaledVector(interlobarOffsetDir(f.T, s), INTERLOBAR_OFFSET);
+    const arc = new THREE.Vector3().fromArray(CONFIG.interlobarGentleArc).multiplyScalar(Math.sin(Math.PI * s));
+    full.push(p.add(arc));
+  }
+  // 接続平滑化(3次エルミート): 先頭 B 点を、上流終点 ta_origin(接線=precede→ta_origin)から
+  //   本体先頭 full[B](接線=下行方向)まで両端の接線を一致させた曲線上へ再配置する。これにより
+  //   本幹→下行部の接続点で進行方向が連続し、角張り(逆くの字・U字)が出ない。Z は純オフセット由来の
+  //   腹側クリアランスを上端ほど残し（interlobarBlendVentral・上端で強・本体先頭で 0）、BI との貫通を回避。
+  const smooth = x => x * x * (3 - 2 * x);
+  const B = Math.min(CONFIG.interlobarBlendN, N);
+  const P0 = new THREE.Vector3().fromArray(PA_TA_ORIGIN);   // 接続始点＝上流終点
+  const P1 = full[B].clone();                               // 接続終点＝下行部本体先頭
+  const L  = Math.max(1e-4, P1.distanceTo(P0));
+  const din  = P0.clone().sub(new THREE.Vector3().fromArray(PA_PRECEDE)).normalize();   // 上流側接線方向
+  const dout = full[Math.min(B + 1, N)].clone().sub(P1).normalize();                    // 下行側接線方向
+  const m0 = din.multiplyScalar(L * CONFIG.interlobarConnectTan0);    // 端点接線ベクトル（強さ×弦長）
+  const m1 = dout.multiplyScalar(L * CONFIG.interlobarConnectTan1);
+  for (let i = 0; i < B; i++) {
+    const u = (i + 1) / (B + 1), u2 = u * u, u3 = u2 * u;
+    const h00 = 2*u3 - 3*u2 + 1, h10 = u3 - 2*u2 + u, h01 = -2*u3 + 3*u2, h11 = u3 - u2;
+    const p = new THREE.Vector3()
+      .addScaledVector(P0, h00).addScaledVector(m0, h10)
+      .addScaledVector(P1, h01).addScaledVector(m1, h11);
+    const kz = CONFIG.interlobarBlendVentral * (1 - smooth(u));   // 上端ほど純オフセットの腹側Zを残す
+    p.z = p.z + (full[i].z - p.z) * kz;
+    full[i].copy(p);
+  }
+  for (let i = 0; i <= N; i++) INTERLOBAR_DESC.push(full[i]);
+  // 下行断端: 中間気管支幹末端の接線方向へ少し延長（葉間動脈は BI 断端の先へ続く示唆）。
+  const fe = biFrame(1);
+  INTERLOBAR_DESC.push(fe.p.clone().addScaledVector(interlobarOffsetDir(fe.T, 1), INTERLOBAR_OFFSET)
+    .addScaledVector(fe.T, CONFIG.interlobarExtend));
+}
+
+// 中葉支・中葉動脈の相対配置（すべて BI_CENTERLINE 基準）。基準線が動けば中葉も追従する。
+//   起始は BI_CENTERLINE 上の中枢寄りに置き、A4+5 が見える高さに中葉気管支を合わせる。
+const ML = (() => {
+  const bc = CONFIG.ML_BRONCHUS, ac = CONFIG.ML_ARTERY;
+  const rel = (base, d) => base.clone().add(new THREE.Vector3(d[0], d[1], d[2]));   // 前下方の相対オフセット（世界軸）
+  // 『肺切除術』の右S6切除術の図にある A4+5/B4+5 表示を目標に、bi_end より中枢側の BI 前側面から分岐させる。
+  const fb = biFrame(bc.originT);
+  // 中葉支起始: BI の前側面（腹側へ中間気管支幹半径分）→ 前下方へ幹・B⁴/B⁵。
+  const bOrigin = fb.p.clone().addScaledVector(fb.v, R_BI * bc.originVentral);
+  const bStem = rel(bOrigin, bc.stem);
+  const b4 = rel(bStem, bc.b4);
+  const b5 = rel(bStem, bc.b5);
+  // 中葉動脈起始: 実際の葉間動脈下行カーブ(INTERLOBAR_DESC)上で ML 起始レベルに近い点を取り、その点の
+  //   「葉間裂に面する側（外側〜やや後方＝葉間を剥離して現れる位置）」から分岐させる（腹側前面ではない）。
+  const artCurve = new THREE.CatmullRomCurve3(INTERLOBAR_DESC.map(v => v.clone()), false, 'catmullrom', 0.5);
+  let bestD = Infinity, artPt = null, artTan = null;
+  const SN = 160;
+  for (let i = 0; i <= SN; i++) {
+    const t = i / SN, p = artCurve.getPointAt(t);
+    const d = p.distanceTo(fb.p);
+    if (d < bestD) { bestD = d; artPt = p; artTan = artCurve.getTangentAt(t).normalize(); }
+  }
+  // 葉間裂側方向（外側-X〜やや後方-Z）を動脈接線に直交化して起始面を決める（腹側成分を持たせない）。
+  const fissure = new THREE.Vector3().fromArray(ac.fissureDir);
+  fissure.addScaledVector(artTan, -fissure.dot(artTan)).normalize();
+  const aOrigin = artPt.clone().addScaledVector(fissure, R_ART_INTERLOBAR * ac.fissureFactor);
+  // A⁴/A⁵ は B⁴/B⁵ の外側へ (気管支末端半径+動脈末端半径)×1.05 逃がし、伴走・非貫通を保証。
+  const rTipB = 0.20, rTipA = (CONFIG.baseRadius * CONFIG.arteryRadiusFactor) * 0.30;
+  const clr = (rTipB + rTipA) * 1.05;
+  const tip = new THREE.Vector3().fromArray(ac.tipDir).normalize();   // B⁴/B⁵ の外側（伴走）
+  const a4 = b4.clone().addScaledVector(tip, clr);
+  const a5 = b5.clone().addScaledVector(tip, clr);
+  // 分岐点: 起始→中葉支中点の途中に腹側リフトを加え、起始直後の向きを腹側(中葉方向)にする。
+  const mlMid = a4.clone().add(a5).multiplyScalar(0.5);
+  const aBif = aOrigin.clone().lerp(mlMid, 0.5).addScaledVector(fb.v, R_ART_INTERLOBAR * ac.ventralLift);
+  return { bOrigin, bStem, b4, b5, aOrigin, aBif, a4, a5 };
+})();
+
+// §4: A4+5 / A6 の起始を最近傍導出する（葉間動脈中心線 INTERLOBAR_DESC 上で、対応気管支の
+//   起始点に最も近い正規化弧長 t）。固定 t（T_A45/T_A6）は 'fixed_t' モード時のフォールバック。
+const _A45_ORIGIN_T = _AN.A45_ORIGIN_MODE === 'nearest_to_ML'
+  ? nearestParamOnPolyline(INTERLOBAR_DESC, ML.bOrigin).s : _AN.T_A45;   // 中葉支起始に最近傍
+const _B6_ORIGIN = SKEL.biDistal.clone();                                // B6 起始点（下方断端）
+const _A6_ORIGIN_T = _AN.A6_ORIGIN_MODE === 'nearest_to_B6'
+  ? nearestParamOnPolyline(INTERLOBAR_DESC, _B6_ORIGIN).s : _AN.T_A6;    // B6起始に最近傍
+
+// ---------------------------------------------------------------------------
+// 肺動脈 本幹〜葉間肺動脈(幹) のデータ駆動定義（Pearson/アトラス準拠・標準型）。
+//   右肺動脈本幹は縦隔から出て上葉支の前面を横切り、前幹(truncus anterior)を分岐した
+//   のち、肺動脈中幹として「上葉支(上幹)の背側・中間気管支幹の腹側」の層を外側〜下方へ
+//   葉間肺動脈として下行する（腹側→背側の層順: 静脈→前幹→中幹→中間気管支幹）。気管支は貫通しない。
+//   前幹(A1+A3)は幹の前上部から、Asc.A2 は葉間上部から頭側(B2方向)へ短く立ち上がる枝として出る
+//   （後方性は幹の弯曲でなく Asc.A2 枝自体の向きで表現する）。
+//   遠位は「葉間動脈→底幹動脈へ続く」示唆として少し伸ばして終端（中葉枝・底幹は描かない）。
+//   ★教育用模式・標準型。走行・分岐には個人差あり。座標系は気管支と共通。
+//   Z(前後)の振れをごく小さく保ち、後方でなく外側(-X)・下方(-Y)主体で下行させる。
+// 前幹起始 truncus_origin: 本幹上面（ta_origin から頭側へ R_PA_TRUNK ＝上面）＝ Y(上葉支起始)+TR_SUP_Y_OFFSET 相当。
+//   前幹終末 truncus_bif は上葉支中心線上の TR_SUP_RUL_T 近傍へ寄せる。
+//   救出版では A1+3 を上葉気管支の前上方へ寄せ、truncus_bif から A1=頭側、A3=腹側尾側へY字分岐させる。
+const _taOriginV = new THREE.Vector3().fromArray(PA_TA_ORIGIN);
+const _rulAxis = SKEL.trifurc.clone().sub(SKEL.rulTakeoff).normalize();
+const _rulVentral = new THREE.Vector3(0, 0, 1).addScaledVector(_rulAxis, -_rulAxis.z).normalize();
+let _rulCranial = new THREE.Vector3(0, 1, 0).addScaledVector(_rulAxis, -_rulAxis.y);
+if (_rulCranial.lengthSq() < 1e-8) _rulCranial.set(0, 1, 0);
+_rulCranial.normalize();
+const _truncusOrigin = _taOriginV.clone().add(new THREE.Vector3(0, _AN.R_PA_TRUNK * 0.42, 0.04));
+const _truncusBif = SKEL.rulTakeoff.clone().lerp(SKEL.trifurc, _AN.TR_SUP_RUL_T)
+  .addScaledVector(_rulVentral, _AN.R_RUL + _AN.R_TR_SUP * _AN.TR_SUP_CLEARANCE)
+  .addScaledVector(_rulCranial, 0.06);
+const PA_POINTS = {
+  hilum:          [SKEL.carina.x + _AN.PA_TRUNK_MEDIAL_MARGIN, PA_TRUNK_Y - 0.05, _itTop.z + 0.50],  // 本幹中枢端（X=carina.x+margin・§5。Y/Zは従来どおり）
+  precede:        PA_PRECEDE,          // 上葉支前面へ入る手前（接続平滑化の上流側接線に共有）
+  ta_origin:      PA_TA_ORIGIN,        // 本幹の前幹分岐レベル（接続平滑化アンカーと共有・本幹軸）
+  truncus_origin: [_truncusOrigin.x, _truncusOrigin.y, _truncusOrigin.z],  // 前幹起始（本幹上面）
+  truncus_bif:    [_truncusBif.x, _truncusBif.y, _truncusBif.z],           // 前幹終末（A1側）
+  // 葉間下行部は BI_CENTERLINE の回転オフセット伴走カーブ(INTERLOBAR_DESC)から算出（相対配置）。
+  //   interlobar_top = 下行部の始点（Asc.A² の起始参照）、interlobar_low = 下行断端。
+  interlobar_top: [INTERLOBAR_DESC[0].x, INTERLOBAR_DESC[0].y, INTERLOBAR_DESC[0].z],
+  interlobar_low: [INTERLOBAR_DESC[INTERLOBAR_DESC.length - 1].x,
+                   INTERLOBAR_DESC[INTERLOBAR_DESC.length - 1].y,
+                   INTERLOBAR_DESC[INTERLOBAR_DESC.length - 1].z],
+};
+// §6: A7-10 打ち切り。葉間下行部を t=PA_DISTAL_END_T で切り断端化する（1メッシュ構成は維持）。
+//   A6 起始が打ち切り t より末梢なら警告し、PA_DISTAL_END_T を「A6起始t + 0.10」へ自動延長。
+let _PA_DISTAL_END_T = _AN.PA_DISTAL_END_T;
+if (_AN.PA_DISTAL_TRUNCATE && _A6_ORIGIN_T > _PA_DISTAL_END_T) {
+  console.warn(`[PA] A6起始t=${_A6_ORIGIN_T.toFixed(3)} > 打ち切りt=${_PA_DISTAL_END_T} → t=${(_A6_ORIGIN_T + 0.10).toFixed(3)} へ自動延長`);
+  _PA_DISTAL_END_T = Math.min(1, _A6_ORIGIN_T + 0.10);
+}
+// 打ち切りは弧長パラメータ t を INTERLOBAR_DESC の累積弧長でインデックスへ写像する。
+const _interDescTrunc = (() => {
+  if (!_AN.PA_DISTAL_TRUNCATE) return INTERLOBAR_DESC;
+  const cum = [0];
+  for (let i = 1; i < INTERLOBAR_DESC.length; i++) cum.push(cum[i - 1] + INTERLOBAR_DESC[i].distanceTo(INTERLOBAR_DESC[i - 1]));
+  const total = cum[cum.length - 1] || 1;
+  let idx = INTERLOBAR_DESC.length - 1;
+  for (let i = 0; i < cum.length; i++) if (cum[i] / total >= _PA_DISTAL_END_T) { idx = i; break; }
+  return INTERLOBAR_DESC.slice(0, Math.max(2, idx + 1));
+})();
+// 本幹上流(縦隔〜前幹分岐 ta_origin)は絶対座標のまま、葉間下行部は BI 回転オフセット伴走カーブへ滑らかに接続。
+//   §5 で中枢端(hilum)を carina.x へ引くと、経由点 precede(さらに縦隔側)より内側になり X 方向に
+//   折り返してキンクする。precede は描画経路から外す（葉間接続の上流接線 din は PA_PRECEDE 変数で
+//   別途保持され不変）。これで hilum→ta_origin→葉間が単調に接続する。
+CONFIG.PA_TRUNK_PATH = [
+  PA_POINTS.hilum, PA_POINTS.ta_origin,
+  ..._interDescTrunc.map(v => [v.x, v.y, v.z]),
+];
+
+// ---------------------------------------------------------------------------
+// 肺動脈(A) 右上葉・標準型のデータ駆動定義（監修値・教育用模式・個人差あり）。
+//   起始・経路をロジックから分離し、将来の起始変異を配列差し替えで追記できる構造。
+//   ★標準型:
+//     - 前幹 truncus anterior: 本幹起始側の太い枝。終末で A¹(尖区) と A³(前区) にY字分岐。
+//     - 上行動脈 Asc.A²: 葉間側(末梢・後方)から後上方へ立ち上がり A²(後区)を灌流。別起始。
+//   各枝: originPoint → waypoints(経路) → 区域中心付近で中枢寄りに a/b 二分岐 →
+//         既存 SUBREGIONS の亜区域中心(S1a/S1b …)へ到達。
+//   座標系は気管支と共通（X=左右[患者右-], Y=頭側+, Z=腹側+, 単位=任意cm相当）。
+//   ※originRef は基準幹点の記録用。上行動脈(A2)=interlobar_top、A1=truncus_bif。
+//   ※肺切除術図の見え方を優先し、前幹終末 truncus_bif で A1 は頭側、A3 は腹側尾側へ
+//     明確に分岐させる。A1/A3を気管支伴走ロジックだけで吸着させると頭側視点でねじれて見える。
+CONFIG.ARTERY_PATHS = [
+  // A¹ 尖区動脈: 前幹分岐点から頭側(肺尖)へ上行し S1a/S1b へ。
+  { id:'A1', segment:'S1', origin:'truncus_anterior', branchFrom:'truncus_anterior',
+    originRef:'truncus_bif',
+    waypoints:[ [-2.50, 1.55, 1.02] ], subtargets:{ a:'S1a', b:'S1b' } },
+  // A³ 前区動脈: 前幹途中から腹側・外側(前区)へ向かい S3a/S3b へ。
+  //   経由点は y 単調減少・x/z 単調増加の滑らかな弧（急な折れ曲がりを排除）。
+  //   気管支 B³ に対し頭側(+Y)・腹側(+Z)へオフセットし、B³ を貫通せず手前/脇を並走させる。
+  { id:'A3', segment:'S3', origin:'truncus_anterior', branchFrom:'truncus_anterior',
+    originRef:'truncus_bif',
+    waypoints:[ [-2.60, 0.85, 1.55], [-2.90, 0.72, 2.00] ], subtargets:{ a:'S3a', b:'S3b' } },
+  // A² 後区動脈(上行動脈 Asc.A²): 葉間上部(interlobar_top)から頭側(+Y)・やや後方(-Z)の
+  //   B2/S2 方向へ短く立ち上がる枝。後方性は幹でなくこの枝の向きで表現する。（前幹とは別起始）
+  { id:'A2', segment:'S2', origin:'ascending', branchFrom:'interlobar', originRef:'interlobar_top',
+    radiusScale: 0.5,   // A²(Asc.A²)は細めに描く（幹〜亜区域枝を一律 0.5 倍・先細りの連続性は保つ）
+    waypoints:[ [-3.05, 0.35, -0.40], [-3.25, 0.75, -0.85] ], subtargets:{ a:'S2a', b:'S2b' } },
+
+  // 将来の起始変異（今回は未描画。ARTERY_PATHS の該当エントリを差し替え/追加すれば
+  //   ロジック本体を変えずに描画できる。構造例をコメントで残す）:
+  // Rec.A²: A¹側(前幹寄り)から分岐し反回して後方 S2 へ向かう型。
+  //   { id:'A2', segment:'S2', origin:'recurrent', originPoint:[-2.3,0.3,0.7],
+  //     waypoints:[ /* 前幹寄りから反回して後方へ */ ], subtargets:{a:'S2a',b:'S2b'}, variant:'Rec.A2' }
+  // A³別起始: A³が前幹でなく本幹の別位置から独立して出る型。
+  //   { id:'A3', segment:'S3', origin:'separate', originPoint:[ /* 別位置 */ ],
+  //     waypoints:[ ... ], subtargets:{a:'S3a',b:'S3b'}, variant:'A3-separate' }
+];
+
+// 区域・亜区域(a/b)の方向づけ（枝読み術・標準型に基づく監修値）。
+//   rul_stem からの相対方向 dir（正規化して使用）× dist の位置にサブ領域中心を置き、
+//   そこへアトラクターを散布 → 生成枝が標準的な右上葉分岐の向きを持つ。
+//   center は初期化時に rul_stem + normalize(dir)*dist で算出（下の描画部）。
+//   ※メモ: B2 には右上葉気管支の膜様部が入る（枝読み術記載）。将来の膜様部表現時に
+//     S2 起始部の背側に配置する。今回は実装しない（コメントのみ）。
+const SUBREGIONS = [
+  { region: 'S1', sub: 'a', dir: [-0.2,  1.0,  0.15], dist: 2.4, label: 'B¹ᵃ' }, // 尖区: 肺尖方向
+  { region: 'S1', sub: 'b', dir: [-0.5,  0.9,  0.6 ], dist: 2.4, label: 'B¹ᵇ' }, // 尖区: 腹側・外側
+  { region: 'S2', sub: 'a', dir: [-0.5,  0.5, -0.9 ], dist: 2.6, label: 'B²ᵃ' }, // 後区: 背側・頭側
+  { region: 'S2', sub: 'b', dir: [-0.9,  0.1, -0.8 ], dist: 2.6, label: 'B²ᵇ' }, // 後区: 背側・外側
+  { region: 'S3', sub: 'a', dir: [-0.8,  0.1,  0.9 ], dist: 2.5, label: 'B³ᵃ' }, // 前区: 腹側・外側
+  { region: 'S3', sub: 'b', dir: [-0.4, -0.2,  1.0 ], dist: 2.5, label: 'B³ᵇ' }, // 前区: 腹側
+];
+
+// space colonization を新しい三分岐部(SKEL.trifurc)基準で再アンカーする。区域の向きの原則
+//   （S1=肺尖 / S2=尾側背側 / S3=尾側腹側）は不変のまま、中枢が動いた分だけ末梢も追随させる。
+//   サブ領域中心 = 三分岐部 + 正規化(dir)×dist。区域代表点(SEGMENTS.center) は a/b サブ中心の平均に
+//   同期させ、ホバー判定・マーカー・ラベルを実際の枝位置に一致させる。
+SUBREGIONS.forEach(sr => {
+  sr.center = SKEL.trifurc.clone().addScaledVector(_nrm(sr.dir), sr.dist);
+});
+Object.keys(SEGMENTS).forEach(k => {
+  const subs = SUBREGIONS.filter(s => s.region === k);
+  const c = new THREE.Vector3();
+  subs.forEach(s => c.add(s.center));
+  c.multiplyScalar(1 / subs.length);
+  SEGMENTS[k].center = [c.x, c.y, c.z];
+});
+
+// 決定論的 PRNG（mulberry32）。Math.random を使わず再現性を確保。
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = mulberry32(CONFIG.seed);
+
+const YUP = new THREE.Vector3(0, 1, 0);
+const radiusForDepth = (d) =>
+  Math.max(CONFIG.minRadius, CONFIG.baseRadius * Math.pow(CONFIG.falloff, d));
+
+// 区域ごとの粘膜マテリアル（選択ハイライト/沈静化を独立制御するためクローン）。
+const regionMat = {};
+Object.keys(SEGMENTS).forEach(k => {
+  regionMat[k] = new THREE.MeshStandardMaterial({
+    color: MUCOSA_COL, roughness: 0.55, metalness: 0.0,
+    side: THREE.DoubleSide, transparent: true, opacity: 1.0 });
+});
+const trunkMat = new THREE.MeshStandardMaterial({
+  color: MUCOSA_COL, roughness: 0.55, metalness: 0.0, side: THREE.DoubleSide });
+
+// 肺動脈マテリアル（赤系・区域ごとにクローンして選択ハイライトを独立制御）。
+const ARTERY_COL = 0xc0392b;   // 肺動脈（気管支の粘膜色 #c9a89a と明確に区別）
+const arteryMat = {};
+Object.keys(SEGMENTS).forEach(k => {
+  arteryMat[k] = new THREE.MeshStandardMaterial({
+    color: ARTERY_COL, roughness: 0.35, metalness: 0.0, flatShading: false,   // 血管の滑らかな光沢・面の境目を出さない
+    side: THREE.DoubleSide, transparent: true, opacity: 1.0 });
+});
+// 幹（本幹〜葉間）は特定区域に属さないため専用マテリアル（選択で沈静化しない）。
+const arteryTrunkMat = new THREE.MeshStandardMaterial({
+  color: ARTERY_COL, roughness: 0.35, metalness: 0.0, flatShading: false, side: THREE.DoubleSide });
+// 肺静脈マテリアル（『肺切除術』の図に合わせた青系）。
+const VEIN_COL = 0x1c9ecb;
+const veinMat = new THREE.MeshStandardMaterial({
+  color: VEIN_COL, roughness: 0.46, metalness: 0.0, flatShading: false,
+  side: THREE.DoubleSide });
+// 細いPV末梢枝は視認できても raycaster が拾いにくい角度があるため、描画しない透明ヒット面を重ねる。
+const veinHitMat = new THREE.MeshBasicMaterial({
+  color: VEIN_COL, transparent: true, opacity: 0.0, depthWrite: false, side: THREE.DoubleSide });
+// ホバー時のツールチップ用（区域→動脈名）。「A¹(尖区動脈 apical)」形式で表示。
+const ARTERY_INFO = {
+  S1: { jp: 'A¹ 尖区動脈', en: 'apical' },
+  S2: { jp: 'A² 後区動脈', en: 'posterior' },
+  S3: { jp: 'A³ 前区動脈', en: 'anterior' },
+};
+const TRUNK_INFO = { jp: '右肺動脈本幹 / 葉間肺動脈', en: 'pulmonary trunk–interlobar a.' };
+const TA_INFO = { jp: '前幹 truncus anterior', en: 'anterior trunk (A¹+A³)' };
+const VEIN_INFO = {
+  spv:     { jp: '右上肺静脈', en: 'right superior pulmonary vein', note: '肺尖・中心静脈型の合流部' },
+  v1:      { jp: 'V¹ 肺尖区静脈', en: 'apical vein', note: '肺尖から下行しTr.sup.前面へ' },
+  v1a:     { jp: 'V¹a', en: 'apical subsegmental vein a', note: 'S¹a/S¹b間' },
+  v1b:     { jp: 'V¹b', en: 'apical subsegmental vein b', note: 'S¹b/S³b間' },
+  v23:     { jp: 'V²+V³ 共通幹', en: 'common stem of V2 and V3', note: 'V²とV³を中枢側で共通化' },
+  central: { jp: '中心静脈 V²', en: 'central vein', note: 'V¹/V³の間から背側・葉間側へ入る' },
+  v2a:     { jp: 'V²a', en: 'posterior subsegmental vein a', note: 'S¹a/S²a間、B²/A²より頭側' },
+  v2b:     { jp: 'V²b', en: 'posterior subsegmental vein b', note: 'S²a/S²b間、背側へ' },
+  v2c:     { jp: 'V²c', en: 'posterior subsegmental vein c', note: 'S²b/S³a間、側方へ' },
+  v2t:     { jp: 'V²t / V² terminalis', en: 'terminal branch of V²', note: 'S²下縁を尾側へ走る枝' },
+  v3:      { jp: 'V³ 前上葉区静脈', en: 'anterior vein', note: 'V¹の下位を横走する前区域枝' },
+  v3b:     { jp: 'V³b', en: 'anterior subsegmental vein b', note: 'ventralis inferior、早期分岐' },
+  v3c:     { jp: 'V³c', en: 'anterior subsegmental vein c', note: 'ventralis superior、V³bより頭側' },
+  v3d:     { jp: 'V³d', en: 'anterior subsegmental vein d', note: 'interlobaris ventralis' },
+  v45:     { jp: 'V⁴⁺⁵ 中葉静脈', en: 'middle lobe vein', note: '中葉側ランドマーク' },
+};
+const colorForSkeletonKind = kind => kind === 'bronchus' ? '#7d736c'
+  : kind === 'vein' ? '#1c9ecb' : '#c0392b';
+const textColorForSkeletonKind = kind => kind === 'bronchus' ? '#5a534e'
+  : kind === 'vein' ? '#0b7797' : '#a03225';
+
+// 直線セグメント（openEnded 円錐台）のジオメトリを root ローカル座標で生成。
+function segmentGeo(start, end, rStart, rEnd, upper=false) {
+  const axis = end.clone().sub(start);
+  const L = axis.length();
+  if (L < 1e-6) return null;
+  const g = new THREE.CylinderGeometry(rEnd, rStart, L, upper?96:CONFIG.radialSegments, upper?72:1, true);
+  const q = new THREE.Quaternion().setFromUnitVectors(YUP, axis.clone().normalize());
+  const m = new THREE.Matrix4().compose(
+    start.clone().addScaledVector(axis, 0.5), q, new THREE.Vector3(1, 1, 1));
+  g.applyMatrix4(m);
+  if(upper){
+    // 上葉支入口の近位だけ。延長距離と減衰はユーザー指定に沿う模式値。
+    const p=g.attributes.position,uv=g.attributes.uv,data=[];
+    const dir=axis.normalize(),back=new THREE.Vector3(0,0,-1);
+    back.addScaledVector(dir,-back.dot(dir)).normalize();
+    const side=dir.clone().cross(back).normalize();
+    for(let i=0;i<p.count;i++){
+      const t=uv.getY(i),r=THREE.MathUtils.lerp(rStart,rEnd,t);
+      const offset=new THREE.Vector3().fromBufferAttribute(p,i).sub(start).addScaledVector(dir,-L*t);
+      const d=offset.dot(back)/r,x=offset.dot(side)/r;
+      const fade=1-THREE.MathUtils.smoothstep(t,.40,.84);
+      const limit=THREE.MathUtils.lerp(.73,.54,THREE.MathUtils.smoothstep(t,0,.39));
+      const h=THREE.MathUtils.clamp((d-limit+.10)/.20,0,1);
+      const shift=fade*r*(Math.max(0,d-limit-.10)+.10*h*h);
+      const v=new THREE.Vector3().fromBufferAttribute(p,i).addScaledVector(back,-shift);
+      p.setXYZ(i,v.x,v.y,v.z);
+      data.push(h*h*(3-2*h),x,fade);
+    }
+    g.setAttribute('wallData',new THREE.Float32BufferAttribute(data,3));
+    g.computeVertexNormals();
+  }
+  return g;
+}
+
+// 1区域を space colonization で成長させ、生成した枝セグメントのジオメトリ配列を返す。
+//   startPos=成長起点（幹の終端）, startDepth=起点の世代, attractors=Vector3[]。
+function growRegion(startPos, startDepth, attractors) {
+  const nodes = [{ pos: startPos.clone(), parent: -1, depth: startDepth }];
+  let live = attractors.map(a => a.clone());
+  const geos = [];
+  const addSeg = (pi, ci) => {
+    const g = segmentGeo(nodes[pi].pos, nodes[ci].pos,
+      radiusForDepth(nodes[pi].depth), radiusForDepth(nodes[ci].depth));
+    if (g) geos.push(g);
+  };
+  const kill2 = CONFIG.killDistance * CONFIG.killDistance;
+  const infl2 = CONFIG.influenceRadius * CONFIG.influenceRadius;
+
+  // 初期枝: 起点からアトラクター重心方向へ一直線に伸ばし、雲（influence 範囲）へ届かせる。
+  //   これがないと起点が遠すぎて引き寄せが発生せず成長しない。
+  const centroid = new THREE.Vector3();
+  live.forEach(a => centroid.add(a));
+  centroid.multiplyScalar(1 / Math.max(1, live.length));
+  for (let guard = 0; guard < 200; guard++) {
+    const tip = nodes[nodes.length - 1];
+    let near = Infinity;
+    for (const a of live) near = Math.min(near, tip.pos.distanceToSquared(a));
+    if (near < infl2) break;
+    const dir = centroid.clone().sub(tip.pos);
+    if (dir.lengthSq() < 1e-8) break;
+    dir.normalize();
+    const ci = nodes.length;
+    nodes.push({ pos: tip.pos.clone().addScaledVector(dir, CONFIG.segmentLength),
+                 parent: ci - 1, depth: tip.depth + 1 });
+    addSeg(ci - 1, ci);
+  }
+
+  for (let iter = 0; iter < CONFIG.maxIterations && live.length; iter++) {
+    // 1) 各アトラクターを influenceRadius 内の最近傍ノードへ関連付け、方向を加算
+    const pull = new Map();   // nodeIndex -> { dir:Vector3, n:count }
+    for (const a of live) {
+      let best = -1, bestD = infl2;
+      for (let i = 0; i < nodes.length; i++) {
+        const d = nodes[i].pos.distanceToSquared(a);
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      if (best >= 0) {
+        let e = pull.get(best);
+        if (!e) { e = { dir: new THREE.Vector3(), n: 0 }; pull.set(best, e); }
+        e.dir.add(a.clone().sub(nodes[best].pos).normalize()); e.n++;
+      }
+    }
+    if (!pull.size) break;
+    // 2) 引き寄せを受けたノードから平均方向へ新ノード（分岐は自然発生）
+    const before = nodes.length;
+    for (const [pi, e] of pull) {
+      if (e.dir.lengthSq() < 1e-8) continue;
+      if (nodes[pi].depth >= CONFIG.maxDepth) continue;   // 深さ上限で成長停止（亜区域止まり）
+      const dir = e.dir.normalize();
+      const np = nodes[pi].pos.clone().addScaledVector(dir, CONFIG.segmentLength);
+      const ci = nodes.length;
+      nodes.push({ pos: np, parent: pi, depth: nodes[pi].depth + 1 });
+      addSeg(pi, ci);
+    }
+    if (nodes.length === before) break;   // 成長停止
+    // 3) killDistance 内のアトラクターを消去
+    live = live.filter(a => {
+      for (let i = before; i < nodes.length; i++)
+        if (nodes[i].pos.distanceToSquared(a) < kill2) return false;
+      return true;
+    });
+  }
+  return geos;
+}
+
+// ---------------------------------------------------------------------------
+// 区域中心（ホバー時の区域判定に使用。色分け表示はしない）
+// ---------------------------------------------------------------------------
+const SEG_KEYS = Object.keys(SEGMENTS);
+const segCenters = SEG_KEYS.map(k => new THREE.Vector3(
+  SEGMENTS[k].center[0], SEGMENTS[k].center[1], SEGMENTS[k].center[2]));
+
+function nearestSegIndex(p) {
+  let bi = 0, bd = Infinity;
+  for (let i = 0; i < segCenters.length; i++) {
+    const d = p.distanceToSquared(segCenters[i]);
+    if (d < bd) { bd = d; bi = i; }
+  }
+  return bi;
+}
+
+// ---------------------------------------------------------------------------
+// 右上葉サーフェス（単色・断面リングのロフト）— Netter の肺表面を参考にした質感
+//   手術解剖アトラス（外側=肋骨面／内側=縦隔面）の形態に基づく教育用模式形状。
+//   標準型・個人差あり。実CT再構成ではない。
+//   ・superior=+Y（肺尖上）。肋骨面(外側 -X)は凸、縦隔面(内側 +X)は平坦。
+//   ・前縁(+Z)は薄く、後方(-Z)は丸く厚い。下面は斜裂に沿って傾ける。
+//   ・気管支ツリー（区域・亜区域枝）全体を内包するよう半径・高さを自動フィット。
+// ---------------------------------------------------------------------------
+// 凸包は S1/S2/S3 の末梢終端点群（＋三分岐部）から毎回算出し、気管支ツリーに追随させる（ハードコード廃止）。
+//   中枢気管支・PA本幹・中葉は従来どおり凸包制約の対象外（lobeClamp しない）＝肺外に出てよい。
+const _LTERM = SUBREGIONS.map(s => s.center.clone()).concat([SKEL.trifurc.clone()]);
+const _lb = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity, minZ: Infinity, maxZ: -Infinity };
+_LTERM.forEach(p => {
+  _lb.minX = Math.min(_lb.minX, p.x); _lb.maxX = Math.max(_lb.maxX, p.x);
+  _lb.minY = Math.min(_lb.minY, p.y); _lb.maxY = Math.max(_lb.maxY, p.y);
+  _lb.minZ = Math.min(_lb.minZ, p.z); _lb.maxZ = Math.max(_lb.maxZ, p.z);
+});
+// 肺切除術の肺門・葉間像では、右上葉は区域枝の先端だけでなく肺門側の血管扇も
+// 余裕をもって包む。末梢点だけに密着した小さな外形にせず、肺門側・肺尖・下縁へ拡張する。
+const _LM_R = 1.52, _LM_Y = 0.96;
+const LOBE = {
+  cx: (_lb.minX + _lb.maxX) / 2, cz: (_lb.minZ + _lb.maxZ) / 2,
+  Rml: (_lb.maxX - _lb.minX) / 2 + _LM_R, Rap: (_lb.maxZ - _lb.minZ) / 2 + _LM_R,
+  apexY: _lb.maxY + _LM_Y, baseY: _lb.minY - _LM_Y,
+  tilt: -0.3,
+  // 肺尖を丸く収束（指数<1 で頂点付近が丸まる）＋基部を丸める
+  profile(t) {
+    let p = Math.pow(1 - Math.pow(t, 1.8), 0.62);
+    if (t < 0.14) p *= 0.84 + 0.16 * (t / 0.14);
+    return p;
+  },
+  radialShape(m, a) {
+    let r = 1.0;
+    if (m < 0) r *= (1 + 0.18 * m);      // 縦隔面は平坦さを残しつつ肺門まで包む
+    if (a > 0) r *= (1 - 0.12 * a);      // 前縁は薄いが血管扇を露出させすぎない
+    else       r *= (1 + 0.06 * (-a));   // 後方を丸く厚く
+    return r;
+  },
+};
+LOBE.H = LOBE.apexY - LOBE.baseY;
+
+// 点を肺内へ収める（断面半径の frac 倍以内へ引き戻す）。亜区域終末の突出防止。
+function lobeClamp(p, frac) {
+  const t = (p.y - LOBE.baseY) / LOBE.H;
+  if (t < 0 || t > 1) return p;
+  const prof = LOBE.profile(t);
+  const dx = (LOBE.cx - p.x) / LOBE.Rml;
+  const dz = (p.z - LOBE.cz) / LOBE.Rap;
+  const rr = Math.hypot(dx, dz);
+  if (rr < 1e-6) return p;
+  const maxrf = LOBE.radialShape(dx / rr, dz / rr) * prof;
+  const lim = frac * maxrf;
+  if (rr > lim) {
+    const k = lim / rr;
+    p.x = LOBE.cx - dx * k * LOBE.Rml;
+    p.z = LOBE.cz + dz * k * LOBE.Rap;
+  }
+  return p;
+}
+// アトラクターは生成時に lobeClamp(0.9) で肺内へ収めるため、ここでの後処理は不要。
+
+function buildLobeGeometry() {
+  const rows = 48, cols = 60;
+  const { cx, cz, Rml, Rap, apexY, baseY, H, tilt } = LOBE;
+  const positions = [], uvs = [], grid = [];
+  for (let i = 0; i <= rows; i++) {
+    const t = i / rows;
+    const y = baseY + t * H;
+    const p = LOBE.profile(t);
+    const ring = [];
+    for (let j = 0; j <= cols; j++) {   // 継ぎ目を UV のため重複
+      const phi = (j / cols) * Math.PI * 2;
+      const m = Math.cos(phi);          // +1=外側, -1=内側
+      const a = Math.sin(phi);          // +1=前, -1=後
+      const rf = LOBE.radialShape(m, a) * p;
+      const x = cx - Rml * rf * m;
+      const z = cz + Rap * rf * a;
+      const yTilt = y + (1 - t) * tilt * a;
+      ring.push(positions.length / 3);
+      positions.push(x, yTilt, z);
+      uvs.push(j / cols, t);
+    }
+    grid.push(ring);
+  }
+  const apexIdx = positions.length / 3; positions.push(cx, apexY + 0.05, cz); uvs.push(0.5, 1);
+  const baseIdx = positions.length / 3; positions.push(cx, baseY - 0.05, cz); uvs.push(0.5, 0);
+  const indices = [];
+  for (let i = 0; i < rows; i++) {
+    for (let j = 0; j < cols; j++) {
+      const a0 = grid[i][j], b0 = grid[i][j + 1];
+      const a1 = grid[i + 1][j], b1 = grid[i + 1][j + 1];
+      indices.push(a0, b0, a1);
+      indices.push(b0, b1, a1);
+    }
+  }
+  for (let j = 0; j < cols; j++) indices.push(grid[rows][j], grid[rows][j + 1], apexIdx);
+  for (let j = 0; j < cols; j++) indices.push(grid[0][j + 1], grid[0][j], baseIdx);
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+// 肺表面テクスチャ（Canvas）: くすんだ地色＋大まかなむら＋微細なまだら（炭粉沈着様）
+function makeLungTexture() {
+  const S = 1024;
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  g.fillStyle = '#e3a2a0'; g.fillRect(0, 0, S, S);   // 肺のピンク（明るめ）
+  // 大まかなむら（明暗のパッチ）
+  for (let i = 0; i < 140; i++) {
+    const x = Math.random() * S, y = Math.random() * S, r = 30 + Math.random() * 130;
+    const light = Math.random() < 0.5;
+    const base = light ? '246,208,206,' : '200,134,134,';
+    const grad = g.createRadialGradient(x, y, 0, x, y, r);
+    grad.addColorStop(0, 'rgba(' + base + (0.18 + Math.random() * 0.20) + ')');
+    grad.addColorStop(1, 'rgba(' + base + '0)');
+    g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  // 微細な暗い斑（炭粉沈着様）— ピンクを濁さない程度に
+  for (let i = 0; i < 14000; i++) {
+    const x = Math.random() * S, y = Math.random() * S, r = 0.5 + Math.random() * 1.3;
+    g.fillStyle = 'rgba(120,70,74,' + (0.06 + Math.random() * 0.20) + ')';
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  // まばらな明色の斑（小葉境界のハイライト風）
+  for (let i = 0; i < 4000; i++) {
+    const x = Math.random() * S, y = Math.random() * S, r = 0.5 + Math.random() * 1.1;
+    g.fillStyle = 'rgba(232,218,216,' + (0.10 + Math.random() * 0.18) + ')';
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;   // 色マップは sRGB（未指定だと暗く濁る）
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  tex.anisotropy = 8;
+  return tex;
+}
+
+const lobeGeo = buildLobeGeometry();
+const lungTex = makeLungTexture();
+const lobeMat = new THREE.MeshStandardMaterial({
+  map: lungTex,             // くすんだ地色＋まだら（微細斑）
+  bumpMap: lungTex,         // 微細な凹凸感
+  bumpScale: 0.02,
+  transparent: true,
+  opacity: 0.18,            // 気管支を主役にするため薄く（表示ON時）
+  roughness: 0.98,          // マット（光沢を抑える）
+  metalness: 0.0,
+  emissive: new THREE.Color(0x000000),
+  emissiveIntensity: 0.0,
+  side: THREE.FrontSide,   // 手前面のみ（両面透過による色の濁りを防ぎ、ピンクを明瞭に）
+  depthWrite: false,
+});
+const lobeMesh = new THREE.Mesh(lobeGeo, lobeMat);
+lobeMesh.userData.kind = 'lobe';
+root.add(lobeMesh);
+
+// ---------------------------------------------------------------------------
+// 気管支ツリー生成・描画（幹 ＋ 区域ごとの space colonization）。
+//   区域の枝はマージして draw call を抑えつつ、ホバー/選択は区域単位で保持する。
+// ---------------------------------------------------------------------------
+const bronchusMeshes = [];   // 区域マージメッシュ（ホバー/選択対象）
+const segmentMarkers = [];   // 区域代表点マーカー（肺実質レイヤーと連動）
+
+// 幹（世代0→1）: 上葉支起始→上葉支幹。肺外の主気管支は描かない。
+let trunkMesh = null;
+{
+  const g = segmentGeo(v3('rul_orifice'), v3('rul_stem'),
+    radiusForDepth(0), radiusForDepth(1), true);
+  if (g) { trunkMesh = new THREE.Mesh(g, trunkMat); trunkMesh.userData.kind = 'trunk'; root.add(trunkMesh); }
+}
+
+// サブ領域中心を rul_stem からの方向×距離で算出（枝読み術・標準型の向き）。
+const stemPos = v3('rul_stem');
+const stemDepth = 1;   // 幹終端の世代（区域枝はここから深くなる）
+SUBREGIONS.forEach(sr => {
+  const d = new THREE.Vector3(sr.dir[0], sr.dir[1], sr.dir[2]).normalize();
+  sr.center = stemPos.clone().addScaledVector(d, sr.dist);
+});
+
+// 区域動脈の伴走用に、各区域の代表気管支中心線を保存する（三分岐部→a/b分岐点→区域中心）。
+const BRONCHUS_CL = {};
+// 各区域: 中枢寄りの分岐点(bifPoint)まで共通幹を伸ばし、そこから a/b の2本へ二分岐。
+//   bifPoint = rul_stem →(a/b サブ中心の中間)を bifFactor 分だけ進めた点（中枢寄り）。
+//   a/b それぞれを bifPoint から1本ずつ成長させ、確実に2分岐で終端させる。
+Object.keys(SEGMENTS).forEach(key => {
+  const seg = SEGMENTS[key];
+  const c = new THREE.Vector3(seg.center[0], seg.center[1], seg.center[2]);
+  const subs = SUBREGIONS.filter(sr => sr.region === key);
+  // a/b サブ中心の中間へ向けて共通幹を bifFactor 分だけ伸ばした点が a/b 分岐点
+  const midSub = new THREE.Vector3();
+  subs.forEach(sr => midSub.add(sr.center));
+  midSub.multiplyScalar(1 / subs.length);
+  const bifPoint = stemPos.clone().lerp(midSub, CONFIG.bifFactor);
+  BRONCHUS_CL[key] = [stemPos.clone(), bifPoint.clone(), c.clone()];   // 伴走対象の代表中心線
+  const bifDepth = stemDepth +
+    Math.max(1, Math.round(stemPos.distanceTo(bifPoint) / CONFIG.segmentLength));
+
+  const geos = [];
+  // 共通幹（区域枝）: rul_stem → bifPoint
+  const gTrunk = segmentGeo(stemPos, bifPoint,
+    radiusForDepth(stemDepth), radiusForDepth(bifDepth));
+  if (gTrunk) geos.push(gTrunk);
+  // a/b それぞれ: bifPoint から各サブ領域へ 1本の亜区域枝を成長させる。
+  subs.forEach(sr => {
+    const attractors = [];
+    for (let i = 0; i < CONFIG.attractorsPerSub; i++) {
+      let x, y, z;
+      do { x = rand() * 2 - 1; y = rand() * 2 - 1; z = rand() * 2 - 1; }
+      while (x * x + y * y + z * z > 1);   // 単位球内の一様点（棄却法）
+      const p = new THREE.Vector3(
+        sr.center.x + x * CONFIG.subSpread,
+        sr.center.y + y * CONFIG.subSpread,
+        sr.center.z + z * CONFIG.subSpread);
+      lobeClamp(p, 0.9);   // 肺実質内へ収める（突き抜け防止）
+      attractors.push(p);
+    }
+    growRegion(bifPoint, bifDepth, attractors).forEach(g => geos.push(g));
+  });
+  // 共通幹＋a/b枝をまとめて1メッシュにマージ（区域単位でホバー/選択）
+  if (geos.length) {
+    const merged = mergeGeometries(geos, false);
+    geos.forEach(g => g.dispose());
+    const mesh = new THREE.Mesh(merged, regionMat[key]);
+    mesh.userData.region = key; mesh.userData.kind = 'bronchus';
+    bronchusMeshes.push(mesh); root.add(mesh);
+  }
+  // 区域の色マーカー（凡例チップと対応する小球を代表点に）
+  const marker = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8),
+    new THREE.MeshStandardMaterial({ color: seg.color, roughness: 0.7 }));
+  marker.position.copy(c); segmentMarkers.push(marker); root.add(marker);
+});
+
+// ---------------------------------------------------------------------------
+// 肺動脈ツリー生成・描画（データ駆動 / CONFIG.ARTERY_PATHS）。
+//   気管支への単純伴走ではなく、標準型の起始パターンを持つ独立血管ツリー。
+//   各枝: originPoint → waypoints → 中枢寄りで a/b 二分岐 → 亜区域中心へ。先細り。
+//   気管支と同じテーパー円柱方式。半径は対応区域気管支×arteryRadiusFactor。
+// ---------------------------------------------------------------------------
+const arteryGroup = new THREE.Group();
+arteryGroup.userData.kind = 'artery-group';
+root.add(arteryGroup);
+const arteryMeshes = [];               // 区域マージメッシュ（ホバー/選択対象）
+const arteryLabelAnchors = [];         // 動脈ラベルの位置決め用
+
+const ARTERY_BASE_R = CONFIG.baseRadius * CONFIG.arteryRadiusFactor;   // 起始側の半径
+
+// 幹上の名前付き点を Vector3 で取得（枝の起始参照に使用）。
+function paPoint(name) {
+  const p = PA_POINTS[name];
+  return p ? new THREE.Vector3(p[0], p[1], p[2]) : null;
+}
+
+// 亜区域中心(S1a 等)を SUBREGIONS から取得（気管支と灌流域を一致させる）。
+function subCenterFor(region, sub) {
+  const sr = SUBREGIONS.find(s => s.region === region && s.sub === sub);
+  return sr ? sr.center.clone() : null;
+}
+// ===========================================================================
+// 可変半径スイープ管 buildSweptTube — TubeGeometry を廃し、parallel transport frame で
+//   ねじれ・反転のない断面を搬送し、両端に半球キャップを同一 BufferGeometry として一体生成する。
+//   短い円柱の継ぎ足しをやめ、継ぎ目・開口端の出ない1メッシュの滑らかな面を得る。
+//   centerlinePoints: THREE.Vector3[]（2点以上）/ radiusFn: t(0..1 正規化弧長)→半径。
+//   opts: { capStart, capEnd（既定 true）, radial, resample, chaikin, capRings }
+// ===========================================================================
+let SWEPT_CALL_COUNT = 0;   // buildSweptTube 呼び出し回数（検証出力用）
+const SWEPT_LOG = [];       // 検証用(動脈のみ): { name, N(点数), cl(平滑化中心線), rs(半径サンプル) }
+const SKELETON_LINES = [];  // SVG骨格ダンプ用: { name, kind:'bronchus'|'artery', N, cl, rs }
+function buildSweptTube(centerlinePoints, radiusFn, opts) {
+  SWEPT_CALL_COUNT++;
+  opts = opts || {};
+  const S = CONFIG.SWEEP;
+  const airway=['気管','右主気管支','中間気管支幹','左主気管支断端'].includes(opts.name);
+  const RS = airway ? 96 : opts.radial || S.RADIAL_SEG;
+  const ellipse = opts.ellipse || [1, 1];
+  const capRings = opts.capRings != null ? opts.capRings : S.CAP_RINGS;
+  // キャップ種別 'hemisphere'|'flat'|'none'（後方互換: true→hemisphere, false→none）。
+  const normCap = (v, d) => (v === false ? 'none' : (v === true || v == null ? d : v));
+  const capStart = normCap(opts.capStart, 'hemisphere');
+  const capEnd = normCap(opts.capEnd, 'hemisphere');
+
+  // (a) centripetal Catmull-Rom 補間 → 弧長等間隔リサンプル。分割数 N は長さ比例（下限/上限でclamp）。
+  //   制御点の間隔差（Hermite 移行部と伴走軌道の点密度差）が曲線に折れを生むため、まず制御点を
+  //   弧長一様に再サンプルしてから再度曲線化し、接合部の折れを抑える。
+  let base = new THREE.CatmullRomCurve3(centerlinePoints.map(p => p.clone()), false, 'centripetal');
+  {
+    const K = Math.min(72, Math.max(20, Math.round(base.getLength() * 22)));
+    const uni = []; for (let i = 0; i <= K; i++) uni.push(base.getPointAt(i / K));
+    base = new THREE.CatmullRomCurve3(uni, false, 'centripetal');
+  }
+  const len = Math.max(1e-4, base.getLength());
+  const N = opts.resample || Math.min(S.RESAMPLE_MAX, Math.max(S.RESAMPLE_MIN, Math.round(len * S.RESAMPLE_PER_UNIT)));
+  const cl = [];
+  for (let i = 0; i <= N; i++) cl.push(base.getPointAt(i / N));
+
+  // (b) Laplacian 平滑化（両端点は完全固定）。Chaikin と違い分岐位置がずれず痩せない。
+  for (let it = 0; it < S.LAPLACIAN_ITER; it++) {
+    const src = cl.map(p => p.clone());
+    for (let i = 1; i < N; i++) {
+      const mid = src[i - 1].clone().add(src[i + 1]).multiplyScalar(0.5);
+      cl[i].addScaledVector(mid.sub(src[i]), S.LAPLACIAN_LAMBDA);
+    }
+  }
+
+  if(opts.skeletonOnly){
+    SKELETON_LINES.push({name:opts.name,kind:opts.kind,N:N+1,cl,rs:cl.map((_,i)=>radiusFn(i/N))});
+    return;
+  }
+  // (c) parallel transport frame（Frenet 不使用: 直線区間で法線が不定・反転するため）
+  const T = [], Nml = [], Bnl = [];
+  for (let i = 0; i <= N; i++) {
+    let t;
+    if (i === 0) t = cl[1].clone().sub(cl[0]);
+    else if (i === N) t = cl[N].clone().sub(cl[N - 1]);
+    else t = cl[i + 1].clone().sub(cl[i - 1]);
+    if (t.lengthSq() < 1e-12) t.set(0, 0, 1);
+    T.push(t.normalize());
+  }
+  let n = new THREE.Vector3(0, 1, 0);                       // 初期法線＝最初の接線に直交する任意ベクトル
+  if (Math.abs(T[0].dot(n)) > 0.9) n.set(1, 0, 0);
+  n.addScaledVector(T[0], -n.dot(T[0])).normalize();
+  Nml.push(n.clone()); Bnl.push(T[0].clone().cross(n).normalize());
+  for (let i = 1; i <= N; i++) {                            // 回転搬送: axis=cross, angle=acos(dot)
+    const axis = T[i - 1].clone().cross(T[i]);
+    const s = axis.length();
+    let ni = Nml[i - 1].clone();
+    if (s > 1e-8) {
+      const ang = Math.acos(Math.min(1, Math.max(-1, T[i - 1].dot(T[i]))));
+      ni.applyAxisAngle(axis.multiplyScalar(1 / s), ang);
+    }
+    ni.addScaledVector(T[i], -ni.dot(T[i])).normalize();    // 数値誤差の再直交化
+    Nml.push(ni); Bnl.push(T[i].clone().cross(ni).normalize());
+  }
+
+  // (d) セクション列: 始点キャップ → 本体リング → 終点キャップ（hemisphere=半球 / flat=平円板 / none=開）。
+  const r0 = Math.max(1e-4, radiusFn(0)), rN = Math.max(1e-4, radiusFn(1));
+  const sections = [];   // { c:中心, N:法線, B:従法線, r:半径 }
+  if (capStart === 'hemisphere') {
+    for (let k = 0; k < capRings; k++) {
+      const phi = (k / capRings) * (Math.PI / 2);
+      sections.push({ c: cl[0].clone().addScaledVector(T[0], -r0 * Math.cos(phi)), N: Nml[0], B: Bnl[0], r: r0 * Math.sin(phi) });
+    }
+  } else if (capStart === 'flat') {
+    sections.push({ c: cl[0].clone(), N: Nml[0], B: Bnl[0], r: 0 });   // 平円板の中心（同一平面でフラットに閉じる）
+  }
+  for (let i = 0; i <= N; i++) sections.push({ c: cl[i], N: Nml[i], B: Bnl[i], r: radiusFn(i / N) });
+  if (capEnd === 'hemisphere') {
+    for (let k = 1; k <= capRings; k++) {
+      const psi = (k / capRings) * (Math.PI / 2);
+      sections.push({ c: cl[N].clone().addScaledVector(T[N], rN * Math.sin(psi)), N: Nml[N], B: Bnl[N], r: rN * Math.cos(psi) });
+    }
+  } else if (capEnd === 'flat') {
+    sections.push({ c: cl[N].clone(), N: Nml[N], B: Bnl[N], r: 0 });
+  }
+
+  if (opts.name) {   // 検証用に平滑化中心線・実測半径サンプルを記録
+    const rs = []; for (let i = 0; i <= N; i++) rs.push(radiusFn(i / N));
+    const entry = { name: opts.name, kind: opts.kind || 'artery', N: N + 1, cl: cl.map(p => p.clone()), rs };
+    SKELETON_LINES.push(entry);                         // SVG骨格ダンプ用（気管支・動脈とも）
+    if (entry.kind === 'artery') SWEPT_LOG.push(entry); // 動脈のみ検証(点数/角/単調)対象
+  }
+
+  // (e) 頂点・UV（u=角度, v=正規化弧長）・インデックス
+  const pos = [], uv = [], idx = [], stride = RS + 1, M = sections.length;
+  for (let s = 0; s < M; s++) {
+    const sec = sections[s], v = s / (M - 1);
+    for (let j = 0; j <= RS; j++) {
+      const a = (j / RS) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      const rn = sec.r * ellipse[0], rb = sec.r * ellipse[1];
+      pos.push(sec.c.x + rn * ca * sec.N.x + rb * sa * sec.B.x,
+               sec.c.y + rn * ca * sec.N.y + rb * sa * sec.B.y,
+               sec.c.z + rn * ca * sec.N.z + rb * sa * sec.B.z);
+      uv.push(j / RS, v);
+    }
+  }
+  for (let s = 0; s < M - 1; s++) for (let j = 0; j < RS; j++) {
+    const a = s * stride + j, b = (s + 1) * stride + j;
+    idx.push(a, a + 1, b, a + 1, b + 1, b);   // 外向き法線の巻き順
+  }
+  const g = new THREE.BufferGeometry();
+  if(airway){
+    // -Z 背側を各断面へ投影。弧の両端を丸め、膜様部へ滑らかに移行。
+    const data=[];
+    for(let i=0;i<M;i++){
+      const {c,N:normal,B,r}=sections[i];
+      const back=normal.clone().multiplyScalar(-normal.z).addScaledVector(B,-B.z).normalize();
+      const side=normal.clone().cross(B).cross(back).normalize();
+      const t=i/(M-1);
+      const fade=opts.name==='中間気管支幹'?1-THREE.MathUtils.smoothstep(t,.80,1):1;
+      const nominal=opts.name==='気管'?.685:.485;
+      for(let j=0;j<=RS;j++){
+        const k=3*(i*stride+j),v=new THREE.Vector3().fromArray(pos,k).sub(c);
+        const d=v.dot(back)/Math.max(.0001,r), x=v.dot(side)/Math.max(.0001,r);
+        const limit=r>.001?dorsalDepth(c.x+v.x,c.y+v.y,nominal*r)/r:nominal;
+        const h=Math.max(0,Math.min(1,(d-limit+.085)/.17));
+        const depth=d-fade*(Math.max(0,d-limit-.085)+.085*h*h);
+        const mask=fade*h*h*(3-2*h);
+        v.addScaledVector(back,r*(depth-d)).add(c).toArray(pos,k);
+        data.push(mask,x,fade);
+
+      }
+    }
+    g.setAttribute('wallData',new THREE.Float32BufferAttribute(data,3));
+  }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();   // (7) 法線平滑化（material.flatShading=false 前提）
+  return g;
+}
+
+// 制御点 [[t,r],...]（t は 0..1 正規化弧長）を smoothstep 補間する半径プロファイル関数を返す。
+//   全血管の半径はこれで定義し、末端は TAPER_END_RATIO で絞ってブロブ状の端点を防ぐ。
+function makeRadiusProfile(controlPoints) {
+  const cp = controlPoints.slice().sort((a, b) => a[0] - b[0]);
+  return (t) => {
+    t = Math.min(1, Math.max(0, t));
+    if (t <= cp[0][0]) return cp[0][1];
+    if (t >= cp[cp.length - 1][0]) return cp[cp.length - 1][1];
+    for (let i = 0; i < cp.length - 1; i++) {
+      if (t <= cp[i + 1][0]) {
+        const u = (t - cp[i][0]) / Math.max(1e-6, cp[i + 1][0] - cp[i][0]);
+        const s = u * u * (3 - 2 * u);   // smoothstep
+        return cp[i][1] + (cp[i + 1][1] - cp[i][1]) * s;
+      }
+    }
+    return cp[cp.length - 1][1];
+  };
+}
+
+// 分岐部処理（C1連続）: 親動脈の分岐点 startPoint（接線 startTan）から、子の本来の中心線 mainPts へ
+//   3次エルミートの移行区間で滑らかに接続する。局所的な半径増加は一切しない（瘤を作らない）。
+//   親接線を初期接線とし JUNCTION_TANGENT_BLEND で子方向へ寄せ、startPoint は親管腔内に軽く食い込ませる。
+// 折れ線 pts 上で点 P に最も近い位置を返す。線分への垂線投影を全区間で評価して最小を取る
+//   （端点比較だけでは不可）。s は正規化弧長(0..1)、point/tangent/index を併せて返す。
+function nearestParamOnPolyline(pts, P) {
+  // 各頂点までの累積弧長（正規化用）。
+  const cum = [0];
+  for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  const total = Math.max(1e-9, cum[cum.length - 1]);
+  let best = Infinity, bs = 0, bpoint = pts[0].clone(), btan = new THREE.Vector3(0, -1, 0), bindex = 0;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i], b = pts[i + 1];
+    const ab = b.clone().sub(a);
+    const len2 = Math.max(1e-12, ab.lengthSq());
+    const t = THREE.MathUtils.clamp(P.clone().sub(a).dot(ab) / len2, 0, 1);
+    const proj = a.clone().addScaledVector(ab, t);
+    const d = P.distanceTo(proj);
+    if (d < best) {
+      best = d; bpoint = proj; bindex = i;
+      btan = ab.clone().normalize();
+      bs = (cum[i] + t * ab.length()) / total;   // 正規化弧長
+    }
+  }
+  return { s: bs, point: bpoint, tangent: btan, index: bindex };
+}
+
+function connectHermite(startPoint, startTan, mainPts, parentR) {
+  const S = CONFIG.SWEEP;
+  const P1 = mainPts[0].clone();
+  const dOut = (mainPts[1] ? mainPts[1].clone().sub(mainPts[0]) : P1.clone().sub(startPoint)).normalize();
+  // 起始接線: 親接線を基本に、子方向へ BLEND 分だけ寄せる。startPoint は親内部へ EMBED 食い込ませる。
+  const tan0 = startTan.clone().normalize().lerp(dOut, S.JUNCTION_TANGENT_BLEND).normalize();
+  const P0 = startPoint.clone().addScaledVector(startTan.clone().normalize(), -parentR * S.JUNCTION_EMBED);
+  const L = Math.max(1e-4, P0.distanceTo(P1)) * 0.9;   // 接線強度（弦長比）。小さいほど直線寄り
+  const m0 = tan0.multiplyScalar(L), m1 = dOut.clone().multiplyScalar(L);
+  const nSeg = 16;
+  const out = [];
+  for (let i = 0; i <= nSeg; i++) {
+    const u = i / nSeg, u2 = u * u, u3 = u2 * u;
+    const h00 = 2*u3 - 3*u2 + 1, h10 = u3 - 2*u2 + u, h01 = -2*u3 + 3*u2, h11 = u3 - u2;
+    out.push(new THREE.Vector3()
+      .addScaledVector(P0, h00).addScaledVector(m0, h10)
+      .addScaledVector(P1, h01).addScaledVector(m1, h11));
+  }
+  return [...out, ...mainPts.slice(1)];   // 移行区間 + 子本来の中心線
+}
+
+// 区域動脈を対応気管支に伴走させる中心線を生成する（走行方向・長さは気管支から決まる）。
+//   bronchusPts: 対象気管支の代表中心線 / startPoint: 親動脈からの分岐点 / startTan: 親接線 /
+//   offsetDir: 気管支のどちら側を走るか（T に直交射影）/ clearanceFn(u): 離隔距離 / span: 伴走範囲(0..1)。
+const ARCH_DIAG = {};   // 検証用: 動脈名 → { s0Raw, s0, sLand, chordLen, effLen, devMax, ratio, arch }
+const LANDING_PT = {};  // SVG用: 動脈名 → 着地点 L（気管支上 s_land のオフセット位置）
+function buildAccompanyingCenterline(bronchusPts, startPoint, startTan, offsetDir, clearanceFn, span, parentR, diagName) {
+  const S = CONFIG.SWEEP;
+  const bc = new THREE.CatmullRomCurve3(bronchusPts.map(p => p.clone()), false, 'centripetal');
+  const off = new THREE.Vector3(offsetDir[0], offsetDir[1], offsetDir[2]);
+
+  const A = CONFIG.ANATOMY;
+  const bcLen = Math.max(1e-4, bc.getLength());
+  // (1) 気管支中心線上で startPoint に最も近い正規化弧長 s₀（線分への垂線投影で厳密に）。
+  const s0Raw = nearestParamOnPolyline(bronchusPts, startPoint).s;
+  // (2)§2 s₀ に上限 ACCOMPANY_S0_MAX を課し、区域気管支の起始付近から寄り添わせる。
+  // A1/A3 は前幹を末梢へ送っているため、無理に中枢へ戻すとU字状の曲がりに見える。
+  const useNaturalS0 = diagName === 'A1' || diagName === 'A3';
+  let s0 = useNaturalS0 ? s0Raw : Math.min(s0Raw, A.ACCOMPANY_S0_MAX);
+  if (!useNaturalS0 && s0 < s0Raw) console.log(`[伴走clamp] ${diagName || '?'}: s₀ ${s0Raw.toFixed(3)} → ${s0.toFixed(3)}（上限 ${A.ACCOMPANY_S0_MAX}）`);
+  if (s0 >= span) {   // 異常時フォールバック（clamp後は通常発生しない）
+    console.warn(`[伴走] ${diagName || '?'}: s₀=${s0.toFixed(3)} ≥ span=${span} → フォールバック s₀=${(span * 0.5).toFixed(3)}`);
+    s0 = span * 0.5;
+  }
+  // 伴走軌道 track を s_start..span で作る（気管支中心線(s) + n×clearance, n=offsetDir⊥T）。
+  const M = 24;
+  const buildTrack = (sStart) => {
+    const tr = []; let prevN = null;
+    for (let i = 0; i <= M; i++) {
+      const u = i / M;                                 // 伴走進行 0..1（clearanceFn 用）
+      const s = THREE.MathUtils.lerp(sStart, span, u);
+      const p = bc.getPointAt(s);
+      const Tg = bc.getTangentAt(s).normalize();
+      let nn = off.clone().addScaledVector(Tg, -off.dot(Tg));   // offsetDir を接線に直交射影
+      if (nn.lengthSq() < 1e-8) nn = prevN ? prevN.clone() : new THREE.Vector3(0, 1, 0);
+      nn.normalize(); prevN = nn.clone();
+      tr.push(p.addScaledVector(nn, clearanceFn(u)));
+    }
+    return tr;
+  };
+  // (3)§3-2 着地点を末梢へ前進させ曲がる距離を確保する。前進量は伴走区間の40%までに制限し、
+  //   伴走を食い潰さないようにする（span も超えない）。
+  const sLand = Math.min(span, s0 + A.BLEND_LANDING_ADVANCE / bcLen, s0 + (span - s0) * 0.4);
+  const track = buildTrack(sLand);
+
+  // (4) 着地点 L = 伴走軌道の先頭（気管支中心線(s_land) のオフセット位置）。
+  const L = track[0].clone();
+  // startPoint → L の Hermite 移行区間。接線の大きさは弦長に比例させるが、下限 BLEND_MIN_LEN を
+  //   課して短い移行でも十分な曲率半径を確保する（§3-1・A4 のカスプ対策）。
+  const chord = L.clone().sub(startPoint);
+  const chordLen = Math.max(1e-4, chord.length());
+  const effLen = Math.max(chordLen, S.BLEND_MIN_LEN);   // §3-1 接線計算に使う弦長の下限
+  const chordDir = chord.clone().normalize();
+  // 着地接線は「軌道の実際の初期方向」に合わせる。気管支接線 bc.getTangentAt(s) は離隔テーパー
+  //   （clearance の縮小）による軌道の内向き成分を含まないため、これを使うと接合部で折れる。
+  const trackDir = track[1].clone().sub(track[0]).normalize();
+  // 起始接線は親接線より弦方向(chordDir=着地点へ直進)寄り(0.9)に取る。A1+3 分岐を末梢へ送ると
+  //   親接線と各区域枝の開きが大きくなるため、分岐部内で扇状に開く成分を少し増やす。
+  //   §2 の s₀ クランプで着地が
+  //   自然最近傍より中枢へ寄り移行が長くなるため、弦寄りにして S字の膨らみ・接合部の角を抑える。
+  const m0 = startTan.clone().normalize().lerp(chordDir, 0.9).normalize()
+    .multiplyScalar(effLen * S.BLEND_TANGENT_SCALE);
+  const m1 = trackDir.multiplyScalar(effLen * S.BLEND_TANGENT_SCALE);
+  // 移行区間の分割数は伴走軌道の点間隔に合わせて密度を揃える。短い移行に BLEND_SAMPLES 点を
+  //   詰め込むと centripetal 補間でカスプ（尖り）になり角が立つため、点間隔をトラックと一致させる。
+  const trackSpacing = Math.max(1e-3, ((span - sLand) * bcLen) / M);
+  const nSeg = Math.max(3, Math.min(S.BLEND_SAMPLES, Math.round(effLen / trackSpacing)));
+  const blend = [];
+  for (let i = 0; i <= nSeg; i++) {
+    const u = i / nSeg, u2 = u * u, u3 = u2 * u;
+    const h00 = 2*u3 - 3*u2 + 1, h10 = u3 - 2*u2 + u, h01 = -2*u3 + 3*u2, h11 = u3 - u2;
+    blend.push(new THREE.Vector3()
+      .addScaledVector(startPoint, h00).addScaledVector(m0, h10)
+      .addScaledVector(L, h01).addScaledVector(m1, h11));
+  }
+
+  // (5) cl = 移行区間 + 伴走軌道（L=track[0] は blend 末尾と重複するので track[1..] を連結）。
+  const cl = [...blend, ...track.slice(1)];
+
+  // (6) アーチ検出: 移行区間(blend)が startPoint→L の弦からどれだけ膨らむか（弓の直接指標）。
+  //   ※ 全中心線の逸脱は気管支本来の彎曲を含み過検出になるため、移行区間のみで判定する。
+  const cl2 = Math.max(1e-9, chordLen * chordLen);
+  let devMax = 0;
+  for (const p of blend) {
+    const t = THREE.MathUtils.clamp(p.clone().sub(startPoint).dot(chord) / cl2, 0, 1);
+    devMax = Math.max(devMax, p.distanceTo(startPoint.clone().addScaledVector(chord, t)));
+  }
+  const ratio = devMax / chordLen;
+  const arch = ratio > 0.35;
+  if (arch) console.warn(`[伴走] ${diagName || '?'}: アーチの疑い(移行区間) devMax=${devMax.toFixed(3)} > chordLen×0.35=${(chordLen * 0.35).toFixed(3)} (比=${ratio.toFixed(2)})`);
+  if (diagName) { ARCH_DIAG[diagName] = { s0Raw, s0, sLand, chordLen, effLen, devMax, ratio, arch }; LANDING_PT[diagName] = L.clone(); }
+
+  return { cl, track, s0Raw, s0, sLand, chordLen, effLen, devMax, ratio, arch };
+}
+
+// 後方互換ラッパー: 既存の smoothTubeGeo/smoothTubeVarGeo 呼び出しを buildSweptTube へ委譲し、
+//   両端に半球キャップを一体生成する（別メッシュのキャップ球は不要になる）。radialSegments/
+//   tubularSegments は互換のため受け取るのみ。密度・平滑化は CONFIG.SWEEP に集約。
+function smoothTubeGeo(points, rStart, rEnd, radialSegments, tubularSegments, opts) {
+  opts = opts || {};
+  return buildSweptTube(points, makeRadiusProfile([[0, rStart], [1, rEnd]]),
+    { capStart: opts.capStart, capEnd: opts.capEnd, name: opts.name, kind: opts.kind });
+}
+function smoothTubeVarGeo(points, radii, radialSegments, tubularSegments, opts) {
+  opts = opts || {};
+  const nSeg = points.length - 1;
+  const cps = radii.map((r, k) => [k / nSeg, r]);
+  return buildSweptTube(points, makeRadiusProfile(cps),
+    { capStart: opts.capStart, capEnd: opts.capEnd, name: opts.name, kind: opts.kind });
+}
+
+// 継ぎ目・開口端を塞ぐ球（接続部の穴/段差を隠す）。buildSweptTube と同じ属性
+//   (position/normal/uv/index) を持つため、mergeGeometries でそのまままとめられる。
+function jointSphere(center, r) {
+  const g = new THREE.SphereGeometry(r, (center.distanceTo(cv('carina'))<.001||center.distanceTo(cv('rul_takeoff'))<.001)?64:16, (center.distanceTo(cv('carina'))<.001||center.distanceTo(cv('rul_takeoff'))<.001)?40:12);
+  g.translate(center.x, center.y, center.z);
+  return g;
+}
+
+const A_ANAT = CONFIG.ANATOMY;
+// 動脈中心線カーブ（分岐部の食い込み・分岐 t 値算出の親カーブ）。
+const paTrunkCurve = new THREE.CatmullRomCurve3(
+  CONFIG.PA_TRUNK_PATH.map(p => new THREE.Vector3(p[0], p[1], p[2])), false, 'catmullrom', 0.5);
+const interArtCurve = new THREE.CatmullRomCurve3(
+  INTERLOBAR_DESC.map(v => v.clone()), false, 'catmullrom', 0.5);
+// 親カーブ上で点 pt に最も近い弧長パラメータ t を返す（分岐 t 値の算出）。
+function nearestTOnCurve(curve, pt) {
+  let best = Infinity, bt = 0;
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200, d = curve.getPointAt(t).distanceTo(pt);
+    if (d < best) { best = d; bt = t; }
+  }
+  return bt;
+}
+// 親カーブ上で点 pt に最も近い位置の接線を返す（Hermite 移行区間の始点接線）。
+function tangentNear(curve, pt) {
+  let best = Infinity, Tg = new THREE.Vector3(0, -1, 0);
+  for (let i = 0; i <= 120; i++) {
+    const t = i / 120, d = curve.getPointAt(t).distanceTo(pt);
+    if (d < best) { best = d; Tg = curve.getTangentAt(t).normalize(); }
+  }
+  return Tg;
+}
+// 伴走離隔 d(u) = (気管支半径(u) + 動脈半径(u)) × ACCOMPANY_CLEARANCE。u は伴走進行 0..1。
+function makeClearance(rStart) {
+  const bR0 = 0.34, bR1 = 0.12;   // 気管支半径の代表: 中枢0.34→末梢0.12
+  const aR1 = rStart * A_ANAT.TAPER_END_RATIO;
+  return (u) => (THREE.MathUtils.lerp(bR0, bR1, u) + THREE.MathUtils.lerp(rStart, aR1, u)) * A_ANAT.ACCOMPANY_CLEARANCE;
+}
+const ARTERY_CL = {};        // 検証用: 動脈名 → 伴走中心線
+const ACCOMPANY_TRACK = {};  // 検証用: 動脈名 → 伴走軌道（Hermite 移行部を除く）
+const ACCOMPANY_PAIRS = [];  // 検証用: {name, brn, track, rSum} 伴走ペアの貫通チェック
+function cubicBezierPoints(p0, p1, p2, p3, steps) {
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    const u = i / steps, v = 1 - u;
+    pts.push(new THREE.Vector3()
+      .addScaledVector(p0, v * v * v)
+      .addScaledVector(p1, 3 * v * v * u)
+      .addScaledVector(p2, 3 * v * u * u)
+      .addScaledVector(p3, u * u * u));
+  }
+  return pts;
+}
+function branchGuide(name, startPoint, bronchusPts, offsetDir, rStart) {
+  if (name !== 'A1' && name !== 'A3') return null;
+  const bc = new THREE.CatmullRomCurve3(bronchusPts.map(p => p.clone()), false, 'centripetal');
+  const raw = nearestParamOnPolyline(bronchusPts, startPoint).s;
+  const s = THREE.MathUtils.clamp(raw + (name === 'A3' ? 0.10 : 0.08), 0.24, 0.78);
+  const p = bc.getPointAt(s);
+  const Tg = bc.getTangentAt(s).normalize();
+  let n = new THREE.Vector3(offsetDir[0], offsetDir[1], offsetDir[2]);
+  n.addScaledVector(Tg, -n.dot(Tg));
+  if (n.lengthSq() < 1e-8) n.set(0, 0, 1);
+  n.normalize();
+  const target = p.addScaledVector(n, makeClearance(rStart)(0.08));
+  const toBronchus = target.clone().sub(startPoint).normalize();
+  return { target, toBronchus };
+}
+function branchSplitStart(name, startPoint, bronchusPts, offsetDir, rStart) {
+  if (name !== 'A1' && name !== 'A3') return startPoint;
+  const g = branchGuide(name, startPoint, bronchusPts, offsetDir, rStart);
+  return startPoint.clone().addScaledVector(g.toBronchus, name === 'A3' ? 0.08 : 0.04);
+}
+function branchTakeoffTangent(name, parentCurve, startPoint, bronchusPts, offsetDir, rStart) {
+  const parentTan = tangentNear(parentCurve, startPoint);
+  if (name !== 'A1' && name !== 'A3') return parentTan;
+  const { toBronchus } = branchGuide(name, startPoint, bronchusPts, offsetDir, rStart);
+  const blend = name === 'A3' ? 0.90 : 0.84;
+  return parentTan.normalize().lerp(toBronchus, blend).normalize();
+}
+function directOffsetTrack(bronchusPts, offsetDir, clearanceFn, sStart, span, name) {
+  const bc = new THREE.CatmullRomCurve3(bronchusPts.map(p => p.clone()), false, 'centripetal');
+  const off = new THREE.Vector3(offsetDir[0], offsetDir[1], offsetDir[2]);
+  const track = [];
+  let prevN = null;
+  const M = 26;
+  for (let i = 0; i <= M; i++) {
+    const u = i / M;
+    const s = THREE.MathUtils.lerp(sStart, span, u);
+    const p = bc.getPointAt(s);
+    const Tg = bc.getTangentAt(s).normalize();
+    const phase = Math.sin(Math.PI * u);
+    const offU = off.clone();
+    if (name === 'A1') offU.y += 0.18 * phase;       // A1 は肺尖側へ急に折れず、肺尖へゆっくり回り込む
+    if (name === 'A3') { offU.y -= 0.32 * phase; offU.z += 0.08 * phase; } // A3 は腹側・尾側へ弓なり
+    let n = offU.addScaledVector(Tg, -offU.dot(Tg));
+    if (n.lengthSq() < 1e-8) n = prevN ? prevN.clone() : new THREE.Vector3(0, 0, 1);
+    n.normalize(); prevN = n.clone();
+    track.push(p.addScaledVector(n, clearanceFn(u)));
+  }
+  return track;
+}
+function gentleBranchBend(name, chordDir, chordLen) {
+  const spec = {
+    A1: { dir: [-0.20, 0.30, 0.18], mag: 0.180 },
+    A2: { dir: [-0.10, 0.18, -0.18], mag: 0.090 },
+    A3: { dir: [-0.18, -0.20, 0.30], mag: 0.170 },
+  }[name] || { dir: [0, 0, 0], mag: 0 };
+  let bend = new THREE.Vector3(spec.dir[0], spec.dir[1], spec.dir[2]);
+  bend.addScaledVector(chordDir, -bend.dot(chordDir));
+  if (bend.lengthSq() < 1e-8) return new THREE.Vector3();
+  return bend.normalize().multiplyScalar(chordLen * spec.mag);
+}
+function branchClearance(name, rStart) {
+  const base = makeClearance(rStart);
+  // A1/A3 は上葉気管支のすぐ脇を伴走する見え方を優先し、接触しない範囲で少し寄せる。
+  if (name === 'A1') return (u) => base(u) * 1.06;
+  if (name === 'A3') return (u) => base(u) * 0.99;
+  return base;
+}
+function smoothstep01(x) {
+  const t = THREE.MathUtils.clamp(x, 0, 1);
+  return t * t * (3 - 2 * t);
+}
+function buildA3NoKinkBranch(bronchusPts, startPoint, offsetDir, clearanceFn, span) {
+  const track = directOffsetTrack(bronchusPts, offsetDir, clearanceFn, 0.08, span, 'A3');
+  const trackCurve = new THREE.CatmullRomCurve3(track.map(p => p.clone()), false, 'centripetal');
+  const end = track[track.length - 1].clone();
+  const chord = end.clone().sub(startPoint);
+  const chordLen = Math.max(1e-4, chord.length());
+  const chordDir = chord.clone().normalize();
+  const early = track[Math.floor(track.length * 0.18)].clone();
+  const late = track[Math.floor(track.length * 0.72)].clone();
+  const startDir = early.clone().sub(startPoint).normalize().lerp(chordDir, 0.18).normalize();
+  const endDir = track[track.length - 1].clone().sub(track[track.length - 4]).normalize();
+  const bend = gentleBranchBend('A3', chordDir, chordLen).multiplyScalar(1.30);
+  const p1 = startPoint.clone().addScaledVector(startDir, chordLen * 0.34).addScaledVector(bend, 0.45);
+  const p2 = late.clone().lerp(end.clone().addScaledVector(endDir, -chordLen * 0.34), 0.48).addScaledVector(bend, 0.88);
+  const base = cubicBezierPoints(startPoint, p1, p2, end, 72);
+  const cl = base.map((p, i) => {
+    const u = i / (base.length - 1);
+    const follow = 0.72 * smoothstep01((u - 0.10) / 0.64);
+    return p.clone().lerp(trackCurve.getPointAt(u), follow);
+  });
+
+  const cl2 = Math.max(1e-9, chordLen * chordLen);
+  let devMax = 0;
+  for (const p of cl) {
+    const t = THREE.MathUtils.clamp(p.clone().sub(startPoint).dot(chord) / cl2, 0, 1);
+    devMax = Math.max(devMax, p.distanceTo(startPoint.clone().addScaledVector(chord, t)));
+  }
+  const ratio = devMax / chordLen;
+  ARCH_DIAG.A3 = { s0Raw: 0, s0: 0, sLand: 0.08, chordLen, effLen: chordLen, devMax, ratio, arch: ratio > 0.35 };
+  LANDING_PT.A3 = end.clone();
+  return { cl, track: cl.slice(Math.floor(cl.length * 0.42)) };
+}
+function buildA1NoKinkBranch(bronchusPts, startPoint, offsetDir, clearanceFn, span) {
+  const track = directOffsetTrack(bronchusPts, offsetDir, clearanceFn, 0.20, span, 'A1');
+  const trackCurve = new THREE.CatmullRomCurve3(track.map(p => p.clone()), false, 'centripetal');
+  const end = track[track.length - 1].clone();
+  const chord = end.clone().sub(startPoint);
+  const chordLen = Math.max(1e-4, chord.length());
+  const chordDir = chord.clone().normalize();
+  const early = track[Math.floor(track.length * 0.20)].clone();
+  const late = track[Math.floor(track.length * 0.68)].clone();
+  const startDir = early.clone().sub(startPoint).normalize().lerp(chordDir, 0.14).normalize();
+  const endDir = track[track.length - 1].clone().sub(track[track.length - 4]).normalize();
+  const bend = gentleBranchBend('A1', chordDir, chordLen).multiplyScalar(1.16);
+  const p1 = startPoint.clone().addScaledVector(startDir, chordLen * 0.34).addScaledVector(bend, 0.58);
+  const p2 = late.clone().lerp(end.clone().addScaledVector(endDir, -chordLen * 0.30), 0.48).addScaledVector(bend, 1.02);
+  const base = cubicBezierPoints(startPoint, p1, p2, end, 88);
+  const cl = base.map((p, i) => {
+    const u = i / (base.length - 1);
+    const follow = 0.66 * smoothstep01((u - 0.14) / 0.66);
+    return p.clone().lerp(trackCurve.getPointAt(u), follow);
+  });
+
+  const cl2 = Math.max(1e-9, chordLen * chordLen);
+  let devMax = 0;
+  for (const p of cl) {
+    const t = THREE.MathUtils.clamp(p.clone().sub(startPoint).dot(chord) / cl2, 0, 1);
+    devMax = Math.max(devMax, p.distanceTo(startPoint.clone().addScaledVector(chord, t)));
+  }
+  const ratio = devMax / chordLen;
+  ARCH_DIAG.A1 = { s0Raw: 0, s0: 0, sLand: 0.20, chordLen, effLen: chordLen, devMax, ratio, arch: ratio > 0.35 };
+  LANDING_PT.A1 = end.clone();
+  return { cl, track: cl.slice(Math.floor(cl.length * 0.44)) };
+}
+function buildDirectSmoothBranch(name, bronchusPts, startPoint, offsetDir, clearanceFn, span, parentR) {
+  if (name === 'A1') return buildA1NoKinkBranch(bronchusPts, startPoint, offsetDir, clearanceFn, span);
+  if (name === 'A3') return buildA3NoKinkBranch(bronchusPts, startPoint, offsetDir, clearanceFn, span);
+  // A2は起始を固定。B2の下面に沿わせる。従来の直線補間はB2を横切る。
+  // 参考：『肺切除術』の葉間肺動脈図。距離・曲率は模式モデル上の調整値（要確認）。
+  const sLand = 0.10;
+  const ref = directOffsetTrack(bronchusPts, offsetDir, clearanceFn, sLand, span, name);
+  const L = ref[ref.length-1].clone().add(new THREE.Vector3(0.025,-0.068,0));
+  const p1 = startPoint.clone().add(new THREE.Vector3(-0.26,0.337,-0.68));
+  const p2 = L.clone().add(new THREE.Vector3(0.52,-0.48,0.68));
+  const cl = cubicBezierPoints(startPoint,p1,p2,L,72);
+  const track = cl.slice(36);
+  const diagEnd = L;
+  const diagChord = diagEnd.clone().sub(startPoint);
+  const diagChordLen = Math.max(1e-4, diagChord.length());
+  const diagChordDir = diagChord.clone().normalize();
+  const cl2 = Math.max(1e-9, diagChordLen * diagChordLen);
+  let devMax = 0;
+  for (const p of cl) {
+    const t = THREE.MathUtils.clamp(p.clone().sub(startPoint).dot(diagChord) / cl2, 0, 1);
+    devMax = Math.max(devMax, p.distanceTo(startPoint.clone().addScaledVector(diagChordDir, diagChordLen * t)));
+  }
+  const ratio = devMax / diagChordLen;
+  ARCH_DIAG[name] = { s0Raw: 0, s0: 0, sLand, chordLen: diagChordLen, effLen: diagChordLen, devMax, ratio, arch: ratio > 0.35 };
+  LANDING_PT[name] = L.clone();
+  return { cl, track };
+}
+// 伴走動脈を1本のスイープ管で生成する（走行は気管支中心線から決まる）。
+function makeAccompanying(name, bronchusPts, startPoint, startTan, offsetDir, rStart, span, parentR) {
+  const { cl, track } = (name === 'A1' || name === 'A2' || name === 'A3')
+    ? buildDirectSmoothBranch(name, bronchusPts, startPoint, offsetDir, branchClearance(name, rStart), span, parentR)
+    : buildAccompanyingCenterline(bronchusPts, startPoint, startTan, offsetDir, makeClearance(rStart), span, parentR, name);
+  ARTERY_CL[name] = cl; ACCOMPANY_TRACK[name] = track;
+  const prof = makeRadiusProfile([[0, rStart], [1, rStart * A_ANAT.TAPER_END_RATIO]]);
+  const resample = name === 'A3' ? 640 : (name === 'A1' ? 448 : undefined);
+  const capStart = (name === 'A1' || name === 'A3') ? false : 'flat';
+  return buildSweptTube(cl, prof, { capStart, capEnd: 'hemisphere', name, resample });
+}
+
+// 幹（本幹〜葉間肺動脈〜A7-10）: 連続する1本の中心線を1回の buildSweptTube で描く（継ぎ足し禁止）。
+//   半径は R_PA_TRUNK → R_PA_INTERLOBAR → R_PA_DISTAL を連続変化。心膜側(縦隔)は flat・A7-10 断端は半球。
+//   幹は肺門〜縦隔側で凸包外に伸びてよい（縦隔から入る血管のため lobeClamp しない）。
+{
+  const pts = CONFIG.PA_TRUNK_PATH.map(p => new THREE.Vector3(p[0], p[1], p[2]));
+  const geo = buildSweptTube(pts, makeRadiusProfile([
+    [0, A_ANAT.R_PA_TRUNK], [0.45, A_ANAT.R_PA_INTERLOBAR], [1, A_ANAT.R_PA_DISTAL],
+  ]), { capStart: 'flat', capEnd: 'hemisphere', name: 'PA-trunk' });
+  const trunk = new THREE.Mesh(geo, arteryTrunkMat);
+  trunk.userData.kind = 'artery-trunk';   // 区域に属さない＝選択ハイライト対象外
+  arteryGroup.add(trunk);
+  arteryMeshes.push(trunk);               // ホバー判定対象には含める
+}
+
+// 前幹(truncus anterior): 肺切除術の図のように A¹/A³ の短い共通幹として見せる。
+const truncusMain = (() => {
+  const surfaceOrigin = paPoint('truncus_origin');
+  const p3 = paPoint('truncus_bif');
+  // PA表面に別管を置くと根元が段差になる。親PA中心線内から始め、最初の接線を
+  // 親幹と共有してから頭側へ立ち上げる。全投影で単一の緩やかなCカーブを保つ。
+  const parentT = nearestTOnCurve(paTrunkCurve, surfaceOrigin);
+  const parentCenter = paTrunkCurve.getPointAt(parentT);
+  const parentTan = paTrunkCurve.getTangentAt(parentT).normalize();
+  const p0 = parentCenter.clone().addScaledVector(parentTan, -0.20);
+  const exit = parentCenter.clone().addScaledVector(parentTan, 0.20);
+  const endTan = p3.clone().sub(exit).normalize();
+  const p1 = p0.clone().addScaledVector(parentTan, 0.52);
+  const p2 = p3.clone().addScaledVector(endTan, -0.48)
+    .add(new THREE.Vector3(-0.05, 0, 0))
+    .addScaledVector(_rulVentral, 0.07);
+  return cubicBezierPoints(p0, p1, p2, p3, 64);
+})();
+const truncusCurve = new THREE.CatmullRomCurve3(truncusMain.map(p => p.clone()), false, 'centripetal');
+{
+  const geo = buildSweptTube(truncusMain, makeRadiusProfile([
+    [0, A_ANAT.R_TR_SUP], [0.64, A_ANAT.R_TR_SUP * 0.92], [1, A_ANAT.R_A1 * 0.98],
+  ]), { capStart: false, capEnd: false, name: 'A1+3' });
+  const mesh = new THREE.Mesh(geo, arteryTrunkMat);
+  mesh.userData.kind = 'artery-truncus';
+  mesh.userData.info = TA_INFO;
+  arteryGroup.add(mesh);
+  arteryMeshes.push(mesh);
+}
+
+// 区域枝 A1/A3（前幹から B1/B3 へ伴走）・A2（葉間 Asc.A² から B2 へ伴走）。
+//   走行・長さは対応気管支から決まる。空中を直線で飛ぶ区間は作らない（Hermite 移行後ただちに伴走軌道へ）。
+const OFFSET = { A1: A_ANAT.OFFSET_A1, A3: A_ANAT.OFFSET_A3, A2: A_ANAT.OFFSET_ASC_A2 };
+const RSTART = { A1: A_ANAT.R_A1, A3: A_ANAT.R_A3, A2: A_ANAT.R_ASC_A2 };
+const ARTERY_BRANCH_T = {};   // 起始 t 値（検証出力用・ascending のみ）
+CONFIG.ARTERY_PATHS.forEach(path => {
+  const region = path.segment, id = path.id;
+  const brn = BRONCHUS_CL[region];
+  if (!brn) return;
+  // 起始点・親: ascending(A2)=葉間動脈 t=T_ASC_A2、A1/A3=肺動脈本幹内から直接分岐。
+  let startPoint, parentCurve, parentR;
+  if (path.origin === 'ascending') {
+    startPoint = interArtCurve.getPointAt(A_ANAT.T_ASC_A2);
+    parentCurve = interArtCurve; parentR = A_ANAT.R_PA_INTERLOBAR;
+    ARTERY_BRANCH_T[id] = A_ANAT.T_ASC_A2;
+  } else {
+    parentCurve = truncusCurve; parentR = A_ANAT.R_TR_SUP;
+    startPoint = paPoint('truncus_bif');
+    const embedTan = tangentNear(parentCurve, startPoint);
+    startPoint = startPoint.clone().addScaledVector(embedTan, -0.10);
+  }
+  const rS = RSTART[id] || ARTERY_BASE_R;
+  if (id !== 'A1' && id !== 'A3') startPoint = branchSplitStart(id, startPoint, brn, OFFSET[id], rS);
+  const startTan = (id === 'A1' || id === 'A3')
+    ? tangentNear(parentCurve, startPoint)
+    : branchTakeoffTangent(id, parentCurve, startPoint, brn, OFFSET[id], rS);
+  const span = id === 'A2' ? A_ANAT.ACCOMPANY_SPAN * 0.50 : A_ANAT.ACCOMPANY_SPAN;
+  const geo = makeAccompanying(id, brn, startPoint, startTan, OFFSET[id], rS, span, parentR);
+  const mesh = new THREE.Mesh(geo, arteryMat[region]);
+  mesh.userData.region = region; mesh.userData.kind = 'artery';
+  arteryMeshes.push(mesh); arteryGroup.add(mesh);
+  ACCOMPANY_PAIRS.push({ name: id, brn, track: ACCOMPANY_TRACK[id], rStart: rS });   // 伴走区間の貫通チェック
+  // ラベル位置: 伴走中心線の中ほど（気管支 B ラベルと重ならない中枢寄り）。
+  const cl = ARTERY_CL[id]; const mid = cl[Math.floor(cl.length * 0.45)];
+  arteryLabelAnchors.push({ id, region, pos: mid.clone(),
+    subA: subCenterFor(region, 'a') || mid.clone(), subB: subCenterFor(region, 'b') || mid.clone(),
+    subLabels: { a: id + 'ᵃ', b: id + 'ᵇ' } });
+});
+
+// ---------------------------------------------------------------------------
+// 中葉肺動脈（A⁴/A⁵）。葉間動脈 t=T_A45 から起始し中葉支に伴走、A45_SPLIT_AT で A⁴/A⁵ へ二分岐して
+//   それぞれ B⁴/B⁵ に伴走する。中葉は別葉のため凸包制約なし。色・質感は既存動脈と同一。
+// ---------------------------------------------------------------------------
+const MLA_INFO = {
+  a4: { jp: '中葉動脈 A⁴', en: 'lateral' },
+  a5: { jp: 'A⁵',          en: 'medial'  },
+  a6: { jp: 'A⁶',          en: 'superior (dorsal)' },
+};
+const ML_STEM_CL = [ML.bOrigin.clone(), ML.bStem.clone()];   // 中葉支（共通幹）代表中心線
+const B4_CL = [ML.bStem.clone(), ML.b4.clone()];             // B⁴
+const B5_CL = [ML.bStem.clone(), ML.b5.clone()];             // B⁵
+const MLA_T = _A45_ORIGIN_T;   // §4 導出された A4+5 起始 t（fixed_t 時は T_A45）
+let MLA_BIF;
+{
+  const addMLArtery = (geo, info) => {
+    const m = new THREE.Mesh(geo, arteryTrunkMat);
+    m.userData.kind = 'artery-ml'; m.userData.info = info;
+    arteryGroup.add(m); arteryMeshes.push(m);
+  };
+  // A⁴+⁵ 共通幹: 葉間肺動脈 t=T_A45 から起始し、A6 とほぼ同レベルで中葉側へ向ける。
+  //   『肺切除術』の右S6切除術の「Asc.A2(A2b), A6, A4+5 がほぼ同時に分枝する」図を目標にする。
+  const rootPoint = interArtCurve.getPointAt(THREE.MathUtils.clamp(MLA_T, 0, 1));
+  const rootTan = tangentNear(interArtCurve, rootPoint);
+  const fissure = new THREE.Vector3().fromArray(CONFIG.ML_ARTERY.fissureDir);
+  fissure.addScaledVector(rootTan, -fissure.dot(rootTan)).normalize();
+  const shoulder = rootPoint.clone()
+    .addScaledVector(rootTan, 0.10)
+    .addScaledVector(fissure, R_ART_INTERLOBAR * (CONFIG.ML_ARTERY.fissureFactor + 0.12));
+  const mlTarget = ML.a4.clone().add(ML.a5).multiplyScalar(0.5);
+  MLA_BIF = shoulder.clone().lerp(mlTarget, 0.50).add(new THREE.Vector3(-0.06, -0.02, 0.06));
+  const commonMid = shoulder.clone().lerp(MLA_BIF, 0.55).addScaledVector(fissure, 0.06);
+  const commonCl = [rootPoint.clone(), shoulder, commonMid, MLA_BIF.clone()];
+  ARTERY_CL['A4+5'] = commonCl;
+  const commonProf = makeRadiusProfile([[0, A_ANAT.R_A45], [1, A_ANAT.R_A45 * 0.85]]);
+  addMLArtery(buildSweptTube(commonCl, commonProf, { capStart: 'flat', capEnd: 'flat', name: 'A4+5' }), MLA_INFO.a4);
+
+  // A⁴/A⁵: B⁴/B⁵ の外側〜前方を短く伴走する模式。中葉気管支を横切らないよう、ML.a4/a5 を終点にする。
+  const a4Mid = MLA_BIF.clone().lerp(ML.a4, 0.48).add(new THREE.Vector3(-0.08, -0.02, 0.04));
+  const a5Mid = MLA_BIF.clone().lerp(ML.a5, 0.48).add(new THREE.Vector3( 0.04, -0.03, 0.05));
+  const a4cl = [MLA_BIF.clone(), a4Mid, ML.a4.clone()];
+  const a5cl = [MLA_BIF.clone(), a5Mid, ML.a5.clone()];
+  ARTERY_CL['A4'] = a4cl;
+  ARTERY_CL['A5'] = a5cl;
+  addMLArtery(buildSweptTube(a4cl, makeRadiusProfile([[0, A_ANAT.R_A4], [1, A_ANAT.R_A4 * A_ANAT.TAPER_END_RATIO]]), { capStart: 'flat', capEnd: 'hemisphere', name: 'A4' }), MLA_INFO.a4);
+  addMLArtery(buildSweptTube(a5cl, makeRadiusProfile([[0, A_ANAT.R_A5], [1, A_ANAT.R_A5 * A_ANAT.TAPER_END_RATIO]]), { capStart: 'flat', capEnd: 'hemisphere', name: 'A5' }), MLA_INFO.a5);
+}
+
+// A⁶（背側）断端: 葉間動脈 t=T_A6 から、下幹の背側へ伸びる synthetic B6 に短く伴走（span 0.30・断端のみ）。
+{
+  const startPoint = interArtCurve.getPointAt(THREE.MathUtils.clamp(_A6_ORIGIN_T, 0, 1));
+  const startTan = tangentNear(interArtCurve, startPoint);
+  const b6dir = _nrm([-0.30, -0.24, -0.92]);
+  // 救出版では A6 は位置関係のランドマークとして短い背側断端にとどめる。
+  //   伴走生成で下葉側へ引き込むと折れが目立つため、葉間動脈の接線を少し残して自然に背側へ逃がす。
+  const cl = [
+    startPoint.clone(),
+    startPoint.clone().addScaledVector(startTan, 0.18).addScaledVector(b6dir, 0.28),
+    startPoint.clone().addScaledVector(b6dir, 0.90),
+  ];
+  ARTERY_CL['A6'] = cl;
+  const geo = buildSweptTube(cl, makeRadiusProfile([[0, A_ANAT.R_A6], [1, A_ANAT.R_A6 * A_ANAT.TAPER_END_RATIO]]),
+    { capStart: 'flat', capEnd: 'hemisphere', name: 'A6' });
+  const m = new THREE.Mesh(geo, arteryTrunkMat);
+  m.userData.kind = 'artery-ml'; m.userData.info = MLA_INFO.a6;
+  arteryGroup.add(m); arteryMeshes.push(m);
+}
+
+// ---------------------------------------------------------------------------
+// 上肺静脈（右上葉肺静脈・肺尖＋中心静脈型）。
+//   参照: 『肺切除術』。
+//     - 右上葉区域静脈の肺尖・中心静脈型。V¹とcentral vein(V²)をもつ代表型。
+//     - 右上肺静脈処理。V¹/V²/V³/V⁴⁺⁵と右肺動脈の前面関係。
+//     - 右上葉肺静脈分岐型。V¹が肺尖から下行、V³が水平、V¹/V³間にcentral v.(V²)。
+//   座標系: 静脈は肺門腹側(+Z)に置き、central vein(V²)だけ後方(-Z)・葉間側へ深く入れる。
+// ---------------------------------------------------------------------------
+const veinGroup = new THREE.Group();
+veinGroup.userData.kind = 'vein-group';
+root.add(veinGroup);
+const veinMeshes = [];
+const veinHitMeshes = [];
+const VEIN_CL = {};
+
+// 同一の静脈樹だけを合成する。枝ごとに距離を計算し、合流部付近だけで滑らかにつなぐ。
+// Z方向の2断面だけを保持するため、細い枝にも一定の格子間隔を使える。
+function venousTree(paths) {
+  const step=0.0125;
+  const box=new THREE.Box3();
+  for(const path of paths) for(const p of path.cl) box.expandByPoint(p);
+  box.expandByScalar(0.51);
+  const [nx,ny,nz]=box.getSize(new THREE.Vector3()).toArray().map(v=>Math.ceil(v/step)+1);
+  const origin=box.min, plane=nx*ny, grid=p=>p.clone().sub(origin).divideScalar(step);
+  const field=new Float32Array(plane*2).fill(1), temp=new Float32Array(plane).fill(1);
+  const ids=new Int32Array(plane*2).fill(-1), pos=[],idx=[];
+  const touched=new Uint32Array(plane);
+  // 肺門部をXY面に広げ、腹背方向の厚みを抑える。接触部と末梢で円形に戻す。
+  function sectionWeight(name,u){
+    const fade=(a,b)=>1-THREE.MathUtils.smoothstep(u,a,b);
+    if(name==='V1-main-surface')return THREE.MathUtils.smoothstep(u,0.112,0.26)*fade(0.288,0.438);
+    if(name==='V23-V2-surface')return fade(0.07,0.295);
+    if(name==='V3')return fade(0.18,0.65);
+    return 0;
+  }
+  const branches=paths.map(path=>{
+    const trunk=path.name==='V1-main-surface';
+    const width=trunk?0:path.name==='V23-V2-surface'?0.088:path.name==='V3'?0.074:path.name==='V4+5'?0.085:0.041;
+    const slices=Array.from({length:nz},()=>[]);
+    const start=grid(path.cl[0]);
+    // 末梢の格子落ちを防ぐ表示用下限。径とブレンド幅は実測値ではない。
+    const radius=i=>Math.max(0.015,path.rs[i]*(trunk?0.91:1));
+    for(let i=0;i<path.cl.length-1;i+=3){
+      const j=Math.min(i+3,path.cl.length-1);
+      const a=grid(path.cl[i]), b=grid(path.cl[j]), d=b.clone().sub(a);
+      
+      // 同じ距離尺度で線分上の最近点と楕円体の等値面を求める。
+      const w0=sectionWeight(path.name,i/(path.cl.length-1));
+      const w1=sectionWeight(path.name,j/(path.cl.length-1));
+      const w=(w0+w1)/2;
+      const broad=1+0.35*w, thin=1-0.20*w;
+      // 断面の逆二乗尺度を区間の両端から補間する。隣り合う区間の継ぎ目を滑らかに保つ。
+      const x0sq=1/(1+0.35*w0)**2, z0sq=1/(1-0.20*w0)**2;
+      const sx=1/(1+0.35*w1)**2-x0sq, sz=1/(1-0.20*w1)**2-z0sq;
+      const xy=1/(broad*broad),zz=1/(thin*thin);
+      const r=radius(i),dr=radius(j)-r,pad=((Math.max(r,r+dr)+0.056)*broad)/step;
+      const inv=1/Math.max(1e-10,xy*(d.x*d.x+d.y*d.y)+zz*d.z*d.z-(dr/step)**2);
+      const x0=Math.floor(Math.min(a.x,b.x)-pad),x1=Math.ceil(Math.max(a.x,b.x)+pad);
+      const y0=Math.floor(Math.min(a.y,b.y)-pad),y1=Math.ceil(Math.max(a.y,b.y)+pad);
+      const seg={a,d,inv,r,dr,x0,x1,y0,y1,xy,zz,x0sq,z0sq,sx,sz};
+      for(let z=Math.floor(Math.min(a.z,b.z)-pad);z<=Math.ceil(Math.max(a.z,b.z)+pad);z++) slices[z].push(seg);
+    }
+    return {start,slices,width,trunk};
+  });
+  function fill(z,base){
+    field.fill(1,base,base+plane);
+    for(const {start,slices,width,trunk} of branches){
+      let count=0;
+      for(const {a,d,inv,r,dr,x0,x1,y0,y1,xy,zz,x0sq,z0sq,sx,sz} of slices[z]){
+        for(let y=y0;y<=y1;y++) for(let x=x0;x<=x1;x++){
+          const dx=x-a.x,dy=y-a.y,dz=z-a.z;
+          // Minimize squared distance minus the linearly tapered radius squared.
+          const t=Math.min(1,Math.max(0,(xy*(dx*d.x+dy*d.y)+zz*dz*d.z+r*dr/(step*step))*inv));
+          const sd=step*Math.sqrt((x0sq+sx*t)*((dx-t*d.x)**2+(dy-t*d.y)**2)+(z0sq+sz*t)*(dz-t*d.z)**2)-r-t*dr;
+          const k=x+y*nx;
+          if(sd>0.050||sd>=temp[k]) continue;
+          if(temp[k]===1) touched[count++]=k;
+          temp[k]=sd;
+        }
+      }
+      for(let i=0;i<count;i++){
+        const k=touched[i], x=k%nx, y=Math.floor(k/nx);
+        const a=field[k+base],b=temp[k]; temp[k]=1;
+        if(trunk){
+          field[k+base]=Math.max(b,(x-start.x)*step); // RSPVの平らな断端
+        } else {
+          const dist=step*Math.hypot(x-start.x,y-start.y,z-start.z);
+          const w=width*(1-THREE.MathUtils.smoothstep(dist,0.23,0.46));
+          field[k+base]=Math.min(a,b)-(w>0?Math.max(0,w-Math.abs(a-b))**2/(4*w):0);
+        }
+      }
+    }
+  }
+  // 同一の格子面で内外が市松状に並ぶと4枚の面が1辺を共有する。
+  // 外側2点のうち等値面に近い方をわずかに内側へ。変更は単調に限定し、
+  // スライスを再利用する前に影響が隣の面まで伝わったか再走査する。
+  const corrections=new Set();
+  function resolve(){
+    let changed=false;
+    for(let z=0;z<nz;z++){
+      const base=(z%2)*plane, prev=plane-base;
+      fill(z,base);
+      for(const key of corrections) if(Math.floor(key/plane)===z) field[base+key%plane]=-0.00001;
+      function check(i,j,k,l){
+        const a=field[i]<0,b=field[j]<0;
+        if(a===b||(field[k]<0)!==b||(field[l]<0)!==a) return;
+        const pair=a?[j,k]:[i,l];
+        const q=field[pair[0]]<field[pair[1]]?pair[0]:pair[1];
+        const key=(q>=base&&q<base+plane?z:z-1)*plane+q%plane;
+        corrections.add(key); field[q]=-0.00001; changed=true;
+      }
+      for(let i=0;i<plane-nx-1;i++){
+        const p=base+i;
+        if(field[p]===1) continue;
+        check(p,p+1,p+nx,p+nx+1);
+        if(z){const q=prev+i;check(p,p+1,q,q+1);check(p,p+nx,q,q+nx);}
+      }
+    }
+    return changed;
+  }
+  for(let pass=0;pass<5&&resolve();pass++) {}
+  function slice(z,base){
+    fill(z,base);
+    for(const key of corrections) if(Math.floor(key/plane)===z) field[base+key%plane]=-0.00001;
+  }
+  // 格子を横断する辺ごとに四角形を張り、隣接セルの頂点を共有する。
+  slice(0,0);
+  for(let z=0;z<nz-1;z++){
+    const base=(z%2)*plane, next=plane-base, dz=next-base;
+    slice(z+1,next);
+    ids.fill(-1,base,base+plane);
+    const strides=[1,nx,dz],offsets=[0,1,nx,nx+1,dz,dz+1,dz+nx,dz+nx+1];
+    for(let y=1;y<ny-1;y++) for(let x=1;x<nx-1;x++) {
+      const k=base+y*nx+x;
+      if(field[k]===1)continue;
+      let mask=0;
+      for(let c=0;c<8;c++) if(field[k+offsets[c]]<0) mask|=1<<c;
+      if(!mask||mask===255) continue;
+      let sx=0,sy=0,sz=0,count=0;
+      for(let c=0;c<8;c++) for(let axis=0;axis<3;axis++){
+        const bit=1<<axis;
+        if(c&bit) continue;
+        const u=field[k+offsets[c]],v=field[k+offsets[c|bit]];
+        if((u<0)===(v<0)) continue;
+        const t=u/(u-v);
+        sx+=(c&1)+(axis===0?t:0);sy+=((c>>1)&1)+(axis===1?t:0);sz+=(c>>2)+(axis===2?t:0);
+        count++;
+      }
+      const a=ids[k]=pos.length/3;
+      pos.push(origin.x+step*(x+sx/count),origin.y+step*(y+sy/count),origin.z+step*(z+sz/count));
+      for(let axis=0;axis<3;axis++) {
+        if((field[k]<0)===(field[k+strides[axis]]<0)) continue;
+        const u=strides[(axis+1)%3],v=strides[(axis+2)%3];
+        const du=Math.abs(u)===plane?u:-u,dv=Math.abs(v)===plane?v:-v; const b=ids[k+du],c=ids[k+du+dv],d=ids[k+dv];
+        if(Math.min(b,c,d)<0) throw new Error('Incomplete venous surface');
+        if(field[k]<0) idx.push(a,b,c,a,c,d); else idx.push(a,d,c,a,c,b);
+      }
+    }
+  }
+  // Paired smoothing passes limit grid ripples and preserve the caliber.
+  const sum=new Float64Array(pos.length),degree=new Uint16Array(pos.length/3);
+  const edges=new Map();
+  for(let i=0;i<idx.length;i++){
+    const a=idx[i],b=idx[i%3===2?i-2:i+1];
+    const key=Math.min(a,b)*degree.length+Math.max(a,b);
+    edges.set(key,(edges.get(key)||0)+1); degree[a]++;
+  }
+  const bad=[...edges.values()].filter(n=>n!==2).length;
+  const euler=degree.length-edges.size+idx.length/3;
+  console.log('[検証PV面]', {vertices:degree.length,triangles:idx.length/3,badEdges:bad,euler});
+  if(bad || euler!==2) console.warn('静脈の接続を要確認', {bad,euler});
+  for(const factor of [0.48,-0.50,0.48,-0.50,0.48,-0.50,0.48,-0.50,0.46,0.42,0.32]){
+    sum.fill(0);
+    for(let i=0;i<idx.length;i++){
+      const a=3*idx[i],b=3*idx[i%3===2?i-2:i+1];
+      for(let j=0;j<3;j++) sum[a+j]+=pos[b+j];
+    }
+    for(let i=0;i<pos.length;i++) pos[i]+=factor*(sum[i]/degree[Math.floor(i/3)]-pos[i]);
+  }
+  // 平面断端の格子補間に伴う浮動小数点誤差を除く。
+  const cutX=paths[0].cl[0].x;
+  for(let i=0;i<pos.length;i+=3) if(Math.abs(pos[i]-cutX)<1e-5) pos[i]=cutX;
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setIndex(idx);g.computeVertexNormals();
+  return g;
+}
+
+function addVein(name, points, rStart, rEnd, info, opts = {}) {
+  const cl = points.map(p => p.clone());
+  VEIN_CL[name] = cl;
+  const profile = opts.profile || [[0, rStart], [1, rEnd]];
+  if (opts.visual !== false) {
+    buildSweptTube(cl, makeRadiusProfile(profile), {
+      skeletonOnly: true,
+      capStart: opts.capStart == null ? 'flat' : opts.capStart,
+      capEnd: opts.capEnd == null ? 'hemisphere' : opts.capEnd,
+      ellipse: opts.ellipse || (opts.trunk ? [1.08, 0.74] : [1.12, 0.62]),
+      name,
+      kind: 'vein',
+      resample: opts.resample,
+    });
+
+  }
+  if (opts.hit !== false) {
+    const hitProfile = profile.map(([t, r]) => [t, Math.max(r * 1.18, r + 0.028)]);
+    const hitGeo = buildSweptTube(cl, makeRadiusProfile(hitProfile), {
+      capStart: opts.capStart == null ? 'flat' : opts.capStart,
+      capEnd: opts.capEnd == null ? 'hemisphere' : opts.capEnd,
+      ellipse: [1,1],
+      resample: opts.resample,
+    });
+    const hitMesh = new THREE.Mesh(hitGeo, veinHitMat);
+    hitMesh.renderOrder = -1;
+    hitMesh.userData.kind = 'vein';
+    hitMesh.userData.info = info;
+    hitMesh.userData.vein = name;
+    veinGroup.add(hitMesh);
+    veinHitMeshes.push(hitMesh);
+  }
+}
+
+function veinTooltipCode(name) {
+  return ({
+    'PV-confluence': 'RSPV',
+    'V1-root': 'V1',
+    'V23-root': 'V2+3-common',
+    'V2-root': 'V2-central',
+    'V1a-root': 'V1a',
+    'V1b-root': 'V1b',
+    'V2a-root': 'V2a',
+    'V2bc-root': 'V2-central',
+    'V2t-root': 'V2t',
+    'V3-root': 'V3',
+    'V3b-root': 'V3b',
+    'V3c-root': 'V3c',
+    'V3d-root': 'V3d',
+    'V45-root': 'V4+5',
+  })[name] || name;
+}
+
+
+{
+  const spvOstium = SKEL.rulTakeoff.clone().add(new THREE.Vector3(0.96, -1.18, 1.58));       // 左房側の切離断端（PA本幹より尾側・腹側）
+  const spvConfluence = SKEL.rulTakeoff.clone().add(new THREE.Vector3(-0.42, -0.98, 1.62));  // V¹/V²/V³/V⁴⁺⁵ の合流部（PA本幹より尾側・PA前面に接する深さ）
+  const joinCenterlines = (...parts) => {
+    const out = [];
+    parts.forEach(part => part.forEach((p, i) => {
+      if (!out.length || i > 0 || !p.equals(out[out.length - 1])) out.push(p.clone());
+    }));
+    return out;
+  };
+  const centerlineLength = points => {
+    let d = 0;
+    for (let i = 1; i < points.length; i++) d += points[i].distanceTo(points[i - 1]);
+    return d;
+  };
+
+  // RSPV→V1共通幹→V1→V1aを一枚の連続表面にする。独立した管を重ねた節や
+  // 開口リングをなくし、肺切除術の扇状に連続する静脈面へ近づける。
+  const pvFanRoot = spvConfluence.clone().add(new THREE.Vector3(-0.12, 0.30, -0.065));
+  const pvFanDir = pvFanRoot.clone().sub(spvConfluence).normalize();
+  const spvEntryDir = spvConfluence.clone().sub(spvOstium).normalize();
+  const spvP1 = spvOstium.clone().addScaledVector(spvEntryDir, 0.48);
+  const spvP2 = spvConfluence.clone().addScaledVector(pvFanDir, -0.30);
+  const spvStem = cubicBezierPoints(spvOstium, spvP1, spvP2, spvConfluence, 56);
+  const pvCommonStart = spvConfluence.clone();
+  const pvCommonP1 = spvConfluence.clone().addScaledVector(pvFanDir, 0.12);
+  const pvCommonP2 = pvFanRoot.clone().addScaledVector(pvFanDir, -0.12);
+  const pvCommonStem = cubicBezierPoints(pvCommonStart, pvCommonP1, pvCommonP2, pvFanRoot, 28);
+
+  // V¹: A¹/B¹の頭側を越え、B¹/B²間へ向かう肺尖側の枝として描く。
+  // 肺切除術Iab型のV¹aはS¹a/S¹b間、V¹bはS¹b/S³b間へ向かうが、主幹先端はB¹/B²側へ振る。
+  const v1Root = pvFanRoot.clone();
+  const b12VeinTarget = subCenterFor('S1', 'a').clone().lerp(subCenterFor('S2', 'a'), 0.38)
+    .add(new THREE.Vector3(-0.06, 0.20, 0.30));
+  const v1Split = SKEL.trifurc.clone().lerp(b12VeinTarget, 0.62)
+    .add(new THREE.Vector3(-0.10, 0.24, 0.46));
+  // V1はTruncus上の単一点へ吸着させると、腹側投影で縦隔側凸のS字になる。
+  // ここでは全制御点を肺側(-X)へそろえ、肺側に浅く凸のC〜Iカーブへ戻す。
+  v1Split.x = Math.max(v1Split.x, v1Root.x - 0.82);
+  v1Split.addScaledVector(_rulVentral, 0.68);
+  v1Split.z += 0.135;
+  const v1Start = v1Root.clone();
+  // 共通幹から前幹に向かう区間の制御点。
+  const v1RootShoulder = v1Root.clone().addScaledVector(pvFanDir, 0.26);
+  // Truncus末梢の前面へ、両血管の半径和だけ離してV1を接触させる。
+  // 接触前後を別々のBezierで描き、接触点の接線を共有して折れ・S字を作らない。
+  const v1PaContact = truncusCurve.getPointAt(0.58).clone();
+  const v1ContactNormal = _rulVentral.clone().multiplyScalar(0.90)
+    .add(new THREE.Vector3(-0.28, 0.14, 0)).normalize();
+  const v1OverTruncus = v1PaContact.clone()
+    .addScaledVector(v1ContactNormal, (_AN.R_TR_SUP + 0.132) * 0.62);
+  v1OverTruncus.x = Math.min(v1OverTruncus.x, v1RootShoulder.x - 0.02);
+  v1OverTruncus.y = Math.max(v1RootShoulder.y + 0.12, Math.min(v1Split.y - 0.48, v1OverTruncus.y));
+  v1OverTruncus.z -= 0.063;
+  v1OverTruncus.y += 0.058; // PA本幹前面の余裕。要確認
+  const v1ContactTangent = v1Split.clone().sub(v1OverTruncus).normalize();
+  // PA本幹を越えてから前幹へ沿わせる。共有接線で奥行きの折り返しを避ける。
+  v1ContactTangent.z = -0.265;
+  v1ContactTangent.x = -0.230;
+  v1ContactTangent.normalize();
+  const v1BeforeContact = v1OverTruncus.clone().addScaledVector(v1ContactTangent, -0.235);
+  v1RootShoulder.x = v1BeforeContact.x + 0.024;
+  const v1AfterContact = v1OverTruncus.clone().addScaledVector(v1ContactTangent, 0.16);
+  const v1ApexGuide = v1Split.clone().addScaledVector(v1ContactTangent, -0.42)
+    .addScaledVector(_rulVentral, 0.05);
+  v1RootShoulder.z += 0.158;
+  const v1Proximal = cubicBezierPoints(
+    v1Start, v1RootShoulder, v1BeforeContact, v1OverTruncus, 48,
+  );
+  v1ApexGuide.z += 0.095;
+  const v1Distal = cubicBezierPoints(
+    v1OverTruncus, v1AfterContact, v1ApexGuide, v1Split, 64,
+  );
+  const v1Stem = v1Proximal.concat(v1Distal.slice(1));
+  console.log(`[検証V1制御点] start=(${v1Start.x.toFixed(2)},${v1Start.y.toFixed(2)},${v1Start.z.toFixed(2)}) / shoulder=(${v1RootShoulder.x.toFixed(2)},${v1RootShoulder.y.toFixed(2)},${v1RootShoulder.z.toFixed(2)}) / PA前面=(${v1OverTruncus.x.toFixed(2)},${v1OverTruncus.y.toFixed(2)},${v1OverTruncus.z.toFixed(2)}) / apex=(${v1ApexGuide.x.toFixed(2)},${v1ApexGuide.y.toFixed(2)},${v1ApexGuide.z.toFixed(2)}) / split=(${v1Split.x.toFixed(2)},${v1Split.y.toFixed(2)},${v1Split.z.toFixed(2)})`);
+  let v1PaMin = Infinity;
+  v1Stem.forEach(v => truncusMain.forEach(a => { v1PaMin = Math.min(v1PaMin, v.distanceTo(a)); }));
+  const v1PaTouch = _AN.R_TR_SUP + 0.132;
+  console.log(`[検証V1-PA] 中心線最短=${v1PaMin.toFixed(3)} / 接触目安=${v1PaTouch.toFixed(3)} / ${v1PaMin <= v1PaTouch * 1.08 ? '接触(OK)' : '浮きあり(要調整)'}`);
+  const b1abVeinTarget = subCenterFor('S1', 'a').clone().lerp(subCenterFor('S1', 'b'), 0.52)
+    .add(new THREE.Vector3(-0.18, 0.58, 0.62));
+  const b13VeinTarget = subCenterFor('S1', 'b').clone().lerp(subCenterFor('S3', 'a'), 0.58)
+    .add(new THREE.Vector3(-0.34, 0.04, 0.72));
+  const v1aAim = b1abVeinTarget.clone();
+  const v1bAim = b13VeinTarget.clone();
+  const v1aTip = v1Split.clone().lerp(v1aAim, 0.56);
+  const v1bTip = v1Split.clone().lerp(v1bAim, 0.88);
+  const v1EndTan = v1Stem[v1Stem.length - 1].clone().sub(v1Stem[v1Stem.length - 2]).normalize();
+  const v1aTipTan = v1aTip.clone().sub(v1Split).normalize();
+  const v1aStem = cubicBezierPoints(
+    v1Split,
+    v1Split.clone().addScaledVector(v1EndTan, 0.24),
+    v1aTip.clone().addScaledVector(v1aTipTan, -0.205),
+    v1aTip,
+    48,
+  );
+  const v1bStart = v1Split.clone();
+  const v1bTipTan = v1bTip.clone().sub(v1Split).normalize();
+  const v1bStem = cubicBezierPoints(
+    v1bStart,
+    v1Split.clone().add(new THREE.Vector3(-0.22,0.045,0.02)),
+    v1bTip.clone().addScaledVector(v1bTipTan, -0.38),
+    v1bTip,
+    52,
+  );
+
+  const v1Surface = joinCenterlines(spvStem, pvCommonStem, v1Stem, v1aStem);
+  const spvLen = centerlineLength(spvStem);
+  const commonLen = centerlineLength(pvCommonStem);
+  const v1Len = centerlineLength(v1Stem);
+  const v1aLen = centerlineLength(v1aStem);
+  const v1SurfaceLen = spvLen + commonLen + v1Len + v1aLen;
+  addVein('V1-main-surface', v1Surface, 0.42, 0.008, VEIN_INFO.v1, {
+    trunk: true,
+    capStart: 'flat',
+    capEnd: 'hemisphere',
+    hit: false,
+    pickable: false,
+    profile: [
+      [0, 0.42],
+      [spvLen / v1SurfaceLen, 0.235],
+      [(spvLen + commonLen) / v1SurfaceLen, 0.188],
+      [(spvLen + commonLen + v1Len) / v1SurfaceLen, 0.052],
+      [1, 0.008],
+    ],
+  });
+  // 表面は一体化したまま、ホバー判定だけを解剖名ごとの透明チューブに分ける。
+  addVein('RSPV', spvStem, 0.42, 0.235, VEIN_INFO.spv, {
+    trunk: true, visual: false, capStart: 'flat', capEnd: false,
+    profile: [[0, 0.42], [0.58, 0.33], [1, 0.235]],
+  });
+  // 参考：『肺切除術』『呼吸器外科手術解剖イラスト』。
+  // V1–3とV4+5の並びを腹側と葉間側で照合。断面比・移動量は表示用（要確認）。
+  // 表面とホバーの分岐位置を共有し、V1本体と中心静脈の走行を維持する。
+  const originIndex = Math.round((pvCommonStem.length-1) * (3/7));
+  const v23Start = pvCommonStem[originIndex].clone();
+  const commonHit = pvCommonStem.slice(0,originIndex+1);
+  const v1Hit = joinCenterlines(pvCommonStem.slice(originIndex), v1Stem);
+  addVein('V1-3-common', commonHit, 0.235, 0.188, VEIN_INFO.spv, {
+    visual: false, capStart: false, capEnd: false,
+    profile: [[0, 0.235], [0.55, 0.210], [1, 0.188]],
+  });
+  addVein('V1', v1Hit, 0.188, 0.052, VEIN_INFO.v1, {
+    visual: false, capStart: false, capEnd: false,
+    profile: [[0, 0.188], [0.34, 0.142], [0.78, 0.078], [1, 0.052]],
+  });
+  addVein('V1a', v1aStem, 0.052, 0.008, VEIN_INFO.v1a, {
+    visual: false, capStart: false,
+    profile: [[0, 0.052], [0.58, 0.024], [1, 0.008]],
+  });
+  addVein('V1b', v1bStem, 0.050, 0.008, VEIN_INFO.v1b, {
+    capStart: false,
+    profile: [[0, 0.041], [0.18, 0.047], [0.58, 0.023], [1, 0.008]],
+  });
+  // V²/V³: 中枢側で共通幹を作り、V³bだけすぐ分岐させる。
+  // 分岐点は共通。V2に続く接線を共有し、逆向きの埋め込みを行わない。
+  const centralBend = pvFanRoot.clone().add(new THREE.Vector3(-0.528, 0.007, -0.305));
+  const v23Dir = new THREE.Vector3(-0.18,-0.25,-0.95).normalize();
+  const v23P1 = v23Start.clone().add(new THREE.Vector3(-0.30,0.061,0.035));
+  const v23P2 = centralBend.clone().addScaledVector(v23Dir,-0.23);
+  // 共通幹の既存の曲線上でV3を早めに分け、中心静脈のPA側はそのまま保つ。
+  const arc = cubicBezierPoints(v23Start,v23P1,v23P2,centralBend,36);
+  const takeoff = 23;
+  const v23Stem = arc.slice(0,takeoff+1);
+  const v23Root = arc[takeoff];
+  addVein('V2+3-common', v23Stem, 0.206, 0.176, VEIN_INFO.v23, {
+    visual: false,
+    capStart: false,
+    capEnd: false,
+    profile: [[0, 0.206], [0.56, 0.190], [1, 0.176]],
+  });
+
+  // Central vein(V²): 葉間肺動脈に接する層を短くなぞり、B²/B¹方向へ入る。
+  // V²tをAsc.A²の尾側へ分ける。A4+5と葉間PAの面までの距離を別々に検査する。
+  const v2PaSide = new THREE.Vector3(-0.20, 0.20, -0.12);
+  const v2PaFar = interArtCurve.getPointAt(Math.min(1, A_ANAT.T_ASC_A2 + 0.10)).clone()
+    .add(v2PaSide.clone().multiplyScalar(0.88));
+  const b21VeinTarget = v2PaFar.clone().lerp(subCenterFor('S2', 'a'), 0.34)
+    .lerp(subCenterFor('S1', 'a'), 0.08)
+    .add(new THREE.Vector3(-0.06, 0.12, -0.08));
+  const v2Split = b21VeinTarget.clone().add(new THREE.Vector3(-0.16,-0.09,0.10));
+  const v2Start = centralBend;
+  const v2P1 = v2Start.clone().addScaledVector(v23Dir,0.51);
+  const v2P2 = v2Split.clone().add(new THREE.Vector3(0.31,-0.84,0.48));
+  const v2Stem = cubicBezierPoints(v2Start, v2P1, v2P2, v2Split, 48);
+  addVein('V2-central', joinCenterlines(arc.slice(takeoff),v2Stem), 0.188, 0.070, VEIN_INFO.central, {
+    visual: false,
+    capStart: false,
+    capEnd: 'hemisphere',
+    profile: [[0, 0.188], [0.30, 0.158], [0.58, 0.112], [1, 0.070]],
+  });
+  const v23v2Surface = joinCenterlines(arc, v2Stem);
+  const bendLength = centerlineLength(arc);
+  const v2Len = centerlineLength(v2Stem);
+  addVein('V23-V2-surface', v23v2Surface, 0.206, 0.070, VEIN_INFO.central, {
+    capStart: false,
+    capEnd: 'hemisphere',
+    hit: false,
+    pickable: false,
+    profile: [[0,0.156],[bendLength/(bendLength+v2Len),0.133],[0.62,0.106],[1,0.081]],
+  });
+  const v2ProxHub = v2Stem[Math.floor(v2Stem.length * 0.70)].clone();
+  const v2MidHub = v2Split.clone();
+  const v2tHub = v2Stem[Math.floor(v2Stem.length * 0.54)].clone();
+  // 『肺切除術』図55。V2t→V2c→V2b、本幹の延長がV2a。
+  // 肺側 -X、頭側 +Y、背側 -Z。制御点と太さは模式値。
+  const v2aLine=cubicBezierPoints(v2MidHub,
+    v2MidHub.clone().addScaledVector(v2Split.clone().sub(v2P2),.61),
+    new THREE.Vector3(-2.31,2.18,-.60),new THREE.Vector3(-2.28,2.78,-.83),48);
+  const v2bLine=cubicBezierPoints(v2MidHub,
+    new THREE.Vector3(-2.44,1.22,-.19),new THREE.Vector3(-2.98,1.57,-.87),
+    new THREE.Vector3(-3.26,1.62,-1.52),48);
+  const v2cLine=cubicBezierPoints(v2ProxHub,
+    new THREE.Vector3(-2.01,.47,.56),new THREE.Vector3(-2.79,.85,.43),
+    new THREE.Vector3(-3.52,1.07,.34),48);
+  // V2tはA2の尾側（−Y）を背側（−Z）へ。先端は模式値。
+  const v2tAim = subCenterFor('S2', 'b').clone()
+    .add(new THREE.Vector3(1.03, -0.20, -0.42));
+  const v2tTip = v2tHub.clone().lerp(v2tAim, 0.84);
+  const v2tMid = v2tHub.clone().lerp(v2tTip, 0.46).add(new THREE.Vector3(0.20, -0.041, -0.14));
+  addVein('V2a', v2aLine, 0.088, 0.014, VEIN_INFO.v2a, {
+    capStart: false,
+    ellipse: [1.08, 0.70],
+    profile: [[0, 0.078], [0.22, 0.073], [0.60, 0.052], [1, 0.014]],
+  });
+  addVein('V2b', v2bLine, 0.090, 0.014, VEIN_INFO.v2b, {
+    capStart: false,
+    ellipse: [1.08, 0.70],
+    profile: [[0, 0.061], [0.18, 0.060], [0.56, 0.043], [1, 0.014]],
+  });
+  addVein('V2c', v2cLine, 0.100, 0.014, VEIN_INFO.v2c, {
+    capStart: false,
+    ellipse: [1.08, 0.70],
+    profile: [[0, 0.062], [0.18, 0.061], [0.56, 0.044], [1, 0.014]],
+  });
+  addVein('V2t', [v2tHub.clone(), v2tMid, v2tTip], 0.088, 0.012, VEIN_INFO.v2t, {
+    capStart: false,
+    ellipse: [1.08, 0.70],
+    profile: [[0, 0.072], [0.18, 0.077], [0.54, 0.052], [1, 0.012]],
+  });
+  // V³bをV³の起始近くで分ける。
+  const v3Root = v23Root;
+  const v3Split = SKEL.trifurc.clone().add(new THREE.Vector3(-1.38, -0.66, 1.62));
+  const v3Start = v23Root;
+  const v3P1 = v3Root.clone().add(new THREE.Vector3(-0.49,-0.06,-0.012));
+  const v3P2 = v3Split.clone().add(new THREE.Vector3(0.37, 0.11, -0.10));
+  const v3Stem = cubicBezierPoints(v3Start, v3P1, v3P2, v3Split, 40);
+  addVein('V3', v3Stem, 0.108, 0.054, VEIN_INFO.v3, {
+    capStart: false,
+    capEnd: 'hemisphere',
+    profile: [[0,0.106],[0.38,0.086],[0.62,0.072],[1,0.016]],
+  });
+  const v3bHub = v3Stem[9].clone();
+  const v3cHub = v3Stem[21].clone();
+  const v3dHub = v3Stem[31].clone();
+  const v3bAim = subCenterFor('S1', 'b').clone().lerp(subCenterFor('S3', 'a'), 0.58)
+    .add(new THREE.Vector3(-0.22, 0.16, 0.50));
+  const v3cAim = subCenterFor('S3', 'a').clone().lerp(subCenterFor('S3', 'b'), 0.28)
+    .add(new THREE.Vector3(-0.36, 0.10, 0.54));
+  const v3dAim = subCenterFor('S3', 'a').clone().lerp(subCenterFor('S3', 'b'), 0.18)
+    .add(new THREE.Vector3(-0.28, -0.06, 0.40));
+  const v3bTip = v3bHub.clone().lerp(v3bAim, 0.82);
+  const v3cTip = v3cHub.clone().lerp(v3cAim, 0.88);
+  const v3dTip = v3dHub.clone().lerp(v3dAim, 0.84);
+  const v3bMid = v3bHub.clone().lerp(v3bTip, 0.55).add(new THREE.Vector3(0.18, 0.12, 0.28));
+  const v3cMid = v3cHub.clone().lerp(v3cTip, 0.55).add(new THREE.Vector3(-0.14, 0.08, 0.28));
+  const v3dMid = v3dHub.clone().lerp(v3dTip, 0.48).add(new THREE.Vector3(-0.12, -0.02, 0.20));
+  addVein('V3b', [v3bHub.clone(), v3bMid, v3bTip], 0.074, 0.010, VEIN_INFO.v3b, {
+    capStart: false,
+    ellipse: [1.08, 0.70],
+    profile: [[0, 0.060], [0.18, 0.066], [0.56, 0.040], [1, 0.010]],
+  });
+  addVein('V3c', [v3cHub.clone(), v3cMid, v3cTip], 0.070, 0.010, VEIN_INFO.v3c, {
+    capStart: false,
+    ellipse: [1.08, 0.70],
+    profile: [[0, 0.055], [0.18, 0.061], [0.56, 0.038], [1, 0.010]],
+  });
+  addVein('V3d', [v3dHub.clone(), v3dMid, v3dTip], 0.064, 0.009, VEIN_INFO.v3d, {
+    capStart: false,
+    ellipse: [1.08, 0.70],
+    profile: [[0, 0.045], [0.18, 0.054], [0.56, 0.034], [1, 0.009]],
+  });
+  // V⁴⁺⁵: 右上肺静脈から中葉側へ続く枝。今回のRULモデルでは中葉ランドマークとして短く残す。
+  const v45Base = spvConfluence.clone().add(new THREE.Vector3(-0.074, -0.33, 0.038));
+  const v45Target = ML.bStem.clone().add(new THREE.Vector3(0.28, -0.44, 0.76));
+  const v45Mid = v45Base.clone().lerp(v45Target, 0.50).add(new THREE.Vector3(-0.077, -0.08, 0.095));
+  const v45Start = spvStem[52].clone();
+  addVein('V4+5', [v45Start, v45Base, v45Mid, v45Target], 0.17, 0.012, VEIN_INFO.v45, {
+    capStart: false,
+    profile: [[0, 0.118], [0.18, 0.157], [0.44, 0.100], [1, 0.012]],
+  });
+  // 先に幹を登録し、各子枝を親に合成する。表示面とホバー領域は別に扱う。
+  const pvPaths=SKELETON_LINES.filter(e=>e.kind==='vein');
+  const tree=new THREE.Mesh(venousTree(pvPaths),veinMat);
+  tree.userData={kind:'vein',vein:'PV-tree'};
+  veinGroup.add(tree);
+  for(const {name,kind,cl} of SKELETON_LINES) {
+    if(kind!=='vein') continue;
+    let angle=0;
+    for(let i=1;i+1<cl.length;i++){
+      const a=cl[i].clone().sub(cl[i-1]), b=cl[i+1].clone().sub(cl[i]);
+      if(a.lengthSq()>1e-12&&b.lengthSq()>1e-12) angle=Math.max(angle,a.angleTo(b)*180/Math.PI);
+    }
+    console.log('[検証PV角]',name,angle.toFixed(3));
+  }
+  console.log('[検証肺静脈起始]',{中葉と共通幹の距離:v45Start.distanceTo(v23Start),V3起始:v3Start.toArray(),共通幹長:centerlineLength(v23Stem)});
+  // 同一Zにおける上下関係を、両中心線の投影範囲が重なる場所で確認する。
+  const asc=SKELETON_LINES.find(e=>e.name==='A2').cl;
+  const terminal=pvPaths.find(e=>e.name==='V2t').cl;
+  const gaps=[];
+  for(const p of terminal){
+    const j=asc.findIndex(q=>q.z<=p.z);
+    if(j<=0)continue;
+    const a=asc[j-1], b=asc[j];
+    gaps.push(THREE.MathUtils.lerp(a.y,b.y,(p.z-a.z)/(b.z-a.z))-p.y);
+  }
+  const dorsal=terminal.every((p,i)=>i===0||p.z<terminal[i-1].z);
+  console.log('[検証V2t]',{背側:dorsal,同一Zで比較した点数:gaps.length,尾側:gaps.length>0&&Math.min(...gaps)>0});
+  const spvMaxY = Math.max(...spvStem.map(p => p.y));
+  console.log(`[検証V] 上肺静脈: 肺尖・中心静脈型 / 連続面=1 / 中心線=${pvPaths.length} / RSPV最高Y=${spvMaxY.toFixed(3)} < PA本幹Y=${PA_TRUNK_Y.toFixed(3)} / V²tをA²尾側から背側へ / V2/V3連続曲面 / 参照=『肺切除術』`);
+}
+
+// ---------------------------------------------------------------------------
+// 中枢気管支（気管〜気管分岐部〜右主気管支〜中間気管支幹の下行断端）。
+//   既存の末梢気管支と同じ描画方式・同じ粘膜色・質感で連続的に描く（滑らかチューブ）。
+//   肺門外〜縦隔に及ぶため lobeClamp しない（肺実質トグルで肺を消しても残す）。
+//   走行は肺切除術等の標準的記載に基づく監修座標（模式・標準型）。座標系は気管支と共通。
+//   中葉支・下葉支・左主気管支は断端のみ（先は作らない）。
+// ---------------------------------------------------------------------------
+const CENTRAL_PTS = {
+  trachea_top: [SKEL.tracheaTop.x, SKEL.tracheaTop.y, SKEL.tracheaTop.z], // 気管上端（ANATOMY.LEN_TRACHEA_DRAW）
+  carina:      [SKEL.carina.x,     SKEL.carina.y,     SKEL.carina.z],     // 気管分岐部（アンカー・不動）
+  rmb_prox:    [SKEL.rmbMid.x,     SKEL.rmbMid.y,     SKEL.rmbMid.z],     // 右主気管支中点
+  rul_takeoff: BI_PTS.rul_takeoff, // 上葉支分岐部（基準線 BI_CENTERLINE と同一点＝単一の出典）
+  bi_end:      BI_PTS.bi_end,      // BI下方基準点（中葉支起始は ML.bOrigin）
+  bi_distal:   BI_PTS.bi_distal,   // bi_end から下方(下幹方向)の断端（基準線と共有）
+  lmb_end:     [SKEL.lmbEnd.x,     SKEL.lmbEnd.y,     SKEL.lmbEnd.z],     // 左主気管支の断端（参考程度）
+};
+const cv = (name) => new THREE.Vector3(
+  CENTRAL_PTS[name][0], CENTRAL_PTS[name][1], CENTRAL_PTS[name][2]);
+
+const CENTRAL_INFO = {
+  trachea: { jp: '気管',       en: 'trachea' },
+  carina:  { jp: '気管分岐部', en: 'carina' },
+  rmb:     { jp: '右主気管支', en: 'right main bronchus' },
+  bi:      { jp: '中間気管支幹', en: 'bronchus intermedius' },
+  lmb:     { jp: '左主気管支', en: 'left main bronchus' },
+};
+// 中枢気管支は既存の末梢気管支と同じ粘膜色・質感（非区域・沈静化しない不透明マテリアル）。
+const centralMat = new THREE.MeshStandardMaterial({
+  color: MUCOSA_COL, roughness: 0.55, metalness: 0.0, side: THREE.DoubleSide });
+const centralGroup = new THREE.Group();
+centralGroup.userData.kind = 'central-group';
+root.add(centralGroup);
+const centralMeshes = [];   // ホバー対象（レイキャスト）・気管支レイヤーで表示制御
+
+// 分岐周囲では隣り合う断面と結合面で背側の高さを共有する。
+function dorsalDepth(x,y,nominal){
+  const a=cv('carina'),b=cv('rul_takeoff');
+  const car=THREE.MathUtils.smoothstep(Math.hypot(x-a.x,y-a.y),.52,.98);
+  const upper=THREE.MathUtils.smoothstep(Math.hypot(x-b.x,y-b.y),.23,.70);
+  return THREE.MathUtils.lerp(.266,THREE.MathUtils.lerp(.279,nominal,car),upper);
+}
+function addCentral(geos, info) {
+  if(Object.values(CENTRAL_INFO).includes(info))for(const g of geos){
+    if(g.attributes.wallData)continue;
+    const p=g.attributes.position, data=new Float32Array(p.count*3);
+    const car=info===CENTRAL_INFO.carina;
+    if(car||info===CENTRAL_INFO.rmb){
+      const c=cv(car?'carina':'rul_takeoff'),r=car?RA.R_RMB:RA.R_RUL;
+      for(let i=0;i<p.count;i++){
+        const d=(c.z-p.getZ(i))/r,limit=dorsalDepth(p.getX(i),p.getY(i),.49*r)/r-.004;
+        const u=THREE.MathUtils.smoothstep(d,limit-.10,limit+.10);
+        p.setZ(i,c.z-r*Math.min(d,limit));
+        data[3*i]=u;data[3*i+1]=(p.getX(i)-c.x)/r;
+      }
+      g.computeVertexNormals();
+    }
+    g.setAttribute('wallData',new THREE.BufferAttribute(data,3));
+  }
+  const merged = mergeGeometries(geos, false);
+  geos.forEach(g => g.dispose());
+  const m = new THREE.Mesh(merged, centralMat);
+  m.userData.kind = 'central'; m.userData.info = info;
+  centralGroup.add(m); centralMeshes.push(m);
+}
+
+const RA = CONFIG.ANATOMY;   // 中枢気管支の半径は ANATOMY.R_* に集約
+// 気管（trachea_top→carina）。上端は半球キャップ一体（点線状の継ぎ目が出ない）。carina 側は結合球で埋める。
+addCentral([
+  smoothTubeGeo([cv('trachea_top'), cv('carina')], RA.R_TRACHEA, RA.R_RMB * 1.02, 0, 0, { capStart: 'flat', capEnd: false, name: '気管', kind: 'bronchus' }),
+], CENTRAL_INFO.trachea);
+
+// 気管分岐部（カリーナ）: 分岐部の結合球（trachea/右主/左主の継ぎ目を埋める）。
+addCentral([ jointSphere(cv('carina'), RA.R_RMB * 1.12) ], CENTRAL_INFO.carina);
+
+// 右主気管支（carina→rmb_prox→rul_takeoff）。carina 側は結合球で埋めるため始端キャップ不要。
+//   rul_takeoff で上葉支支幹(space colonization)・中間気管支幹へ連続するため終端キャップも不要（結合球で埋める）。
+addCentral([
+  smoothTubeVarGeo([cv('carina'), cv('rmb_prox'), cv('rul_takeoff')], [RA.R_RMB, (RA.R_RMB + RA.R_RUL) / 2, RA.R_RUL], 0, 0, { capStart: false, capEnd: false, name: '右主気管支', kind: 'bronchus' }),
+  jointSphere(cv('rul_takeoff'), RA.R_RUL),   // 上葉支起始部の結合（rmb→上葉支支幹→中間気管支幹の継ぎ目）
+], CENTRAL_INFO.rmb);
+
+// 中間気管支幹（rul_takeoff→bi_end の区間）＋ bi_end から下方(下幹方向)の短い断端。
+//   救出版では中葉支はこの幹の途中（ML.bOrigin）から分岐し、bi_end は下方基準点として残す。
+//   中葉支は断端でなく B⁴/B⁵ まで描くため、下の中葉気管支ブロックで別途生成する。
+{
+  const biEnd = cv('bi_end'), biD = cv('bi_distal');
+  addCentral([
+    smoothTubeVarGeo([cv('rul_takeoff'), biEnd], [RA.R_BI, RA.R_BI * 0.96], 0, 0, { capStart: false, capEnd: false, name: '中間気管支幹', kind: 'bronchus' }),
+    jointSphere(biEnd, RA.R_BI * 0.96),
+    smoothTubeGeo([biEnd, biD], RA.R_BI * 0.9, RA.R_BI * 0.55, 0, 0, { capStart: false, capEnd: 'flat', name: '下葉支断端', kind: 'bronchus' }),   // 下方(下幹方向)＝下葉支断端は平ら
+  ], CENTRAL_INFO.bi);
+}
+
+// ---------------------------------------------------------------------------
+// 中葉気管支（中葉支＝B⁴/B⁵）。右上葉との位置関係把握のための簡略描画（区域レベルまで・亜区域なし）。
+//   BI_CENTERLINE 上の中枢寄り ML.bOrigin 前側面から前下方(腹側+Z・尾側-Y)へ
+//   出て、B⁴(外側)・B⁵(内側)へ二分岐。中葉は別葉のため凸包内包制約は課さない。lobeClamp しない。
+//   質感・粘膜色(#c9a89a)・先細りは中枢気管支と同一。走行は肺切除術等の標準に基づく監修（模式・個人差あり）。
+//   参照: 『肺切除術』の右S6切除術の葉間肺動脈図。A4+5/B4+5 が見える高さに中葉支起始を合わせる。
+// ---------------------------------------------------------------------------
+const MLB_INFO = {
+  stem: { jp: '中葉支', en: 'middle lobe bronchus' },
+  b4:   { jp: 'B⁴',     en: 'lateral' },
+  b5:   { jp: 'B⁵',     en: 'medial' },
+};
+{
+  const o = ML.bOrigin.clone(), stem = ML.bStem.clone(), b4 = ML.b4.clone(), b5 = ML.b5.clone();
+  const rMl = RA.R_ML, rB = rMl * 0.65;   // 中葉支＝ANATOMY.R_ML / 亜枝はその末端
+  // 中葉支（共通幹）: 中間気管支幹前側面 → ml_stem。起始は葉間動脈同様に結合球で埋める。
+  addCentral([
+    smoothTubeGeo([o, stem], rMl, rMl * 0.9, 0, 0, { capStart: false, capEnd: false, name: '中葉支', kind: 'bronchus' }),
+    jointSphere(o, rMl), jointSphere(stem, rMl * 0.9),
+  ], MLB_INFO.stem);
+  // B⁴（外側枝）: ml_stem → b4_end（末端は半球キャップ）。
+  addCentral([ smoothTubeGeo([stem, b4], rMl * 0.85, rB, 0, 0, { capStart: false, name: 'B⁴', kind: 'bronchus' }) ], MLB_INFO.b4);
+  // B⁵（内側枝）: ml_stem → b5_end（末端は半球キャップ）。
+  addCentral([ smoothTubeGeo([stem, b5], rMl * 0.85, rB, 0, 0, { capStart: false, name: 'B⁵', kind: 'bronchus' }) ], MLB_INFO.b5);
+}
+
+// 右上葉支入口。背側で同一の膜面を共有し、前側の接線を両方の枝から補間する。
+function roundUpperOrigin(){
+  const o=cv('rul_takeoff'),u=v3('rul_stem').sub(o).normalize();
+  const cranial=cv('carina').sub(o).normalize(), caudal=cv('bi_end').sub(o).normalize();
+  const smooth=THREE.MathUtils.smoothstep, mix=THREE.MathUtils.lerp;
+  for(const mesh of [trunkMesh,centralMeshes[2],centralMeshes[3]]){
+    const g=mesh.geometry, {position:p,normal:n,wallData:w}=g.attributes;
+    for(let i=0;i<p.count;i++){
+      const v=new THREE.Vector3().fromBufferAttribute(p,i).sub(o);
+      const along=v.dot(u);
+      if(along<.025||along>.86||Math.abs(v.y)>.70)continue;
+      const dir=v.dot(cranial)>v.dot(caudal)?cranial:caudal;
+      const h=Math.max(0,v.dot(dir));
+      const parent=v.clone().addScaledVector(dir,-h);
+      const branch=v.clone().addScaledVector(u,-along);
+      const a=parent.length()-(RA.R_RUL+(dir===cranial?.051:-.008)*h);
+      const b=branch.length()-THREE.MathUtils.lerp(radiusForDepth(0),radiusForDepth(1),along/CONFIG.ANATOMY.LEN_RUL);
+      const zone=smooth(along,.025,.19)*(1-smooth(along,.57,.86))*(1-smooth(Math.abs(v.y),.39,.66));
+      const upperY=v.y+.167*v.x;
+      const patch=zone*(1-smooth(Math.abs(upperY),.20,.34))*(1-smooth(v.z,-.19,-.10));
+      const norm=new THREE.Vector3().fromBufferAttribute(n,i);
+      if(patch>0){
+        const plane=.041+.025*smooth(along,.15,.62);
+        p.setZ(i,mix(p.getZ(i),plane,patch));
+        w.setX(i,mix(w.getX(i),1,patch));
+      }
+      const blend=zone*(1-smooth(Math.abs(a-b),.02,.16))*smooth(v.z,-.21,-.065);
+      if(blend>0){
+        const weight=smooth(a-b,-.145,.145);
+        const N=parent.normalize().lerp(branch.normalize(),weight).normalize();
+        norm.lerp(N,blend).normalize();
+      }
+      norm.lerp(new THREE.Vector3(0,0,-1),patch).normalize();
+      n.setXYZ(i,norm.x,norm.y,norm.z);
+    }
+  }
+}
+roundUpperOrigin();
+
+// 左主気管支（carina→lmb_end）: 断端のみ（参考程度）。始端は carina 結合球、末端は半球キャップ一体。
+addCentral([
+  smoothTubeGeo([cv('carina'), cv('lmb_end')], RA.R_RMB * 0.96, RA.R_RMB * 0.75, 0, 0, { capStart: false, capEnd: 'flat', name: '左主気管支断端', kind: 'bronchus' }),
+], CENTRAL_INFO.lmb);
+
+// ===========================================================================
+// 【デバッグ】中心線骨格の SVG ダンプ（メッシュは描かず中心線＋口径ゴースト＋ラベルのみ）。
+//   Masa がこの SVG を Claude Chat に上げ、Chat 側が骨格を直接読めるようにするための機能。
+//   出力トリガーは Shift+S（ダウンロード）／SHOW_DEBUG_AXES 時は凡例内ボタン（優先2方式）。
+//   ※ ヘッドレスブラウザ(puppeteer/playwright)は本環境に未導入のため優先1は不採用。
+// ---------------------------------------------------------------------------
+// 区域気管支 B¹/B²/B³ ＋ 亜区域 a/b を骨格線として追加（space colonization の代表中心線）。
+//   実測半径は radiusForDepth（実際の描画に用いる世代→半径）で評価する。
+Object.keys(SEGMENTS).forEach(key => {
+  const cl3 = BRONCHUS_CL[key];   // [rul_stem, bifPoint, center]
+  if (!cl3) return;
+  const bn = 'B' + { S1: '¹', S2: '²', S3: '³' }[key];
+  SKELETON_LINES.push({ name: bn, kind: 'bronchus', N: 3,
+    cl: cl3.map(p => p.clone()),
+    rs: [radiusForDepth(1), radiusForDepth(3), radiusForDepth(5)] });
+  SUBREGIONS.filter(sr => sr.region === key).forEach(sr => {
+    SKELETON_LINES.push({ name: sr.label, kind: 'bronchus', N: 2,
+      cl: [cl3[1].clone(), sr.center.clone()],
+      rs: [radiusForDepth(4), radiusForDepth(6)] });
+  });
+});
+
+// 中心線骨格を1枚のSVG（3投影・同一スケール）にダンプする純粋関数。SVG文字列を返す。
+function dumpSkeletonSVG() {
+  const A = CONFIG.ANATOMY;
+  // 3投影（sy はSVG座標=下向き正。頭側+Y が画面上、腹側+Z が右／上に来る符号）。
+  const PROJ = [
+    { title: '正面（腹側 +Z から見る）', f: p => [-p.x, -p.y] },
+    { title: '側面（患者右外側 −X から見る）', f: p => [p.z, -p.y] },
+    { title: '上面（頭側 +Y から見る）', f: p => [-p.x, -p.z] },
+  ];
+  // レンダリング負荷軽減のため各線を最大 STRIDE_CAP 点に間引く（形状は保持）。
+  const dsample = (arr, cap) => {
+    if (arr.length <= cap) return arr.map((v, i) => i);
+    const idx = []; for (let i = 0; i < cap; i++) idx.push(Math.round(i * (arr.length - 1) / (cap - 1)));
+    return idx;
+  };
+  const lines = SKELETON_LINES.map(L => {
+    const sel = dsample(L.cl, 48);
+    return { name: L.name, kind: L.kind, pts: sel.map(i => L.cl[i]), radii: sel.map(i => L.rs[Math.min(i, L.rs.length - 1)]) };
+  });
+
+  // パネル配置・共通スケール算出。各投影の外接箱に余白8%でフィットし、最小スケールを共通採用。
+  const PW = 360, PH = 470, GAP = 18, PADX = 18, HEAD = 80, FOOT = 18;
+  const panels = PROJ.map(pr => {
+    let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity;
+    lines.forEach(L => L.pts.forEach(p => {
+      const [sx, sy] = pr.f(p);
+      mnx = Math.min(mnx, sx); mxx = Math.max(mxx, sx);
+      mny = Math.min(mny, sy); mxy = Math.max(mxy, sy);
+    }));
+    return { pr, mnx, mxx, mny, mxy, cx: (mnx + mxx) / 2, cy: (mny + mxy) / 2,
+      spanX: Math.max(1e-3, mxx - mnx), spanY: Math.max(1e-3, mxy - mny) };
+  });
+  const usable = 0.84;   // 余白8%×2辺
+  const scale = Math.min(...panels.map(pa =>
+    Math.min(PW * usable / pa.spanX, PH * usable / pa.spanY)));
+
+  // ヘッダー要約（生成日時 / 三角形数 / 最大方向変化角 / アーチ / クランプ枝 / 導出t）。
+  let triTotal = 0;
+  scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.index) triTotal += o.geometry.index.count / 3; });
+  const angOfCl = (cl) => { let mx = 0; for (let i = 1; i < cl.length - 1; i++) {
+    const a = cl[i].clone().sub(cl[i - 1]), b = cl[i + 1].clone().sub(cl[i]);
+    if (a.lengthSq() < 1e-12 || b.lengthSq() < 1e-12) continue;
+    mx = Math.max(mx, Math.acos(Math.min(1, Math.max(-1, a.normalize().dot(b.normalize())))) * 180 / Math.PI);
+  } return mx; };
+  const maxAng = Math.max(...SWEPT_LOG.map(e => angOfCl(e.cl)));
+  const archN = Object.values(ARCH_DIAG).filter(d => d.arch).length;
+  const clampedList = Object.keys(ARCH_DIAG).filter(k => ARCH_DIAG[k].s0 < ARCH_DIAG[k].s0Raw - 1e-6)
+    .map(k => `${k}(${ARCH_DIAG[k].s0Raw.toFixed(2)}→${ARCH_DIAG[k].s0.toFixed(2)})`);
+  const now = new Date().toISOString().replace('T', ' ').slice(0, 19);
+
+  // §7 動脈の付加情報: 着地点 L / 葉間動脈上の起始 t マーク / 伴走が緩い区間（半径和×1.3 超）。
+  const landing = Object.keys(LANDING_PT).map(k => ({ name: k, p: LANDING_PT[k] }));
+  const iaMarks = [];   // 葉間動脈上の分枝起始 t マーク {name, t, p, tan}
+  if (typeof interArtCurve !== 'undefined') {
+    [['A2', A.T_ASC_A2], ['A4+5', _A45_ORIGIN_T], ['A6', _A6_ORIGIN_T]].forEach(([nm, t]) => {
+      const tc = THREE.MathUtils.clamp(t, 0, 1);
+      iaMarks.push({ name: nm, t: tc, p: interArtCurve.getPointAt(tc), tan: interArtCurve.getTangentAt(tc).normalize() });
+    });
+  }
+  const looseSegs = [];   // 伴走が緩い区間の動脈中心線セグメント（world）
+  ACCOMPANY_PAIRS.forEach(pr => {
+    const bc = new THREE.CatmullRomCurve3(pr.brn.map(p => p.clone()), false, 'centripetal');
+    const NB = 48, bp = []; for (let i = 0; i <= NB; i++) bp.push(bc.getPointAt(i / NB));
+    for (let k = 0; k < pr.track.length - 1; k++) {
+      const u = k / (pr.track.length - 1);
+      const thr = (THREE.MathUtils.lerp(0.34, 0.12, u) + THREE.MathUtils.lerp(pr.rStart, pr.rStart * A.TAPER_END_RATIO, u)) * 1.3;
+      let b = Infinity; for (const q of bp) b = Math.min(b, pr.track[k].distanceTo(q));
+      if (b > thr) looseSegs.push([pr.track[k].clone(), pr.track[k + 1].clone()]);
+    }
+  });
+
+  // ---- SVG 組み立て ----
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const PWD = 300;   // パネルD（中葉拡大）幅
+  const W = PADX * 2 + PW * 3 + GAP * 3 + PWD, H = HEAD + PH + FOOT;
+  const out = [];
+  out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Inter, sans-serif">`);
+  out.push(`<rect width="${W}" height="${H}" fill="#faf9f6"/>`);
+  out.push(`<text x="${PADX}" y="20" font-size="15" fill="#1a1a18" font-weight="700">lung-rul 中心線骨格ダンプ</text>`);
+  out.push(`<text x="${PADX}" y="37" font-size="11" fill="#5a534e">生成 ${esc(now)} ／ 三角形数 ${triTotal} ／ 最大方向変化角 ${maxAng.toFixed(1)}° ／ 伴走アーチ疑い ${archN}枝</text>`);
+  out.push(`<text x="${PADX}" y="52" font-size="10" fill="#5a534e">s₀クランプ発動: ${esc(clampedList.length ? clampedList.join('  ') : 'なし')} ／ 導出 A4+5 t=${_A45_ORIGIN_T.toFixed(2)} / A6 t=${_A6_ORIGIN_T.toFixed(2)}</text>`);
+  out.push(`<text x="${PADX}" y="67" font-size="10" fill="#5a534e">気管支=灰 / 動脈=赤。ゴースト太さ=実測口径×2。□=着地点。葉間チック=分枝起始t。太破線=伴走が緩い区間(半径和×1.3超)。1 unit ≒ ${A.UNIT_CM} cm。</text>`);
+
+  // 1パネル描画（共通ロジック）。projFn/cx/cy/sc/panelLines を与え、動脈装飾は decorateArtery=true時のみ。
+  const drawPanel = (ox, title, projFn, cx, cy, sc, panelLines, decorateArtery, extraTitle) => {
+    const oy = HEAD, pw = extraTitle ? PWD : PW;
+    const map = p => { const [sx, sy] = projFn(p); return [ox + pw / 2 + (sx - cx) * sc, oy + PH / 2 + (sy - cy) * sc]; };
+    out.push(`<rect x="${ox}" y="${oy}" width="${pw}" height="${PH}" fill="none" stroke="#e3e1da" stroke-width="1"/>`);
+    out.push(`<text x="${ox + 6}" y="${oy + 16}" font-size="11" fill="#1a1a18" font-weight="600">${esc(title)}</text>`);
+    if (extraTitle) out.push(`<text x="${ox + 6}" y="${oy + 30}" font-size="9" fill="#a03225">${esc(extraTitle)}</text>`);
+    const barX = ox + 10, barY = oy + PH - 12;
+    out.push(`<line x1="${barX}" y1="${barY}" x2="${barX + sc}" y2="${barY}" stroke="#1a1a18" stroke-width="2"/>`);
+    out.push(`<text x="${barX}" y="${barY - 4}" font-size="9" fill="#5a534e">1 unit ≒ ${A.UNIT_CM} cm</text>`);
+    // (1) 口径ゴースト。
+    panelLines.forEach(L => {
+      const col = colorForSkeletonKind(L.kind);
+      for (let i = 0; i < L.pts.length - 1; i++) {
+        const [x1, y1] = map(L.pts[i]), [x2, y2] = map(L.pts[i + 1]);
+        const w = Math.max(0.5, (L.radii[i] + L.radii[i + 1]) * sc);
+        out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round" opacity="0.13"/>`);
+      }
+    });
+    // (4) 伴走が緩い区間: 動脈中心線に太破線を重ねる。
+    if (decorateArtery) looseSegs.forEach(([a, b]) => {
+      const [x1, y1] = map(a), [x2, y2] = map(b);
+      out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c0392b" stroke-width="3" stroke-dasharray="4 3" opacity="0.85"/>`);
+    });
+    // (2) 中心線＋分岐点円＋(1)末端ラベル（リーダー線・大きな重なり回避）。
+    const placed = [];
+    panelLines.forEach(L => {
+      const col = colorForSkeletonKind(L.kind);
+      const d = L.pts.map((p, i) => { const [x, y] = map(p); return (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }).join(' ');
+      out.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.4"/>`);
+      const [bx, by] = map(L.pts[0]);
+      out.push(`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2" fill="${col}"/>`);
+      const [ex, ey] = map(L.pts[L.pts.length - 1]);
+      const tcol = textColorForSkeletonKind(L.kind);
+      let dx = 3, dy = 0;
+      for (let k = 0; k < 14; k++) {
+        if (!placed.some(q => Math.abs(q.x - (ex + dx)) < 24 && Math.abs(q.y - (ey + dy)) < 9)) break;
+        dy += (k % 2 ? -1 : 1) * (2 + k * 3);   // 2..40px の範囲でずらす
+      }
+      const lx = ex + dx, ly = ey + dy;
+      placed.push({ x: lx, y: ly });
+      // リーダー線（末端→ラベル）。ずれが小さくても必ず描く。
+      out.push(`<line x1="${ex.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${(lx - 1).toFixed(1)}" y2="${(ly - 3).toFixed(1)}" stroke="${col}" stroke-width="0.6" opacity="0.5"/>`);
+      out.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="9" fill="${tcol}">${esc(L.name)}</text>`);
+    });
+    // (2)着地点 □マーカー・(3)葉間動脈の分枝起始チック。
+    if (decorateArtery) {
+      landing.forEach(({ name, p }) => { const [x, y] = map(p);
+        out.push(`<rect x="${(x - 2).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="4" height="4" fill="none" stroke="#a03225" stroke-width="1"/>`); });
+      iaMarks.forEach(({ name, t, p, tan }) => {
+        const [x, y] = map(p);
+        // 接線に直交する画面方向を数値微分で求める。
+        const [x2, y2] = map(p.clone().addScaledVector(tan, 0.15));
+        let tvx = x2 - x, tvy = y2 - y; const tl = Math.hypot(tvx, tvy) || 1; tvx /= tl; tvy /= tl;
+        const nx = -tvy, ny = tvx;   // 直交
+        out.push(`<line x1="${(x - nx * 6).toFixed(1)}" y1="${(y - ny * 6).toFixed(1)}" x2="${(x + nx * 6).toFixed(1)}" y2="${(y + ny * 6).toFixed(1)}" stroke="#7a1f16" stroke-width="1.2"/>`);
+        out.push(`<text x="${(x + nx * 8).toFixed(1)}" y="${(y + ny * 8).toFixed(1)}" font-size="8" fill="#7a1f16">${esc(name)} t=${t.toFixed(2)}</text>`);
+      });
+    }
+  };
+
+  // パネル A/B/C（共通スケール・全骨格線・動脈装飾あり）。
+  panels.forEach((pa, pi) => {
+    drawPanel(PADX + pi * (PW + GAP), pa.pr.title, pa.pr.f, pa.cx, pa.cy, scale, lines, true, null);
+  });
+
+  // §7(5) パネルD「中葉拡大（正面）」: 中葉支・B4・B5・A4+5・A4・A5・葉間動脈遠位のみ、独立スケール。
+  {
+    const mlNames = new Set(['中葉支', 'B⁴', 'B⁵', 'A4+5', 'A4', 'A5']);
+    const dLines = lines.filter(L => mlNames.has(L.name));
+    // 葉間動脈遠位（t≥0.45）を合成線として追加。
+    if (typeof interArtCurve !== 'undefined') {
+      const distal = []; for (let i = 0; i <= 24; i++) { const t = 0.45 + 0.55 * (i / 24); distal.push(interArtCurve.getPointAt(Math.min(1, t))); }
+      dLines.push({ name: '葉間遠位', kind: 'artery', pts: distal, radii: distal.map(() => A.R_PA_INTERLOBAR) });
+    }
+    const projF = PROJ[0].f;   // 正面
+    let mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity;
+    dLines.forEach(L => L.pts.forEach(p => { const [sx, sy] = projF(p);
+      mnx = Math.min(mnx, sx); mxx = Math.max(mxx, sx); mny = Math.min(mny, sy); mxy = Math.max(mxy, sy); }));
+    const spanX = Math.max(1e-3, mxx - mnx), spanY = Math.max(1e-3, mxy - mny);
+    const scD = Math.min(PWD * 0.82 / spanX, PH * 0.82 / spanY);
+    const oxD = PADX + PW * 3 + GAP * 3;
+    drawPanel(oxD, '中葉拡大（正面）', projF, (mnx + mxx) / 2, (mny + mxy) / 2, scD, dLines, true, `倍率 ×${(scD / scale).toFixed(1)}（A〜Cは共通スケール）`);
+  }
+
+  out.push('</svg>');
+  return out.join('\n');
+}
+
+// Shift+S で SVG をダウンロード（ファイル名 skeleton.svg）。通常閲覧者には何も表示しない。
+window.addEventListener('keydown', (e) => {
+  if (e.shiftKey && (e.key === 'S' || e.key === 's') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    e.preventDefault();
+    const blob = new Blob([dumpSkeletonSVG()], { type: 'image/svg+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'skeleton.svg';
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+});
+// SHOW_DEBUG_AXES 時のみ凡例パネルに「骨格SVG出力」ボタンを追加（既定は非表示）。
+if (CONFIG.SHOW_DEBUG_AXES) {
+  const host = document.querySelector('#legend') || document.body;
+  const btn = document.createElement('button');
+  btn.textContent = '骨格SVG出力';
+  btn.style.cssText = 'margin-top:8px;font:11px Inter,sans-serif;padding:4px 8px;cursor:pointer;';
+  btn.addEventListener('click', () => {
+    const blob = new Blob([dumpSkeletonSVG()], { type: 'image/svg+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'skeleton.svg';
+    a.click(); URL.revokeObjectURL(a.href);
+  });
+  host.appendChild(btn);
+}
+// Chat/自動化から取得できるよう、SVG文字列を返す関数を window に公開（描画には影響しない）。
+window.dumpSkeletonSVG = dumpSkeletonSVG;
+
+// 選択ハイライト: 選択区域のみ不透明、他区域を沈静化（null で全解除）。
+let selectedRegion = null;
+function setSelected(region) {
+  selectedRegion = region;
+  Object.keys(regionMat).forEach(k => {
+    const on = (region === null || region === k);
+    // 気管支・動脈を同じ区域単位で連動ハイライト（非選択区域を沈静化）。
+    regionMat[k].opacity = on ? 1.0 : 0.12;
+    regionMat[k].depthWrite = on;
+    arteryMat[k].opacity = on ? 1.0 : 0.12;
+    arteryMat[k].depthWrite = on;
+  });
+  document.querySelectorAll('#legend .legend-row[data-region]').forEach(row => {
+    row.classList.toggle('dim', region !== null && row.dataset.region !== region);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// 3D追従ラベル（終末点アンカー）
+// ---------------------------------------------------------------------------
+const labelData = [];
+for(const code of ['V2a','V2b','V2c','V2t']){
+  const el=document.createElement('span');
+  el.textContent=code;
+  el.style.cssText='position:absolute;pointer-events:none;transform:translate(-50%,-65%);border:1px solid #89d6e1;border-radius:8px;background:#0a2d41ed;color:#defbff;font:600 14px system-ui;padding:3px 7px;z-index:3';
+  viewport.appendChild(el);
+  labelData.push({el,pos:VEIN_CL[code].at(-1),layer:'vein',v2:true});
+}
+
+// 区域ラベル B¹/B²/B³ を各1個。太い枝の起点付近（幹→代表点の中ほど）に置く。
+//   CONFIG.SHOW_BRONCHUS_LABELS で切替（false＝常時表示なし・ホバーのみ）。
+if (CONFIG.SHOW_BRONCHUS_LABELS) {
+  Object.keys(SEGMENTS).forEach(key => {
+    const seg = SEGMENTS[key];
+    const c = new THREE.Vector3(seg.center[0], seg.center[1], seg.center[2]);
+    const anchor = v3('rul_stem').lerp(c, 0.55);
+    const el = document.createElement('div');
+    el.className = 'anchor-label';
+    el.innerHTML = seg.jp.split(' ')[0]; // 例: B¹
+    viewport.appendChild(el);
+    labelData.push({ el, pos: anchor, layer: 'bronchus' });
+  });
+}
+// 亜区域(a/b)ラベル B¹ᵃ 等（小さめ・向き検証用）。CONFIG.SHOW_SUBLABELS で切替。
+if (CONFIG.SHOW_SUBLABELS) {
+  SUBREGIONS.forEach(sr => {
+    const el = document.createElement('div');
+    el.className = 'anchor-label sub';
+    el.innerHTML = sr.label;
+    viewport.appendChild(el);
+    labelData.push({ el, pos: sr.center.clone(), layer: 'bronchus' });   // サブ領域中心（末梢寄り代表点）
+  });
+}
+// 動脈ラベル A¹/A²/A³ を各起始付近に1つずつ（気管支ラベルと区別・重なり回避）。
+//   CONFIG.SHOW_ARTERY_LABELS で切替（false＝常時表示なし・ホバーのみ）。
+if (CONFIG.SHOW_ARTERY_LABELS) {
+  arteryLabelAnchors.forEach(a => {
+    const el = document.createElement('div');
+    el.className = 'anchor-label';
+    el.style.color = '#c0392b';                  // 動脈は赤字で気管支ラベルと区別
+    el.innerHTML = a.id.replace('1', '¹').replace('2', '²').replace('3', '³'); // A¹/A²/A³
+    viewport.appendChild(el);
+    labelData.push({ el, pos: a.pos.clone(), layer: 'artery' });
+  });
+}
+// 亜区域動脈ラベル A1a 等（既定 false）。SHOW_ARTERY_SUBLABELS で切替。
+if (CONFIG.SHOW_ARTERY_SUBLABELS) {
+  arteryLabelAnchors.forEach(a => {
+    [['a', a.subA], ['b', a.subB]].forEach(([k, pos]) => {
+      const el = document.createElement('div');
+      el.className = 'anchor-label sub';
+      el.style.color = '#c0392b';
+      el.innerHTML = a.subLabels[k];
+      viewport.appendChild(el);
+      labelData.push({ el, pos: pos.clone(), layer: 'artery' });
+    });
+  });
+}
+// 幹の分岐点ラベル（前幹 / 上行動脈 Asc.A²）。CONFIG.SHOW_TRUNK_LABELS で切替。
+if (CONFIG.SHOW_TRUNK_LABELS) {
+  [ { name: 'ta_origin',      text: '前幹 truncus ant.' },
+    { name: 'interlobar_top', text: '上行動脈 Asc.A²' } ].forEach(t => {
+    const p = paPoint(t.name);
+    if (!p) return;
+    const el = document.createElement('div');
+    el.className = 'anchor-label sub';
+    el.style.color = '#c0392b';
+    el.innerHTML = t.text;
+    viewport.appendChild(el);
+    labelData.push({ el, pos: p, layer: 'artery' });
+  });
+}
+
+function updateLabels() {
+  const rect = viewport.getBoundingClientRect();
+  labelData.forEach(l => {
+    // レイヤーOFF（気管支/動脈）のラベルは非表示にして追従を止める。
+    if ((l.v2 && !viewport.classList.contains("v2focus")) || (l.layer && !layerVisible[l.layer])) { l.el.style.display = 'none'; return; }
+    const p = l.pos.clone();
+    root.localToWorld(p);
+    p.project(camera);
+    const x = (p.x * 0.5 + 0.5) * rect.width;
+    const y = (-p.y * 0.5 + 0.5) * rect.height;
+    const visible = p.z < 1;
+    l.el.style.display = visible ? 'block' : 'none';
+    l.el.style.left = x + 'px';
+    l.el.style.top = (y - 18) + 'px';
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Raycaster（ホバーで区域名ツールチップを表示）
+// ---------------------------------------------------------------------------
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let lastClientX = 0, lastClientY = 0;
+
+function pickables() {
+  const visibleInTree = (obj) => {
+    for (let o = obj; o; o = o.parent) if (!o.visible) return false;
+    return true;
+  };
+  const out = [];
+  if (layerVisible.parenchyma) out.push(lobeMesh);
+  if (layerVisible.bronchus) out.push(...bronchusMeshes, ...centralMeshes);
+  if (layerVisible.artery) out.push(...arteryMeshes);
+  if (layerVisible.vein) out.push(...veinHitMeshes, ...veinMeshes);
+  return out.filter(visibleInTree);
+}
+
+function updatePointer(e) {
+  const rect = viewport.getBoundingClientRect();
+  lastClientX = e.clientX - rect.left;
+  lastClientY = e.clientY - rect.top;
+  pointer.x = (lastClientX / rect.width) * 2 - 1;
+  pointer.y = -(lastClientY / rect.height) * 2 + 1;
+}
+
+// 交点から { region, kind } を返す。kind は 'bronchus' | 'artery'。
+function raycastRegion() {
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(pickables(), false);
+  if (!hits.length) return null;
+  const hit = hits[0];
+  // 区域気管支/動脈は userData.region、肺葉サーフェスは交点の最近傍区域で判定
+  if (hit.object.userData.kind === 'lobe') {
+    const local = root.worldToLocal(hit.point.clone());
+    return { region: SEG_KEYS[nearestSegIndex(local)], kind: 'bronchus' };
+  }
+  if (hit.object.userData.kind === 'artery-trunk' ||
+      hit.object.userData.kind === 'artery-truncus') {
+    return { region: null, kind: hit.object.userData.kind };   // 幹・前幹は区域に属さない
+  }
+  if (hit.object.userData.kind === 'central') {
+    return { region: null, kind: 'central', info: hit.object.userData.info };   // 中枢気管支
+  }
+  if (hit.object.userData.kind === 'artery-ml') {
+    return { region: null, kind: 'artery-ml', info: hit.object.userData.info };   // 中葉肺動脈 A⁴/A⁵
+  }
+  if (hit.object.userData.kind === 'vein') {
+    return { region: null, kind: 'vein', info: hit.object.userData.info, vein: hit.object.userData.vein };   // 肺静脈 V
+  }
+  const region = hit.object.userData.region || null;
+  if (!region) return null;
+  return { region, kind: hit.object.userData.kind };
+}
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  updatePointer(e);
+  const hit = raycastRegion();
+  if (hit) {
+    // 幹は「右肺動脈本幹/葉間肺動脈」、前幹は「前幹 truncus anterior」、中枢気管支は
+    //   その名称、区域動脈は「A¹(尖区動脈 apical)」、気管支/肺葉は区域気管支名を表示。
+    const info = hit.kind === 'artery-trunk' ? TRUNK_INFO
+      : hit.kind === 'artery-truncus' ? TA_INFO
+      : hit.kind === 'artery-ml' ? hit.info
+      : hit.kind === 'vein' ? hit.info
+      : hit.kind === 'central' ? hit.info
+      : hit.kind === 'artery' ? ARTERY_INFO[hit.region] : SEGMENTS[hit.region];
+    const veinPrefix = hit.kind === 'vein' && hit.vein
+      ? '<span class="tt-code">' + hit.vein + '</span> '
+      : '';
+    const note = info.note
+      ? '<br><span class="tt-en">' + info.note + '</span>'
+      : '';
+    tooltip.innerHTML =
+      veinPrefix +
+      '<span class="tt-jp">' + info.jp + '</span> ' +
+      '<span class="tt-en">' + info.en + '</span>' +
+      note;
+    tooltip.style.opacity = '1';
+    tooltip.style.left = lastClientX + 'px';
+    tooltip.style.top = lastClientY + 'px';
+    lobeMat.emissiveIntensity = 0.08;  // ごく軽いホバー反応
+    renderer.domElement.style.cursor = 'pointer';
+  } else {
+    tooltip.style.opacity = '0';
+    tooltip.innerHTML = '';
+    lobeMat.emissiveIntensity = 0.0;
+    renderer.domElement.style.cursor = 'grab';
+  }
+});
+
+renderer.domElement.addEventListener('pointerleave', () => {
+  tooltip.style.opacity = '0';
+  tooltip.innerHTML = '';
+  lobeMat.emissiveIntensity = 0.0;
+});
+
+// クリックで区域を選択ハイライト（同じ区域/空クリックで解除）。
+renderer.domElement.addEventListener('click', (e) => {
+  updatePointer(e);
+  const hit = raycastRegion();
+  if (hit && (hit.kind === 'artery-trunk' || hit.kind === 'artery-truncus' || hit.kind === 'artery-ml' || hit.kind === 'vein' || hit.kind === 'central')) return;   // 幹・前幹・中葉動脈・肺静脈・中枢気管支は選択対象外
+  const region = hit ? hit.region : null;
+  // 区域気管支＋動脈をまとめてハイライト（同区域/空クリックで解除）。
+  setSelected(region && region === selectedRegion ? null : region);
+});
+// 凡例の区域行クリックでも同じ区域選択を行う（レイヤー行は除外）。
+document.querySelectorAll('#legend .legend-row[data-region]').forEach(row => {
+  row.addEventListener('click', () => {
+    const r = row.dataset.region;
+    setSelected(r === selectedRegion ? null : r);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// 位置検証用デバッグ軸線（CONFIG.SHOW_DEBUG_AXES / 凡例トグルで切替・既定OFF）。
+//   BI_CENTERLINE=細い黄線、葉間動脈中心線(INTERLOBAR_DESC)=細いシアン線。
+//   両中心線サンプル点間の最短距離が (葉間動脈半径+中間気管支幹半径) 未満の区間を赤で結び、
+//   コンソールに「貫通区間 t=… 距離=…」を出力する（オフセットが接触・非貫通かの検証用）。
+// ---------------------------------------------------------------------------
+const debugGroup = new THREE.Group();
+debugGroup.userData.kind = 'debug-group';
+root.add(debugGroup);
+{
+  const lineFrom = (points, color) => new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.9 }));
+  const artCurve = new THREE.CatmullRomCurve3(
+    INTERLOBAR_DESC.map(v => v.clone()), false, 'catmullrom', 0.5);
+  const NS = 60, biPts = [], artPts = [];
+  for (let i = 0; i <= NS; i++) {
+    biPts.push(BI_CENTERLINE.getPointAt(i / NS));
+    artPts.push(artCurve.getPointAt(i / NS));
+  }
+  debugGroup.add(lineFrom(biPts, 0xffd000));    // BI 中心線（黄）
+  debugGroup.add(lineFrom(artPts, 0x00d0ff));   // 葉間動脈中心線（シアン）
+  // 貫通チェック: 動脈サンプル点ごとに BI 上の最近点を求め、閾値未満なら赤で結んで警告。
+  const sumR = R_BI + R_ART_INTERLOBAR;
+  let globalMin = Infinity, globalMinT = 0, penetrateCount = 0;
+  for (let i = 0; i <= NS; i++) {
+    let best = Infinity, bp = null;
+    for (let j = 0; j <= NS; j++) {
+      const d = artPts[i].distanceTo(biPts[j]);
+      if (d < best) { best = d; bp = biPts[j]; }
+    }
+    if (best < globalMin) { globalMin = best; globalMinT = i / NS; }
+    if (best < sumR) {
+      penetrateCount++;
+      debugGroup.add(lineFrom([artPts[i].clone(), bp.clone()], 0xff0000));
+      console.warn(`[lung-rul] 貫通区間 t=${(i / NS).toFixed(3)} 距離=${best.toFixed(3)} (閾値=${sumR.toFixed(3)})`);
+    }
+  }
+  // サマリ: 両中心線の最短距離・閾値・貫通区間数を出力（閾値以上なら非貫通）。
+  console.log(`[lung-rul] 中心線間 最短距離=${globalMin.toFixed(3)} @t=${globalMinT.toFixed(3)} / 閾値(R_BI+R_ART)=${sumR.toFixed(3)} / 貫通区間=${penetrateCount}/${NS + 1} → ${penetrateCount === 0 ? '非貫通(OK)' : '貫通あり'}`);
+  debugGroup.visible = CONFIG.SHOW_DEBUG_AXES;
+}
+
+// ===========================================================================
+// 【検証出力】Masa が数値を見て次の微調整を指示するための一覧（CONFIG.ANATOMY / CONFIG.SWEEP を調整）。
+// ===========================================================================
+{
+  const A = CONFIG.ANATOMY;
+  // 検証1: 三角形総数（シーン全体）。
+  let triTotal = 0;
+  scene.traverse(o => { if (o.isMesh && o.geometry && o.geometry.index) triTotal += o.geometry.index.count / 3; });
+  console.log(`[検証1] 三角形総数=${triTotal} / buildSweptTube ${SWEPT_CALL_COUNT}回 / 動脈メッシュ ${arteryMeshes.length}`);
+
+  // 検証1b(§8-1,2): 各動脈枝の s₀(clamp前)/s₀(clamp後)/s_land/chordLen/effLen/devMax÷chordLen/アーチ。
+  //   全枝で devMax÷chordLen < 0.35 が目標（弓状アーチが解消できているかの直接指標）。
+  const archBad = [];
+  Object.keys(ARCH_DIAG).forEach(k => {
+    const d = ARCH_DIAG[k];
+    if (d.arch) archBad.push(`${k}=${d.ratio.toFixed(2)}`);
+    console.log(`[検証1b] ${k}: s₀前=${d.s0Raw.toFixed(3)} / s₀後=${d.s0.toFixed(3)} / s_land=${d.sLand.toFixed(3)} / chordLen=${d.chordLen.toFixed(3)} / effLen=${d.effLen.toFixed(3)} / devMax÷chord=${d.ratio.toFixed(3)} → ${d.arch ? 'アーチ疑い(要調整)' : 'OK'}`);
+  });
+  console.log(`[検証1b] 総括: ${archBad.length ? 'アーチ疑い ' + archBad.join(', ') : '全枝 devMax÷chordLen<0.35(OK)'}`);
+
+  // 検証2: 各動脈メッシュの中心線点数（全て RESAMPLE_MIN=${A ? CONFIG.SWEEP.RESAMPLE_MIN : ''}=96 以上）。
+  const ptStr = SWEPT_LOG.map(e => `${e.name}=${e.N}`).join(' / ');
+  const minPts = Math.min(...SWEPT_LOG.map(e => e.N));
+  console.log(`[検証2] 動脈中心線点数: ${ptStr} ／ 最小=${minPts}（≥${CONFIG.SWEEP.RESAMPLE_MIN} が目標: ${minPts >= CONFIG.SWEEP.RESAMPLE_MIN ? 'OK' : 'NG'}）`);
+
+  // 検証3: 各動脈の隣接中心線点間 方向変化角の最大値（度）。全枝 8度未満が目標。
+  const angOf = (cl) => {
+    let mx = 0;
+    for (let i = 1; i < cl.length - 1; i++) {
+      const a = cl[i].clone().sub(cl[i - 1]), b = cl[i + 1].clone().sub(cl[i]);
+      if (a.lengthSq() < 1e-12 || b.lengthSq() < 1e-12) continue;
+      const c = Math.min(1, Math.max(-1, a.normalize().dot(b.normalize())));
+      mx = Math.max(mx, Math.acos(c) * 180 / Math.PI);
+    }
+    return mx;
+  };
+  const bad = [];
+  const angMap = {};
+  const angStr = SWEPT_LOG.map(e => { const m = angOf(e.cl); angMap[e.name] = m; if (m >= 8) bad.push(`${e.name}=${m.toFixed(1)}°`); return `${e.name}=${m.toFixed(1)}°`; }).join(' / ');
+  console.log(`[検証3] 方向変化角(最大): ${angStr} ／ ${bad.length ? '8度超の枝: ' + bad.join(', ') : '全枝 8度未満(OK)'}`);
+  console.log(`[検証3] A4 = ${(angMap['A4'] ?? NaN).toFixed(1)}°（前回17.5° → ${angMap['A4'] != null && angMap['A4'] < 8 ? '8度未満達成(OK)' : '8度以上(未達)'}）`);
+
+  // 検証4: 各動脈の半径プロファイルが単調非増加（分岐部で増えていない）か。
+  const monoStr = SWEPT_LOG.map(e => {
+    let ok = true; for (let i = 1; i < e.rs.length; i++) if (e.rs[i] > e.rs[i - 1] + 1e-4) ok = false;
+    return `${e.name}=${ok ? '単調' : '増加あり'}`;
+  }).join(' / ');
+  console.log(`[検証4] 半径プロファイル単調性: ${monoStr}`);
+
+  // 検証5: A1↔B1, A3↔B3, Asc.A2↔B2, A4+5↔中葉支 の【伴走区間】最短距離・閾値(半径和)・貫通区間数。
+  //   伴走区間 = 気管支に沿う track（親からの Hermite 移行部は分岐部であり伴走区間ではないので除外）。
+  const nameToRegion = { A1: 'S1', A3: 'S3', A2: 'S2' };
+  ACCOMPANY_PAIRS.forEach(pr => {
+    const bc = new THREE.CatmullRomCurve3(pr.brn.map(p => p.clone()), false, 'centripetal');
+    const NB = 60, bp = []; for (let i = 0; i <= NB; i++) bp.push(bc.getPointAt(i / NB));
+    // 閾値は局所の半径和（気管支0.34→0.12・動脈 rStart→rStart×TAPER）で判定（末梢は細いので閾値も小さい）。
+    //   最大離開距離が (半径和)×1.6 を超えると「伴走できていない（浮いている）」証拠として報告。
+    let gRatio = Infinity, pen = 0, farRatio = 0, farU = 0;
+    pr.track.forEach((ap, k) => {
+      const u = k / (pr.track.length - 1);
+      const thr = THREE.MathUtils.lerp(0.34, 0.12, u) + THREE.MathUtils.lerp(pr.rStart, pr.rStart * A_ANAT.TAPER_END_RATIO, u);
+      let b = Infinity; for (const q of bp) b = Math.min(b, ap.distanceTo(q));
+      gRatio = Math.min(gRatio, b / thr); if (b < thr) pen++;
+      if (b / thr > farRatio) { farRatio = b / thr; farU = u; }
+    });
+    const floated = farRatio > 1.3;   // §8-4 離開比 1.3 超で報告
+    console.log(`[検証5] ${pr.name}↔${nameToRegion[pr.name] || '中葉支'} 伴走 最短/閾値比=${gRatio.toFixed(2)}（1.0で接触） / 貫通点=${pen}/${pr.track.length} / 最大離開比=${farRatio.toFixed(2)}@u=${farU.toFixed(2)} → ${pen === 0 ? '非貫通(OK)' : '貫通あり(要調整)'}${floated ? ' / 離開>1.3(伴走が緩い)' : ''}`);
+  });
+
+  // 検証6: BI中心線 ↔ 葉間動脈中心線の最短距離・閾値・貫通区間数。
+  {
+    const NS = 80, biPts = [], artPts = [];
+    for (let i = 0; i <= NS; i++) { biPts.push(BI_CENTERLINE.getPointAt(i / NS)); artPts.push(interArtCurve.getPointAt(i / NS)); }
+    const thr = R_BI + R_ART_INTERLOBAR;
+    let gMin = Infinity, pen = 0;
+    for (let i = 0; i <= NS; i++) { let b = Infinity; for (let j = 0; j <= NS; j++) b = Math.min(b, artPts[i].distanceTo(biPts[j])); if (b < gMin) gMin = b; if (b < thr) pen++; }
+    console.log(`[検証6] BI↔葉間動脈 最短=${gMin.toFixed(3)} / 閾値=${thr.toFixed(3)} / 貫通区間=${pen}/${NS + 1} → ${pen === 0 ? '非貫通(OK)' : '貫通あり(要調整)'}`);
+  }
+
+  // 検証6b: 中心線と公称半径による近接の目安。生成後の表面交差検査とは区別する。
+  //   肺切除術の2D図では前後関係の「重なり」は必要なので許容し、中心線が深く食い込む場合だけ貫通扱い。
+  {
+    const ds = entry => entry.cl.map((p,i)=>({p,r:entry.rs[i]||0}));
+    const veins = SKELETON_LINES.filter(e => e.kind === 'vein');
+    const blockers = SKELETON_LINES.filter(e => e.kind === 'artery' || e.kind === 'bronchus');
+    let minRatio = Infinity, minPair = '', overlap = 0, penetration = 0, checks = 0;
+    veins.forEach(vl => {
+      const vp = ds(vl);
+      blockers.forEach(bl => {
+        const bp = ds(bl);
+        vp.forEach(a => bp.forEach(b => {
+          const thr = (a.r + b.r) * 1.04;
+          if (thr < 1e-6) return;
+          const ratio = a.p.distanceTo(b.p) / thr;
+          checks++;
+          if (ratio < minRatio) { minRatio = ratio; minPair = `${vl.name}↔${bl.name}`; }
+          if (ratio < 1) overlap++;
+          if (ratio < 0.68) penetration++;
+        }));
+      });
+    });
+    const result = penetration === 0
+      ? (overlap === 0 ? '非重なり(OK)' : `重なりあり(${overlap}点・許容)`)
+      : `貫通疑い(${penetration}点・要調整)`;
+    console.log(`[検証6b] PV↔PA/気管支 近接 最小/閾値比=${minRatio.toFixed(6)} @${minPair} / 判定=${result} / checks=${checks}`);
+  }
+
+  // 検証7: Y(上葉支起始)・Y(PA本幹軸)・差（-0.22 が目標）。
+  console.log(`[検証7] Y(上葉支起始)=${SKEL.rulTakeoff.y.toFixed(3)} / Y(PA本幹軸)=${PA_TRUNK_Y.toFixed(3)} / 差=${(PA_TRUNK_Y - SKEL.rulTakeoff.y).toFixed(3)}（目標 ${A.PA_TRUNK_Y_OFFSET}）`);
+
+  // 検証8(§8-5): §4 で導出された A4+5 / A6 の実 t（fixed_t 時は CONFIG の T_A45/T_A6 と一致）。
+  console.log(`[検証8] A4+5 起始t（導出）=${_A45_ORIGIN_T.toFixed(3)}（mode=${A.A45_ORIGIN_MODE} / 従来 T_A45=${A.T_A45}） ／ A6 起始t（導出）=${_A6_ORIGIN_T.toFixed(3)}（mode=${A.A6_ORIGIN_MODE} / 従来 T_A6=${A.T_A6}）`);
+  console.log(`[検証8] A4/A5 二分岐点=(${MLA_BIF.x.toFixed(2)}, ${MLA_BIF.y.toFixed(2)}, ${MLA_BIF.z.toFixed(2)})`);
+
+  // 検証8b(§8-6): PA本幹 中枢端 / carina 座標と X 差（左主断端より内側へ伸ばしすぎていないか）。
+  {
+    const h = CONFIG.PA_TRUNK_PATH[0], c = SKEL.carina;
+    console.log(`[検証8b] PA本幹中枢端=(${h[0].toFixed(2)}, ${h[1].toFixed(2)}, ${h[2].toFixed(2)}) / carina=(${c.x.toFixed(2)}, ${c.y.toFixed(2)}, ${c.z.toFixed(2)}) / X差=${(h[0] - c.x).toFixed(3)}（MEDIAL_MARGIN=${A.PA_TRUNK_MEDIAL_MARGIN}）`);
+  }
+
+  // 検証8c(§8-7): 葉間動脈の打ち切り t と、打ち切り後の PA本幹中心線全長。
+  {
+    const pc = new THREE.CatmullRomCurve3(CONFIG.PA_TRUNK_PATH.map(p => new THREE.Vector3(p[0], p[1], p[2])), false, 'catmullrom', 0.5);
+    console.log(`[検証8c] A7-10打ち切り: TRUNCATE=${A.PA_DISTAL_TRUNCATE} / 打ち切りt=${_PA_DISTAL_END_T.toFixed(3)}（設定 ${A.PA_DISTAL_END_T}） / 打ち切り後 本幹中心線全長=${pc.getLength().toFixed(3)}`);
+  }
+
+  // 検証9(§4-6): 実測半径 vs CONFIG 設定値（食い違えば radiusFn/プロファイルの結線バグ）。
+  const findSk = n => SKELETON_LINES.find(e => e.name === n);
+  const rAt = (n, t) => { const e = findSk(n); if (!e) return NaN; return e.rs[Math.round(t * (e.rs.length - 1))]; };
+  const cmp = (label, meas, conf) => `${label} 実測=${(meas ?? NaN).toFixed(3)}/設定=${conf.toFixed(3)}${Math.abs((meas ?? 1e9) - conf) < 5e-3 ? '(一致)' : '(不一致!)'}`;
+  console.log('[検証9] ' + [
+    cmp('PA本幹起始', rAt('PA-trunk', 0), A.R_PA_TRUNK),
+    cmp('葉間中央', rAt('PA-trunk', 0.45), A.R_PA_INTERLOBAR),
+    cmp('A7-10末端', rAt('PA-trunk', 1), A.R_PA_DISTAL),
+    cmp('右主気管支', rAt('右主気管支', 0), A.R_RMB),
+    cmp('中間気管支幹', rAt('中間気管支幹', 0), A.R_BI),
+  ].join(' / '));
+
+  // 検証10(§4-8): SVGダンプの出力方式と出力先。
+  console.log('[検証10] SVGダンプ: 優先2（ページ内エクスポート）採用。Shift+S でダウンロード / SHOW_DEBUG_AXES時は凡例ボタン / window.dumpSkeletonSVG() で文字列取得。ファイル名 skeleton.svg。骨格線数=' + SKELETON_LINES.length);
+
+  // 検証11: フォアグラウンド平均FPS は animate ループで別途出力（バックグラウンド計測は無効）。
+  // 参考: 右主:中間気管支幹=1:${(SKEL.rulTakeoff.distanceTo(SKEL.biEnd) / SKEL.carina.distanceTo(SKEL.rulTakeoff)).toFixed(3)}（1:1.75 維持）。
+}
+
+// レイヤー表示トグル（気管支 B / 肺動脈 A / 肺静脈 V / 肺実質 / デバッグ軸、デバッグ軸のみ既定OFF）。
+//   OFF時は該当メッシュが非表示になり、Raycaster も自動的に対象外にするため、
+//   残るレイヤーのホバー/選択判定は機能し続ける。
+const layerVisible = { bronchus: true, artery: true, vein: true, parenchyma: true, debug: CONFIG.SHOW_DEBUG_AXES };
+const LAYER_ACTIONS = {
+  bronchus:   v => { bronchusMeshes.forEach(m => m.visible = v);
+                     if (trunkMesh) trunkMesh.visible = v;
+                     centralGroup.visible = v; },   // 中枢気管支も気管支レイヤーで表示制御
+  artery:     v => { arteryGroup.visible = v; },
+  vein:       v => { veinGroup.visible = v; },
+  parenchyma: v => { lobeMesh.visible = v; segmentMarkers.forEach(m => m.visible = v); },
+  debug:      v => { debugGroup.visible = v; },     // デバッグ軸線の表示切替
+};
+document.querySelectorAll('#legend .legend-row.layer').forEach(row => {
+  // 凡例行の初期 aria-pressed を layerVisible（＝CONFIG）に合わせる（デバッグ軸は既定OFF）。
+  const layer = row.dataset.layer;
+  if (layer in layerVisible) row.setAttribute('aria-pressed', String(layerVisible[layer]));
+  row.addEventListener('click', () => {
+    const on = row.getAttribute('aria-pressed') !== 'false';   // 現在の状態
+    const next = !on;
+    row.setAttribute('aria-pressed', String(next));
+    layerVisible[layer] = next;                 // ラベルの追従表示にも使用
+    (LAYER_ACTIONS[layer] || (() => {}))(next);
+    tooltip.style.opacity = '0';                // OFFにしたレイヤー由来の古いhover表示を残さない
+    tooltip.innerHTML = '';
+  });
+});
+
+// ---------------------------------------------------------------------------
+// モデルを中心へ移動し、カメラを全体が収まるよう配置
+// ---------------------------------------------------------------------------
+const modelCenter = new THREE.Vector3();
+let modelRadius = 5;
+function frameModel() {
+  // クリップ平面はワールド座標で定義するため root は移動させない。
+  const box = new THREE.Box3().setFromObject(root);
+  box.getCenter(modelCenter);
+  const size = box.getSize(new THREE.Vector3());
+  modelRadius = 0.5 * Math.max(size.x, size.y, size.z);
+  controls.target.copy(modelCenter);
+  placeCamera();
+}
+function placeCamera() {
+  // 全体が画面に収まる距離を視野角から算出（余白1.4倍）
+  const fov = camera.fov * Math.PI / 180;
+  const dist = (modelRadius / Math.sin(fov / 2)) * 1.4;
+  // 解剖学的標準向き: 頭側=上(+Y)、腹側=手前(+Z)、患者右の前外側から見る(-X,+Z)。
+  const dirv = new THREE.Vector3(-0.45, 0.32, 1.0).normalize();
+  camera.position.copy(modelCenter).addScaledVector(dirv, dist);
+  camera.near = Math.max(0.1, dist - modelRadius * 3);
+  camera.far = dist + modelRadius * 6;
+  camera.updateProjectionMatrix();
+  controls.minDistance = modelRadius * 1.2;
+  controls.maxDistance = dist * 3;
+  controls.update();
+}
+frameModel();
+
+// ---------------------------------------------------------------------------
+// リサイズ対応
+// ---------------------------------------------------------------------------
+function resize() {
+  const w = viewport.clientWidth;
+  const h = viewport.clientHeight;
+  if (w === 0 || h === 0) return;
+  renderer.setSize(w, h);        // canvas の CSS サイズも viewport に合わせる
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---------------------------------------------------------------------------
+// アニメーションループ（起動後10秒間の平均FPSを1度だけ出力＝検証7）
+// ---------------------------------------------------------------------------
+let _fpsT0 = null, _fpsFrames = 0, _fpsReported = false;
+document.getElementById('build-state').hidden=true;
+const preset=document.getElementById('preset');
+preset.addEventListener('change',()=>{
+  const choice=preset.value;
+  preset.value='';
+  if(choice==='pv'||choice==='vessels') setLayers(choice);
+  else if(choice!=='') setView(choice);
+});
+document.getElementById('reset-view').addEventListener('click',()=>setLayers('all'));
+function setLayers(mode){
+  viewport.classList.remove('v2focus');
+  if(mode){
+    for(const row of document.querySelectorAll('#legend .legend-row.layer')){
+      const key=row.dataset.layer;
+      if(key==='debug'){if(mode==='all'&&layerVisible.debug) row.click();continue;}
+      const show=mode==='all'||key==='vein'||(mode==='vessels'&&key!=='parenchyma');
+      if(layerVisible[key]!==show) row.click();
+    }
+    if(mode==='all'){camera.zoom=Math.min(1.29,camera.aspect*1.14); frameModel();}
+  }
+}
+function setView(view){
+  viewport.classList.remove('v2focus');
+  if(view==='6')setLayers('pv');
+  const poses=[[-1.4,.7,10],[-1.4,5.7,8.66],[-10,-3,-3],[-1.4,.7,-10],[-1.4,-9,2.4],[8.6,.7,0],[-1.8,4.6,7.5],[-6,-4,2],[-8,.4,0],[-1.1,1.35,8],[.64,1.22,-9],[-10,.7,-1.25]];
+  controls.target.set(-1.4,.7,0);
+  if(view==='6') controls.target.set(-1.34,.24,1.47);
+  camera.position.set(...poses[Number(view)]);
+  camera.near=.1;camera.far=50;camera.zoom=view==='6'?Math.min(1.85,1.42*camera.aspect):1;
+  if(view==='11'){
+    setLayers('pv');
+    viewport.classList.add("v2focus");
+    controls.target.set(-2.12,1.23,.02);
+    camera.zoom=Math.min(1.39,1.22*camera.aspect);
+  }
+  if(view==='9'){
+    setLayers('vessels');
+    controls.target.set(-.78,.02,1.67);
+    camera.zoom=Math.min(2.45,1.75*camera.aspect);
+  }
+  if(view==='10'){
+    controls.target.set(.24,.91,.3);
+    camera.zoom=Math.min(1.12,1.34*camera.aspect);
+    for(const row of document.querySelectorAll('#legend .legend-row.layer')){
+      const k=row.dataset.layer;
+      if(layerVisible[k] !== (k==='bronchus')) row.click();
+    }
+  }
+  if(view==='7'||view==='8'){
+    // 2つの視点で同じ葉間部を比較できるよう、注視点を固定する。
+    controls.target.set(-1.45,.43,.12);
+    camera.zoom=Math.min(2.1,1.56*camera.aspect);
+    const layers=view==='7'?['artery','bronchus']:['artery','vein'];
+    for(const row of document.querySelectorAll('#legend .legend-row.layer')){
+      const k=row.dataset.layer;
+      if(layerVisible[k]!==layers.includes(k)) row.click();
+    }
+  }
+  camera.updateProjectionMatrix();controls.update();
+}
+
+// Astra 表示。中心線・半径・三角形・ホバー判定には触れず、材質だけを交換する。
+const studio = (() => {
+  const size = new THREE.Vector2();
+  const zMap = new THREE.WebGLRenderTarget(1,1);
+  zMap.depthTexture = new THREE.DepthTexture(1,1,THREE.UnsignedIntType);
+  const depthMat = new THREE.MeshDepthMaterial({side:THREE.DoubleSide});
+  const uniforms = {
+    zBuffer:{value:zMap.depthTexture}, pixels:{value:size},
+    clipPlanes:{value:new THREE.Vector2()}, lens:{value:1},
+    lightPaper:{value:0}, relief:{value:1},
+  };
+  const vertex = `
+    #if CENTRAL_WALL == 1
+      attribute vec3 wallData;
+    #endif
+    #if CENTRAL_WALL == 1
+      varying vec3 profile;
+    #endif
+    varying vec3 point,eye,norm,localN;
+    varying vec2 coords;
+    void main(){
+      #if CENTRAL_WALL == 1
+        profile=wallData;
+      #endif
+      localN=normal; point=position;
+      coords=uv;
+      eye=(modelViewMatrix*vec4(position,1.)).xyz;
+      norm=normalMatrix*normal;
+      #if CENTRAL_WALL == 1
+        float joinMask=(1.-smoothstep(.46,.76,distance(position.xy,vec2(.5,2.))))*(1.-smoothstep(.035,.105,position.z));
+        float flattening=mix(.64*wallData.x,1.,joinMask);
+        #if UPPER == 1
+          flattening*=wallData.z;
+        #endif
+        if(normal.z<-.35||joinMask>.1) norm=normalMatrix*normalize(mix(normal,vec3(0.,0.,-1.),flattening));
+      #endif
+      gl_Position=projectionMatrix*vec4(eye,1.);
+    }`;
+  const fragment = `
+    #if CENTRAL_WALL == 1
+      varying vec3 profile;
+    #endif
+    varying vec3 point,eye,norm,localN;
+    varying vec2 coords;
+    uniform sampler2D zBuffer;
+    uniform vec2 pixels,clipPlanes;
+    uniform float lens,lightPaper,relief,opacity;
+    uniform vec4 cut;
+    uniform vec3 axis;
+    uniform float ridges;
+    float hash(vec3 p){
+      p=fract(p*.1031);
+      p+=dot(p,p.yzx+33.33);
+      return fract((p.x+p.y)*p.z);
+    }
+    float noise(vec3 p){
+      vec3 a=floor(p), b=fract(p); b=b*b*(3.-2.*b);
+      vec3 i=vec3(1,0,0);
+      return mix(
+        mix(mix(hash(a),hash(a+i),b.x),mix(hash(a+i.yxz),hash(a+i+i.yxz),b.x),b.y),
+        mix(mix(hash(a+i.yzx),hash(a+i+i.yzx),b.x),mix(hash(a+i.yzx+i.yxz),hash(a+1.),b.x),b.y),b.z);
+    }
+    // 深度から視点座標へ戻し、接平面より手前にある近傍だけを遮蔽として積算。
+    float contact(vec3 normal){
+      vec2 st=gl_FragCoord.xy/pixels;
+      float z=-eye.z, reach=min(1.15,245.*z/lens);
+      float angle=6.28318*fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
+      vec2 d=vec2(cos(angle),sin(angle));
+      float sum=0.;
+      for(int i=0;i<44;i++){
+        float u=(float(i)+.7)/44.;
+        vec2 tap=st+d*(1.5+u*u*reach*lens/z)/pixels;
+        d=mat2(-.73737,.67549,-.67549,-.73737)*d;
+        float dep=texture2D(zBuffer,tap).x;
+        float zp=clipPlanes.x*clipPlanes.y/mix(clipPlanes.y,clipPlanes.x,dep);
+        vec3 diff=vec3((tap-.5)*pixels*zp/lens,-zp)-eye;
+        float l=length(diff);
+        sum+=max(0.,dot(normal,diff)-.004)/(l+.0001)*(1.-smoothstep(.035,reach,l));
+      }
+      return exp(-sum*.123);
+    }
+    float highlight(vec3 n,vec3 v,vec3 l,float gloss){
+      return pow(max(0.,dot(n,normalize(v+l))),gloss);
+    }
+    void main(){
+      vec3 v=normalize(-eye);
+      vec3 n=normalize(norm);
+      if(dot(v,n)<0.) n=-n;
+      float facing=clamp(dot(n,v),0.,1.);
+      vec3 p=point;
+      float a=noise(p*4.3), b=noise(p*12.+a*1.6), c=noise(p*34.+b*.65);
+      float fine=noise(p*88.);
+      float cloud=.50*a+.29*b+.16*c+.05*fine-.5;
+      #if TISSUE == 3
+        // 薄い実質の輪郭。肺内の細い枝を埋めないよう中心部を透かす。
+        float rim=pow(1.-facing,2.1);
+        float cells=noise(p*18.+b*2.);
+        float lace=1.-smoothstep(.01,.078,abs(cells-.48));
+        float density=.052+.087*a+.21*rim+.034*lace+.03*c;
+        vec3 tint=mix(vec3(.52,.22,.29),vec3(1.,.75,.68),.44+cloud*1.42+rim*.48);
+        tint+=vec3(.28,.27,.25)*rim;
+        float alpha=density*(.40+.83*rim)+.26*pow(1.-facing,8.);
+        gl_FragColor=vec4(tint,alpha);
+        return;
+      #else
+        float ao=contact(n);
+        float band=0.;
+        float bump=.00034*(c-.5)+.00009*(fine-.5)+.00092*(b-.5);
+        #if TISSUE == 0
+          float t=coords.y;
+          float w=6.283185*(t*ridges+.10*a+.035*b);
+          float gate=smoothstep(.0,.09,t)*(1.-smoothstep(.9,1.,t))*smoothstep(1.,3.,ridges);
+          // 『気管支鏡テキスト』図Ⅲ-1-1
+          // 背側はモデルの -Z。膜の幅・色と末梢の斑紋は模式表現。
+          vec3 wall=normalize(localN);
+          float dorsal=-wall.z;
+          float membrane=0.;
+          #if CENTRAL_WALL == 1
+            membrane=profile.x; gate*=profile.z;
+            float junction=(1.-smoothstep(.47,.71,distance(p.xy,vec2(.5,2.))))*(1.-smoothstep(.038,.10,p.z));
+            membrane=mix(membrane,1.,junction);
+            band=gate*smoothstep(.05,.94,.5+.5*cos(w))*(1.-membrane);
+            float seam=4.*membrane*(1.-membrane);
+            // 分岐をまたぐ同一座標で縦走襞を描く。右主気管支の傾きへ徐々に追従。
+            float axialY=2.-p.y;
+            float bend=.5*(axialY+sqrt(axialY*axialY+.105));
+            float track=p.x-.5+.50*bend-.24*max(0.,axialY-1.23);
+            float grain=.5+.5*cos(31.*track+.34*a);
+            #if UPPER == 0
+              float left=smoothstep(.73,1.16,p.x)*(1.-smoothstep(1.88,2.19,p.y));
+              float leftGrain=.5+.5*cos(30.*(p.y-2.+.667*(p.x-.5))+.34*a);
+              grain=mix(grain,leftGrain,left);
+            #endif
+            // 同じ座標から分岐を横切る縦走襞と軟骨の減衰を計算する。
+            vec2 q=p.xy-vec2(-.12268,.76847);
+            float sideward=dot(q,vec2(-.9864,.1644));
+            float crosswise=dot(q,vec2(.1644,.9864));
+            float arm=smoothstep(.17,.64,sideward)*(1.-smoothstep(.28,.47,abs(crosswise)));
+            float rootMask=smoothstep(.04,.23,sideward)*(1.-smoothstep(.53,.81,sideward))*(1.-smoothstep(.26,.50,abs(crosswise)));
+            float limb=.5+.5*cos(41.*crosswise+.34*a);
+            grain=mix(grain,limb,arm);
+            band*=1.-rootMask;
+            bump+=.007*band+.003*seam+.0011*grain*membrane;
+            vec3 color=mix(vec3(.83,.515,.425),vec3(1.,.902,.756),.46+cloud*.65+band*.31);
+            color=mix(color,vec3(.82,.47,.405)+.075*grain+.135*cloud,membrane);
+            color+=.067*seam;
+            float shine=.131-.06*membrane;
+            #if UPPER == 1
+              float plate=smoothstep(.32,.68,noise(p*8.+b*.44));
+              vec3 distal=mix(vec3(.84,.53,.46),vec3(.99,.827,.706),.54+cloud*.62+.24*plate);
+              color=mix(distal,color,profile.z);
+              shine=mix(.102,shine,profile.z);
+              bump+=(1.-profile.z)*(.00135*plate-.003*seam-.0011*grain*membrane);
+            #endif
+          #else
+            float plate=smoothstep(.32,.68,noise(p*8.+b*.44));
+            bump+=.00135*plate;
+            vec3 color=mix(vec3(.84,.53,.46),vec3(.99,.827,.706),.54+cloud*.62+.24*plate);
+            float shine=.102;
+          #endif
+        #elif TISSUE == 1
+          vec3 color=mix(vec3(.63,.105,.166),vec3(1.,.385,.317),.50+cloud*.75);
+          float shine=.305;
+        #else
+          vec3 color=mix(vec3(.113,.295,.482),vec3(.25,.713,.842),.55+cloud*.59);
+          float shine=.296;
+        #endif
+        // モデル座標で表面の微細な濃淡・反射を固定。頂点変位なし。
+        vec3 dx=dFdx(eye),dy=dFdy(eye);
+        vec3 u=cross(dy,n),tangent=cross(n,dx);
+        float det=dot(dx,u);
+        vec3 grad=(u*dFdx(bump)+tangent*dFdy(bump))*sign(det)/max(abs(det),1.e-8);
+        n=normalize(n-relief*grad*min(1.,.25/(length(grad)+.001)));
+        vec3 key=normalize(vec3(-.66,.88,.53)),fill=normalize(vec3(.86,.38,-.19));
+        float wrap=clamp((dot(n,key)+.36)/1.36,0.,1.);
+        float secondary=max(0.,dot(n,fill));
+        float edge=pow(1.-facing,2.65);
+        vec3 lit=color*(vec3(.365,.286,.314)+vec3(.79,.803,.78)*wrap+vec3(.14,.21,.29)*secondary);
+        lit+=color*vec3(.18,.072,.04)*max(0.,-n.y);
+        lit+=shine*(vec3(1.,.945,.885)*(highlight(n,v,key,29.)+.72*highlight(n,v,key,119.))
+             +vec3(.56,.80,1.)*highlight(n,v,fill,48.));
+        lit+=vec3(.44,.68,.86)*(.36*edge+.28*pow(max(0.,dot(n,normalize(vec3(.58,.65,-.18)))),7.));
+        lit+=vec3(.96,.62,.50)*.22*pow(max(0.,dot(n,normalize(vec3(-.89,-.39,-.17)))),9.);
+        // 拡散面の中に細長い光源の反射と、かすかな線維状の色むらを重ねる。
+        vec3 refl=reflect(-v,n);
+        float bar=1.-smoothstep(.017,.16,abs(refl.x+.47+.075*refl.y));
+        bar*=smoothstep(.32,.72,refl.z)*smoothstep(-.55,.3,refl.y);
+        lit+=vec3(.82,.93,.98)*bar*shine*.92;
+        // 軟らかい反射光と細い輪郭の彩色
+        float wash=pow(1.-abs(2.*wrap-1.),3.);
+        lit+=vec3(.059,.016,.008)*wash+.009*(fine-.5);
+        lit+=.085*color*pow(1.-facing,1.3);
+        lit*=.86+.14*smoothstep(.015,.24,facing);
+        float thread=noise(p*vec3(23.,4.,11.)+1.8*b+2.2*a);
+        lit+=.018*(smoothstep(.725,.86,thread)-.15);
+        lit+=vec3(.11,.125,.168)*pow(1.-facing,4.);
+        lit*=1.-.10*smoothstep(0.,2.8,-p.z);
+        
+        // 切離端の平面にだけ、内腔を示す模式的な陰影を付与。
+        if(cut.w>0.){
+          vec3 rel=p-cut.xyz;
+          float h=dot(rel,axis);
+          float r=length(rel-axis*h)/cut.w;
+          #if CENTRAL_WALL == 1
+            float chord=ridges>6.5?.685:.485;
+            r=max(r,-rel.z/(chord*cut.w));
+          #endif
+          float face=(1.-smoothstep(.003,.013,abs(h)))*(1.-smoothstep(.915,.965,r));
+          float inner=1.-smoothstep(.73,.786,r+cloud*.028);
+          vec3 inside=color*(.15+.34*pow(min(r,1.),4.))+.018;
+          vec3 lip=color*.96+vec3(.18,.125,.105)+.19*exp(-pow(abs(r-.81)*34.,2.));
+          lit=mix(lit,mix(lip,inside,inner),face);
+        }
+        lit*=mix(vec3(.27,.165,.20),vec3(1.),ao);
+        lit+=lightPaper*.026;
+        gl_FragColor=vec4(lit,opacity);
+      #endif
+    }`;
+  const entries=[];
+  const line=name=>SKELETON_LINES.find(e=>e.name===name);
+  function finish(mesh,type,count=0,cap=null){
+    const base=mesh.material;
+    const cut=new THREE.Vector4(0,0,0,0),axis=new THREE.Vector3(0,1,0);
+    if(cap){
+      const {cl,rs}=line(cap[0]);
+      const j=cap[1]?cl.length-1:0;
+      const p=cl[j];
+      cut.set(p.x,p.y,p.z,rs[j]);
+      axis.subVectors(p,cl[j?j-1:1]).normalize();
+      if(type===2){axis.set(1,0,0);cut.w*=.91;}
+    }
+    const paint=new THREE.ShaderMaterial({
+      vertexShader:vertex,fragmentShader:fragment,defines:{TISSUE:type,UPPER:mesh===trunkMesh?1:0,CENTRAL_WALL:(mesh===trunkMesh||[0,1,2,3,7].includes(centralMeshes.indexOf(mesh)))?1:0},
+      uniforms:{...uniforms,cut:{value:cut},axis:{value:axis},opacity:{value:1},ridges:{value:count}},
+      side:base.side,transparent:base.transparent,depthWrite:base.depthWrite
+    });
+    paint.forceSinglePass=true;
+    entries.push({mesh,base,paint});
+  }
+  if(trunkMesh) finish(trunkMesh,0,5.2);
+  bronchusMeshes.forEach(m=>finish(m,0,3.3));
+  centralMeshes.forEach((m,i)=>finish(m,0,[7,0,6,7,4,4,4,5][i]||0,
+    i===0?['気管',false]:i===3?['下葉支断端',true]:i===7?['左主気管支断端',true]:null));
+  arteryMeshes.forEach((m,i)=>finish(m,1,0,i===0?['PA-trunk',false]:null));
+  veinGroup.children.filter(m=>m.material===veinMat).forEach(m=>finish(m,2,0,['V1-main-surface',false]));
+  finish(lobeMesh,3);
+  const background=scene.background;
+  const depthExclusions=[lobeMesh,debugGroup,...veinHitMeshes,...segmentMarkers];
+  let mode='night', dirty=true;
+  function select(next){
+    mode=next; dirty=true;
+    viewport.dataset.finish=mode;
+    for(const {mesh,base,paint} of entries) mesh.material=mode==='plain'?base:paint;
+    scene.background=mode==='plain'?background:null;
+    uniforms.lightPaper.value=mode==='paper'?1:0;
+  }
+  document.getElementById('finish').addEventListener('change',event=>select(event.target.value));
+  controls.addEventListener('change',()=>dirty=true);
+  window.addEventListener('resize',()=>dirty=true);
+  document.addEventListener('click',()=>dirty=true,true);
+  renderer.setClearColor(0x000000,0);
+  // 上下の余白を確保しつつ、初期表示で肺門部を大きく見せる。
+  camera.zoom=Math.min(1.29,camera.aspect*1.14);
+  camera.updateProjectionMatrix();
+  select(mode);
+  let lastKey='';
+  function draw(){
+    const viewKey=[camera.position.x,camera.position.y,camera.position.z,camera.zoom,controls.target.x,controls.target.y,controls.target.z,mode,viewport.clientWidth,viewport.clientHeight,selectedRegion,...Object.values(layerVisible)].join('/');
+    if(!dirty&&lastKey===viewKey) return;
+    lastKey=viewKey;
+    segmentMarkers.forEach(m=>m.visible=mode==='plain'&&layerVisible.parenchyma);
+    if(mode!=='plain'){
+      dirty=true;
+      for(const {paint,base} of entries){
+        paint.uniforms.opacity.value=base.opacity;
+        paint.depthWrite=base.depthWrite;
+      }
+      if(dirty){
+        renderer.getDrawingBufferSize(size);
+        zMap.setSize(size.x,size.y);
+        uniforms.clipPlanes.value.set(camera.near,camera.far);
+        uniforms.lens.value=camera.projectionMatrix.elements[5]*size.y*.5;
+        const hidden=depthExclusions.concat(entries.filter(e=>e.base.opacity<.5).map(e=>e.mesh));
+        const saved=hidden.map(m=>m.visible);
+        hidden.forEach(m=>m.visible=false);
+        scene.overrideMaterial=depthMat;
+        renderer.setRenderTarget(zMap);
+        renderer.render(scene,camera);
+        renderer.setRenderTarget(null);
+        scene.overrideMaterial=null;
+        hidden.forEach((m,i)=>m.visible=saved[i]);
+        dirty=false;
+      }
+    }
+    renderer.render(scene,camera);
+    dirty=false;
+  }
+  return {draw,select};
+})();
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  updateLabels();
+  studio.draw();
+  // 検証10: フォアグラウンド（フォーカスあり・可視）時のみ 10秒平均FPSを計測（バックグラウンド計測は無効）。
+  const now = performance.now();
+  const fg = document.hasFocus() && document.visibilityState === 'visible';
+  if (!_fpsReported) {
+    if (!fg) { _fpsT0 = null; _fpsFrames = 0; }        // フォーカスを失ったら計測窓をリセット
+    else {
+      if (_fpsT0 === null) _fpsT0 = now;
+      _fpsFrames++;
+      if (now - _fpsT0 >= 10000) {
+        const fps = _fpsFrames / ((now - _fpsT0) / 1000);
+        console.log(`[検証10] 平均FPS(フォアグラウンド10秒)=${fps.toFixed(1)} / 三角形=${renderer.info.render.triangles} / 描画コール=${renderer.info.render.calls}`);
+        _fpsReported = true;
+      }
+    }
+  }
+}
+animate();
+</script>
+
+</body>
+</html>

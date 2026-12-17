@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGEAN試験 — 切除可能NSCLC 周術期 durvalumab（術前化学療法併用＋術後維持） — Scraps — LungAtlas</title>
+<meta name="description" content="AI自動生成のドラフト。AEGEAN試験（切除可能NSCLC、周術期durvalumab）の整理メモ。LungAtlas Scraps。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --surface2: #f0f4f1;
+  --border: #d4e0d6;
+  --border2: #b8cfbb;
+  --green-dark: #0d5c3a;
+  --green-mid: #1a7a4e;
+  --green-light: #e4f0e8;
+  --green-pale: #f0f7f2;
+  --blue-dark: #0c3d6e;
+  --blue-light: #e3edf8;
+  --purple-dark: #3b2d7a;
+  --purple-light: #eeebfb;
+  --amber-dark: #6b3d00;
+  --amber-light: #fdf0d8;
+  --text: #111a14;
+  --text2: #3d5042;
+  --text3: #6b8070;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+
+.scrap-banner {
+  background: #fff8e1;
+  border-bottom: 1px solid #f59e0b;
+  color: var(--amber-dark);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding: 12px 28px;
+  text-align: left;
+}
+.scrap-banner strong { font-weight: 600; }
+
+.scrap-summary {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.75;
+  background: var(--green-pale);
+  border-left: 3px solid var(--green-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px;
+  margin: 14px 0 20px;
+}
+
+.scrap-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.scrap-body h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin: 28px 0 10px;
+}
+.scrap-body p { margin: 0 0 14px; }
+.scrap-body ul, .scrap-body ol { margin: 0 0 14px 20px; }
+
+.scrap-refs {
+  margin: 32px 0 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.scrap-refs h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.scrap-refs ol { margin: 0 0 0 18px; font-size: 13px; color: var(--text2); line-height: 1.8; }
+.scrap-refs li { margin-bottom: 10px; }
+.scrap-refs a { color: var(--green-dark); }
+
+.comp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+.comp-table th { padding: 9px 12px; background: var(--surface2); font-weight: 600; color: var(--text); border: 1px solid var(--border); text-align: left; }
+.comp-table td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text2); line-height: 1.5; vertical-align: top; }
+.comp-table tr:nth-child(even) td { background: #f8fbf9; }
+.comp-table td:first-child { font-weight: 600; color: var(--text); }
+.comp-table .num { font-family: var(--mono); text-align: center; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
+.stat { background: var(--green-pale); border-radius: 8px; padding: 11px 14px; }
+.stat-val { font-size: 18px; font-weight: 600; color: var(--green-dark); font-family: var(--mono); }
+.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+.stat-vs { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+.gl-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 14px; }
+.gl-item { display: flex; align-items: flex-start; gap: 8px; border-radius: 8px; padding: 10px 13px; font-size: 12px; line-height: 1.65; }
+.gl-jp { background: var(--green-light); color: var(--green-dark); }
+.gl-us { background: var(--blue-light); color: var(--blue-dark); }
+.gl-eu { background: var(--purple-light); color: var(--purple-dark); }
+.gl-warn { background: var(--amber-light); color: var(--amber-dark); }
+.gl-flag { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin: 22px 0 12px;
+}
+.breadcrumb a { color: var(--text3); text-decoration: none; }
+.breadcrumb a:hover { color: var(--green-dark); }
+.breadcrumb .sep { margin: 0 6px; color: var(--border2); }
+
+.scrap-h1 {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--green-dark);
+  margin: 6px 0 4px;
+}
+
+.scrap-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+.scrap-meta a { color: var(--green-dark); }
+
+.scrap-footer {
+  margin-top: 44px;
+  border-top: 1px solid var(--border);
+  padding: 22px 0 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+  .wrap { padding: 0 18px; }
+  .stat-row { grid-template-columns: 1fr; }
+  #lungatlas-nav .nav-links { display: none; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<!-- ===== ナビゲーション（共通nav.htmlを流用） ===== -->
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<!-- ===== AIドラフトバナー（ナビ直下） ===== -->
+<div class="scrap-banner">
+  ⚠️ このページはAI自動生成のドラフトです。管理人（医師）による内容確認は行っていません。記載された情報は不正確・不完全な可能性があります。臨床判断の根拠として使用しないでください。
+</div>
+
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="/lungatlas/index.html">LungAtlas</a>
+    <span class="sep">›</span>
+    <a href="/lungatlas/scraps/index.html">Scraps</a>
+    <span class="sep">›</span>
+    <span>AEGEAN試験</span>
+  </nav>
+
+  <h1 class="scrap-h1">AEGEAN試験 — 切除可能NSCLC 周術期 durvalumab（術前化学療法併用＋術後維持）</h1>
+
+  <p class="scrap-summary">切除可能stage II–IIIB(N2) NSCLCで周術期durvalumab（術前化学療法併用＋術後維持）がEFS・pCRを改善した第3相試験。EGFR/ALK陽性は効果解析から除外。pCR 17.2% vs 4.3%。</p>
+
+  <div class="scrap-meta">
+    <span>公開日：2026年6月24日</span>
+    <span>更新日：2026年6月28日</span>
+    <span>対象論文：
+      <!-- 要確認: NEJM 2023 PMID を原著で確認 -->
+      <a href="https://doi.org/10.1056/NEJMoa2304875" target="_blank" rel="noopener">NEJM 2023 DOI: 10.1056/NEJMoa2304875</a> ／
+      <a href="https://pubmed.ncbi.nlm.nih.gov/40545237/" target="_blank" rel="noopener">JTO 2025 PMID: 40545237</a>
+    </span>
+  </div>
+
+  <article class="scrap-body">
+
+    <h2>1. 試験概要</h2>
+
+    <p>AEGEAN試験（NCT03800134）は、切除可能NSCLCに対する周術期durvalumab（術前化学療法併用 + 術後維持）の有効性を、術前化学療法単独（+術後プラセボ）と比較した国際共同・第3相・二重盲検・プラセボ対照試験。CheckMate 816（術前のみ）やPACIFIC（切除不能）と異なり、術前・術後の両方でICIを投与する「周術期（perioperative）」デザイン。</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>デザイン</td><td>第3相・国際・二重盲検・プラセボ対照・無作為化（1:1）</td></tr>
+        <tr><td>対象</td><td>treatment-naive 切除可能NSCLC・stage II–IIIB(N2)（AJCC第8版）・ECOG PS 0/1</td></tr>
+        <tr><td>症例数</td><td>802例（治療受領 durvalumab 400 / placebo 399）</td></tr>
+        <tr><td>術前レジメン</td><td>durvalumab 1500mg + プラチナ併用化学療法 Q3W×4サイクル</td></tr>
+        <tr><td>術後レジメン</td><td>durvalumab 1500mg Q4W×12サイクル</td></tr>
+        <tr><td>主要評価項目</td><td>EFS（BICR, RECIST v1.1）および pCR（中央判定）</td></tr>
+        <tr><td>副次評価項目</td><td>MPR、DFS（切除サブ集団）、OS</td></tr>
+        <tr><td>層別化因子</td><td>病期（II vs III）・PD-L1（&lt;1% vs ≥1%、Ventana SP263）</td></tr>
+        <tr><td>EGFR/ALK</td><td><strong>mITT（効果解析集団）からEGFR/ALK陽性を除外</strong>（プロトコル改訂、62例除外、mITT 740例）</td></tr>
+        <tr><td>スポンサー</td><td>AstraZeneca（製薬会社スポンサー試験）</td></tr>
+        <tr><td>試験登録番号</td><td>NCT03800134</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 有効性 — EFS・病理学的効果</h2>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">HR 0.68</div>
+        <div class="stat-label">EFS（Primary、mITT 740例）</div>
+        <div class="stat-vs">95%CI 0.53–0.88、p=0.003902</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">17.2% vs 4.3%</div>
+        <div class="stat-label">pCR率（Primary、中央判定）</div>
+        <div class="stat-vs">差 13.0%（95%CI 8.7–17.6）、p&lt;0.001</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">33.3% vs 12.3%</div>
+        <div class="stat-label">MPR（副次）</div>
+        <!-- 要確認: MPRのp値・95%CIはNEJM 2023より確認 -->
+        <div class="stat-vs">durvalumab vs placebo</div>
+      </div>
+    </div>
+
+    <!-- 要確認: EFS中央値（NEJM 2023初回解析時点、未到達の可能性）はNEJM 2023本文で確認 -->
+    <!-- 要確認: PD-L1サブグループ別（<1% / 1-49% / ≥50%）のEFS・pCRはNEJM 2023 Supplementより確認 -->
+    <!-- 要確認: 病期別（II / III）サブグループEFSはNEJM 2023より確認 -->
+    <!-- 要確認: EFS最終解析（2024 WCLC・OncLive報告では2nd interim 39.1% maturity）の更新値は原著査読論文化後に追記 -->
+
+    <h2>3. EGFRサブグループ（探索的）</h2>
+
+    <p>AEGEANはプロトコル改訂によりEGFR/ALK陽性をmITT（効果解析）から除外しているが、改訂前に登録された症例について探索的サブグループ解析が報告されている。</p>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">HR 0.86</div>
+        <div class="stat-label">EFS（EGFR変異、探索的）</div>
+        <div class="stat-vs">n=51、95%CI 0.35–2.19、median FU 16.6か月</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">3.8%</div>
+        <div class="stat-label">pCR差（EGFR変異内）</div>
+        <div class="stat-vs">95%CI -10.0〜19.1（durvalumab有利）</div>
+      </div>
+    </div>
+
+    <p>EGFR変異例では明確なEFS benefitは示されておらず、信頼区間も広い（探索的・少数例）。この集団では周術期免疫療法より、術後osimertinib等のドライバー標的治療が優先される文脈に注意。</p>
+
+    <!-- 要確認: EGFRサブグループ解析の正式論文化（PMID）があれば追記 -->
+
+    <h2>4. 外科成績（JTO 2025）</h2>
+
+    <p>durvalumab追加が手術の実施可能性・術式・タイミングに悪影響を与えなかったことが報告されている。</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>durvalumab群</th><th>placebo群</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>手術完遂率</td><td>77.6%</td><td>76.7%</td></tr>
+        <tr><td>R0完全切除率（手術施行例中）</td><td>94.7%</td><td>91.3%</td></tr>
+        <tr><td>術後補助療法開始率（全試験集団中）</td><td>65.8%</td><td>63.4%</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 要確認: 術式内訳（lobectomy / pneumonectomy / sublobar）・手術アプローチ（開胸 / VATS / ロボット）・手術延期率はJTO 2025より確認 -->
+    <!-- 要確認: 術後合併症率はJTO 2025より確認 -->
+
+    <h2>5. 安全性</h2>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">42.4% vs 43.2%</div>
+        <div class="stat-label">Grade 3/4 有害事象</div>
+        <div class="stat-vs">durvalumab vs placebo</div>
+      </div>
+    </div>
+
+    <!-- 要確認: irAEの発現率（甲状腺・肺臓炎・肝炎等）はNEJM 2023 Tableより確認 -->
+    <!-- 要確認: 治療中止に至った有害事象の割合はNEJM 2023より確認 -->
+    <!-- 要確認: 手術関連死亡・治療関連死亡はNEJM 2023より確認 -->
+
+    <p>Grade 3/4有害事象の発現率は両群で同等であり、durvalumab追加による全体的な毒性増加は限定的とされる。</p>
+
+    <h2>6. 位置づけと注意点</h2>
+
+    <p>AEGEANは、KEYNOTE-671（pembrolizumab周術期）、CheckMate 77T（nivolumab周術期）と並ぶ、切除可能NSCLCにおける周術期免疫療法の主要第3相試験の一つ。</p>
+
+    <div class="gl-list">
+      <div class="gl-item gl-warn"><span class="gl-flag">設計</span><span><strong>EGFR/ALK陽性をmITT（効果解析）から除外</strong>している点が、KEYNOTE-671（EGFR/ALK陽性を除外しない）との重要な相違。患者選択時にこの設計差を理解する必要がある。</span></div>
+      <div class="gl-item gl-eu"><span class="gl-flag">比較</span><span>周術期デザイン（術前+術後）であり、CheckMate 816（術前のみ）とは異なる。術前のみ vs 周術期の上乗せ効果を直接比較した試験ではない点に注意。</span></div>
+      <div class="gl-item gl-eu"><span class="gl-flag">分離</span><span>術後durvalumabの寄与（術前のみで十分か、術後維持が必要か）は本試験単独では分離できない。</span></div>
+      <div class="gl-item gl-jp"><span class="gl-flag">ctDNA</span><span>ctDNA/MRD探索的解析では、ctDNA clearanceが得られない例・術後MRD陽性例で予後不良。KEAP1・KMT2C変異がMRD陽性と関連（ASCO 2025、探索的）。</span></div>
+      <div class="gl-item gl-us"><span class="gl-flag">FDA</span><span>切除可能（腫瘍≥4cmかつ/またはN陽性）かつEGFR/ALK陰性NSCLCに対する術前durvalumab+化学療法→術後durvalumab単剤（2024年承認）。</span></div>
+      <div class="gl-item gl-warn"><span class="gl-flag">日本</span><span>国内承認状況・適応文言・用法用量はPMDA最新添付文書で確認が必要。<!-- 要確認: PMDA確認 --></span></div>
+      <div class="gl-item gl-warn"><span class="gl-flag">間接比較</span><span>各周術期試験（AEGEAN・KN671・CM77T）は患者集団・デザインに差異があり、試験間の数値直接比較は不適切（間接比較の注意）。</span></div>
+    </div>
+
+  </article>
+
+  <section class="scrap-refs">
+    <h2>関連文献</h2>
+    <ol>
+      <li>
+        Heymach JV, Harpole D, Mitsudomi T, et al; AEGEAN Investigators.
+        Perioperative Durvalumab for Resectable Non-Small-Cell Lung Cancer.
+        N Engl J Med. 2023;389(18):1672-1684.
+        <!-- 要確認: NEJM 2023 PMID を原著で確認 --> /
+        <a href="https://doi.org/10.1056/NEJMoa2304875" target="_blank" rel="noopener">DOI: 10.1056/NEJMoa2304875</a>
+      </li>
+      <li>
+        Surgical Outcomes With Neoadjuvant Durvalumab Plus Chemotherapy Followed by Adjuvant
+        Durvalumab in Resectable NSCLC (AEGEAN).
+        J Thorac Oncol. 2025.
+        <a href="https://pubmed.ncbi.nlm.nih.gov/40545237/" target="_blank" rel="noopener">PMID: 40545237</a> /
+        <!-- 要確認: JTO 2025 DOIを原著で確認 -->
+      </li>
+    </ol>
+  </section>
+
+  <footer class="scrap-footer">
+    <div><strong>Lung</strong>Atlas — Scraps</div>
+    <div>AI自動生成ドラフト。臨床判断の根拠として使用しないでください。</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

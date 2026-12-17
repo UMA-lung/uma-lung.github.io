@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CheckMate 816 詳細解説 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface2: #f4f2ec;
+  --border: #e3e1da;
+  --border2: #d3d1c7;
+  --green-dark: #0d5c3a;
+  --green-mid: #1a7a4e;
+  --green-light: #e4f0e8;
+  --green-pale: #f0f7f2;
+  --blue-dark: #0c3d6e;
+  --blue-light: #e3edf8;
+  --purple-dark: #3b2d7a;
+  --purple-light: #eeebfb;
+  --amber-dark: #6b3d00;
+  --amber-light: #fdf0d8;
+  --red-dark: #6b1c1c;
+  --red-light: #fce8e8;
+  --text: #1a1a18;
+  --text2: #57564f;
+  --text3: #8a8880;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.layout { display: flex; min-height: calc(100vh - 52px); }
+
+.sidebar {
+  width: 220px; flex-shrink: 0; background: var(--surface);
+  border-right: 1px solid var(--border); padding: 20px 0;
+  position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
+}
+.sb-section { margin-bottom: 4px; }
+.sb-head {
+  font-size: 10px; font-weight: 600; letter-spacing: .07em;
+  color: var(--text3); padding: 8px 18px 4px; text-transform: uppercase;
+}
+.sb-item {
+  display: block; padding: 8px 18px; font-size: 12.5px; color: var(--text2);
+  text-decoration: none; border-left: 2px solid transparent;
+  transition: all .15s; cursor: pointer; line-height: 1.4;
+}
+.sb-item:hover { background: var(--green-pale); color: var(--green-dark); }
+.sb-item.active {
+  background: var(--green-light); color: var(--green-dark);
+  font-weight: 500; border-left-color: var(--green-mid);
+}
+.sb-sub {
+  display: block; padding: 5px 18px 5px 30px; font-size: 11.5px;
+  color: var(--text3); text-decoration: none; cursor: pointer; transition: color .15s;
+}
+.sb-sub:hover { color: var(--green-dark); font-weight: 500; }
+.sb-sub.active { color: var(--green-dark); font-weight: 500; }
+
+.main { flex: 1; padding: 28px 36px 60px; max-width: 900px; }
+
+.crumb { font-size: 11.5px; color: var(--text3); margin-bottom: 10px; }
+.crumb span { color: var(--green-mid); }
+.crumb a { color: var(--text3); text-decoration: none; }
+.crumb a:hover { color: var(--green-mid); }
+
+.updated {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; color: var(--green-dark);
+  background: var(--green-light); padding: 4px 12px;
+  border-radius: 20px; margin-bottom: 14px;
+}
+.updated::before { content: '↻'; font-size: 12px; }
+
+.art-h1 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
+
+/* Hero banner */
+.hero-banner {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  color: #fff; border-radius: var(--radius-lg); padding: 22px 26px;
+  margin-bottom: 20px;
+}
+.hero-message {
+  font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 10px;
+}
+.hero-sub {
+  font-size: 12.5px; color: rgba(255,255,255,0.85); line-height: 1.8;
+}
+
+.lead {
+  font-size: 13.5px; color: var(--text2); line-height: 1.75;
+  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+}
+
+.sec-h2 {
+  font-size: 14px; font-weight: 600; color: var(--text);
+  margin: 28px 0 12px; display: flex; align-items: center; gap: 8px;
+}
+.sec-h2::before {
+  content: ''; display: block; width: 3px; height: 15px;
+  background: var(--green-mid); border-radius: 2px; flex-shrink: 0;
+}
+
+.sec-h3 {
+  font-size: 13px; font-weight: 600; color: var(--text2);
+  margin: 20px 0 10px; padding-left: 10px;
+  border-left: 2px solid var(--border2);
+}
+
+/* Note / Info boxes */
+.note-box {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--radius); padding: 12px 14px;
+  font-size: 12.5px; color: var(--text2); line-height: 1.7;
+}
+.info-box {
+  background: var(--amber-light); border-left: 3px solid #d97a00;
+  border-radius: 0 8px 8px 0; padding: 11px 14px;
+  font-size: 12.5px; color: var(--amber-dark); line-height: 1.75; margin: 14px 0;
+}
+.caution-box {
+  background: var(--red-light); border-left: 3px solid #c0392b;
+  border-radius: 0 8px 8px 0; padding: 11px 14px;
+  font-size: 12.5px; color: var(--red-dark); line-height: 1.75; margin: 14px 0;
+}
+.tip-box {
+  background: var(--blue-light); border-left: 3px solid #1a6fbd;
+  border-radius: 0 8px 8px 0; padding: 11px 14px;
+  font-size: 12.5px; color: var(--blue-dark); line-height: 1.75; margin: 14px 0;
+}
+
+/* Cards */
+.trial-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); margin-bottom: 16px; overflow: hidden;
+}
+.tc-top { padding: 18px 20px 16px; border-bottom: 1px solid var(--border); }
+.tc-body { padding: 16px 20px; }
+.tc-meta {
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap; margin-bottom: 10px;
+}
+.trial-link {
+  font-size: 13.5px; font-weight: 600; color: var(--green-dark);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); letter-spacing: .01em;
+}
+.trial-link:hover { opacity: .7; }
+.trial-link .ext { font-size: 11px; opacity: .7; }
+.jbadge {
+  font-size: 10.5px; font-weight: 500; padding: 2px 9px;
+  border-radius: 8px; white-space: nowrap;
+}
+.j-nejm  { background: var(--blue-light); color: var(--blue-dark); }
+.j-jco   { background: var(--purple-light); color: var(--purple-dark); }
+.j-annoncol { background: var(--amber-light); color: var(--amber-dark); }
+.ybadge {
+  font-size: 10.5px; color: var(--text3);
+  background: var(--surface2); padding: 2px 8px; border-radius: 8px;
+}
+.drug-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.drug-sub { font-size: 12.5px; color: var(--text2); margin-bottom: 12px; }
+
+/* Stat boxes */
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
+.stat { background: var(--green-pale); border-radius: 8px; padding: 10px 13px; }
+.stat-val { font-size: 17px; font-weight: 600; color: var(--green-dark); font-family: var(--mono); }
+.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+.stat-vs { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+/* Tables */
+.data-table {
+  width: 100%; border-collapse: collapse; font-size: 12.5px;
+  margin-bottom: 12px; overflow-x: auto; display: block;
+}
+.data-table th {
+  padding: 9px 12px; text-align: left; font-weight: 600; color: var(--text);
+  background: var(--surface2); border-bottom: 2px solid var(--border2);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
+  color: var(--text2); vertical-align: top; line-height: 1.6;
+}
+.data-table tr:nth-child(even) td { background: var(--green-pale); }
+.data-table tr:last-child td { border-bottom: none; }
+.td-key { font-weight: 500; color: var(--text); white-space: nowrap; }
+.td-nivo { color: var(--green-dark); font-weight: 500; }
+.td-chemo { color: var(--text3); }
+
+sup.ref {
+  font-size: 9px; color: var(--green-dark); font-weight: 600;
+  vertical-align: super; font-family: var(--mono);
+}
+
+/* Reference list */
+.ref-list {
+  list-style: none; counter-reset: ref-counter;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ref-list li {
+  counter-increment: ref-counter;
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 11.5px; color: var(--text2); line-height: 1.65;
+}
+.ref-list li::before {
+  content: '[' counter(ref-counter) ']';
+  font-family: var(--mono); font-size: 10.5px; color: var(--green-dark);
+  font-weight: 600; flex-shrink: 0; padding-top: 1px;
+  min-width: 28px;
+}
+.ref-list a { color: var(--green-mid); text-decoration: none; }
+.ref-list a:hover { text-decoration: underline; }
+
+/* Trial meta row */
+.trial-meta-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+}
+.trial-meta-item { background: var(--surface2); border-radius: 6px; padding: 6px 10px; font-size: 11px; }
+.meta-label { font-weight: 600; color: var(--text3); margin-right: 4px; }
+.meta-val { color: var(--text2); }
+.meta-val a { color: var(--green-dark); text-decoration: none; }
+
+/* GL list */
+.gl-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.gl-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  border-radius: 8px; padding: 9px 13px; font-size: 12px; line-height: 1.65;
+}
+.gl-jp { background: var(--green-light); color: var(--green-dark); }
+.gl-us { background: var(--blue-light); color: var(--blue-dark); }
+.gl-eu { background: var(--purple-light); color: var(--purple-dark); }
+.gl-flag { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+/* Body text */
+.trial-desc { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
+.body-text { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
+
+/* Bullet lists */
+.point-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.point-list li {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-size: 12.5px; color: var(--text2); line-height: 1.65;
+}
+.point-list li::before { content: '•'; color: var(--green-mid); flex-shrink: 0; font-weight: 600; }
+.point-list.pros li::before { color: var(--green-dark); }
+.point-list.cons li::before { content: '△'; color: #c0392b; font-size: 11px; }
+
+/* Review card */
+.review-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 16px;
+}
+.review-half {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
+}
+.review-col {
+  background: var(--surface2); border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.review-col-title {
+  font-size: 11.5px; font-weight: 600; margin-bottom: 10px;
+  letter-spacing: .03em;
+}
+.rc-pros { color: var(--green-dark); }
+.rc-cons { color: var(--red-dark); }
+
+/* Treatment flow diagram */
+.flow-diagram { margin: 4px 0; display: flex; flex-direction: column; gap: 10px; }
+.flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.flow-label {
+  font-size: 10.5px; font-weight: 600; color: var(--text3); min-width: 80px;
+  flex-shrink: 0; text-align: right; padding-right: 10px;
+  border-right: 2px solid var(--border2); line-height: 1.4;
+}
+.flow-box {
+  padding: 8px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5;
+  text-align: center; border: 1px solid var(--border2); flex-shrink: 0;
+}
+.f-nivo { background: var(--green-pale); border-color: var(--green-mid); color: var(--green-dark); font-weight: 500; }
+.f-chemo { background: var(--blue-light); border-color: #5a9fd4; color: var(--blue-dark); }
+.f-surgery { background: var(--amber-light); border-color: #d97a00; color: var(--amber-dark); font-weight: 500; }
+.f-postop { background: var(--surface2); border-style: dashed; color: var(--text3); font-size: 11px; }
+.flow-arr { font-size: 16px; color: var(--border2); flex-shrink: 0; padding: 0 2px; }
+
+.footer {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 20px 36px; font-size: 12px; color: var(--text3);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo { font-weight: 600; color: var(--text); }
+.footer-logo span { color: var(--green-mid); }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 20px 18px 40px; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .review-half { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .flow-row { gap: 4px; }
+  .flow-label { min-width: 60px; font-size: 10px; }
+}
+
+/* Mini bar chart */
+.mini-bar-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 16px;
+}
+.mini-bar-title { font-size: 11px; font-weight: 600; color: var(--text3); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.mini-bar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mini-bar-item { background: var(--surface2); border-radius: 8px; padding: 10px 14px; }
+.mini-bar-metric { font-size: 11.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.mini-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.mini-bar-name { font-size: 10px; color: var(--text3); min-width: 50px; flex-shrink: 0; }
+.mini-bar-track { flex: 1; height: 12px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.mini-bar-fill-nivo { height: 100%; background: var(--green-mid); border-radius: 3px; }
+.mini-bar-fill-chemo { height: 100%; background: #5a9fd4; border-radius: 3px; }
+.mini-bar-pct { font-size: 10.5px; font-weight: 600; color: var(--text); min-width: 38px; text-align: right; }
+
+/* Surgical summary card */
+.surgical-summary {
+  background: var(--green-pale); border: 1px solid var(--green-mid);
+  border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 16px;
+}
+.surgical-summary-title { font-size: 11px; font-weight: 600; color: var(--green-dark); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.surgical-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ss-item { font-size: 11.5px; }
+.ss-label { color: var(--text3); font-size: 10.5px; display: block; }
+.ss-val { font-weight: 600; color: var(--green-dark); }
+
+/* Clinical checklist */
+.checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.checklist-card { background: var(--surface2); border-radius: var(--radius); padding: 14px 16px; }
+.checklist-title { font-size: 11.5px; font-weight: 600; color: var(--green-dark); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border2); }
+.checklist-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+.checklist-card ul li { font-size: 11px; color: var(--text2); line-height: 1.6; display: flex; gap: 6px; align-items: flex-start; }
+.checklist-card ul li::before { content: '□'; color: var(--green-mid); flex-shrink: 0; font-size: 12px; }
+@media (max-width: 768px) {
+  .mini-bar-grid { grid-template-columns: 1fr; }
+  .surgical-summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .checklist-grid { grid-template-columns: 1fr; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-section">
+      <div class="sb-head">薬物療法</div>
+      <div style="padding:2px 18px 4px">
+        <div style="font-size:10.5px;color:var(--text3);padding:4px 0 2px">1次治療</div>
+        <a class="sb-sub" href="/lungatlas/driver-positive.html">変異陽性 NSCLC</a>
+        <a class="sb-sub" href="/lungatlas/driver-negative.html">変異陰性 NSCLC</a>
+      </div>
+      <a class="sb-item" href="/lungatlas/perioperative.html">周術期薬物療法</a>
+      <a class="sb-item active" href="cm816.html">CheckMate 816 詳細</a>
+      <a class="sb-item" href="kn671.html">KEYNOTE-671 詳細</a>
+    </div>
+    <div class="sb-section">
+      <div class="sb-head">このページ</div>
+      <a class="sb-sub" href="#trial-overview">試験概要</a>
+      <a class="sb-sub" href="#background">試験背景</a>
+      <a class="sb-sub" href="#design">試験デザイン</a>
+      <a class="sb-sub" href="#regimen-details">Regimen Details</a>
+      <a class="sb-sub" href="#primary-data">主要データ表</a>
+      <a class="sb-sub" href="#adjuvant-therapy">術後治療・後治療</a>
+      <a class="sb-sub" href="#surgical-outcomes">外科アウトカム</a>
+      <a class="sb-sub" href="#surgery-non-completion">手術未施行理由</a>
+      <a class="sb-sub" href="#safety">安全性</a>
+      <a class="sb-sub" href="#ae-details">AE Details</a>
+      <a class="sb-sub" href="#subgroup">サブグループ解析</a>
+      <a class="sb-sub" href="#japanese-subgroup">日本人サブ解析</a>
+      <a class="sb-sub" href="#pcr-surrogate">pCRサロゲート</a>
+      <a class="sb-sub" href="#ctdna">ctDNA</a>
+      <a class="sb-sub" href="#checklist">実臨床チェックリスト</a>
+      <a class="sb-sub" href="#neutral-review">総合評価</a>
+      <a class="sb-sub" href="#references">参考文献</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <a href="/lungatlas/perioperative.html">周術期薬物療法</a> › <span>CheckMate 816</span></div>
+    <div class="updated">最終更新 2026年6月 — ASCO 2025・NEJM 2025（5年追跡）データ基準</div>
+    <h1 class="art-h1" id="trial-overview">CheckMate 816<br>詳細解説</h1>
+
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-message">
+        切除可能NSCLCに対する術前のみの化学免疫療法（3サイクル）で、OSの有意な改善を示したPhase III試験。術後免疫療法を用いない治療戦略のエビデンスとして注目されている。
+      </div>
+      <div class="hero-sub">
+        CheckMate 816は、切除可能NSCLCに対して術前nivolumab＋プラチナ併用化学療法を3サイクル行い手術を行う戦略を検証したPhase III試験。EFS・pCRに加え5年追跡でOSの統計学的有意差が報告された。EGFR/ALK陽性例は除外されており、周術期免疫療法との直接比較データは存在しない。
+      </div>
+    </div>
+
+    <!-- 試験概要 -->
+    <div class="trial-card">
+      <div class="tc-top">
+        <div class="tc-meta">
+          <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2202170" target="_blank" rel="noopener">CheckMate 816 <span class="ext">↗</span></a>
+          <span class="jbadge j-nejm">NEJM 2022（EFS・pCR・安全性）</span>
+          <span class="jbadge j-nejm">NEJM 2025（OS最終解析）</span>
+          <span class="ybadge">Phase III · n=358 · Stage IB–IIIA（AJCC第7版）</span>
+        </div>
+        <div class="drug-title">ニボルマブ 360mg ＋ 白金製剤ベース化学療法 × 3サイクル → 手術（術後免疫療法なし）</div>
+        <div class="drug-sub">切除可能 NSCLC · Stage IB（≥4cm）–IIIA · EGFR/ALK陰性 · <strong>術後免疫療法なし</strong></div>
+        <div class="stat-row">
+          <div class="stat">
+            <div class="stat-val">24.0%</div>
+            <div class="stat-label">pCR（病理学的完全奏効）率</div>
+            <div class="stat-vs">vs 2.2%（OR 13.94, p&lt;0.001）<sup class="ref">[1]</sup></div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">HR 0.68</div>
+            <div class="stat-label">EFS ハザード比（最終・2025）</div>
+            <div class="stat-vs">中央値 59.6 vs 21.1か月<sup class="ref">[2]</sup></div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">HR 0.72</div>
+            <div class="stat-label">OS HR 0.72／95%CI 0.523–0.998, p=0.0479／統計学的有意差あり</div>
+            <div class="stat-vs">5年OS率 65.4% vs 55.0%（p=0.0479）<sup class="ref">[2]</sup></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc-body">
+        <p class="trial-desc">
+          切除可能NSCLCに対して術前nivolumab＋プラチナ併用化学療法3サイクルを行い手術を実施する戦略を、化学療法単独と比較したPhase III試験。EGFR/ALK変異陽性例は除外。術後免疫療法は設計に含まれない。NEJM 2022でpCR・EFSの有意差<sup class="ref">[1]</sup>、NEJM 2025（ASCO 2025）で5年追跡によるOSの統計学的有意差が報告された<sup class="ref">[2,3]</sup>。
+        </p>
+        <div class="gl-list">
+          <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>承認あり（ニボルマブ術前補助）。Stage IB（≥4cm）–IIIA。</span></div>
+          <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>FDA：</strong>2022年承認。成人の切除可能NSCLCで、腫瘍径4 cm以上またはリンパ節転移陽性例に対する術前nivolumab＋白金製剤併用化学療法として承認。</span></div>
+          <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>EMA：</strong>承認あり。</span></div>
+        </div>
+        <div class="trial-meta-row">
+          <div class="trial-meta-item"><span class="meta-label">PMID（EFS）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/35403841/" target="_blank" rel="noopener">35403841 ↗</a></span></div>
+          <div class="trial-meta-item"><span class="meta-label">PMID（OS最終）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/40454642/" target="_blank" rel="noopener">40454642 ↗</a></span></div>
+          <div class="trial-meta-item"><span class="meta-label">Stage分類</span><span class="meta-val">AJCC第7版</span></div>
+          <div class="trial-meta-item"><span class="meta-label">除外基準</span><span class="meta-val">EGFR変異・ALK転座陽性例</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 試験背景 -->
+    <h2 class="sec-h2" id="background">試験背景：なぜこの試験が行われたか</h2>
+    <div class="note-box">
+      切除可能NSCLCでは、根治切除後も一定割合が再発する。従来、術前または術後の白金製剤ベース化学療法による上乗せ効果は限定的であった（5年生存の絶対的改善は数%程度）。免疫チェックポイント阻害薬を腫瘍が体内に存在する術前に投与することで、腫瘍特異的T細胞応答をより広く惹起できるのではないかという理論的仮説（neoantigen提示が豊富な術前のほうが免疫応答を引き出しやすい）に基づき、術前nivolumab＋化学療法の有効性を検証する目的でCheckMate 816が計画された。
+    </div>
+
+    <!-- 試験デザイン・患者背景 -->
+    <h2 class="sec-h2" id="design">試験デザイン・患者背景</h2>
+
+    <h3 class="sec-h3">投与スケジュール</h3>
+    <div class="trial-card">
+      <div class="tc-body">
+        <div class="flow-diagram">
+          <div class="flow-row">
+            <div class="flow-label">NIVO群<br>（n=179）</div>
+            <div class="flow-box f-nivo">ニボルマブ 360mg<br>＋白金製剤ベース化学療法<br>3週ごと × 3サイクル</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-box f-surgery">手術<br>（最終投与から<br>6週以内）</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-box f-postop">術後免疫療法<br>なし</div>
+          </div>
+          <div class="flow-row">
+            <div class="flow-label">化療群<br>（n=179）</div>
+            <div class="flow-box f-chemo">白金製剤ベース化学療法<br>3週ごと × 3サイクル</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-box f-surgery">手術</div>
+            <div class="flow-arr">→</div>
+            <div class="flow-box f-postop">術後免疫療法<br>なし</div>
+          </div>
+        </div>
+        <div class="note-box" style="margin-top:12px">両群とも術後免疫療法は試験設計に含まれない。</div>
+      </div>
+    </div>
+
+    <h3 class="sec-h3">適格基準</h3>
+    <div class="trial-card">
+      <div class="tc-body">
+        <ul class="point-list">
+          <li>新規診断・切除可能NSCLC</li>
+          <li>Stage IB（腫瘍径≥4cm）–IIIA（AJCC第7版）</li>
+          <li>ECOG PS 0–1</li>
+          <li>EGFR変異・ALK転座陽性例は除外</li>
+          <li>前治療なし</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sec-h3">患者背景（Baseline Characteristics）</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px">項目</th>
+              <th>内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">登録数</td>
+              <td>358例（NIVO＋化学療法 179例／化学療法単独 179例）</td>
+            </tr>
+            <tr>
+              <td class="td-key">年齢中央値</td>
+              <td>64歳</td>
+            </tr>
+            <tr>
+              <td class="td-key">Stage IIIA</td>
+              <td>約63%</td>
+            </tr>
+            <tr>
+              <td class="td-key">扁平上皮癌</td>
+              <td>約50%</td>
+            </tr>
+            <tr>
+              <td class="td-key">PD-L1 ≥1%</td>
+              <td>約50%</td>
+            </tr>
+            <tr>
+              <td class="td-key">喫煙歴あり（現/既）</td>
+              <td>約90%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:8px">出典：NEJM 2022<sup class="ref">[1]</sup></div>
+      </div>
+    </div>
+
+    <h3 class="sec-h3">エンドポイント定義</h3>
+    <div class="trial-card">
+      <div class="tc-body">
+        <ul class="point-list">
+          <li><strong>pCR</strong>（病理学的完全奏効）：原発巣および郭清リンパ節に生存腫瘍細胞が認められないこと（0%）。BICR（盲検下独立中央判定）で評価。</li>
+          <li><strong>MPR</strong>（major pathologic response）：残存生存腫瘍細胞≤10%。</li>
+          <li><strong>EFS</strong>（event-free survival）：無作為化から疾患進行（手術不能化を含む）・再発・死亡までの期間。BICRで評価。</li>
+          <li><strong>OS</strong>（overall survival）：事前規定・検出力設定済みの副次評価項目。階層的に検定。</li>
+        </ul>
+        <div class="note-box" style="margin-top:10px">共同主要評価項目はpCRとEFS。OSは事前規定の副次評価項目。</div>
+      </div>
+    </div>
+
+    <!-- Regimen Details -->
+    <h2 class="sec-h2" id="regimen-details">Regimen Details：実際に用いられた術前治療</h2>
+    <p class="body-text">
+      CheckMate 816では、nivolumab 360 mgを3週ごとに投与し、組織型に応じた白金製剤併用化学療法と併用した。術前治療は3サイクル行われ、術前治療完了から6週以内に手術が予定された。術後は両群とも最大4サイクルの補助化学療法・放射線療法（またはその両方）が許可されていたが、術後免疫療法は設計に含まれない。
+    </p>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:180px">組織型・状況</th>
+              <th style="min-width:220px">レジメン</th>
+              <th style="min-width:130px">投与スケジュール</th>
+              <th style="min-width:200px">注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">全組織型で使用可能</td>
+              <td>Nivolumab 360 mg + CBDCA + PTX</td>
+              <td>q3w × 3 cycles</td>
+              <td>末梢神経障害・アレルギー・骨髄抑制に注意</td>
+            </tr>
+            <tr>
+              <td class="td-key">非扁平上皮</td>
+              <td>Nivolumab 360 mg + CDDP + PEM</td>
+              <td>q3w × 3 cycles</td>
+              <td>CDDP適応・腎機能・PEM適応を確認</td>
+            </tr>
+            <tr>
+              <td class="td-key">扁平上皮</td>
+              <td>Nivolumab 360 mg + CDDP + GEM</td>
+              <td>q3w × 3 cycles</td>
+              <td>GEMはday1/8投与を含む可能性があるため原典/レジメン表で確認</td>
+            </tr>
+            <tr>
+              <td class="td-key">化学療法単独群・術後補助で追加選択可</td>
+              <td>VNR + CDDP または DOC + CDDP</td>
+              <td>—</td>
+              <td>術前NIVO併用レジメンではなく、化学療法単独群・術後補助で選択可能だった</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          パクリタキセル＋カルボプラチンは全組織型、ゲムシタビン＋シスプラチンは扁平上皮、ペメトレキセド＋シスプラチンは非扁平上皮で用いられた。化学療法単独群および術後補助ではビノレルビン＋シスプラチン、ドセタキセル＋シスプラチンも選択可能だった（Cancer Sci. 2024日本人サブ解析の記載に準拠）。用量・day1/8の詳細は原典プロトコール・添付文書・eviQ等で確認できる範囲のみ記載し、確認できない用量は断定しない。「日本で推奨」等の表現は避け、CheckMate 816で用いられた術前治療の整理として記載する。
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec-h3">白金製剤内訳（NEJM 2022<sup class="ref">[1]</sup>）</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:140px">白金製剤</th>
+              <th style="min-width:160px">NIVO＋化学療法群</th>
+              <th style="min-width:130px">化学療法単独群</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Cisplatin</td>
+              <td class="td-nivo">69.3%</td>
+              <td class="td-chemo">74.9%</td>
+            </tr>
+            <tr>
+              <td class="td-key">Carboplatin</td>
+              <td class="td-nivo">21.8%</td>
+              <td class="td-chemo">18.4%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          白金製剤の選択は腎機能・PS・聴力・併存症・組織型・施設方針により異なる。CheckMate 816のレジメン内訳は実臨床での治療選択をそのまま規定するものではない。
+        </div>
+        <div class="info-box" style="margin-top:10px">
+          <strong>探索的サブ解析（交絡に注意）：</strong>探索的サブ解析では、cisplatin群のOS HR 0.79（95%CI 0.53–1.17）、carboplatin群のOS HR 0.36（95%CI 0.16–0.81）と報告された<sup class="ref">[3]</sup>。ただしcarboplatin群は扁平上皮に偏っていた可能性が指摘されており、白金製剤の種類による効果差と解釈することはできない。症例数も少なく（carboplatin群 NIVO 39例 vs 化療 33例）、交絡を含む探索的知見として扱う。
+        </div>
+      </div>
+    </div>
+
+    <!-- 主要データ表 -->
+    <h2 class="sec-h2" id="primary-data">主要データ表</h2>
+
+    <!-- ミニ棒グラフ -->
+    <div class="mini-bar-section">
+      <div class="mini-bar-title">主要アウトカム概観（CheckMate 816報告値）</div>
+      <div class="mini-bar-grid">
+        <div class="mini-bar-item">
+          <div class="mini-bar-metric">pCR率</div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">NIVO群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:24%"></div></div>
+            <span class="mini-bar-pct">24.0%</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">化療群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:2.2%"></div></div>
+            <span class="mini-bar-pct">2.2%</span>
+          </div>
+        </div>
+        <div class="mini-bar-item">
+          <div class="mini-bar-metric">MPR率</div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">NIVO群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:36.9%"></div></div>
+            <span class="mini-bar-pct">36.9%</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">化療群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:8.9%"></div></div>
+            <span class="mini-bar-pct">8.9%</span>
+          </div>
+        </div>
+        <div class="mini-bar-item">
+          <div class="mini-bar-metric">5年EFS率</div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">NIVO群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:49%"></div></div>
+            <span class="mini-bar-pct">49%</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">化療群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:34%"></div></div>
+            <span class="mini-bar-pct">34%</span>
+          </div>
+        </div>
+        <div class="mini-bar-item">
+          <div class="mini-bar-metric">5年OS率</div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">NIVO群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:65.4%"></div></div>
+            <span class="mini-bar-pct">65.4%</span>
+          </div>
+          <div class="mini-bar-row">
+            <span class="mini-bar-name">化療群</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:55%"></div></div>
+            <span class="mini-bar-pct">55.0%</span>
+          </div>
+        </div>
+      </div>
+      <p style="font-size:10.5px;color:var(--text3);margin-top:10px">
+        数値はCheckMate 816の報告に基づく模式的な棒グラフ。OSの解釈ではHR・95%CI・p値・後治療の影響を考慮する。原著Kaplan–Meier曲線の再現ではありません。
+      </p>
+    </div>
+
+    <div class="info-box">
+      EFS HRは初回報告（NEJM 2022, HR 0.63）と5年最終解析（NEJM 2025, HR 0.68）で異なる時点・追跡期間の値であり、単純に同一視しない。OSの有意差はp=0.0479、95%信頼区間上限は0.998と1に近い。統計学的有意差は示されたが、効果量の解釈には追跡期間・イベント数・後治療の影響も考慮する必要がある。
+    </div>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:180px">項目</th>
+              <th style="min-width:160px">Nivolumab＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:220px">解釈・出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">pCR率</td>
+              <td class="td-nivo">24.0%</td>
+              <td class="td-chemo">2.2%</td>
+              <td>OR 13.94, p&lt;0.001。病理学的完全奏効が大きく改善<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">MPR率</td>
+              <td class="td-nivo">36.9%</td>
+              <td class="td-chemo">8.9%</td>
+              <td>残存生存腫瘍細胞≤10%。病理学的奏効も改善<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">EFS中央値（初回・2022）</td>
+              <td class="td-nivo">31.6か月</td>
+              <td class="td-chemo">20.8か月</td>
+              <td>NEJM 2022時点の報告値<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">EFS HR（初回・2022）</td>
+              <td class="td-nivo">0.63</td>
+              <td class="td-chemo">—</td>
+              <td>97.8%CI 0.43–0.91, p=0.005<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">EFS中央値（最終・2025）</td>
+              <td class="td-nivo">59.6か月</td>
+              <td class="td-chemo">21.1か月</td>
+              <td>5年追跡で更新<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">EFS HR（最終・2025）</td>
+              <td class="td-nivo">0.68</td>
+              <td class="td-chemo">—</td>
+              <td>95%CI 0.51–0.91<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">5年EFS率</td>
+              <td class="td-nivo">49%</td>
+              <td class="td-chemo">34%</td>
+              <td>長期EFS差が維持<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">5年OS率</td>
+              <td class="td-nivo">65.4%</td>
+              <td class="td-chemo">55.0%</td>
+              <td>OS改善<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">OS HR</td>
+              <td class="td-nivo">0.72</td>
+              <td class="td-chemo">—</td>
+              <td>95%CI 0.523–0.998, p=0.0479<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">手術施行率（Definitive surgery）</td>
+              <td class="td-nivo">83%</td>
+              <td class="td-chemo">75%</td>
+              <td>手術到達性の明らかな低下は示されず<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">R0切除率</td>
+              <td class="td-nivo">83%</td>
+              <td class="td-chemo">78%</td>
+              <td>外科アウトカム解析で報告<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Grade 3/4 治療関連AE</td>
+              <td class="td-nivo">33.5%</td>
+              <td class="td-chemo">36.9%</td>
+              <td>増加傾向を示さず<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Grade 3/4 手術関連AE</td>
+              <td class="td-nivo">11.4%</td>
+              <td class="td-chemo">14.8%</td>
+              <td>増加傾向を示さず<sup class="ref">[1]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 術後治療・後治療 -->
+    <h2 class="sec-h2" id="adjuvant-therapy">Adjuvant and Subsequent Therapy：術後治療・後治療</h2>
+    <p class="body-text">
+      CheckMate 816は術後免疫療法を組み込まない治療設計である。試験設計上、術後は両群とも最大4サイクルの補助化学療法・放射線療法（またはその両方）が許可されていた。術後化学療法や再発後治療は一定割合で行われており、OSの解釈では後治療の影響も考慮する必要がある。
+    </p>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px">術後・後治療</th>
+              <th style="min-width:160px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:160px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Adjuvant chemotherapy</td>
+              <td class="td-nivo">11.9%</td>
+              <td class="td-chemo">22.2%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Any subsequent cancer therapy</td>
+              <td class="td-nivo">21.2%</td>
+              <td class="td-chemo">43.6%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Subsequent systemic therapy</td>
+              <td class="td-nivo">17.3%</td>
+              <td class="td-chemo">36.3%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          本試験は術後免疫療法を前提としない設計である。nivolumab併用群では後治療を要した患者が少なかったが、KEYNOTE-671やAEGEANなどの周術期ICIレジメンとの直接比較は存在しないため、術前のみと周術期治療の優劣は断定しない。
+        </div>
+      </div>
+    </div>
+
+    <!-- 外科アウトカムセクション -->
+    <h2 class="sec-h2" id="surgical-outcomes">Surgical Outcomes：手術到達性と外科的アウトカム</h2>
+
+    <!-- 外科アウトカム要約カード -->
+    <div class="surgical-summary">
+      <div class="surgical-summary-title">Surgical Takeaways（NIVO＋化学療法 vs 化学療法単独）</div>
+      <div class="surgical-summary-grid">
+        <div class="ss-item"><span class="ss-label">Definitive surgery</span><span class="ss-val">83% vs 75%</span></div>
+        <div class="ss-item"><span class="ss-label">R0切除率</span><span class="ss-val">83% vs 78%</span></div>
+        <div class="ss-item"><span class="ss-label">Minimally invasive surgery</span><span class="ss-val">30% vs 22%</span></div>
+        <div class="ss-item"><span class="ss-label">Conversion to thoracotomy</span><span class="ss-val">11% vs 16%</span></div>
+        <div class="ss-item"><span class="ss-label">Pneumonectomy</span><span class="ss-val">17% vs 25%</span></div>
+        <div class="ss-item"><span class="ss-label">Grade 5 surgery-related AE</span><span class="ss-val">2例 vs 0例</span></div>
+      </div>
+      <p style="font-size:10.5px;color:var(--text3);margin-top:10px">
+        これらの外科アウトカムは探索的・記述的な解析であり、術前nivolumab＋化学療法が手術を容易にしたと断定するものではない。
+      </p>
+    </div>
+
+    <p class="body-text">
+      周術期治療では腫瘍縮小やpCRだけでなく、予定手術への到達、R0切除、手術遅延、術式、肺全摘率、conversion、手術関連合併症、周術期死亡が重要である。CheckMate 816ではdefinitive surgery 83% vs 75%、R0切除率83% vs 78%と報告された。手術時間中央値は184分 vs 217分であり、nivolumab追加により手術時間の延長は示されなかった。ただし術式・病期・施設経験により実臨床での手術難度は異なりうる。一方で、Grade 5 surgery-related AEも報告されており、術前治療後の手術では腫瘍縮小効果だけでなく、肺門・縦隔操作の難度、血管処理、塞栓症リスクなどを含めて周術期リスクを評価する必要がある。
+    </p>
+
+    <h3 class="sec-h3" id="surgical-feasibility">5-1. 手術到達性・完全切除</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px">外科アウトカム</th>
+              <th style="min-width:160px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:120px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Definitive surgery（手術施行率）</td>
+              <td class="td-nivo">83%</td>
+              <td class="td-chemo">75%</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">R0切除率</td>
+              <td class="td-nivo">83%</td>
+              <td class="td-chemo">78%</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">手術遅延（AEによる）</td>
+              <td class="td-nivo">3.4%</td>
+              <td class="td-chemo">5.1%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">手術キャンセル（AEによる）</td>
+              <td class="td-nivo">1.1%</td>
+              <td class="td-chemo">0.6%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 手術未施行理由 -->
+    <h3 class="sec-h3" id="surgery-non-completion">5-1b. Why surgery was not performed：手術未施行・キャンセル理由</h3>
+    <p class="body-text">
+      術前治療では有効性だけでなく、予定手術まで到達できるかが重要である。CheckMate 816ではNIVO群の15.6%が手術に至らなかった。手術中止をStage別にみると、Stage IB–IIで12%、Stage IIIAで17%が手術に進まなかったと報告されている<sup class="ref">[8]</sup>。
+    </p>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px">手術未施行・キャンセル理由</th>
+              <th style="min-width:160px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:160px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">疾患進行</td>
+              <td class="td-nivo">6.7%</td>
+              <td class="td-chemo">9.5%</td>
+              <td>NEJM 2022／Supplement<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">AE</td>
+              <td class="td-nivo">1.1%</td>
+              <td class="td-chemo">0.6%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">その他</td>
+              <td class="td-nivo">7.8%</td>
+              <td class="td-chemo">10.6%</td>
+              <td>NEJM 2022／Supplement<sup class="ref">[1]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          手術未施行理由の分母・定義は原典に従う。疾患進行・AE・患者判断・その他の理由は同義ではないため、表中で混同しない。早期Stageでも一定割合が手術に至らなかった点は術前治療の選択時に考慮すべきである。
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec-h3" id="surgical-approach">5-2. 術式・アプローチ・肺全摘</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px">術式・アプローチ</th>
+              <th style="min-width:160px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:120px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Minimally invasive surgery</td>
+              <td class="td-nivo">30%</td>
+              <td class="td-chemo">22%</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Conversion to thoracotomy</td>
+              <td class="td-nivo">11%</td>
+              <td class="td-chemo">16%</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Lobectomy</td>
+              <td class="td-nivo">77%</td>
+              <td class="td-chemo">61%</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Pneumonectomy（肺全摘）</td>
+              <td class="td-nivo">17%</td>
+              <td class="td-chemo">25%</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">手術時間中央値</td>
+              <td class="td-nivo">184分</td>
+              <td class="td-chemo">217分</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">入院期間中央値</td>
+              <td class="td-nivo">10日</td>
+              <td class="td-chemo">10日</td>
+              <td>JCO 2021<sup class="ref">[6]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          肺全摘率は数値上nivolumab群で低かったが、sleeve lobectomy・気管支形成・血管形成・胸壁合併切除などの拡大手術の詳細な内訳は主要公表データでは限定的であり、拡大手術への影響は断定しない。
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec-h3" id="surgical-complications">5-3. 手術関連合併症・死亡</h3>
+    <p class="body-text">
+      nivolumab追加によりGrade 3/4 surgery-related AEの増加傾向は示されなかった。Grade 5 surgery-related AEはnivolumab＋化学療法群で2例、化学療法単独群で0例報告された。nivolumab＋化学療法群の2例はいずれも治験薬との関連なしと判断され、死因は肺塞栓および大動脈破裂であった。治療関連死亡はnivolumab群では報告されず、化学療法単独群で3例報告された。
+    </p>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:220px">安全性・合併症</th>
+              <th style="min-width:160px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:220px">解釈・注意</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Surgery-related AE（any grade）</td>
+              <td class="td-nivo">41.6%</td>
+              <td class="td-chemo">46.7%</td>
+              <td>definitive surgery施行例が分母<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Grade 3/4 surgery-related AE</td>
+              <td class="td-nivo">11.4%</td>
+              <td class="td-chemo">14.8%</td>
+              <td>definitive surgery施行例が分母<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Grade 5 surgery-related AE</td>
+              <td class="td-nivo">2例</td>
+              <td class="td-chemo">0例</td>
+              <td>NIVO群の2例はいずれも治験薬関連なし。死因は肺塞栓・大動脈破裂<sup class="ref">[1,6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Treatment-related death（治療関連死亡）</td>
+              <td class="td-nivo">0例</td>
+              <td class="td-chemo">3例（1.7%）</td>
+              <td>化学療法単独群で報告。死因は原典脚注に準拠<sup class="ref">[1]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="caution-box" style="margin-top:10px">
+          <strong>定義の区別：</strong>治療関連死亡・手術関連Grade 5 AE・30日死亡・90日死亡は異なる指標であり、同義ではない。
+        </div>
+        <div class="note-box" style="margin-top:8px">
+          <strong>Grade 5 surgery-related AEについて：</strong>Grade 5 surgery-related AEは、手術関連AEとして報告された死亡であり、治療関連死亡とは別に集計されている。NIVO＋化学療法群の2例は、治験薬との関連なしと判断された。
+        </div>
+        <div class="note-box" style="margin-top:8px">
+          30日死亡・90日死亡は、治療関連死亡や手術関連Grade 5 AEとは異なる指標である。CheckMate 816では術後90日以内の死亡がSupplement Table S15に個票で報告されており、下表に整理した。なお30日死亡率（分母つきの率）としての集計は原典に明示されていない。
+        </div>
+      </div>
+    </div>
+
+    <!-- 術後90日以内死亡（Supplement Table S15） -->
+    <h3 class="sec-h3" id="postop-death">術後90日以内の死亡（個票・Supplement Table S15）</h3>
+    <p class="body-text">
+      NEJM 2022のSupplement Table S15には、手術を妨げた致死的有害事象および術後90日以内の死亡が個票（患者単位）で報告されている。これは「率」ではなく症例の列挙であり、術式・術後日数・baseline stageが併記されている。手術関連Grade 5 AE（24時間以内死亡と定義）とは集計範囲が異なる点に注意する。本試験では術式別の死亡「率」（分母つき）は提示されていない。
+    </p>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:140px">群</th>
+              <th style="min-width:170px">死因</th>
+              <th style="min-width:110px">術後日数</th>
+              <th style="min-width:180px">術式</th>
+              <th style="min-width:80px">Stage</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-nivo" rowspan="5" style="vertical-align:top;font-weight:600">NIVO＋化学療法<br><span style="font-weight:400;font-size:11px;color:var(--text3)">術後死亡 5例</span></td>
+              <td>大動脈破裂</td>
+              <td style="text-align:center">0</td>
+              <td>R0・肺全摘（pneumonectomy）</td>
+              <td style="text-align:center">IIIA</td>
+            </tr>
+            <tr>
+              <td>術中出血（hemorrhage during surgery）</td>
+              <td style="text-align:center">0</td>
+              <td>R0・葉切除（lobectomy）</td>
+              <td style="text-align:center">IIB</td>
+            </tr>
+            <tr>
+              <td>肺塞栓（pulmonary embolism）</td>
+              <td style="text-align:center">7</td>
+              <td>R0・葉切除（lobectomy）</td>
+              <td style="text-align:center">IIIA</td>
+            </tr>
+            <tr>
+              <td>食道穿孔（esophageal perforation）</td>
+              <td style="text-align:center">10</td>
+              <td>R0・二葉切除（bilobectomy）</td>
+              <td style="text-align:center">IIA</td>
+            </tr>
+            <tr>
+              <td>肺炎（pneumonia）</td>
+              <td style="text-align:center">13</td>
+              <td>R0・葉切除（lobectomy）</td>
+              <td style="text-align:center">IIIA</td>
+            </tr>
+            <tr>
+              <td class="td-chemo" rowspan="4" style="vertical-align:top;font-weight:600">化学療法単独<br><span style="font-weight:400;font-size:11px;color:var(--text3)">術前死亡 2例<br>術後死亡 2例</span></td>
+              <td>腸炎感染（enterocolitis infection）<sup class="ref">†</sup></td>
+              <td style="text-align:center">術前</td>
+              <td>—（手術に至らず）</td>
+              <td style="text-align:center">IIIA</td>
+            </tr>
+            <tr>
+              <td>急性腎障害／汎血球減少／下痢<sup class="ref">†</sup></td>
+              <td style="text-align:center">術前</td>
+              <td>—（手術に至らず）</td>
+              <td style="text-align:center">IIIA</td>
+            </tr>
+            <tr>
+              <td>薬剤関連肺炎（drug-related pneumonia）</td>
+              <td style="text-align:center">1</td>
+              <td>R0・肺全摘（pneumonectomy）</td>
+              <td style="text-align:center">IIIA</td>
+            </tr>
+            <tr>
+              <td>肺炎（pneumonia）</td>
+              <td style="text-align:center">57</td>
+              <td>R0・葉切除（lobectomy）</td>
+              <td style="text-align:center">IIB</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="caution-box" style="margin-top:10px">
+          <strong>件数と定義の対応：</strong>本表の「術後死亡」（90日以内）は、手術関連Grade 5 AE（24時間以内死亡）とは集計範囲が異なる。NIVO群の術後0日死亡2例（大動脈破裂・術中出血）のうち、Grade 5 surgery-related AEとして治験薬関連なしと判定されたのは大動脈破裂・肺塞栓の2例である（死亡日と判定区分が一致しない点に注意。原典の集計定義に従う）。
+        </div>
+        <div class="note-box" style="margin-top:8px">
+          <sup class="ref">†</sup> 化学療法単独群の2例は手術前に治療関連有害事象により死亡した症例であり、術後死亡ではない。化学療法単独群の治療関連死亡3例（本文）とは集計が異なる場合があるため、原典脚注を参照のこと。
+        </div>
+        <div class="note-box" style="margin-top:8px">
+          <strong>解釈上の注意：</strong>これは個票（NIVO群5例 vs 化学療法群の術後2例）であり、術式別の死亡率（分母つき）ではない。「肺全摘の死亡率○%」のような率としての記載は本試験データからはできない。少数例であり、群間比較や術式別リスクの定量的結論を導くことは適切でない。
+        </div>
+        <div class="note-box" style="margin-top:6px">
+          出典：Forde PM, et al. <em>N Engl J Med.</em> 2022;386(21):1973-1985. Supplementary Appendix, Table S15. <a href="https://pubmed.ncbi.nlm.nih.gov/35403841/" target="_blank" rel="noopener">PMID: 35403841</a>. doi:10.1056/NEJMoa2202170.
+        </div>
+      </div>
+    </div>
+
+    <!-- 安全性 -->
+    <h2 class="sec-h2" id="safety">Safety：安全性まとめ</h2>
+    <p class="body-text">
+      nivolumab追加によりGrade 3/4 treatment-related AEの増加傾向は示されなかった。5年追跡でも新たな安全性シグナルは報告されていない<sup class="ref">[2]</sup>。ただしirAE・肺臓炎・内分泌障害・感染症・化学療法毒性の鑑別は実臨床で重要。
+    </p>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:220px">安全性項目</th>
+              <th style="min-width:140px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:200px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Grade 3/4 治療関連AE</td>
+              <td class="td-nivo">33.5%</td>
+              <td class="td-chemo">36.9%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Serious 治療関連AE</td>
+              <td class="td-nivo">11.9%</td>
+              <td class="td-chemo">10.2%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Treatment-related death（治療関連死亡）</td>
+              <td class="td-nivo">0例</td>
+              <td class="td-chemo">3例（1.7%）</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Surgery-related AE（any grade）</td>
+              <td class="td-nivo">41.6%</td>
+              <td class="td-chemo">46.7%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Grade 3/4 surgery-related AE</td>
+              <td class="td-nivo">11.4%</td>
+              <td class="td-chemo">14.8%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Grade 5 surgery-related AE</td>
+              <td class="td-nivo">2例</td>
+              <td class="td-chemo">0例</td>
+              <td>NIVO群2例はいずれも治験薬関連なし。死因は肺塞栓・大動脈破裂<sup class="ref">[1,6]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">新たな安全性シグナル（5年追跡）</td>
+              <td class="td-nivo">なし</td>
+              <td class="td-chemo">—</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          30日死亡・90日死亡は、治療関連死亡や手術関連Grade 5 AEとは異なる指標である。本ページでは、原典Supplementで定義と数値を確認できる場合のみ記載する。
+        </div>
+      </div>
+    </div>
+
+    <!-- AE Details -->
+    <h2 class="sec-h2" id="ae-details">AE Details：有害事象の詳細</h2>
+
+    <h3 class="sec-h3">全体AE・治療関連AE</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:240px">AE分類</th>
+              <th style="min-width:140px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:130px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Any-cause AE, any grade</td>
+              <td class="td-nivo">92.6%</td>
+              <td class="td-chemo">97.2%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Any-cause AE, Grade 3/4</td>
+              <td class="td-nivo">40.9%</td>
+              <td class="td-chemo">43.8%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Treatment-related AE, any grade</td>
+              <td class="td-nivo">82.4%</td>
+              <td class="td-chemo">88.6%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Treatment-related AE, Grade 3/4</td>
+              <td class="td-nivo">33.5%</td>
+              <td class="td-chemo">36.9%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Serious treatment-related AE</td>
+              <td class="td-nivo">11.9%</td>
+              <td class="td-chemo">10.2%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Treatment-related death</td>
+              <td class="td-nivo">0例</td>
+              <td class="td-chemo">3例（1.7%）</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="body-text" style="margin-top:10px">
+          nivolumab追加によりGrade 3/4 treatment-related AEが増加する傾向は示されなかった。一方で、免疫関連AEや肺臓炎、内分泌障害などICI特有の毒性には注意が必要である。
+        </p>
+      </div>
+    </div>
+
+    <h3 class="sec-h3">主なGrade 3/4 AE（血液毒性中心）</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:220px">Grade 3/4 AE</th>
+              <th style="min-width:140px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:130px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Neutropenia</td>
+              <td class="td-nivo">8.5%</td>
+              <td class="td-chemo">11.9%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Decreased neutrophil count</td>
+              <td class="td-nivo">7.4%</td>
+              <td class="td-chemo">10.8%</td>
+              <td>NEJM 2022<sup class="ref">[1]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          術前治療では、好中球減少・発熱性好中球減少・感染症・腎機能障害・悪心・倦怠感などが手術時期に影響しうる。Grade 3/4 AEの有無だけでなく、手術予定日への影響も考慮する。
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sec-h3">高頻度の任意グレードAE（FDA label）</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:220px">AE（any grade, &gt;20%）</th>
+              <th style="min-width:180px">NIVO＋化学療法群（n=176）</th>
+              <th style="min-width:130px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-key">Nausea</td><td class="td-nivo">38%</td><td>FDA label</td></tr>
+            <tr><td class="td-key">Constipation</td><td class="td-nivo">34%</td><td>FDA label</td></tr>
+            <tr><td class="td-key">Fatigue</td><td class="td-nivo">26%</td><td>FDA label</td></tr>
+            <tr><td class="td-key">Decreased appetite</td><td class="td-nivo">20%</td><td>FDA label</td></tr>
+            <tr><td class="td-key">Rash</td><td class="td-nivo">20%</td><td>FDA label</td></tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:8px">FDA labelに基づく任意グレードの高頻度AE。一次文献で確認できる数値は一次文献を優先する。参照：<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125554s132lbl.pdf" target="_blank" rel="noopener">Opdivo FDA prescribing information (2025年版, 125554s132)</a>（アクセス日：2026年6月19日）。</div>
+      </div>
+    </div>
+
+    <h3 class="sec-h3">免疫関連AE</h3>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <p class="body-text">
+          免疫関連AEとしては皮疹・肺臓炎・内分泌障害・肝障害・大腸炎などに注意する。術前治療では、irAEが手術時期・ステロイド使用・感染症リスク・周術期管理に影響しうる。
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:200px">免疫関連AE</th>
+              <th style="min-width:160px">NIVO＋化学療法</th>
+              <th style="min-width:220px">注意点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">Rash（免疫関連）</td>
+              <td class="td-nivo">8.5%</td>
+              <td>多くは軽症だが、重症皮膚障害は手術時期に影響しうる</td>
+            </tr>
+            <tr>
+              <td class="td-key">Pneumonitis</td>
+              <td class="td-nivo">1.1%</td>
+              <td>報告例はGrade 1/2。術前画像で感染症・癌進行との鑑別が重要</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          免疫関連AEの頻度・定義は報告により異なるため、原典の分類に従って記載する。
+        </div>
+      </div>
+    </div>
+
+    <!-- サブグループ解析 -->
+    <h2 class="sec-h2" id="subgroup">Subgroup Analysis：どの患者で効果が大きそうか</h2>
+    <div class="info-box">
+      これらのサブグループ解析はいずれも探索的解析であり、各サブグループで検出力を設定した検定ではない。交互作用検定も主目的ではないためHRは点推定値として参考にとどめる。特にPD-L1&lt;1%・組織型別・Stage別では症例数が限られ信頼区間が広い可能性がある。これらの数値だけで個別患者の治療適応を決定することは避けるべきである。PD-L1別・Stage別・組織型別のHRは、治療適応を決めるための確定的な閾値ではない。
+    </div>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:180px">サブグループ</th>
+              <th style="min-width:220px">OS HRまたは所見</th>
+              <th style="min-width:160px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">PD-L1 ≥50%</td>
+              <td>OS HR 0.33。効果が大きい可能性（探索的解析）</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup> / ASCO 2025<sup class="ref">[3]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">PD-L1 1–49%</td>
+              <td>OS HR 0.66</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup> / ASCO 2025<sup class="ref">[3]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">PD-L1 &lt;1%</td>
+              <td>ベネフィットの確実性は限定的。EFS 3年解析HR 0.87（95%CI 0.57–1.35）</td>
+              <td>ESMO 2023<sup class="ref">[4]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Stage IB–II</td>
+              <td>OS HR 0.77、5年OS 65% vs 60%</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup> / ASCO 2025<sup class="ref">[3]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Stage IIIA</td>
+              <td>OS HR 0.70、5年OS 65% vs 53%</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup> / ASCO 2025<sup class="ref">[3]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">扁平上皮</td>
+              <td>OSはNIVO群を支持する方向（探索的解析）</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">非扁平上皮</td>
+              <td>OSはNIVO群を支持する方向（探索的解析）</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">pCR達成</td>
+              <td>5年OS 95.3%（非pCR 55.7%）</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">ctDNA clearance</td>
+              <td>NIVO群56% vs 化療群35%（評価可能例各43例）。clearance例でOS良好</td>
+              <td>NEJM 2025<sup class="ref">[2]</sup> / ASCO 2025<sup class="ref">[3]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 日本人サブ解析 -->
+    <h2 class="sec-h2" id="japanese-subgroup">Japanese Subpopulation：日本人サブ解析</h2>
+    <p class="body-text">
+      日本人サブ解析（Cancer Sci. 2024）では、日本国内の患者を対象としてCheckMate 816の有効性・安全性が検討された。症例数は限られており、効果量・安全性の推定には不確実性がある。
+    </p>
+    <div class="trial-card">
+      <div class="tc-body" style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="min-width:180px">項目</th>
+              <th style="min-width:160px">NIVO＋化学療法</th>
+              <th style="min-width:120px">化学療法単独</th>
+              <th style="min-width:130px">出典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-key">症例数</td>
+              <td class="td-nivo">33</td>
+              <td class="td-chemo">35</td>
+              <td>Cancer Sci. 2024<sup class="ref">[7]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">手術施行率</td>
+              <td class="td-nivo">93.9%（31例）</td>
+              <td class="td-chemo">82.9%（29例）</td>
+              <td>Cancer Sci. 2024<sup class="ref">[7]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">EFS中央値</td>
+              <td class="td-nivo">30.6か月</td>
+              <td class="td-chemo">19.6か月</td>
+              <td>Cancer Sci. 2024<sup class="ref">[7]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">EFS HR</td>
+              <td class="td-nivo">0.60</td>
+              <td class="td-chemo">—</td>
+              <td>Cancer Sci. 2024<sup class="ref">[7]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">pCR率</td>
+              <td class="td-nivo">30.3%</td>
+              <td class="td-chemo">5.7%</td>
+              <td>Cancer Sci. 2024<sup class="ref">[7]</sup></td>
+            </tr>
+            <tr>
+              <td class="td-key">Grade 3/4 treatment-related AE</td>
+              <td class="td-nivo">59.4%</td>
+              <td class="td-chemo">42.9%</td>
+              <td>Cancer Sci. 2024<sup class="ref">[7]</sup></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" style="margin-top:10px">
+          日本人サブ解析は少数例解析であり、global populationと単純比較しない。特にGrade 3/4 treatment-related AEは数値上高く見えるが、症例数が限られるため解釈には注意が必要である。手術施行率は数値上高かったが、これも少数例に基づく。
+        </div>
+        <div class="note-box" style="margin-top:6px">
+          出典：Mitsudomi T, et al. <em>Cancer Sci.</em> 2024;115(2):540-554. PMID: 38098261. doi:10.1111/cas.16030.
+        </div>
+      </div>
+    </div>
+
+    <!-- pCRサロゲート論 -->
+    <h2 class="sec-h2" id="pcr-surrogate">pCRはOSの代替指標になるのか</h2>
+    <div class="trial-card">
+      <div class="tc-body">
+        <p class="body-text">
+          5年追跡でnivolumab群のpCR達成例の5年OS率は95.3%、非pCR例は55.7%と報告された<sup class="ref">[2]</sup>。pCRが強い予後予測因子である可能性を示唆する。ただしOSの代替エンドポイントとして確立するには慎重な議論が必要である：
+        </p>
+        <ul class="point-list cons">
+          <li>pCR達成群は治療で選択された集団であり、pCR自体が予後良好な腫瘍生物学を反映している可能性がある。</li>
+          <li>pCR非達成例でも一部に長期生存がみられ、効果がpCRのみを介するとは限らない。</li>
+          <li>規制当局レベルで代替エンドポイントとして扱うには複数試験のtrial-level surrogacy検証が必要。</li>
+          <li>pCR達成例に術後補助療法が必要かは未解決であり、今後の試験・バイオマーカー研究が必要。</li>
+        </ul>
+        <div class="note-box" style="margin-top:10px">
+          <strong>注：</strong>NEJM CorrespondenceにOS最終解析（NEJMoa2502931）へのレター（Li X, Mu X. <em>N Engl J Med.</em> 2025;393(20):2068-2069. PMID: 41259770. doi:10.1056/NEJMc2513316）が掲載されている<sup class="ref">[9]</sup>。内容の要約は確認が取れ次第追記する。
+        </div>
+      </div>
+    </div>
+
+    <!-- ctDNA -->
+    <h2 class="sec-h2" id="ctdna">ctDNA：個別化治療への可能性</h2>
+    <div class="trial-card">
+      <div class="tc-body">
+        <p class="body-text">
+          探索的解析では術前ctDNA clearance率はnivolumab群56%・化学療法単独群35%、評価可能例は各群43例。ctDNA clearanceは治療群によらず良好なOSと関連した<sup class="ref">[2]</sup>。ただし探索的・少数例であり、測定法・閾値・タイミング・術後治療への反映方法は標準化されていない。現時点でctDNAは有望な個別化マーカーだが、治療省略や術後治療追加を決定する単独の根拠としては不十分である。
+        </p>
+        <div class="info-box">
+          <strong>注意：</strong>ctDNAに基づく術後治療省略・追加の可否については現時点で前向き検証データがなく、探索的知見として参照する。
+        </div>
+      </div>
+    </div>
+
+    <!-- 実臨床チェックリスト -->
+    <h2 class="sec-h2" id="checklist">Clinical Checklist：実臨床で確認したいポイント</h2>
+    <div class="checklist-grid">
+      <div class="checklist-card">
+        <div class="checklist-title">Before Treatment：治療開始前</div>
+        <ul>
+          <li>EGFR変異・ALK融合遺伝子を確認する</li>
+          <li>PD-L1は参考情報となるが、サブグループ解析のみで適応を決めない</li>
+          <li>切除可能性を呼吸器外科・腫瘍内科・放射線診断科で確認する</li>
+          <li>N2症例、bulky N2、multiple N2では手術適応を慎重に検討する</li>
+          <li>CDDP適応を確認する（腎機能・聴力・PS・末梢神経障害・併存症）</li>
+          <li>PEM適応を確認する（非扁平上皮・腎機能・胸水貯留・葉酸/ビタミンB12補充）</li>
+          <li>ICI注意例を確認する（間質性肺炎・自己免疫疾患・臓器移植歴・ステロイド使用）</li>
+          <li>術前治療3サイクル後の再評価時期と手術予定時期を事前に共有する</li>
+        </ul>
+      </div>
+      <div class="checklist-card">
+        <div class="checklist-title">Before Surgery：手術前</div>
+        <ul>
+          <li>術前治療後のCT/PET-CTで腫瘍縮小・リンパ節変化・炎症性変化を評価する</li>
+          <li>RECIST上の進行だけでなく、pseudoprogressionや炎症性変化も鑑別する</li>
+          <li>irAE・肺臓炎・感染症・薬剤性肺障害の有無を確認する</li>
+          <li>ステロイド使用歴・免疫抑制薬使用歴を確認する</li>
+          <li>肺門・縦隔リンパ節周囲の炎症・線維化を想定する</li>
+          <li>肺塞栓・血栓症リスクを確認する</li>
+          <li>conversion・肺全摘・血管処理・気管支形成の可能性を術前に説明する</li>
+        </ul>
+      </div>
+      <div class="checklist-card">
+        <div class="checklist-title">After Surgery：術後</div>
+        <ul>
+          <li>pCR・MPR・残存viable tumor割合を確認する</li>
+          <li>ypTNMを確認する</li>
+          <li>原発巣とリンパ節の病理学的奏効を分けて評価する</li>
+          <li>R0/R1/R2を確認する</li>
+          <li>術後補助療法の必要性は未確立であり、pCRのみで術後治療不要と断定しない</li>
+          <li>ctDNAは有望な個別化マーカーだが、治療省略・追加の単独根拠にはしない</li>
+          <li>EGFR/ALK陽性が後から判明した場合は、術後TKI等を含めて個別に再検討する</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 総合評価 -->
+    <h2 class="sec-h2" id="neutral-review">この試験をどう読むか——第三者的視点からの整理</h2>
+    <div class="review-card">
+      <div class="review-half">
+        <div class="review-col">
+          <div class="review-col-title rc-pros">強み</div>
+          <ul class="point-list pros">
+            <li>OSという確実なエンドポイントで統計学的有意差を示した</li>
+            <li>術前3サイクルのみという簡潔な設計で術後免疫療法を前提としない</li>
+            <li>pCR・ctDNA clearanceと長期予後の関連を示した</li>
+            <li>外科アウトカム解析で手術到達性・R0切除率が保たれていた</li>
+            <li>術式・肺全摘率・conversion・手術時間・入院期間の報告から、手術実施を大きく妨げる傾向は示されなかった</li>
+          </ul>
+        </div>
+        <div class="review-col">
+          <div class="review-col-title rc-cons">留意点・限界</div>
+          <ul class="point-list cons">
+            <li>OS HR 0.72・p=0.0479、95%CI上限0.998と1に近い</li>
+            <li>EGFR/ALK陽性例は除外されており適用できない</li>
+            <li>術前のみ（CM816）と周術期（KN671・AEGEAN）の直接比較データはない</li>
+            <li>サブグループ解析は探索的でPD-L1低発現例などの確実性は限定的</li>
+            <li>pCR/ctDNAに基づく術後治療の省略・追加の判断可否は未解決</li>
+            <li>手術関連Grade 5 AEは報告されており、周術期リスクを含めた評価が必要</li>
+            <li>sleeve resection・血管形成・胸壁合併切除などの拡大手術内訳は限定的</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>総括：</strong>CheckMate 816は、切除可能NSCLC、特にドライバー変異陰性例に対する術前化学免疫療法を支持する主要エビデンスの一つである。術前3サイクルのみでOS改善を示した点は臨床的に重要である。一方で、術後治療を追加すべき集団、pCR/ctDNAに基づく個別化、周術期レジメンとの使い分け、周術期リスク評価は未解決であり今後の研究結果が待たれる。
+      </div>
+    </div>
+
+    <!-- 参考文献（末尾へ移動） -->
+    <h2 class="sec-h2" id="references">参考文献</h2>
+    <div class="trial-card">
+      <div class="tc-body">
+        <ol class="ref-list">
+          <li>Forde PM, et al. Neoadjuvant Nivolumab plus Chemotherapy in Resectable Lung Cancer. <em>N Engl J Med.</em> 2022;386(21):1973-1985. <a href="https://pubmed.ncbi.nlm.nih.gov/35403841/" target="_blank" rel="noopener">PMID: 35403841</a>. doi:10.1056/NEJMoa2202170（EFS・pCR初回・安全性・手術関連AE・手術遅延/中止）</li>
+          <li>Forde PM, et al. Overall Survival with Neoadjuvant Nivolumab plus Chemotherapy in Lung Cancer. <em>N Engl J Med.</em> 2025;393(8):741-752. <a href="https://pubmed.ncbi.nlm.nih.gov/40454642/" target="_blank" rel="noopener">PMID: 40454642</a>. doi:10.1056/NEJMoa2502931（OS最終解析・5年追跡・最終EFS）</li>
+          <li>Spicer J, et al. Overall survival with neoadjuvant nivolumab + chemotherapy in CheckMate 816. <em>J Clin Oncol.</em> 2025;43(17_suppl):LBA8000（ASCO 2025）</li>
+          <li>CheckMate 816 PD-L1別3年解析. <em>Ann Oncol.</em> 2023;34(suppl_2):LBA57（ESMO 2023）</li>
+          <li>Wang C, et al. Subpopulation analysis of Chinese patients in CheckMate 816. <em>ESMO Open.</em> 2023;8(6):102040. doi:10.1016/j.esmoop.2023.102040</li>
+          <li>Spicer J, et al. Surgical outcomes from the phase 3 CheckMate 816 trial. <em>J Clin Oncol.</em> 2021;39(15_suppl):8503. doi:10.1200/JCO.2021.39.15_suppl.8503（手術施行率・R0切除率・術式・肺全摘・conversion・手術時間・入院期間）</li>
+          <li>Mitsudomi T, et al. Neoadjuvant nivolumab plus chemotherapy in resectable non-small-cell lung cancer in Japanese patients from CheckMate 816. <em>Cancer Sci.</em> 2024;115(2):540-554. <a href="https://pubmed.ncbi.nlm.nih.gov/38098261/" target="_blank" rel="noopener">PMID: 38098261</a>. doi:10.1111/cas.16030.（日本人サブ解析）</li>
+          <li>Ugalde Figueroa P, Lacroix V, Van Schil PE, et al. Neoadjuvant Chemoimmunotherapy Complicates Subsequent Surgical Resection and Adjuvant Immunotherapy Is Preferable From the Surgical Standpoint. <em>J Thorac Oncol.</em> 2024;19(6):858-861.（CheckMate 816データを引用したPerspective論文）</li>
+          <li>Li X, Mu X. Neoadjuvant Nivolumab plus Chemotherapy in Lung Cancer. <em>N Engl J Med.</em> 2025;393(20):2068-2069. <a href="https://pubmed.ncbi.nlm.nih.gov/41259770/" target="_blank" rel="noopener">PMID: 41259770</a>. doi:10.1056/NEJMc2513316.（OS最終解析へのNEJM Correspondence）</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- 関連ページ -->
+    <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
+      <div style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px">関連ページ</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="/lungatlas/perioperative.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
+          ← 周術期薬物療法 概要（CM816・KN671・AEGEAN）
+        </a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo">Lung<span>Atlas</span></span>
+  <span>医療専門家向け学術情報サイト。本ページの情報は診療の代替となるものではありません。</span>
+</footer>
+
+</body>
+</html>

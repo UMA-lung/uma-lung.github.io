@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IV期 NSCLC 1次治療：変異陽性 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:860px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+.crumb span{color:var(--green-mid)}
+.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.updated::before{content:'↻';font-size:12px}
+.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:20px}
+.sec-h2{font-size:14px;font-weight:600;color:var(--text);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-h2::before{content:'';display:block;width:3px;height:15px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
+
+/* TABS */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.tab{font-size:12.5px;padding:6px 16px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;font-family:var(--font);transition:all .15s}
+.tab:hover{border-color:var(--border2);color:var(--green-dark)}
+.tab.active{background:var(--green-dark);color:#fff;border-color:var(--green-dark);font-weight:500}
+.panel{display:none}.panel.active{display:block}
+
+/* TRIAL CARD */
+.trial-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:16px;overflow:hidden}
+.tc-top{padding:18px 20px 16px;border-bottom:1px solid var(--border)}
+.tc-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.trial-link{font-size:13.5px;font-weight:600;color:var(--green-dark);text-decoration:none;display:inline-flex;align-items:center;gap:5px;font-family:var(--mono)}
+.trial-link:hover{opacity:.7}
+.trial-link .ext{font-size:11px;opacity:.7}
+.jbadge{font-size:10.5px;font-weight:500;padding:2px 9px;border-radius:8px;white-space:nowrap}
+.j-nejm{background:var(--blue-light);color:var(--blue-dark)}
+.j-jco{background:var(--purple-light);color:var(--purple-dark)}
+.j-jto{background:var(--teal-light);color:var(--teal-dark)}
+.j-lancet{background:var(--amber-light);color:var(--amber-dark)}
+.ybadge{font-size:10.5px;color:var(--text3);background:var(--surface2);padding:2px 8px;border-radius:8px}
+.new-badge{font-size:10.5px;font-weight:500;padding:2px 9px;border-radius:8px;background:#fdf0d8;color:#6b3d00}
+.drug-title{font-size:15px;font-weight:600;margin-bottom:3px}
+.drug-sub{font-size:12.5px;color:var(--text2);margin-bottom:12px}
+
+/* STATS */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--green-pale);border-radius:8px;padding:10px 13px}
+.stat-val{font-size:17px;font-weight:600;color:var(--green-dark);font-family:var(--mono)}
+.stat-label{font-size:10.5px;color:var(--text3);margin-top:2px;line-height:1.4}
+.stat-vs{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* BODY */
+.tc-body{padding:16px 20px}
+.trial-desc{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.gl-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.gl-item{display:flex;align-items:flex-start;gap:8px;border-radius:8px;padding:9px 13px;font-size:12px;line-height:1.65}
+.gl-jp{background:var(--green-light);color:var(--green-dark)}
+.gl-us{background:var(--blue-light);color:var(--blue-dark)}
+.gl-eu{background:var(--purple-light);color:var(--purple-dark)}
+.tox-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
+.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
+.meta-val{color:var(--text2)}
+.meta-val a{color:var(--green-dark);text-decoration:none}
+.tox-warning{background:var(--red-light);border-left:3px solid #c0392b;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--red-dark);line-height:1.7;margin-top:10px}
+.tox{font-size:11px;background:var(--red-light);color:var(--red-dark);padding:3px 10px;border-radius:10px}
+
+/* EXPAND */
+.expand-btn{font-size:11.5px;color:var(--green-dark);background:none;border:none;cursor:pointer;margin-top:8px;padding:0;display:inline-flex;align-items:center;gap:4px;font-family:var(--font)}
+.expand-btn:hover{opacity:.7}
+.expand-btn .chev{transition:transform .2s;display:inline-block}
+.extra{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text2);line-height:1.8}
+.extra a{color:var(--green-dark)}
+.extra.open{display:block}
+
+/* INFO */
+.info-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
+.note-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+/* NEXT */
+.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
+.next-btn:hover{background:#cce8d4}
+.detail-link{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--text3);background:var(--surface2);border:0.5px solid var(--border);padding:6px 12px;border-radius:6px;margin-top:10px;text-decoration:none;cursor:default}
+.detail-link .soon{font-size:10px;font-weight:500;background:var(--amber-light);color:var(--amber-dark);padding:1px 6px;border-radius:4px}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:20px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-weight:600;color:var(--text)}
+.footer-logo span{color:var(--green-mid)}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:20px 18px 40px}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+}
+/* Article navigation and comparison tables */
+.main [id] { scroll-margin-top: 64px; }
+.main .lead { max-width: 62ch; padding-bottom: 0; border-bottom: 0; margin-bottom: 9px; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 16px; }
+.quick-links a, .mobile-toc a, .related-reading a, .footer a { color: var(--green-dark); }
+.related-head { margin-top: 12px; }
+.mobile-toc { display: none; }
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+.main .panel-title { margin-top: 0; border-top: 0; padding-top: 0; }
+.main .panel[hidden] { display: none; }
+.main .comparison-scroll { margin-bottom: 9px; border: 0; }
+.comparison-scroll:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+.comparison-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.comparison-scroll.wide .comparison-table { min-width: 650px; }
+.comparison-scroll.standard .comparison-table { min-width: 500px; }
+.comparison-table :is(th, td) { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.comparison-table thead { background: var(--surface2); }
+.comparison-table th { font-weight: 600; }
+.comparison-table tbody [rowspan] { background: var(--bg); }
+.table-heading { margin-bottom: 8px; color: var(--green-dark); font: 600 17px/1.35 var(--serif); }
+.table-note, .related-reading { margin: 7px 0 13px; color: var(--text3); font-size: 12px; }
+.related-reading { padding-block: 9px; border-block: 1px solid var(--border); }
+.main .gl-list { gap: 0; border-top: 1px solid var(--border); }
+.main .gl-item { background: transparent; color: var(--text2); border-bottom: 1px solid var(--border); border-radius: 0; padding: 6px 0; }
+.main .gl-item strong { color: var(--green-dark); }
+.main .tc-meta :is(.jbadge, .ybadge, .new-badge) { padding: 0; background: transparent; color: var(--text3); }
+.main .tox-row { gap: 4px 12px; }
+.main .tox { color: var(--text2); background: transparent; padding: 0; }
+.main .tox::before { content: '· '; }
+.main .note-box { background: transparent; border-left: 2px solid var(--green-mid); color: var(--text2); padding-block: 5px; }
+.main .tox-warning { border-radius: 0; }
+
+@media (max-width: 768px) {
+  .mobile-toc { display: block; margin: 8px 0 14px; border-block: 1px solid var(--border); }
+  .mobile-toc summary { padding: 8px 0; color: var(--green-dark); font-weight: 600; cursor: pointer; }
+  .mobile-toc nav { padding: 0 0 10px 18px; font-size: 13px; }
+  .mobile-toc ul ul { margin-left: 19px; }
+  .mobile-toc a { display: inline-block; padding-block: 3px; }
+  .quick-links { gap: 3px 12px; }
+  .tc-body, .tc-top { padding-inline: 12px; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div>
+    <nav aria-label="このページの目次">
+      <a class="sb-item" href="#p-egfr">EGFR変異</a>
+      <a class="sb-sub" href="#egfr-drugs">薬剤一覧</a>
+      <a class="sb-sub" href="#egfr-trials">FLAURA / FLAURA2</a>
+      <a class="sb-sub" href="#egfr-exon20">exon 20挿入変異</a>
+      <a class="sb-item" href="#p-alk">ALK融合</a>
+      <a class="sb-sub" href="#alk-drugs">薬剤一覧</a>
+      <a class="sb-sub" href="#alk-crown">CROWN 5年解析</a>
+      <a class="sb-item" href="#p-ros1">ROS1 / HER2</a>
+      <a class="sb-sub" href="#ros1-trials">ROS1融合</a>
+      <a class="sb-sub" href="#her2-trials">HER2変異</a>
+      <a class="sb-item" href="#p-others">MET / RET / NTRK / BRAF</a>
+      <a class="sb-sub" href="#met-trials">MET exon 14スキッピング</a>
+      <a class="sb-sub" href="#met-drugs">MET阻害薬の比較</a>
+      <a class="sb-sub" href="#other-drugs">RET・NTRK・BRAFの薬剤</a>
+      <a class="sb-item" href="#p-kras">KRAS G12C（2次治療以降）</a>
+      <a class="sb-item" href="#p-flow">治療フロー</a>
+    </nav>
+    <div class="sb-head related-head">関連ページ</div>
+    <a class="sb-sub" href="egfr-firstline.html">EGFR 1次治療選択ガイド</a>
+    <a class="sb-sub" href="driver-negative.html">変異陰性NSCLC</a>
+    <a class="sb-sub" href="sclc-overview.html">SCLC総論</a>
+    <a class="sb-sub" href="perioperative.html">周術期薬物療法</a>
+    <a class="sb-sub" href="ae-management.html">副作用管理</a>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <span>IV期 NSCLC › 1次治療：ドライバー変異陽性</span></div>
+    <div class="updated">最終更新 2026年12月16日（誌面・試験出典・比較表を整理）</div>
+    <h1 class="art-h1">IV期 NSCLC 1次治療<br>ドライバー遺伝子変異陽性例</h1>
+    <p class="lead">ドライバー遺伝子異常を有するIV期非小細胞肺癌について、変異・融合ごとに薬剤、主な試験結果、有害事象を整理する。対象となる治療ラインは試験や薬剤ごとに示す。</p>
+    <nav class="quick-links" aria-label="関連する解説">
+      <a href="#egfr-drugs">EGFRの薬剤一覧</a>
+      <a href="egfr-firstline.html">EGFR 1次治療選択ガイド</a>
+      <a href="#p-flow">診断から治療選択まで</a>
+    </nav>
+    <details class="mobile-toc">
+      <summary>このページの目次</summary>
+      <nav aria-label="モバイルの目次"><ul>
+        <li><a href="#p-egfr">EGFR変異</a>
+          <ul>
+            <li><a href="#egfr-drugs">薬剤一覧</a></li>
+            <li><a href="#egfr-trials">FLAURA / FLAURA2</a></li>
+            <li><a href="#egfr-exon20">exon 20挿入変異</a></li>
+          </ul>
+        </li>
+        <li><a href="#p-alk">ALK融合</a>
+          <ul>
+            <li><a href="#alk-drugs">薬剤一覧</a></li>
+            <li><a href="#alk-crown">CROWN 5年解析</a></li>
+          </ul>
+        </li>
+        <li><a href="#p-ros1">ROS1 / HER2</a>
+          <ul>
+            <li><a href="#ros1-trials">ROS1融合</a></li>
+            <li><a href="#her2-trials">HER2変異</a></li>
+          </ul>
+        </li>
+        <li><a href="#p-others">MET / RET / NTRK / BRAF</a>
+          <ul>
+            <li><a href="#met-trials">MET exon 14スキッピング</a></li>
+            <li><a href="#met-drugs">MET阻害薬の比較</a></li>
+            <li><a href="#other-drugs">RET・NTRK・BRAFの薬剤</a></li>
+          </ul>
+        </li>
+        <li><a href="#p-kras">KRAS G12C（2次治療以降）</a>
+        </li>
+        <li><a href="#p-flow">治療フロー</a>
+        </li>
+      </ul></nav>
+    </details>
+
+    <div class="tabs" role="tablist" aria-label="遺伝子別の解説">
+      <button type="button" class="tab active" id="t-egfr" role="tab" aria-controls="p-egfr" aria-selected="true">EGFR変異</button>
+      <button type="button" class="tab" id="t-alk" role="tab" aria-controls="p-alk" aria-selected="false" tabindex="-1">ALK融合</button>
+      <button type="button" class="tab" id="t-ros1" role="tab" aria-controls="p-ros1" aria-selected="false" tabindex="-1">ROS1 / HER2</button>
+      <button type="button" class="tab" id="t-others" role="tab" aria-controls="p-others" aria-selected="false" tabindex="-1">MET / RET / NTRK / BRAF</button>
+      <button type="button" class="tab" id="t-kras" role="tab" aria-controls="p-kras" aria-selected="false" tabindex="-1">KRAS G12C（2次治療以降）</button>
+      <button type="button" class="tab" id="t-flow" role="tab" aria-controls="p-flow" aria-selected="false" tabindex="-1">治療フロー</button>
+    </div>
+
+    <!-- EGFR -->
+    <section id="p-egfr" class="panel active" role="tabpanel" aria-labelledby="t-egfr" tabindex="0">
+      <h2 class="sec-h2 panel-title">EGFR遺伝子変異</h2>
+
+      <div class="note-box" style="margin-bottom:16px">EGFR exon 19欠失・L858R変異の1次治療では、オシメルチニブ単剤、オシメルチニブ＋化学療法、アミバンタマブ＋ラゼルチニブを検討する。exon 20挿入変異と非典型変異は区別して評価する。</div>
+
+      <!-- 全薬剤一覧表 -->
+      <div class="trial-card">
+        <div class="tc-body" style="padding-top:16px">
+          <h3 class="table-heading" id="egfr-drugs">EGFR変異陽性の薬剤一覧</h3>
+          <div class="table-scroll comparison-scroll wide" role="region" aria-labelledby="egfr-drugs" tabindex="0">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">世代</th>
+                  <th scope="col">一般名（商品名）</th>
+                  <th scope="col">対象変異</th>
+                  <th scope="col">投与経路</th>
+                  <th scope="col">根拠試験</th>
+                  <th scope="col">主な有害事象</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="2">第1世代<br><span style="color:var(--text3)">可逆的</span></td>
+                  <td><strong>ゲフィチニブ</strong><br><span style="font-size:11px;color:var(--text3)">イレッサ® 250mg/日</span></td>
+                  <td>exon19del<br>L858R</td>
+                  <td>経口</td>
+                  <td>IPASS / NEJ002</td>
+                  <td>皮疹、下痢、肝毒性</td>
+                </tr>
+                <tr>
+                  <td><strong>エルロチニブ</strong><br><span style="font-size:11px;color:var(--text3)">タルセバ® 150mg/日</span></td>
+                  <td>exon19del<br>L858R</td>
+                  <td>経口</td>
+                  <td>EURTAC / ENSURE</td>
+                  <td>皮疹、下痢</td>
+                </tr>
+                <tr>
+                  <td rowspan="2">第2世代<br><span style="color:var(--text3)">不可逆的<br>汎ErbB</span></td>
+                  <td><strong>アファチニブ</strong><br><span style="font-size:11px;color:var(--text3)">ジオトリフ® 40mg/日（開始）</span></td>
+                  <td>exon19del<br>L858R<br><span style="font-size:10px;color:var(--green-dark)">非典型変異も</span></td>
+                  <td>経口</td>
+                  <td>LUX-Lung 3/6/7</td>
+                  <td>下痢（強）、皮膚毒性（強）、口内炎</td>
+                </tr>
+                <tr>
+                  <td><strong>ダコミチニブ</strong><br><span style="font-size:11px;color:var(--text3)">ビジンプロ® 45mg/日</span></td>
+                  <td>exon19del<br>L858R</td>
+                  <td>経口</td>
+                  <td>ARCHER-1050</td>
+                  <td>皮膚毒性、下痢、口内炎</td>
+                </tr>
+                <tr>
+                  <td>第3世代<br><span style="color:var(--green-dark);font-weight:600">標準治療</span></td>
+                  <td><strong style="color:var(--green-dark)">オシメルチニブ</strong><br><span style="font-size:11px;color:var(--text3)">タグリッソ® 80mg/日</span></td>
+                  <td>exon19del<br>L858R<br><span style="font-size:10px;color:var(--green-dark)">T790M陽性の既治療例は適応条件を確認</span></td>
+                  <td>経口</td>
+                  <td>FLAURA<br>FLAURA2（＋化療）<br>ADAURA（術後）</td>
+                  <td>皮疹、下痢、QTc延長</td>
+                </tr>
+                <tr>
+                  <td>EGFR-MET<br>二重特異性抗体<br>＋第3世代TKI<br><span style="color:var(--green-dark);font-weight:600">2025年承認</span></td>
+                  <td>
+                    <strong style="color:var(--green-dark)">アミバンタマブ（IV）＋ラゼルチニブ</strong><br>
+                    <span style="font-size:11px;color:var(--text3)">ライブリバント®点滴静注 ＋ ラズクルーズ®</span><br>
+                    <span class="table-note">皮下注製剤：リブロファズ®</span>
+                  </td>
+                  <td>exon19del<br>L858R</td>
+                  <td>点滴静注または皮下注（アミバンタマブ）＋経口（ラゼルチニブ）</td>
+                  <td>MARIPOSA<br>（NEJM 2024/2025）<br>PALOMA-3（SC）</td>
+                  <td>投与時反応<br>皮膚毒性、VTE<br><span style="color:var(--green-dark)">PALOMA-3の投与経路別データを参照</span></td>
+                </tr>
+                <tr>
+                  <td>EGFR-MET<br>二重特異性抗体<br>＋化学療法</td>
+                  <td><strong>アミバンタマブ＋カルボプラチン＋ペメトレキセド（PAPILLON）</strong><br><span style="font-size:11px;color:var(--text3)">PAPILLONではアミバンタマブを静脈内投与</span></td>
+                  <td><span style="font-size:11px;color:var(--green-dark);font-weight:600">exon 20挿入変異</span></td>
+                  <td>点滴静注</td>
+                  <td>PAPILLON<br>（NEJM 2023）</td>
+                  <td>投与時反応<br>血液毒性</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:10.5px;color:var(--text3);margin-top:8px;line-height:1.7">
+            非典型変異（G719X・S768I・L861Qなど）では、変異型に応じてアファチニブを検討する。
+            アミバンタマブの投与経路別の有害事象と投与時間は、下記のPALOMA-3を参照。
+          </p>
+        </div>
+      </div>
+
+      <h3 class="sec-h2" id="egfr-trials">FLAURA・FLAURA2の試験結果</h3>
+      <div class="trial-card">
+        <div class="tc-body">
+          <p class="table-note" id="flaura-comparison-note"><strong>比較の前提：</strong>各行は試験内の治療群と対照群の比較。FLAURAとFLAURA2では対照群が異なる。MARIPOSAを含む比較の詳細は<a href="egfr-firstline.html#summary">EGFR 1次治療選択ガイド</a>を参照。</p>
+          <div class="table-scroll comparison-scroll standard" role="region" aria-label="FLAURAとFLAURA2の試験内比較" tabindex="0">
+            <table class="comparison-table" aria-describedby="flaura-comparison-note">
+              <thead><tr><th scope="col">試験</th><th scope="col">治療群 / 対照群</th><th scope="col">PFS中央値（月）</th><th scope="col">OS中央値（月）</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a class="trial-link" href="flaura.html">FLAURA</a></th><td>オシメルチニブ / ゲフィチニブまたはエルロチニブ</td><td>18.9 / 10.2（HR 0.46）</td><td>38.6 / 31.8（HR 0.80）</td></tr>
+                <tr><th scope="row">FLAURA2</th><td>オシメルチニブ＋白金製剤＋ペメトレキセド / オシメルチニブ</td><td>25.5 / 16.7（HR 0.62）</td><td>47.5 / 37.6（HR 0.77、p = 0.02）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">PFS＝無増悪生存期間、OS＝全生存期間、HR＝ハザード比。</p>
+          <p class="trial-desc"><strong>原著：</strong>FLAURAの<a href="https://doi.org/10.1056/NEJMoa1713137" target="_blank" rel="noopener">PFS初回報告</a>・<a href="https://doi.org/10.1056/NEJMoa1913662" target="_blank" rel="noopener">OS最終解析</a>、FLAURA2の<a href="https://doi.org/10.1056/NEJMoa2306434" target="_blank" rel="noopener">PFS初回報告</a>・<a href="https://doi.org/10.1056/NEJMoa2510308" target="_blank" rel="noopener">OS最終解析</a>。両試験の資金提供はAstraZeneca。</p>
+          <p class="trial-desc">化学療法を併用する場合は、好中球減少や悪心などの有害事象も考慮する。術後補助療法の<a href="adaura.html">ADAURA試験</a>は対象と評価項目が異なるため、別項で扱う。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本：</strong>単剤・化学療法併用ともに推奨。術後補助療法の適応はADAURAの解説を参照。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN：</strong>1次治療でCategory 1。推奨条件はガイドラインの該当版を参照。</span></div>
+            <div class="gl-item gl-eu"><span><strong>ESMO：</strong>標準的選択肢として記載。MARIPOSAレジメンを含め、患者背景や治療体制に応じて検討する。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARIPOSA -->
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2503001" target="_blank" rel="noopener">MARIPOSA（OS最終解析）<span class="ext">↗</span></a>
+            <span class="jbadge j-nejm">NEJM 2024 / 2025年9月</span>
+            <span class="ybadge">第III相 · n=1,074</span>
+            <span class="new-badge">2025年国内承認</span>
+          </div>
+          <div class="drug-title">アミバンタマブ＋ラゼルチニブ vs オシメルチニブ単剤</div>
+          <div class="drug-sub">未治療のEGFR exon 19欠失・L858R変異陽性NSCLC。MARIPOSAではアミバンタマブを静脈内投与。</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">23.7か月</div><div class="stat-label">中央値 PFS</div><div class="stat-vs">vs 16.6か月（HR 0.70, p&lt;0.001）</div></div>
+            <div class="stat"><div class="stat-val">HR 0.75</div><div class="stat-label">OS 最終解析（NEJM 2025）</div><div class="stat-vs">3年OS率：併用群60%、単剤群51%。OSの群間比較 p = 0.005</div></div>
+            <div class="stat"><div class="stat-val">25.8か月</div><div class="stat-label">奏効持続期間</div><div class="stat-vs">vs 16.8か月（オシメルチニブ）</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">MARIPOSAでは、オシメルチニブ単剤群と比較して併用群のPFSとOSが延長した。別試験の<a href="https://pubmed.ncbi.nlm.nih.gov/38857463/" target="_blank" rel="noopener">PALOMA-3</a>では既治療例を対象に投与経路を比較した。投与時反応は皮下注群13%、静注群66%、初回投与時間の中央値はそれぞれ4.8分と5時間だった。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本（GL 2025年版）：</strong>1次治療として推奨。IV版承認2025年3月→SC版（リブロファズ®）2026年3月発売。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN v4.2026 / ASCO Living GL：</strong>Category 1。FDA承認 2024年。</span></div>
+            <div class="gl-item gl-eu"><span><strong>ESMO 2025：</strong>グレードA推奨。EMA承認 2025年初頭。</span></div>
+          </div>
+          <div class="tox-row"><span class="tox">投与時反応（IV）</span><span class="tox">皮膚毒性</span><span class="tox">静脈血栓塞栓症</span><span class="tox">投与経路別の結果はPALOMA-3を参照</span></div>
+          <div class="tox-warning"><strong>VTE（静脈血栓塞栓症）：</strong>治療前にVTEと出血のリスクを評価し、予防的抗凝固療法の適否を検討する。</div>
+        </div>
+      </div>
+
+      <p class="related-reading"><a href="egfr-firstline.html">EGFR 1次治療選択ガイド</a>では、3試験の治療成績と、脳転移や全身状態など患者背景別の検討事項をまとめている。</p>
+
+      <div class="divider"></div>
+      <h3 class="sec-h2" id="egfr-exon20">EGFR exon 20挿入変異</h3>
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2306441" target="_blank" rel="noopener">PAPILLON <span class="ext">↗</span></a>
+            <span class="jbadge j-nejm">NEJM 2023</span>
+            <span class="ybadge">第III相 · n=308</span>
+            <span class="new-badge">GL 2025年版 新規推奨</span>
+          </div>
+          <div class="drug-title">アミバンタマブ＋カルボプラチン＋ペメトレキセド / カルボプラチン＋ペメトレキセド</div>
+          <div class="drug-sub">未治療のEGFR exon 20挿入変異陽性NSCLC</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">11.4か月</div><div class="stat-label">中央値 PFS（併用群）</div><div class="stat-vs">vs 6.7か月（HR 0.40, p&lt;0.001）</div></div>
+            <div class="stat"><div class="stat-val">73% / 47%</div><div class="stat-label">ORR</div><div class="stat-vs">奏効率</div></div>
+            <div class="stat"><div class="stat-val">exon20</div><div class="stat-label">適応変異</div><div class="stat-vs">exon 19欠失・L858Rとは別の試験集団</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">PAPILLONでは、未治療のEGFR exon 20挿入変異陽性例を対象に、カルボプラチン＋ペメトレキセドにアミバンタマブを加えた群と化学療法単独群を比較した。PFS中央値は11.4か月と6.7か月、データカットオフ時点の奏効率は73%と47%だった。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本（GL 2025年版）：</strong>exon20挿入変異の1次治療として新規推奨。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN：</strong>Category 1。exon20挿入はexon19del/L858Rと別カテゴリーとして明記。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-row">
+        <a class="next-btn" href="#p-alk">→ ALK融合の試験データへ</a>
+        <a class="next-btn" href="#p-flow">→ 治療フローを確認</a>
+      </div>
+    </section>
+
+    <!-- ALK -->
+    <section id="p-alk" class="panel" role="tabpanel" aria-labelledby="t-alk" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">ALK融合遺伝子</h2>
+
+      <div class="note-box" style="margin-bottom:16px">1次治療では、アレクチニブやロルラチニブなどのALK阻害薬を検討する。下の表は薬剤ごとの根拠試験と主な有害事象を示す。各試験の結果を薬剤間の順位としては扱わない。</div>
+
+      <!-- 全薬剤一覧表 -->
+      <div class="trial-card">
+        <div class="tc-body" style="padding-top:16px">
+          <h3 class="table-heading" id="alk-drugs">ALK融合陽性の薬剤一覧</h3>
+          <div class="table-scroll comparison-scroll wide" role="region" aria-labelledby="alk-drugs" tabindex="0">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">世代</th>
+                  <th scope="col">一般名（商品名）</th>
+                  <th scope="col">1次治療</th>
+                  <th scope="col">用法・用量</th>
+                  <th scope="col">根拠試験</th>
+                  <th scope="col">主な有害事象</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>第1世代</td>
+                  <td><strong>クリゾチニブ</strong><br><span style="font-size:11px;color:var(--text3)">ザーコリ® 250mg×2/日<br>（ROS1融合陽性NSCLCにも適応）</span></td>
+                  <td>後世代のALK阻害薬を優先することが多い</td>
+                  <td>経口</td>
+                  <td>PROFILE 1014</td>
+                  <td>視覚障害、浮腫、肝毒性</td>
+                </tr>
+                <tr>
+                  <td rowspan="3">第2世代</td>
+                  <td>
+                    <strong style="color:var(--green-dark)">アレクチニブ</strong><br>
+                    <span style="font-size:11px;color:var(--text3)">アレセンサ® 300mg 1日2回（日本承認用量）/ 600mg 1日2回（海外）</span>
+                  </td>
+                  <td>推奨</td>
+                  <td>経口</td>
+                  <td>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/31812890/" target="_blank" rel="noopener">J-ALEX PFS最終解析</a><br>
+                    34.1 / 10.2か月（HR 0.37）<br>
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/32418886/" target="_blank" rel="noopener">ALEX PFS最終解析</a><br>
+                    34.8 / 10.9か月（HR 0.43）<br>
+                    <span style="font-size:10px;color:var(--green-dark);font-weight:500">OS中央値 81.1か月（ESMO 2025）</span>
+                  </td>
+                  <td>筋肉痛、光線過敏、便秘、浮腫</td>
+                </tr>
+                <tr>
+                  <td><strong>セリチニブ</strong><br><span style="font-size:11px;color:var(--text3)">ジカディア® 450mg/日（食後）</span></td>
+                  <td>適応あり<br>（クリゾ耐性後が主）</td>
+                  <td>経口</td>
+                  <td>ASCEND-4</td>
+                  <td>下痢・悪心（強）、肝毒性</td>
+                </tr>
+                <tr>
+                  <td><strong>ブリガチニブ</strong><br><span style="font-size:11px;color:var(--text3)">アルンブリグ® 180mg/日（90mgから漸増）</span></td>
+                  <td>適応あり</td>
+                  <td>経口</td>
+                  <td>ALTA-1L</td>
+                  <td>早期肺毒性（開始初期）、高血圧</td>
+                </tr>
+                <tr>
+                  <td>第3世代<br><span style="color:var(--green-dark);font-weight:600">代表的選択肢</span></td>
+                  <td>
+                    <strong style="color:var(--green-dark)">ロルラチニブ</strong><br>
+                    <span style="font-size:11px;color:var(--text3)">ローブレナ® 100mg/日</span>
+                  </td>
+                  <td>代表的選択肢</td>
+                  <td>経口</td>
+                  <td>CROWN<br>（JCO 2024, 5年解析）</td>
+                  <td>高脂血症（高頻度）、浮腫、認知・気分変化、体重増加</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:10.5px;color:var(--text3);margin-top:8px;line-height:1.6">クリゾチニブは上位世代への置換により現在は使用機会が限定的。セリチニブ・ブリガチニブはクリゾチニブ耐性後や特定耐性変異の文脈での使用が主。</p>
+        </div>
+      </div>
+
+      <h3 class="sec-h2" id="alk-crown">CROWN試験の5年追跡</h3>
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1200/JCO.24.00581" target="_blank" rel="noopener">CROWN（5年解析）<span class="ext">↗</span></a>
+            <span class="jbadge j-jco">J Clin Oncol 2024</span>
+            <span class="ybadge">第III相 · 296例 · 5年追跡</span>
+
+          </div>
+          <div class="drug-title">ロルラチニブ 100mg/日 vs クリゾチニブ</div>
+          <div class="drug-sub">未治療 ALK陽性 進行期NSCLC · 脳転移例25%含む</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">未到達</div><div class="stat-label">中央値 PFS（ロルラチニブ）</div><div class="stat-vs">vs 9.1か月（クリゾチニブ）</div></div>
+            <div class="stat"><div class="stat-val">60% / 8%</div><div class="stat-label">5年PFS率</div><div class="stat-vs">HR 0.19（95% CI 0.13–0.27）</div></div>
+            <div class="stat"><div class="stat-val">HR 0.06</div><div class="stat-label">頭蓋内進行までの期間</div><div class="stat-vs">ロルラチニブ群で未到達、クリゾチニブ群で16.4か月</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">CROWNの5年追跡では、ロルラチニブ群のPFS中央値は未到達、対照のクリゾチニブ群では9.1か月だった。5年PFS率は60%と8%。<a href="https://pubmed.ncbi.nlm.nih.gov/40024442/" target="_blank" rel="noopener">アジア人の事後サブグループ解析</a>では63%と7%だった。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本（GL 2025年版）：</strong>ALK融合陽性の1次治療として有力な推奨。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN：</strong>1次治療でCategory 1。</span></div>
+            <div class="gl-item gl-eu"><span><strong>ESMO：</strong>1次治療の推奨に記載。</span></div>
+          </div>
+          <div class="tox-row"><span class="tox">脂質異常症</span><span class="tox">浮腫</span><span class="tox">認知・気分変化</span><span class="tox">体重増加</span></div>
+          <button type="button" class="expand-btn" aria-expanded="false" aria-controls="alk-sequence" onclick="tog(this)"><span class="chev">▼</span> アレクチニブの試験と治療の順序</button>
+          <div class="extra" id="alk-sequence">J-ALEXでは、日本人のALK融合陽性NSCLCを対象にアレクチニブとクリゾチニブを比較した。CROWNはロルラチニブとクリゾチニブの比較であり、J-ALEXとの比較からアレクチニブとロルラチニブの優劣や治療の順序は判断できない。ロルラチニブでは脂質異常症や認知・気分の変化に注意する。</div>
+        </div>
+      </div>
+
+      <div class="next-row">
+        <a class="next-btn" href="#p-ros1">→ ROS1 / HER2へ</a>
+      </div>
+    </section>
+
+
+    <!-- ROS1 / HER2 -->
+    <section id="p-ros1" class="panel" role="tabpanel" aria-labelledby="t-ros1" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">ROS1融合とHER2変異</h2>
+      <h3 class="sec-h2" id="ros1-trials">ROS1融合</h3>
+      <h2 class="sec-h2">ROS1融合遺伝子陽性</h2>
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1200/JCO-25-00275" target="_blank" rel="noopener">TRUST-I・TRUST-II 統合解析 <span class="ext">↗</span></a>
+            <span class="jbadge j-jco">J Clin Oncol 2025</span>
+            <span class="ybadge">第II相2試験の統合解析 · タレトレクチニブ</span>
+            <span class="new-badge">2025年国内承認</span>
+          </div>
+          <div class="drug-title">タレトレクチニブ（イブトロジー®）</div>
+          <div class="drug-sub">ROS1融合陽性NSCLC。ROS1阻害薬の未治療例と既治療例を含む。</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">88.8% / 55.8%</div><div class="stat-label">確認奏効率（ROS1阻害薬未治療 / 既治療）</div><div class="stat-vs">有効性評価対象：160例 / 113例</div></div>
+            <div class="stat"><div class="stat-val">76.5% / 65.6%</div><div class="stat-label">頭蓋内確認奏効率（ROS1阻害薬未治療 / 既治療）</div><div class="stat-vs">投与中にみられた有害事象：めまい21%、味覚異常15%</div></div>
+            <div class="stat"><div class="stat-val">2025年9月19日</div><div class="stat-label">国内承認</div><div class="stat-vs">FDA承認も2025年</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">TRUST-I・TRUST-IIの統合解析では、ROS1阻害薬の治療歴別に全身と頭蓋内の奏効が評価された。他のROS1阻害薬との直接比較ではない。TRIDENT-1は<a href="https://pubmed.ncbi.nlm.nih.gov/38197815/" target="_blank" rel="noopener">レポトレクチニブの試験</a>。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本：</strong>ROS1融合遺伝子陽性の切除不能な進行・再発NSCLCに対して<a href="https://www.pmda.go.jp/RMP/www/530191/0f22e2ff-f0f0-46a4-bc80-c8800def1f9b/530191_4291095M1024_01_002RMPm.pdf#page=3" target="_blank" rel="noopener">国内承認</a>（2025年9月）。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN：</strong>推奨条件はガイドラインの該当版を参照。</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <h3 class="sec-h2" id="her2-trials">HER2遺伝子変異</h3>
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1200/JCO.23.01361" target="_blank" rel="noopener">DESTINY-Lung02 <span class="ext">↗</span></a>
+            <span class="jbadge j-nejm">J Clin Oncol 2023（オンライン公開）</span>
+            <span class="ybadge">第II相 · 152例を無作為化</span>
+          </div>
+          <div class="drug-title">トラスツズマブ デルクステカン（T-DXd / エンハーツ®）</div>
+          <div class="drug-sub">HER2遺伝子変異陽性NSCLC · 既治療例 · ADC製剤</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">49.0% / 56.0%</div><div class="stat-label">ORR（5.4 mg/kg群 / 6.4 mg/kg群）</div><div class="stat-vs">確認奏効率</div></div>
+            <div class="stat"><div class="stat-val">ADC</div><div class="stat-label">抗体薬物複合体</div><div class="stat-vs">HER2標的 + トポI阻害</div></div>
+            <div class="stat"><div class="stat-val">12.9% / 28.0%</div><div class="stat-label">薬剤関連間質性肺疾患（5.4 mg/kg群 / 6.4 mg/kg群）</div><div class="stat-vs">Grade 3以上は各群2.0%</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">DESTINY-Lung02は既治療例を対象とした用量比較試験。間質性肺疾患は投与中に注意する有害事象で、症状の観察と定期的な画像評価を行う。ゾンゲルチニブ（ヘルネクシオス®）は2026年11月の<a href="https://www.pmda.go.jp/drugs/2026/P20261124001/530353000_30700AMX00225_A100_1.pdf#page=2" target="_blank" rel="noopener">国内の効能変更</a>で化学療法歴による制限が外れた。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本：</strong>国内適応は薬剤ごとに確認する。DESTINY-Lung02は既治療例のデータ。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN：</strong>T-DXdをCategory 1。ILDの早期発見・管理プロトコルの整備が重要と明記。</span></div>
+          </div>
+          <div class="tox-row">
+            <span class="tox">間質性肺疾患（ILD）</span><span class="tox">悪心</span><span class="tox">骨髄抑制</span>
+          </div>
+          <div class="tox-warning"><strong>ILD（間質性肺疾患）：</strong>疑い時と診断後の対応が異なる。Grade 2以上で診断した場合は投与を中止する。詳細は<a href="https://www.pmda.go.jp/RMP/www/430574/d0b29598-fe09-4105-a18e-b5ae425a092e/430574_42914D0D1026_10_012RMPm.pdf#page=19" target="_blank" rel="noopener">エンハーツ適正使用ガイド</a>を参照。</div>
+        </div>
+      </div>
+
+      <div class="next-row">
+        <a class="next-btn" href="#p-others">→ MET / RET / NTRK / BRAFへ</a>
+      </div>
+    </section>
+
+    <!-- OTHERS: MET / RET / NTRK / BRAF -->
+    <section id="p-others" class="panel" role="tabpanel" aria-labelledby="t-others" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">MET・RET・NTRK・BRAF</h2>
+      <h3 class="sec-h2" id="met-trials">MET exon 14スキッピング</h3>
+      <div class="note-box" style="margin-bottom:16px">MET exon 14スキッピング、RET・NTRK融合、BRAF V600Eに対応する薬剤を示す。国内適応と治療ラインは薬剤ごとに確認する。<a href="#p-kras">KRAS G12Cは別項</a>を参照。</div>
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2002787" target="_blank" rel="noopener">GEOMETRY mono-1 <span class="ext">↗</span></a>
+            <span class="jbadge j-jco">NEJM 2020（GEOMETRY mono-1初回報告）</span>
+            <span class="ybadge">MET exon14 skipping · 1次治療〜</span>
+          </div>
+          <div class="drug-title">カプマチニブ（タブレクタ®）/ テポチニブ（オフタブ®）/ グマロンチニブ（ハイイータン®）</div>
+          <div class="drug-sub">MET exon14スキッピング変異陽性NSCLC · 高齢・喫煙者に多い · 肉腫様癌に注意 · 日本で3剤が承認</div>
+          <div class="stat-row">
+            <div class="stat">
+              <div style="font-size:10px;font-weight:600;color:var(--green-dark);margin-bottom:2px">カプマチニブ（GEOMETRY）</div>
+              <div class="stat-val">約41% / 約68%</div>
+              <div class="stat-label">ORR（既治療例 / 未治療例）</div>
+              <div class="stat-vs">GEOMETRY mono-1の初回報告</div>
+            </div>
+            <div class="stat">
+              <div style="font-size:10px;font-weight:600;color:var(--green-dark);margin-bottom:2px">テポチニブ（<a href="https://pubmed.ncbi.nlm.nih.gov/37270698/" target="_blank" rel="noopener">VISION長期追跡</a>）</div>
+              <div class="stat-val">51.4%</div>
+              <div class="stat-label">ORR（全患者）</div>
+              <div class="stat-vs">中央値PFS 11.2か月</div>
+            </div>
+            <div class="stat">
+              <div style="font-size:10px;font-weight:600;color:var(--green-dark);margin-bottom:2px">グマロンチニブ（GLORY）</div>
+              <div class="stat-val">65.8%</div>
+              <div class="stat-label">ORR（BICR評価）</div>
+              <div class="stat-vs">全体のPFS中央値7.7か月（長期追跡）</div>
+            </div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">カプマチニブ、テポチニブ、グマロンチニブはMET exon 14スキッピング変異に対するMET阻害薬。GEOMETRY mono-1、VISION、<a href="https://pubmed.ncbi.nlm.nih.gov/41132955/" target="_blank" rel="noopener">GLORY</a>は患者集団や解析時点が異なり、奏効率の横並びから薬剤間の優劣や同等性は判断できない。投与条件、コンパニオン診断、有害事象を確認する。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本（GL 2024/2025年版）：</strong>3剤ともに保険適用・推奨。1次治療から使用可能。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN：</strong>カプマチニブ・テポチニブはCategory 1。グマロンチニブは日本・中国承認だが米国未承認。</span></div>
+          </div>
+          <div class="trial-card" style="margin-top:10px;box-shadow:none;border:0.5px solid var(--border)">
+            <div class="tc-body" style="padding:12px 14px">
+              <h3 class="table-heading" id="met-drugs">MET阻害薬の用量とコンパニオン診断</h3>
+              <div class="table-scroll comparison-scroll standard" role="region" aria-labelledby="met-drugs" tabindex="0">
+                <table class="comparison-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">薬剤</th>
+                      <th scope="col">用量</th>
+                      <th scope="col">コンパニオン診断薬</th>
+                      <th scope="col">特徴・使い分け</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>カプマチニブ<br>（タブレクタ®）</td>
+                      <td>400mg×2/日<br>食後経口</td>
+                      <td>FoundationOne CDx<br>（F1測定患者に適）</td>
+                      <td>F1測定が行われた症例で使用しやすい。脳転移データあり。</td>
+                    </tr>
+                    <tr>
+                      <td>テポチニブ<br>（オフタブ®）</td>
+                      <td>500mg/日<br>食後経口</td>
+                      <td>複数（ArcherFusion等）<br>液体生検（LBx）も可</td>
+                      <td>液体生検での検出例にも対応。VISION試験でLBx・TBx両方の有効性示す。</td>
+                    </tr>
+                    <tr>
+                      <td>グマロンチニブ<br>（ハイイータン®）</td>
+                      <td>300mg/日<br>空腹時経口</td>
+                      <td>AmoyDx®<br>（現在は限定的）</td>
+                      <td><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400107_4291085F1021_2_01#page=1" target="_blank" rel="noopener">電子添文</a>の減量段階は250、200、150 mg。<!-- 電子添文 7.3 --></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- アミバンタマブ MET exon14 -->
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1016/j.jtho.2025.05.012" target="_blank" rel="noopener">CHRYSALIS（最終解析）<span class="ext">↗</span></a>
+            <span class="jbadge j-jto">J Thorac Oncol 2025</span>
+            <span class="ybadge">Phase I · MET exon14 skipping コホート</span>
+          </div>
+          <div class="drug-title">アミバンタマブ（ライブリバント®）単剤 — MET exon14 skipping</div>
+          <div class="drug-sub">MET exon 14スキッピング変異陽性の進行NSCLC。第I相試験のコホート。</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">50%</div><div class="stat-label">奏効率（未治療16例）</div></div>
+            <div class="stat"><div class="stat-val">19%</div><div class="stat-label">奏効率（MET標的治療歴のある53例）</div></div>
+            <div class="stat"><div class="stat-val">32%</div><div class="stat-label">奏効率（全97例）</div><div class="stat-vs">第I相、非比較試験</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">CHRYSALISのMET exon 14スキッピング変異コホートでは、未治療例、MET標的治療歴のない既治療例、MET標的治療歴のある例の奏効率はそれぞれ50%、46%、19%だった。他のMET阻害薬との直接比較はない。</p>
+          <div class="info-box">アミバンタマブのMET exon 14スキッピング変異に対する国内適応は未承認（2026年12月時点）。上記は試験成績。</div>
+        </div>
+      </div>
+      <div class="trial-card">
+        <div class="tc-body" style="padding-top:16px">
+          <h3 class="table-heading" id="other-drugs">RET・NTRK・BRAFに対応する薬剤</h3>
+          <div class="table-scroll comparison-scroll standard" role="region" aria-labelledby="other-drugs" tabindex="0">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">変異</th>
+                  <th scope="col">対応薬（商品名）</th>
+                  <th scope="col">使用ライン</th>
+                  <th scope="col">特記事項</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RET融合</td>
+                  <td>セルペルカチニブ（レットヴィモ®）<br>プラルセチニブ（<a href="https://www.ncch-accel.ncc.go.jp/jp/senshiniryo/iyakuhin/20260331_itiran.pdf#page=13" target="_blank" rel="noopener">国内未承認、2026年3月確認</a>）<!-- 国立がん研究センター承認状況一覧、整理番号128 --></td>
+                  <td>セルペルカチニブは1次治療から検討</td>
+                  <td>肺腺癌の約1–2%。非喫煙者・若年に多い傾向</td>
+                </tr>
+                <tr>
+                  <td>NTRK融合</td>
+                  <td>エヌトレクチニブ（ロズリートレク®）<br>ラロトレクチニブ（ヴァイトラックビ®）</td>
+                  <td>薬剤ごとの電子添文を参照</td>
+                  <td>腫瘍種横断的な適応。薬剤ごとの適応条件を確認する。頻度は低い（&lt;1%）。</td>
+                </tr>
+                <tr>
+                  <td>BRAF V600E</td>
+                  <td>ダブラフェニブ＋トラメチニブ<br>（タフィンラー® ＋ メキニスト®）</td>
+                  <td>1次治療〜</td>
+                  <td>肺癌の約1–2%。発熱が特徴的な有害事象</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="next-row">
+        <a class="next-btn" href="#p-kras">→ KRAS G12C（2次治療〜）へ</a>
+        <a class="next-btn" href="#p-flow">→ 治療フローを確認</a>
+      </div>
+    </section>
+
+    <!-- KRAS G12C: 2次治療〜 -->
+    <section id="p-kras" class="panel" role="tabpanel" aria-labelledby="t-kras" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">KRAS G12C（2次治療以降）</h2>
+      <div class="info-box" style="margin-bottom:16px">
+        <strong>治療ライン：</strong>ここでは既治療例のソトラシブのデータを扱う。1次治療は組織型やPD-L1発現などに応じて選択する。
+      </div>
+      <div class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <a class="trial-link" href="https://doi.org/10.1016/S0140-6736(23)00221-0" target="_blank" rel="noopener">CodeBreaK 200 <span class="ext">↗</span></a>
+            <span class="jbadge j-nejm">Lancet 2023</span>
+            <span class="ybadge">第III相 · 345例 · 既治療</span>
+          </div>
+          <div class="drug-title">ソトラシブ（ルマケラス®）vs ドセタキセル</div>
+          <div class="drug-sub">KRAS G12C変異陽性 · 既治療NSCLC · 肺腺癌の約12%に存在 · 喫煙者・男性に多い</div>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">5.6か月</div><div class="stat-label">中央値 PFS</div><div class="stat-vs">vs 4.5か月（HR 0.66）</div></div>
+            <div class="stat"><div class="stat-val">28% vs 13%</div><div class="stat-label">ORR</div><div class="stat-vs">奏効率</div></div>
+            <div class="stat"><div class="stat-val">HR 1.01</div><div class="stat-label">OS ハザード比</div><div class="stat-vs">OSに統計学的有意差なし</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">CodeBreaK 200では、白金製剤を含む化学療法と免疫チェックポイント阻害薬の治療歴がある患者を対象に、ソトラシブとドセタキセルを比較した。ソトラシブ群でPFSは延長したが、OSに統計学的有意差は認めなかった。主な有害事象の種類はレジメンによって異なる。</p>
+          <div class="gl-list">
+            <div class="gl-item gl-jp"><span><strong>日本：</strong>ソトラシブは、がん化学療法後に増悪したKRAS G12C変異陽性の切除不能な進行・再発NSCLCに国内適応がある。</span></div>
+            <div class="gl-item gl-us"><span><strong>NCCN：</strong>2次治療以降でCategory 1。1次治療での承認は現時点でなし。</span></div>
+          </div>
+          <div class="tox-row"><span class="tox">下痢</span><span class="tox">悪心</span><span class="tox">疲労</span><span class="tox">肝機能異常</span></div>
+        </div>
+      </div>
+      <div class="next-row">
+        <a class="next-btn" href="#p-flow">→ 治療フローを確認</a>
+      </div>
+    </section>
+
+
+    <!-- FLOW -->
+    <section id="p-flow" class="panel" role="tabpanel" aria-labelledby="t-flow" tabindex="0" hidden>
+      <div class="trial-card">
+        <div class="tc-body" style="padding-top:18px">
+          <h2 class="sec-h2" style="margin-top:0">診断から1次治療開始までのフロー</h2>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">1</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;margin-bottom:3px">病理診断と検体の確保</div>
+                <div style="font-size:12px;color:var(--text2);line-height:1.65">組織型を確認し、ドライバー遺伝子異常とPD-L1を評価できる検体を確保する。</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">2</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;margin-bottom:3px">ドライバー遺伝子異常とPD-L1の検査</div>
+                <div style="font-size:12px;color:var(--text2);line-height:1.65"><a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/1/260101000000.html" target="_blank" rel="noopener">日本肺癌学会の診断指針</a>に沿って、対象遺伝子と検体に応じた検査を選ぶ。PD-L1発現は免疫組織化学で評価する。</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">3</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;margin-bottom:3px">ドライバー遺伝子異常がある場合</div>
+                <div style="font-size:12px;color:var(--text2);line-height:1.65">遺伝子異常に対応する薬剤の適応、治療歴、試験対象を確認する。各遺伝子の解説は<a href="#p-egfr">EGFR変異</a>などのタブを参照。</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;padding:12px 0">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">4</div>
+              <div>
+                <div style="font-size:13px;font-weight:600;margin-bottom:3px">治療標的となる遺伝子異常がない場合</div>
+                <div style="font-size:12px;color:var(--text2);line-height:1.65">組織型、PD-L1発現、全身状態を考慮して治療を選択する。免疫療法・化学免疫療法の試験は<a href="driver-negative.html">変異陰性NSCLC</a>を参照。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-row">
+        <a class="next-btn" href="driver-negative.html">→ 変異陰性の免疫療法へ</a>
+        <a class="next-btn" href="sclc-overview.html">→ SCLC 総論へ</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo">LungAtlas</span>
+  <a href="about.html">このサイトについて</a>
+</footer>
+
+<script>
+const tabList = document.querySelector('[role="tablist"]');
+const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+const tocLinks = document.querySelectorAll('.sidebar nav a, .mobile-toc nav a');
+
+function showDriverTab(selected) {
+  for (const tab of tabs) {
+    const active = tab === selected;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', active);
+    tab.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.hidden = !active;
+    panel.classList.toggle('active', active);
+  }
+
+  const sectionId = selected.getAttribute('aria-controls');
+  for (const link of tocLinks) {
+    const current = link.getAttribute('href') === '#' + sectionId;
+    link.classList.toggle('active', current);
+    if (current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+function activateDriverTab(tab) {
+  showDriverTab(tab);
+  history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+}
+
+tabList.addEventListener('click', event => {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) activateDriverTab(tab);
+});
+
+tabList.addEventListener('keydown', event => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const previous = (index - 1 + tabs.length) % tabs.length;
+  const next = (index + 1) % tabs.length;
+  const positions = {ArrowLeft: previous, ArrowRight: next, Home: 0, End: tabs.length - 1};
+  if (!Object.hasOwn(positions, event.key)) return;
+  event.preventDefault();
+  const tab = tabs[positions[event.key]];
+  activateDriverTab(tab);
+  tab.focus();
+});
+
+function showLinkedDriverSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target?.closest('[role="tabpanel"]');
+  if (!panel) {
+    if (!location.hash) showDriverTab(tabs[0]);
+    return;
+  }
+  showDriverTab(document.getElementById(panel.getAttribute('aria-labelledby')));
+  target.scrollIntoView({block: 'start'});
+}
+
+window.addEventListener('hashchange', showLinkedDriverSection);
+for (const link of tocLinks) {
+  link.addEventListener('click', () => {
+    if (link.hash === location.hash) showLinkedDriverSection();
+  });
+}
+showLinkedDriverSection();
+
+function tog(button) {
+  const open = button.nextElementSibling.classList.toggle('open');
+  button.setAttribute('aria-expanded', open);
+  button.querySelector('.chev').textContent = open ? '▲' : '▼';
+}
+</script>
+</body>
+</html>

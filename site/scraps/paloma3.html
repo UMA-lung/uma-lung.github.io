@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PALOMA-3試験 — 皮下注 vs 静注 amivantamab（+ lazertinib、難治性EGFR変異NSCLC） — Scraps — LungAtlas</title>
+<meta name="description" content="AI自動生成のドラフト。LungAtlas Scraps。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --surface2: #f0f4f1;
+  --border: #d4e0d6;
+  --border2: #b8cfbb;
+  --green-dark: #0d5c3a;
+  --green-mid: #1a7a4e;
+  --green-light: #e4f0e8;
+  --green-pale: #f0f7f2;
+  --blue-dark: #0c3d6e;
+  --blue-light: #e3edf8;
+  --purple-dark: #3b2d7a;
+  --purple-light: #eeebfb;
+  --amber-dark: #6b3d00;
+  --amber-light: #fdf0d8;
+  --text: #111a14;
+  --text2: #3d5042;
+  --text3: #6b8070;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+
+.scrap-banner {
+  background: #fff8e1;
+  border-bottom: 1px solid #f59e0b;
+  color: var(--amber-dark);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding: 12px 28px;
+  text-align: left;
+}
+.scrap-banner strong { font-weight: 600; }
+
+.scrap-summary {
+  font-size: 15px;
+  color: var(--text2);
+  line-height: 1.75;
+  background: var(--green-pale);
+  border-left: 3px solid var(--green-mid);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px;
+  margin: 14px 0 20px;
+}
+
+.scrap-body {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+.scrap-body h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin: 28px 0 10px;
+}
+.scrap-body p { margin: 0 0 14px; }
+.scrap-body ul, .scrap-body ol { margin: 0 0 14px 20px; }
+.scrap-body .sub { font-weight: 600; color: var(--text); margin: 18px 0 8px; }
+
+.scrap-refs {
+  margin: 32px 0 0;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.scrap-refs h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.scrap-refs ol { margin: 0 0 0 18px; font-size: 13px; color: var(--text2); line-height: 1.8; }
+.scrap-refs li { margin-bottom: 10px; }
+.scrap-refs a { color: var(--green-dark); }
+
+.comp-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 14px; }
+.comp-table th { padding: 9px 12px; background: var(--surface2); font-weight: 600; color: var(--text); border: 1px solid var(--border); text-align: left; }
+.comp-table td { padding: 9px 12px; border: 1px solid var(--border); color: var(--text2); line-height: 1.5; vertical-align: top; }
+.comp-table tr:nth-child(even) td { background: #f8fbf9; }
+.comp-table td:first-child { font-weight: 600; color: var(--text); }
+.comp-table .num { font-family: var(--mono); text-align: center; }
+
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
+.stat { background: var(--green-pale); border-radius: 8px; padding: 11px 14px; }
+.stat-val { font-size: 18px; font-weight: 600; color: var(--green-dark); font-family: var(--mono); }
+.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
+.stat-vs { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+.gl-list { display: flex; flex-direction: column; gap: 7px; margin: 8px 0 14px; }
+.gl-item { display: flex; align-items: flex-start; gap: 8px; border-radius: 8px; padding: 10px 13px; font-size: 12px; line-height: 1.65; }
+.gl-jp { background: var(--green-light); color: var(--green-dark); }
+.gl-us { background: var(--blue-light); color: var(--blue-dark); }
+.gl-eu { background: var(--purple-light); color: var(--purple-dark); }
+.gl-warn { background: var(--amber-light); color: var(--amber-dark); }
+.gl-flag { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+.tox-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 6px 0 14px; }
+.tox {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text2);
+  padding: 4px 9px;
+  font-size: 11px;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin: 22px 0 12px;
+}
+.breadcrumb a { color: var(--text3); text-decoration: none; }
+.breadcrumb a:hover { color: var(--green-dark); }
+.breadcrumb .sep { margin: 0 6px; color: var(--border2); }
+
+.scrap-h1 {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--green-dark);
+  margin: 6px 0 4px;
+}
+
+.scrap-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 12px;
+  color: var(--text3);
+  font-family: var(--mono);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+.scrap-meta a { color: var(--green-dark); }
+
+.scrap-footer {
+  margin-top: 44px;
+  border-top: 1px solid var(--border);
+  padding: 22px 0 40px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.9;
+}
+
+@media (max-width: 768px) {
+  .wrap { padding: 0 18px; }
+  .stat-row { grid-template-columns: 1fr; }
+  #lungatlas-nav .nav-links { display: none; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<!-- ===== ナビゲーション（共通nav.htmlを流用） ===== -->
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<!-- ===== AIドラフトバナー（ナビ直下） ===== -->
+<div class="scrap-banner">
+  ⚠️ このページはAI自動生成のドラフトです。管理人（医師）による内容確認は行っていません。記載された情報は不正確・不完全な可能性があります。臨床判断の根拠として使用しないでください。
+</div>
+
+<div class="wrap">
+
+  <!-- パンくずリスト -->
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <a href="/lungatlas/index.html">LungAtlas</a>
+    <span class="sep">›</span>
+    <a href="/lungatlas/scraps/index.html">Scraps</a>
+    <span class="sep">›</span>
+    <span>PALOMA-3試験</span>
+  </nav>
+
+  <!-- 記事タイトル -->
+  <h1 class="scrap-h1">PALOMA-3試験 — 皮下注 vs 静注 amivantamab（+ lazertinib、難治性EGFR変異NSCLC）</h1>
+
+  <!-- 一言サマリー -->
+  <p class="scrap-summary">osimertinib＋化学療法後に進行したEGFR変異NSCLCで、皮下注amivantamabが静注に対しPK・有効性で非劣性を示した第3相試験。投与時間短縮・IRR 5分の1・VTE減少。探索的OSは皮下注群で改善。</p>
+
+  <!-- メタ情報行：公開日・更新日・対象論文 -->
+  <div class="scrap-meta">
+    <span>公開日：2026年6月24日</span>
+    <span>更新日：2026年6月24日</span>
+    <span>対象論文：
+      PMID <a href="https://pubmed.ncbi.nlm.nih.gov/<!-- 要確認 -->/" target="_blank" rel="noopener"><!-- 要確認 --></a>
+      ／ DOI <a href="https://doi.org/10.1200/JCO.24.01001" target="_blank" rel="noopener">10.1200/JCO.24.01001</a>（JCO 2024 Primary）
+      ／ Eur J Cancer 2025 PMID <!-- 要確認 --> DOI <!-- 要確認 -->（患者満足度・資源利用）
+    </span>
+  </div>
+
+  <!-- 本文エリア -->
+  <article class="scrap-body">
+
+    <h2>1. 試験概要</h2>
+    <p>PALOMA-3試験（NCT05388669）は、osimertinib（または他の3世代EGFR-TKI）とプラチナ化学療法後に進行したEGFR変異NSCLCに対し、<strong>皮下注（SC）amivantamab</strong>と<strong>静注（IV）amivantamab</strong>を比較した国際共同・第3相・非盲検・無作為化試験。両群ともlazertinibを併用。新規薬剤の有効性ではなく、既承認のamivantamabの「投与経路（皮下注製剤）」の非劣性を検証した点が特徴。</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>デザイン</td><td>第3相・国際・非盲検・無作為化（PK非劣性デザイン）</td></tr>
+        <tr><td>対象</td><td>locally advanced/metastatic NSCLC・<strong>common EGFR変異（ex19del/L858R）</strong>・osimertinib等3世代TKI + プラチナ化学療法後に進行（難治性／3次治療設定）</td></tr>
+        <tr><td>症例数</td><td>SC amivantamab 206例 / IV amivantamab 212例</td></tr>
+        <tr><td>試験群（SC）</td><td>皮下注amivantamab（rHuPH20併用、体重別1600/2240mg）+ lazertinib 240mg/日</td></tr>
+        <tr><td>対照群（IV）</td><td>静注amivantamab（体重別1050/1400mg）+ lazertinib 240mg/日</td></tr>
+        <tr><td>主要評価項目</td><td>定常状態のamivantamab血清トラフ濃度（Ctrough）およびAUC（<strong>PK共主要評価項目</strong>）</td></tr>
+        <tr><td>副次評価項目</td><td>ORR、PFS、DoR、IRR、安全性、患者満足度</td></tr>
+        <tr><td>探索的評価項目</td><td>OS</td></tr>
+        <tr><td>スポンサー</td><td>Janssen / Johnson &amp; Johnson（製薬会社スポンサー試験）</td></tr>
+        <tr><td>試験登録番号</td><td>NCT05388669</td></tr>
+      </tbody>
+    </table>
+
+    <h2>2. 主要結果 — PK・有効性の非劣性</h2>
+
+    <p class="sub">PK（主要評価項目、JCO 2024）</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">非劣性達成</div>
+        <div class="stat-label">SC vs IV：Ctrough</div>
+        <div class="stat-vs">幾何平均比・90%CI <!-- 要確認: JCO 2024より --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">非劣性達成</div>
+        <div class="stat-label">SC vs IV：AUC</div>
+        <div class="stat-vs">幾何平均比・90%CI <!-- 要確認: JCO 2024より --></div>
+      </div>
+    </div>
+    <!-- 要確認: Ctrough・AUCの幾何平均比と90%CI、非劣性マージンはJCO 2024より確認 -->
+
+    <p class="sub">ORR</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val"><!-- 要確認: JCO 2024より --></div>
+        <div class="stat-label">SC amivantamab：ORR</div>
+        <div class="stat-vs">vs IV <!-- 要確認 --> — SCはIVに対し非劣性</div>
+      </div>
+    </div>
+    <!-- 要確認: ORR（SC vs IV）の具体的数値はJCO 2024より確認 -->
+
+    <p class="sub">PFS・DoR</p>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val"><!-- 要確認: JCO 2024より --></div>
+        <div class="stat-label">SC：PFS中央値</div>
+        <div class="stat-vs">vs IV <!-- 要確認 -->、HR <!-- 要確認 --></div>
+      </div>
+      <div class="stat">
+        <div class="stat-val"><!-- 要確認: JCO 2024より --></div>
+        <div class="stat-label">SC：DoR中央値</div>
+        <div class="stat-vs">vs IV <!-- 要確認 --></div>
+      </div>
+    </div>
+    <!-- 要確認: PFS・DoRの具体的数値（月数・HR・95%CI）はJCO 2024より確認 -->
+
+    <h2>3. 探索的OS（注意して解釈）</h2>
+
+    <div class="stat-row">
+      <div class="stat">
+        <div class="stat-val">HR 0.62</div>
+        <div class="stat-label">探索的OS：SC vs IV</div>
+        <div class="stat-vs">95%CI・p値・OS中央値 <!-- 要確認: JCO 2024より --></div>
+      </div>
+    </div>
+    <!-- 要確認: 探索的OSの95%CI・p値・OS中央値はJCO 2024より確認 -->
+    <!-- 要確認: OS改善の機序に関する考察（抗薬物抗体・曝露量の違い等）はJCO 2024 Discussionより確認 -->
+
+    <p><strong>OSは探索的エンドポイントであり、本試験はOSの優越性を検証する検出力を持たない（PK非劣性が主目的）。</strong>SC群でのOS改善（HR 0.62）は注目されたが、製剤の違いがOSを改善する機序は明確でなく、解釈には注意が必要。</p>
+
+    <h2>4. 安全性・利便性</h2>
+
+    <p>皮下注製剤の主な利点は安全性（IRR・VTE減少）と投与利便性。</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>項目</th><th>SC amivantamab</th><th>IV amivantamab</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>IRR（infusion-related reaction）</td><td><!-- 要確認: JCO 2024より -->（IVの約5分の1）</td><td><!-- 要確認: JCO 2024より --></td></tr>
+        <tr><td>VTE（静脈血栓塞栓症）</td><td>IVより減少 <!-- 要確認: 発現率はJCO 2024より --></td><td><!-- 要確認: JCO 2024より --></td></tr>
+        <tr><td>投与時間</td><td>約5分</td><td>初回5時間超（後続2〜3時間）</td></tr>
+        <tr><td>chair time（初回）</td><td>約24分</td><td><!-- 要確認: Eur J Cancer 2025より具体値 --></td></tr>
+        <tr><td>患者満足度（TASQ評価）</td><td>SC群で高い</td><td>—</td></tr>
+        <tr><td>注射部位反応（SC特有）</td><td><!-- 要確認: 発現率はJCO 2024より --></td><td>該当なし</td></tr>
+      </tbody>
+    </table>
+    <!-- 要確認: IRR・VTEの具体的発現率（%）はJCO 2024より確認 -->
+    <!-- 要確認: EGFR/MET関連有害事象（皮疹・爪囲炎・浮腫等）のSC vs IV比較はJCO 2024より確認 -->
+    <!-- 要確認: 注射部位反応（SC特有）の発現率はJCO 2024より確認 -->
+
+    <h2>5. 位置づけと注意点</h2>
+
+    <div class="gl-list">
+      <div class="gl-item gl-jp">
+        <span class="gl-flag">1</span>
+        <span>本試験は新薬の有効性試験ではなく、既承認amivantamabの「皮下注製剤」の非劣性を示す試験。臨床的意義は主に投与利便性・安全性（IRR/VTE減少）・医療資源の節約</span>
+      </div>
+      <div class="gl-item gl-us">
+        <span class="gl-flag">2</span>
+        <span>対象は <strong>common EGFR変異（ex19del/L858R）</strong> かつ osimertinib + 化学療法後の難治例（後方ライン）。PAPILLON（exon 20挿入・1次）やMARIPOSA（1次）とは設定が異なる</span>
+      </div>
+      <div class="gl-item gl-warn">
+        <span class="gl-flag">3</span>
+        <span>探索的OS改善（HR 0.62）は検出力を持たない探索的解析であり、製剤選択の根拠としては慎重に解釈すべき</span>
+      </div>
+      <div class="gl-item gl-jp">
+        <span class="gl-flag">4</span>
+        <span>IRR・VTEの減少は実臨床上の明確な利点。amivantamabのVTEは既知の課題（PAPILLON・MARIPOSAでも問題）であり、SC化による減少は意義がある</span>
+      </div>
+      <div class="gl-item gl-us">
+        <span class="gl-flag">5</span>
+        <span>皮下注amivantamab（rHuPH20併用製剤）は米国・EUで承認、FDAは月1回投与も承認。国内承認状況は <!-- 要確認: PMDA確認 --></span>
+      </div>
+      <div class="gl-item gl-eu">
+        <span class="gl-flag">6</span>
+        <span>進行中のPALOMA-2試験では、1次治療を含む複数の設定（治療歴なしex19del/L858RへのSC ami + lazertinib、exon 20挿入へのSC ami + 化学療法等）でSC製剤を評価中</span>
+      </div>
+    </div>
+
+  </article>
+
+  <!-- 関連文献リスト -->
+  <section class="scrap-refs">
+    <h2>関連文献</h2>
+    <ol>
+      <li>Leighl NB, Akamatsu H, Lim SM, et al. Subcutaneous Versus Intravenous Amivantamab, Both in Combination With Lazertinib, in Refractory EGFR-Mutated Non-Small Cell Lung Cancer: Primary Results From the Phase III PALOMA-3 Study. <em>J Clin Oncol.</em> 2024. PMID: <!-- 要確認 --> / DOI: <a href="https://doi.org/10.1200/JCO.24.01001" target="_blank" rel="noopener">10.1200/JCO.24.01001</a></li>
+      <li>Subcutaneous versus intravenous amivantamab, both in combination with lazertinib, in refractory EGFR-mutated NSCLC: Patient satisfaction and resource utilization results from the PALOMA-3 study. <em>Eur J Cancer.</em> 2025. PMID: <!-- 要確認 --> / DOI: <!-- 要確認 --></li>
+    </ol>
+  </section>
+
+  <footer class="scrap-footer">
+    <div><strong>Lung</strong>Atlas — Scraps</div>
+    <div>AI自動生成ドラフト。臨床判断の根拠として使用しないでください。最終更新 2026年6月24日</div>
+  </footer>
+
+</div>
+
+</body>
+</html>

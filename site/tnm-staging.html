@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TNM分類 第9版（肺癌）— LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+.crumb span{color:var(--green-mid)}
+.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.updated::before{content:'↻';font-size:12px}
+.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
+.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
+.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
+.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
+.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
+
+/* SUMMARY TABLE */
+.summary-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
+.st-header{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;background:var(--surface2);border-bottom:1px solid var(--border)}
+.st-cell{padding:10px 14px;font-size:12px;font-weight:600;color:var(--text);border-right:1px solid var(--border)}
+.st-cell:last-child{border-right:none}
+.st-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--border)}
+.st-row:last-child{border-bottom:none}
+.st-row:nth-child(even){background:#f8fbf9}
+.st-d{padding:10px 14px;font-size:12px;color:var(--text2);border-right:1px solid var(--border);line-height:1.5}
+.st-d:last-child{border-right:none}
+.highlight-cell{background:var(--green-light);color:var(--green-dark);font-weight:600}
+.warn-cell{background:var(--red-light);color:var(--red-dark)}
+.neutral-cell{color:var(--text3)}
+
+/* DECISION CARDS */
+.dec-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.dec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.dec-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
+.dec-head:hover{background:var(--surface2)}
+.dec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
+.ic-green{background:var(--green-light);color:var(--green-dark)}
+.ic-blue{background:var(--blue-light);color:var(--blue-dark)}
+.ic-amber{background:var(--amber-light);color:var(--amber-dark)}
+.ic-red{background:var(--red-light);color:var(--red-dark)}
+.ic-purple{background:var(--purple-light);color:var(--purple-dark)}
+.dec-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
+.dec-sub{font-size:12px;color:var(--text3);line-height:1.5}
+.rec-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-left:auto;flex-shrink:0;white-space:nowrap}
+.rb-green{background:var(--green-light);color:var(--green-dark)}
+.rb-blue{background:var(--blue-light);color:var(--blue-dark)}
+.rb-amber{background:var(--amber-light);color:var(--amber-dark)}
+.dec-body{padding:16px 20px;display:none}
+.dec-body.open{display:block}
+.dec-reason{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
+.dec-evidence{background:var(--green-pale);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
+.dec-caution{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--amber-dark);line-height:1.7}
+.tox-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tox{font-size:11px;background:var(--red-light);color:var(--red-dark);padding:3px 10px;border-radius:10px}
+
+/* FLOW */
+.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
+.flow-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.flow-step:last-child{border-bottom:none}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.step-body{flex:1}
+.step-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.step-detail{font-size:12px;color:var(--text2);line-height:1.65}
+.branch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.branch-item{font-size:11px;font-weight:500;padding:4px 10px;border-radius:8px;cursor:default}
+.bi-green{background:var(--green-light);color:var(--green-dark)}
+.bi-blue{background:var(--blue-light);color:var(--blue-dark)}
+.bi-amber{background:var(--amber-light);color:var(--amber-dark)}
+
+/* INFO / NOTE */
+.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
+.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
+.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
+
+/* COMPARISON TABLE */
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
+.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
+.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
+.comp-table tr:nth-child(even) td{background:#f8fbf9}
+.comp-table .best{color:var(--green-dark);font-weight:600}
+.comp-table .worst{color:var(--red-dark)}
+.comp-table .mid{color:var(--amber-dark)}
+
+/* NEXT ROW */
+.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
+.next-btn:hover{background:#cce8d4}
+
+/* TRIAL LINK */
+.trial-link{font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;font-family:var(--mono)}
+.trial-link:hover{opacity:.7}
+
+/* FOOTER */
+.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-weight:600;color:var(--text)}
+.footer-logo span{color:var(--green-mid)}
+
+.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
+.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
+.meta-val{color:var(--text2)}
+.meta-val a{color:var(--green-dark);text-decoration:none}
+
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{padding:20px 18px 40px}
+  .comp-table{font-size:11px}
+  .nav-links{display:none}
+  .summary-table .st-header,.summary-table .st-row{grid-template-columns:1fr 1fr}
+}
+
+/* TRIAL REF BLOCK */
+.trial-ref-block{margin:12px 0 28px 0;display:flex;flex-direction:column;gap:8px}
+.trial-ref-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trial-ref-name{font-weight:bold;font-size:.95em;min-width:100px;color:#1a1a1a}
+.trial-ref-btn{display:inline-block;padding:4px 12px;border-radius:5px;text-decoration:none;font-size:.85em;font-weight:bold;transition:opacity .2s}
+.trial-ref-btn:hover{opacity:.8}
+.trial-ref-btn.detail{background:#0d5c3a;color:#fff}
+.trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
+
+/* STAGE FINDER */
+.sf-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px 24px;margin-bottom:24px}
+.sf-selects{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sf-sel-group{display:flex;flex-direction:column;gap:5px;min-width:140px;flex:1}
+.sf-label{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.07em;text-transform:uppercase}
+.sf-select{font-family:var(--font);font-size:12.5px;padding:7px 28px 7px 10px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath fill='%236b8070' d='M0 0l5 7 5-7z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.sf-select:focus{outline:none;border-color:var(--green-mid);box-shadow:0 0 0 2px rgba(26,122,78,.15)}
+.sf-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:18px}
+.sf-cell{padding:9px 4px;border-radius:8px;border:1px solid var(--border);text-align:center;font-size:12px;font-weight:600;color:var(--text3);background:var(--surface2);transition:background .15s,color .15s,transform .1s;cursor:default;line-height:1.3}
+.sf-cell.sf-active{background:var(--green-dark);color:#fff;border-color:var(--green-dark);transform:scale(1.06);box-shadow:0 2px 8px rgba(13,92,58,.3)}
+.sf-result{background:var(--green-pale);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:12px;display:none}
+.sf-result.sf-show{display:block}
+.sf-result-stage{font-size:20px;font-weight:700;color:var(--green-dark);margin-bottom:14px;font-family:var(--mono);letter-spacing:.02em}
+.sf-surv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sf-surv-block{background:var(--surface);border-radius:8px;padding:12px 14px;border:1px solid var(--border)}
+.sf-surv-title{font-size:10px;font-weight:600;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.sf-surv-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;gap:8px}
+.sf-surv-key{font-size:11.5px;color:var(--text2);white-space:nowrap}
+.sf-surv-val{font-size:13px;font-weight:600;color:var(--text);font-family:var(--mono)}
+.sf-surv-na{font-size:12px;color:var(--text3);font-style:italic}
+.sf-no-match{color:var(--text3);font-size:12.5px;font-style:italic;padding:10px 0;display:none}
+.sf-cite-line{font-size:11px;color:var(--text3);line-height:1.6;margin-top:12px}
+.sf-cite-line a{color:var(--green-dark);text-decoration:none}
+.sf-cite-line a:hover{text-decoration:underline}
+.sf-surv-fig{margin-top:4px;padding-top:4px;border-top:1px solid var(--border)}
+.sf-surv-fig-val{font-size:11px;color:var(--text3);font-family:var(--mono)}
+.sf-data-note{font-size:11px;color:var(--amber-dark);background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:10px 14px;line-height:1.7;margin:8px 0}
+@media(max-width:768px){
+  .sf-grid{grid-template-columns:repeat(4,1fr)}
+  .sf-surv-grid{grid-template-columns:1fr}
+  .sf-sel-group{min-width:100%}
+}
+/* STAGE BAND COLORS */
+.stage-band-1{border-left:4px solid var(--green-mid);background:var(--green-pale)}
+.stage-band-2{border-left:4px solid var(--teal-dark);background:var(--teal-light)}
+.stage-band-3{border-left:4px solid var(--amber-dark);background:var(--amber-light)}
+.stage-band-4{border-left:4px solid var(--red-dark);background:var(--red-light)}
+/* NEW 9TH EDITION HIGHLIGHT */
+.new-9th{border-left:3px solid var(--purple-dark);background:var(--purple-light)}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div>
+    <a class="sb-item active" href="#stage-groups">ステージグルーピング</a>
+    <a class="sb-item" href="#stage-finder">病期早見表</a>
+    <a class="sb-item" href="#t-descriptor">T分類</a>
+    <a class="sb-item" href="#n-descriptor">N分類（N2細分化）</a>
+    <a class="sb-item" href="#m-descriptor">M分類（M1c細分化）</a>
+    <a class="sb-item" href="#database">データベース概要</a>
+    <a class="sb-item" href="#changes-from-8th">第8版からの変更点</a>
+    <a class="sb-item" href="#sclc">SCLCへの適用</a>
+    <a class="sb-item" href="#references">出典・参考文献</a>
+    <div class="sb-head" style="margin-top:12px">関連ページ</div>
+    <a class="sb-sub" href="/lungatlas/sclc-overview.html">SCLC 総論</a>
+    <a class="sb-sub" href="/lungatlas/sclc-ld.html">限局型（LD-SCLC）</a>
+    <a class="sb-sub" href="/lungatlas/sclc-ed.html">進展型（ED-SCLC）</a>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#basics">疫学・病期分類</a> › <span>TNM分類 第9版</span></div>
+    <div class="updated">最終更新 2026年7月 — IASLC第9版原著論文・肺癌取扱い規約第9版 基準</div>
+    <h1 class="art-h1">肺癌 TNM分類<br>第9版</h1>
+    <p class="lead">第9版TNM病期分類（ステージグルーピング・T/N/M記述子）を、IASLC原著論文と肺癌取扱い規約第9版に基づき整理する。第9版のT/N/M記述子提案論文はいずれもNSCLCを解析対象としており、SCLCへの適用範囲については本ページ内で個別に注記する。</p>
+
+    <!-- ① ステージグルーピング -->
+    <h2 class="sec-h2" id="stage-groups">ステージグルーピング（第9版）</h2>
+    <!-- 出典: Rami-Porta R, et al. J Thorac Oncol. 2024;19(7):1007-1027. PMID: 38447919 -->
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="width:8%">Stage</th>
+          <th>T/N/M の組み合わせ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="stage-band-1"><strong>0</strong></td>
+          <td>Tis N0 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-1"><strong>IA1</strong></td>
+          <td>T1mi/T1a N0 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-1"><strong>IA2</strong></td>
+          <td>T1b N0 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-1"><strong>IA3</strong></td>
+          <td>T1c N0 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-1"><strong>IB</strong></td>
+          <td>T2a N0 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-2"><strong>IIA</strong></td>
+          <td>T1(a-c) N1 M0／T2b N0 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-2"><strong>IIB</strong></td>
+          <td>T1(a-c) N2a M0／T2a N1 M0／T2b N1 M0／T3 N0 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-3"><strong>IIIA</strong></td>
+          <td>T3 N2a M0／T1(a-c) N2b M0／T2a N2a M0／T2b N2a M0／T3 N1 M0／T4 N0-1 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-3"><strong>IIIB</strong></td>
+          <td>T2a N2b M0／T2b N2b M0／T1(a-c) N3 M0／T2a-b N3 M0／T3 N2b M0／T4 N2a-b M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-3"><strong>IIIC</strong></td>
+          <td>T3 N3 M0／T4 N3 M0</td>
+        </tr>
+        <tr>
+          <td class="stage-band-4"><strong>IVA</strong></td>
+          <td>Any T Any N M1a/M1b</td>
+        </tr>
+        <tr>
+          <td class="stage-band-4"><strong>IVB</strong></td>
+          <td>Any T Any N M1c（M1c1, M1c2）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 病期早見表 -->
+    <h2 class="sec-h2" id="stage-finder">病期早見表（T・N・M選択→対応Stage表示）</h2>
+    <!-- 出典: Rami-Porta R, et al. J Thorac Oncol. 2024;19(7):1007-1027. PMID: 38447919. DOI: 10.1016/j.jtho.2024.02.011 -->
+
+    <div class="sf-wrap">
+      <div class="sf-selects">
+        <div class="sf-sel-group">
+          <label class="sf-label" for="sf-t">T 分類</label>
+          <select id="sf-t" class="sf-select">
+            <option value="Tis">Tis — 上皮内癌（AIS / SCIS）</option>
+            <option value="T1mi">T1mi — 微小浸潤腺癌（≤3 cm・浸潤≤5 mm）</option>
+            <option value="T1a" selected>T1a — 腫瘍径 ≤1 cm</option>
+            <option value="T1b">T1b — 腫瘍径 >1–2 cm</option>
+            <option value="T1c">T1c — 腫瘍径 >2–3 cm</option>
+            <option value="T2a">T2a — 腫瘍径 >3–4 cm、または内臓胸膜浸潤等</option>
+            <option value="T2b">T2b — 腫瘍径 >4–5 cm</option>
+            <option value="T3">T3 — 腫瘍径 >5–7 cm、壁側胸膜/胸壁浸潤等</option>
+            <option value="T4">T4 — 腫瘍径 >7 cm、縦隔浸潤等</option>
+          </select>
+        </div>
+        <div class="sf-sel-group">
+          <label class="sf-label" for="sf-n">N 分類</label>
+          <select id="sf-n" class="sf-select">
+            <option value="N0" selected>N0 — リンパ節転移なし</option>
+            <option value="N1">N1 — 同側肺門/気管支周囲リンパ節</option>
+            <option value="N2a">N2a — 単一N2ステーション転移（第9版新設）</option>
+            <option value="N2b">N2b — 複数N2ステーション転移（第9版新設）</option>
+            <option value="N3">N3 — 対側縦隔/肺門・鎖骨上リンパ節</option>
+          </select>
+        </div>
+        <div class="sf-sel-group">
+          <label class="sf-label" for="sf-m">M 分類</label>
+          <select id="sf-m" class="sf-select">
+            <option value="M0" selected>M0 — 遠隔転移なし</option>
+            <option value="M1a">M1a — 胸膜/心嚢結節・悪性胸水、対側肺内結節</option>
+            <option value="M1b">M1b — 単発遠隔転移（単一臓器系）</option>
+            <option value="M1c1">M1c1 — 多発遠隔転移・単一臓器系（第9版新設）</option>
+            <option value="M1c2">M1c2 — 多発遠隔転移・複数臓器系（第9版新設）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sf-grid" id="sf-grid">
+        <div class="sf-cell" data-stage="0">Stage 0</div>
+        <div class="sf-cell" data-stage="IA1">IA1</div>
+        <div class="sf-cell" data-stage="IA2">IA2</div>
+        <div class="sf-cell" data-stage="IA3">IA3</div>
+        <div class="sf-cell" data-stage="IB">IB</div>
+        <div class="sf-cell" data-stage="IIA">IIA</div>
+        <div class="sf-cell" data-stage="IIB">IIB</div>
+        <div class="sf-cell" data-stage="IIIA">IIIA</div>
+        <div class="sf-cell" data-stage="IIIB">IIIB</div>
+        <div class="sf-cell" data-stage="IIIC">IIIC</div>
+        <div class="sf-cell" data-stage="IVA">IVA</div>
+        <div class="sf-cell" data-stage="IVB">IVB</div>
+      </div>
+
+      <div class="sf-result" id="sf-result">
+        <div class="sf-result-stage" id="sf-stage-label"></div>
+        <div class="sf-surv-grid">
+          <div class="sf-surv-block">
+            <div class="sf-surv-title">臨床病期（Clinical Stage）</div>
+            <div id="sf-clin-content"></div>
+          </div>
+          <div class="sf-surv-block">
+            <div class="sf-surv-title">病理病期（Pathologic Stage）</div>
+            <div id="sf-path-content"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sf-no-match" id="sf-no-match">この組み合わせは第9版TNM分類で定義されていません</div>
+
+      <p class="sf-data-note">
+        Stage IA1〜IB の数値は補足図17（腫瘍径データ完備例のサブグループ）、Stage IIA 以降は Fig.3/Fig.4（全評価可能例）に基づくため、単一の均質な母集団ではありません。詳細は原著を参照してください。
+      </p>
+
+      <p class="sf-cite-line">
+        生存期間データ: Rami-Porta R, et al. <em>J Thorac Oncol.</em> 2024;19(7):1007-1027, Fig.3/4, Suppl Fig.17（サブグループ解析）。詳細は原著を参照。
+        <a href="https://doi.org/10.1016/j.jtho.2024.02.011" target="_blank" rel="noopener">DOI ↗</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/38447919/" target="_blank" rel="noopener">PMID: 38447919 ↗</a>
+      </p>
+    </div>
+
+    <!-- ② T分類 -->
+    <h2 class="sec-h2" id="t-descriptor">T分類</h2>
+    <!-- 出典: Van Schil PE, et al. J Thorac Oncol. 2024;19(5):749-765. DOI: 10.1016/j.jtho.2023.12.006. PMID: 38070600 -->
+
+    <div class="note-box">
+      <strong>第9版でT記述子への変更提案なし——第8版基準を維持。</strong><br>
+      腫瘍径カットオフ（1 / 2 / 3 / 4 / 5 / 7 cm）、浸潤範囲の定義とも第8版から不変。解析対象はNSCLCのみ。
+    </div>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>分類</th>
+          <th>定義（第9版＝第8版と同一）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Tx</strong></td><td>Primary tumor cannot be assessed</td></tr>
+        <tr><td><strong>T0</strong></td><td>No evidence of primary tumor</td></tr>
+        <tr><td><strong>Tis</strong></td><td>Carcinoma in situ（AIS・SCIS を含む）</td></tr>
+        <tr><td><strong>T1mi</strong></td><td>Minimally invasive adenocarcinoma（≤3 cm、lepidic predominant、浸潤≤5 mm）</td></tr>
+        <tr><td><strong>T1a</strong></td><td>腫瘍径 ≤1 cm</td></tr>
+        <tr><td><strong>T1b</strong></td><td>腫瘍径 >1 cm、≤2 cm</td></tr>
+        <tr><td><strong>T1c</strong></td><td>腫瘍径 >2 cm、≤3 cm</td></tr>
+        <tr><td><strong>T2a</strong></td><td>腫瘍径 >3 cm、≤4 cm；または内臓胸膜浸潤・隣接肺葉浸潤・主気管支浸潤（気管分岐部に達しない）・同側肺全体に及ぶ無気肺/閉塞性肺炎</td></tr>
+        <tr><td><strong>T2b</strong></td><td>腫瘍径 >4 cm、≤5 cm</td></tr>
+        <tr><td><strong>T3</strong></td><td>腫瘍径 >5 cm、≤7 cm；壁側胸膜/胸壁浸潤；心嚢/横隔神経/奇静脈浸潤；T1-T2肋間神経/星状神経節浸潤；同葉内別腫瘍結節</td></tr>
+        <tr><td><strong>T4</strong></td><td>腫瘍径 >7 cm；縦隔/胸腺/気管/気管分岐部/反回神経/迷走神経/食道/横隔膜浸潤；心臓・大血管浸潤；鎖骨下動静脈/椎体/脊柱管/頸部神経根/腕神経叢浸潤；同側異葉内別腫瘍結節</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ③ N分類 -->
+    <h2 class="sec-h2" id="n-descriptor">N分類（N2 細分化）</h2>
+    <!-- 出典: Huang J, et al. J Thorac Oncol. 2024;19(5):766-785. PMID: 37866624. DOI: 10.1016/j.jtho.2023.10.012 -->
+
+    <table class="comp-table" style="margin-bottom:12px">
+      <thead>
+        <tr>
+          <th>分類</th>
+          <th>定義</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>N0</strong></td>
+          <td>No regional lymph node metastasis</td>
+        </tr>
+        <tr>
+          <td><strong>N1</strong></td>
+          <td>同側気管支周囲/肺門/肺内リンパ節への転移（直接浸潤を含む）</td>
+        </tr>
+        <tr class="new-9th">
+          <td><strong>N2a</strong></td>
+          <td><strong>単一のN2ステーション</strong>（同側縦隔 or 気管分岐下）への転移<span style="display:inline-block;font-size:10px;font-weight:600;color:var(--purple-dark);background:var(--surface);border:1px solid var(--purple-dark);border-radius:4px;padding:1px 5px;margin-left:6px">第9版新設</span></td>
+        </tr>
+        <tr class="new-9th">
+          <td><strong>N2b</strong></td>
+          <td><strong>複数のN2ステーション</strong>への転移<span style="display:inline-block;font-size:10px;font-weight:600;color:var(--purple-dark);background:var(--surface);border:1px solid var(--purple-dark);border-radius:4px;padding:1px 5px;margin-left:6px">第9版新設</span></td>
+        </tr>
+        <tr>
+          <td><strong>N3</strong></td>
+          <td>対側縦隔/対側肺門、または同側/対側斜角筋/鎖骨上リンパ節への転移</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="dec-evidence">
+      <strong>N2a/N2b 新設の根拠（NSCLC限定解析、stage 0–IIIC、SCLCは明示的に解析除外）：</strong><br>
+      T1 N2a 群は Stage IIIA コホートより有意に予後良好（臨床病期 p=.04、病理病期 p=.002）。<br>
+      T3 N2a 群は Stage IIIB コホートより有意に予後良好（臨床病期 p&lt;.0001、病理病期 p=.03）。
+    </div>
+
+    <div class="info-box">
+      <strong>解析対象の限定について：</strong>N記述子論文（Huang J, et al.）はstage 0–IIIC NSCLCに限定しており、SCLCを明示的に解析除外している。N2a/N2bの区分がSCLC症例において妥当かどうかはこの一次資料からは確認できない。
+    </div>
+
+    <!-- ④ M分類 -->
+    <h2 class="sec-h2" id="m-descriptor">M分類（M1c 細分化）</h2>
+    <!-- 出典: Fong KM, et al. J Thorac Oncol. 2024;19(5):786-802. PMID: 38320664. DOI: 10.1016/j.jtho.2024.01.019 -->
+
+    <table class="comp-table" style="margin-bottom:12px">
+      <thead>
+        <tr>
+          <th>分類</th>
+          <th>定義</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>M0</strong></td>
+          <td>No distant metastasis</td>
+        </tr>
+        <tr>
+          <td><strong>M1a</strong></td>
+          <td>胸膜/心嚢結節・悪性胸水/心嚢水；対側肺内別腫瘍結節</td>
+        </tr>
+        <tr>
+          <td><strong>M1b</strong></td>
+          <td>単一臓器系への単発遠隔転移</td>
+        </tr>
+        <tr class="new-9th">
+          <td><strong>M1c1</strong></td>
+          <td><strong>胸腔外の単一臓器系</strong>への多発遠隔転移<span style="display:inline-block;font-size:10px;font-weight:600;color:var(--purple-dark);background:var(--surface);border:1px solid var(--purple-dark);border-radius:4px;padding:1px 5px;margin-left:6px">第9版新設</span></td>
+        </tr>
+        <tr class="new-9th">
+          <td><strong>M1c2</strong></td>
+          <td><strong>胸腔外の複数臓器系</strong>への多発遠隔転移<span style="display:inline-block;font-size:10px;font-weight:600;color:var(--purple-dark);background:var(--surface);border:1px solid var(--purple-dark);border-radius:4px;padding:1px 5px;margin-left:6px">第9版新設</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="dec-evidence">
+      <strong>M1c1/M1c2 新設の根拠（NSCLC stage IVA–IVB、14,937例が解析対象）：</strong><br>
+      単一臓器多発転移（M1c1）は複数臓器多発転移（M1c2）より有意に予後良好（p&lt;.0001）。
+    </div>
+
+    <!-- ⑤ データベース概要 -->
+    <h2 class="sec-h2" id="database">データベース概要</h2>
+    <!-- 出典: Asamura H, et al. J Thorac Oncol. 2023;18(5):564-575 -->
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>内容</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>総登録症例数</td>
+          <td>124,581 例</td>
+        </tr>
+        <tr>
+          <td>解析対象</td>
+          <td>76,518 例（臨床病期 58,193 例、病理病期 39,192 例、Best Stage NSCLC 62,611 例）</td>
+        </tr>
+        <tr>
+          <td>データ収集期間</td>
+          <td>2011年1月1日〜2019年12月31日</td>
+        </tr>
+        <tr>
+          <td>地域内訳（Best Stage 62,542 例）</td>
+          <td>Asia 62%、Europe 18%、North America 17%、Rest of world 3%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 第8版からの変更点 -->
+    <h2 class="sec-h2" id="changes-from-8th">第8版からの変更点</h2>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>第8版</th>
+          <th>第9版</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>N2の区分</td>
+          <td>N2（単一区分）</td>
+          <td>N2a（単一ステーション）/ N2b（複数ステーション）に細分化</td>
+        </tr>
+        <tr>
+          <td>M1cの区分</td>
+          <td>M1c（単一区分）</td>
+          <td>M1c1（単一臓器系多発）/ M1c2（複数臓器系多発）に細分化</td>
+        </tr>
+        <tr>
+          <td>T1(a-c)N1M0</td>
+          <td>Stage IIB</td>
+          <td>Stage IIA へ移行</td>
+        </tr>
+        <tr>
+          <td>T1(a-c)N2aM0</td>
+          <td>Stage IIIA</td>
+          <td>Stage IIB へ移行（N2a新設に伴う）</td>
+        </tr>
+        <tr>
+          <td>T3N2aM0</td>
+          <td>Stage IIIB</td>
+          <td>Stage IIIA へ移行</td>
+        </tr>
+        <tr>
+          <td>T2(a-b)N2bM0</td>
+          <td>Stage IIIA</td>
+          <td>Stage IIIB へ移行</td>
+        </tr>
+        <tr>
+          <td>T記述子</td>
+          <td>（第8版基準）</td>
+          <td>変更なし（第8版基準を維持）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      N2・M1cの細分化に伴い、一部のT-N組み合わせでStageが第8版から移行している。T記述子（腫瘍径カットオフ・浸潤範囲）には第9版で変更提案はなく、第8版基準が維持されている。
+    </div>
+
+    <!-- ⑥ SCLCへの適用 -->
+    <h2 class="sec-h2" id="sclc">SCLCへの適用について</h2>
+    <!-- 出典: 肺癌取扱い規約 第9版 p.9-10（「II. TNM分類・補足／5. 小細胞癌」）-->
+
+    <div class="warn-box">
+      <strong>重要な留意点：第9版の変更点はNSCLCデータに基づく</strong><br><br>
+      T・N・M記述子の第9版提案論文3本はいずれも解析対象をNSCLCのみと明記している（N記述子論文はSCLCを明示的に解析除外）。したがって<strong>第9版で新設されたN2a/N2b・M1c1/M1c2の区分がSCLC症例において妥当かどうかは、これらの一次資料からは検証されていない</strong>。
+    </div>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin:14px 0">
+      肺癌取扱い規約第9版は「TNM分類および病期分類は小細胞癌に対しても適用される」（規約 p.9, Section 5）と明記する。これはTNM分類という<em>枠組み自体</em>のSCLCへの適用を述べたものであり、第9版で新設された区分がSCLC症例で検証されたことを意味しない。
+    </p>
+
+    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin:14px 0">
+      背景として、VALG伝統的分類（limited/extensive disease）は悪性胸水の扱いなどで意見の一致が得られておらず、IASLCは第7版から切除例でのTNM分類の有用性を報告し使用を推奨している。
+    </p>
+
+    <!-- ⑦ 参考文献 -->
+    <h2 class="sec-h2" id="references">出典・参考文献</h2>
+
+    <div class="trial-ref-block ref-list">
+
+      <div class="trial-ref-item ref-item">
+        <span class="trial-ref-name">Stage Groups</span>
+        <span style="font-size:12px;color:var(--text2);flex:1">Rami-Porta R, Nishimura KK, Giroux DJ, et al. <em>J Thorac Oncol.</em> 2024;19(7):1007-1027.</span>
+        <a href="https://doi.org/10.1016/j.jtho.2024.02.011" target="_blank" rel="noopener" class="trial-ref-btn pubmed">DOI ↗</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/38447919/" target="_blank" rel="noopener" class="trial-ref-btn pubmed">PMID: 38447919 ↗</a>
+      </div>
+
+      <div class="trial-ref-item ref-item">
+        <span class="trial-ref-name">T descriptors</span>
+        <span style="font-size:12px;color:var(--text2);flex:1">Van Schil PE, Asamura H, Nishimura KK, et al. <em>J Thorac Oncol.</em> 2024;19(5):749-765.<br><span style="font-size:11px;color:var(--text3)">NSCLCのみ解析対象。第9版でT記述子への変更提案なし（第8版基準を維持）</span></span>
+        <a href="https://doi.org/10.1016/j.jtho.2023.12.006" target="_blank" rel="noopener" class="trial-ref-btn pubmed">DOI ↗</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/38070600/" target="_blank" rel="noopener" class="trial-ref-btn pubmed">PMID: 38070600 ↗</a>
+      </div>
+
+      <div class="trial-ref-item ref-item">
+        <span class="trial-ref-name">N descriptors</span>
+        <span style="font-size:12px;color:var(--text2);flex:1">Huang J, Osarogiagbon RU, Giroux DJ, et al. <em>J Thorac Oncol.</em> 2024;19(5):766-785.<br><span style="font-size:11px;color:var(--text3)">解析はstage 0–IIIC NSCLCに限定。SCLCは明示的に解析除外</span></span>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/37866624/" target="_blank" rel="noopener" class="trial-ref-btn pubmed">PMID: 37866624 ↗</a>
+        <a href="https://doi.org/10.1016/j.jtho.2023.10.012" target="_blank" rel="noopener" class="trial-ref-btn pubmed">DOI ↗</a>
+      </div>
+
+      <div class="trial-ref-item ref-item">
+        <span class="trial-ref-name">M descriptors</span>
+        <span style="font-size:12px;color:var(--text2);flex:1">Fong KM, Rosenthal A, Giroux DJ, et al. <em>J Thorac Oncol.</em> 2024;19(5):786-802.<br><span style="font-size:11px;color:var(--text3)">NSCLC stage IVA–IVB、14,937例が解析対象</span></span>
+        <a href="https://doi.org/10.1016/j.jtho.2024.01.019" target="_blank" rel="noopener" class="trial-ref-btn pubmed">DOI ↗</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/38320664/" target="_blank" rel="noopener" class="trial-ref-btn pubmed">PMID: 38320664 ↗</a>
+      </div>
+
+      <div class="trial-ref-item ref-item">
+        <span class="trial-ref-name">肺癌取扱い規約</span>
+        <span style="font-size:12px;color:var(--text2);flex:1">日本肺癌学会 編. 肺癌取扱い規約 第9版. 金原出版, 2025.<br><span style="font-size:11px;color:var(--text3)">「II. TNM分類・補足／5. 小細胞癌」（p.9-10）にSCLCへの適用方針を記載</span></span>
+      </div>
+
+    </div>
+
+    <div class="next-row">
+      <a class="next-btn" href="/lungatlas/sclc-overview.html">→ SCLC 総論</a>
+      <a class="next-btn" href="/lungatlas/sclc-ld.html">→ 限局型（LD-SCLC）</a>
+      <a class="next-btn" href="/lungatlas/sclc-ed.html">→ 進展型（ED-SCLC）</a>
+    </div>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo"><span>lung</span>atlas</span>
+  <span>Built on trials, not textbooks. — lungatlas.io</span>
+</footer>
+
+<script>
+// スムーズスクロール
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+// 病期早見表
+(function(){
+  var M0_MAP={
+    'Tis_N0':'0',
+    'T1a_N0':'IA1','T1b_N0':'IA2','T1c_N0':'IA3',
+    'T2a_N0':'IB',
+    'T2b_N0':'IIA','T1a_N1':'IIA','T1b_N1':'IIA','T1c_N1':'IIA',
+    'T3_N0':'IIB','T2a_N1':'IIB','T2b_N1':'IIB',
+    'T1a_N2a':'IIB','T1b_N2a':'IIB','T1c_N2a':'IIB',
+    'T4_N0':'IIIA','T4_N1':'IIIA','T3_N1':'IIIA',
+    'T2a_N2a':'IIIA','T2b_N2a':'IIIA','T3_N2a':'IIIA',
+    'T1a_N2b':'IIIA','T1b_N2b':'IIIA','T1c_N2b':'IIIA',
+    'T4_N2a':'IIIB','T4_N2b':'IIIB','T3_N2b':'IIIB',
+    'T2a_N2b':'IIIB','T2b_N2b':'IIIB',
+    'T1a_N3':'IIIB','T1b_N3':'IIIB','T1c_N3':'IIIB',
+    'T2a_N3':'IIIB','T2b_N3':'IIIB',
+    'T4_N3':'IIIC','T3_N3':'IIIC'
+  };
+  var CLIN={
+    '0':null,
+    'IA1':{os5:'92%',median:'NR',n:'3,001',fig:'Suppl Fig.17'},
+    'IA2':{os5:'84%',median:'NR',n:'8,472',fig:'Suppl Fig.17'},
+    'IA3':{os5:'76%',median:'NR',n:'5,980',fig:'Suppl Fig.17'},
+    'IB':{os5:'69%',median:'9.5年（参考：約114ヶ月）',n:'5,050',fig:'Suppl Fig.17'},
+    'IIA':{os5:'62%',median:'7.8年（参考：約93.6ヶ月）',n:'3,331',fig:'Fig.3'},
+    'IIB':{os5:'54%',median:'5.8年（参考：約69.6ヶ月）',n:'4,285',fig:'Fig.3'},
+    'IIIA':{os5:'44%',median:'4年（参考：48ヶ月）',n:'3,725',fig:'Fig.3'},
+    'IIIB':{os5:'31%',median:'2.1年（参考：約25.2ヶ月）',n:'1,592',fig:'Fig.3'},
+    'IIIC':{os5:'21%',median:'1.3年（参考：約15.6ヶ月）',n:'682',fig:'Fig.3'},
+    'IVA':{os5:'18%',median:'1.3年（参考：約15.6ヶ月）',n:'8,341',fig:'Fig.3'},
+    'IVB':{os5:'7%',median:'0.7年（参考：約8.4ヶ月）',n:'7,899',fig:'Fig.3'}
+  };
+  var PATH={
+    '0':null,
+    'IA1':{os5:'94%',median:'NR',n:'1,893',fig:'Suppl Fig.17'},
+    'IA2':{os5:'89%',median:'NR',n:'4,653',fig:'Suppl Fig.17'},
+    'IA3':{os5:'83%',median:'NR',n:'2,853',fig:'Suppl Fig.17'},
+    'IB':{os5:'78%',median:'NR',n:'6,851',fig:'Suppl Fig.17'},
+    'IIA':{os5:'68%',median:'10.7年（参考：約128.4ヶ月）',n:'2,943',fig:'Fig.4'},
+    'IIB':{os5:'61%',median:'7.5年（参考：約90ヶ月）',n:'5,066',fig:'Fig.4'},
+    'IIIA':{os5:'50%',median:'5年（参考：60ヶ月）',n:'4,366',fig:'Fig.4'},
+    'IIIB':{os5:'35%',median:'3年（参考：36ヶ月）',n:'1,624',fig:'Fig.4'},
+    'IIIC':{os5:'21%',median:'2.3年（参考：約27.6ヶ月）',n:'54',fig:'Fig.4'},
+    'IVA':null,
+    'IVB':null
+  };
+  function getStage(t,n,m){
+    if(m==='M1a'||m==='M1b') return 'IVA';
+    if(m==='M1c1'||m==='M1c2') return 'IVB';
+    var tl=t==='T1mi'?'T1a':t;
+    return M0_MAP[tl+'_'+n]||null;
+  }
+  function survHtml(d){
+    if(!d) return '<span class="sf-surv-na">記載なし</span>';
+    return '<div class="sf-surv-row"><span class="sf-surv-key">5年生存率</span><span class="sf-surv-val">'+d.os5+'</span></div>'+
+           '<div class="sf-surv-row"><span class="sf-surv-key">中央生存期間</span><span class="sf-surv-val">'+d.median+'</span></div>'+
+           '<div class="sf-surv-row"><span class="sf-surv-key">症例数（n）</span><span class="sf-surv-val">'+d.n+'</span></div>'+
+           '<div class="sf-surv-row sf-surv-fig"><span class="sf-surv-key">出典</span><span class="sf-surv-fig-val">'+d.fig+'</span></div>';
+  }
+  function sfUpdate(){
+    var t=document.getElementById('sf-t').value;
+    var n=document.getElementById('sf-n').value;
+    var m=document.getElementById('sf-m').value;
+    var stage=getStage(t,n,m);
+    document.querySelectorAll('#sf-grid .sf-cell').forEach(function(c){
+      c.classList.toggle('sf-active',c.dataset.stage===stage);
+    });
+    var res=document.getElementById('sf-result');
+    var nom=document.getElementById('sf-no-match');
+    if(stage){
+      res.classList.add('sf-show');
+      nom.style.display='none';
+      document.getElementById('sf-stage-label').textContent='Stage '+stage;
+      document.getElementById('sf-clin-content').innerHTML=survHtml(CLIN[stage]);
+      document.getElementById('sf-path-content').innerHTML=survHtml(PATH[stage]);
+    } else {
+      res.classList.remove('sf-show');
+      nom.style.display='block';
+    }
+  }
+  ['sf-t','sf-n','sf-m'].forEach(function(id){
+    document.getElementById(id).addEventListener('change',sfUpdate);
+  });
+  sfUpdate();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+.about-page {
+  margin: 0;
+  font: 400 15px/1.8 Inter, "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+.about-page *,
+.about-page *::before,
+.about-page *::after { box-sizing: border-box; }
+
+.about-page a:focus-visible,
+.about-page summary:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 3px;
+}
+
+.about-shell {
+  width: min(1080px, calc(100% - 2 * var(--journal-gutter)));
+  margin-inline: auto;
+}
+
+.about-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding: clamp(32px, 6.5vw, 86px) 0 18px;
+  border-bottom: 3px double var(--green-dark);
+}
+
+.about-header h1 {
+  margin: 0;
+  color: var(--green-dark);
+  font: 600 clamp(28px, 5.7vw, 68px)/1.2 var(--serif);
+  letter-spacing: -.045em;
+}
+
+.about-language { font-size: 13px; }
+.about-shell a { color: var(--green-dark); }
+.about-shell a:hover { color: var(--green-mid); }
+
+.about-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 84px);
+  padding-block: clamp(26px, 4vw, 48px) clamp(32px, 5vw, 62px);
+}
+
+.about-shell h2 {
+  margin: 0 0 14px;
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.about-note p {
+  max-width: 61ch;
+  margin: 0 0 1em;
+}
+
+.about-note .about-lead {
+  margin: 0 0 19px;
+  color: var(--green-dark);
+  font: 500 clamp(24px, 3.2vw, 43px)/1.35 var(--serif);
+  letter-spacing: -.035em;
+}
+
+.about-note p:last-child,
+.about-reading p { margin: 0; }
+
+.about-policies {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: clamp(20px, 3vw, 36px);
+}
+
+.about-policies section {
+  border-top: 1px solid var(--border);
+  padding-block: 12px;
+}
+
+.about-policies h3 {
+  margin: 0 0 5px;
+  color: var(--green-dark);
+  font: 600 18px/1.4 var(--serif);
+}
+
+.about-policies p {
+  margin: 0;
+  color: var(--text2);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.about-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 28px;
+  padding-block: 18px;
+  border-block: 1px solid var(--border);
+}
+
+.about-reading h2 { margin-bottom: 3px; }
+.about-reading p { color: var(--text2); font-size: 13px; }
+.about-reading ul { list-style: none; padding: 0; margin: 0; }
+.about-reading li + li { border-top: 1px solid var(--border); }
+.about-reading a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+}
+
+.about-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 18px 26px;
+  color: var(--text3);
+  font-size: 12px;
+}
+
+.about-footer a {
+  font: 600 22px/1 var(--serif);
+  letter-spacing: -.055em;
+  text-decoration: none;
+}
+
+.about-policy {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2);
+  font-size: 12px;
+}
+
+.about-policy summary {
+  width: min(100% - 2 * var(--journal-gutter), var(--journal-width));
+  margin-inline: auto;
+  padding-block: 4px;
+  cursor: pointer;
+}
+
+.about-policy .disclaimer-footer { border: 0; padding-block: 4px 12px; }
+
+@media (max-width: 700px) {
+  .about-columns,
+  .about-reading { grid-template-columns: 1fr; }
+
+  .about-policies {
+    padding: 16px 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+  }
+}

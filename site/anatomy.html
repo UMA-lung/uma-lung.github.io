@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>肺の外科解剖 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface2: #f4f2ec;
+  --border: #e3e1da;
+  --border2: #d3d1c7;
+  --green-dark: #0d5c3a;
+  --green-mid: #1a7a4e;
+  --green-light: #e4f0e8;
+  --green-pale: #f0f7f2;
+  --blue-dark: #0c3d6e;
+  --blue-light: #e3edf8;
+  --purple-dark: #3b2d7a;
+  --purple-light: #eeebfb;
+  --amber-dark: #6b3d00;
+  --amber-light: #fdf0d8;
+  --red-dark: #6b1c1c;
+  --red-light: #fce8e8;
+  --text: #1a1a18;
+  --text2: #57564f;
+  --text3: #8a8880;
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.layout { display: flex; min-height: calc(100vh - 52px); }
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky;
+  top: 52px;
+  height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+.sb-section { margin-bottom: 4px; }
+.sb-head {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .07em;
+  color: var(--text3);
+  padding: 8px 18px 4px;
+  text-transform: uppercase;
+}
+.sb-item {
+  display: block;
+  padding: 8px 18px;
+  font-size: 12.5px;
+  color: var(--text2);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all .15s;
+  line-height: 1.4;
+}
+.sb-item:hover { background: var(--green-pale); color: var(--green-dark); }
+.sb-item.active {
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-weight: 500;
+  border-left-color: var(--green-mid);
+}
+.sb-sub {
+  display: block;
+  padding: 5px 18px 5px 30px;
+  font-size: 11.5px;
+  color: var(--text3);
+  text-decoration: none;
+}
+.sb-sub:hover { color: var(--green-dark); font-weight: 500; }
+
+.main { flex: 1; padding: 28px 36px 60px; max-width: 920px; }
+.crumb { font-size: 11.5px; color: var(--text3); margin-bottom: 10px; }
+.crumb span { color: var(--green-mid); }
+.updated {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--green-dark);
+  background: var(--green-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.updated::before { content: '↻'; font-size: 12px; }
+.art-h1 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 8px; }
+.art-sub { font-size: 13px; color: var(--text3); margin-bottom: 10px; }
+.lead {
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.75;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+.sec-h2 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 28px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-h2::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 15px;
+  background: var(--green-mid);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.sec-h3 { font-size: 13px; font-weight: 600; margin: 18px 0 8px; }
+
+.note-box,
+.info-box,
+.warn-box {
+  border-radius: 0 8px 8px 0;
+  padding: 11px 14px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  margin: 14px 0;
+}
+.note-box { background: var(--green-light); border-left: 3px solid var(--green-mid); color: var(--green-dark); }
+.info-box { background: var(--blue-light); border-left: 3px solid #2d6db5; color: var(--blue-dark); }
+.warn-box { background: var(--amber-light); border-left: 3px solid #d97a00; color: var(--amber-dark); }
+
+.principle-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 16px 0 22px;
+}
+.principle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+  min-height: 114px;
+}
+.principle-num {
+  font-family: var(--mono);
+  color: var(--green-mid);
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.principle-title { font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+.principle-body { font-size: 11.5px; color: var(--text3); line-height: 1.6; margin-top: 5px; }
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 14px 0 20px;
+}
+.flow-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 13px;
+}
+.flow-label {
+  font-family: var(--mono);
+  color: var(--text3);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+.flow-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.flow-body { font-size: 11.5px; color: var(--text2); line-height: 1.65; margin-top: 5px; }
+
+.surgery-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin: 12px 0 18px;
+}
+.surgery-table th {
+  padding: 9px 11px;
+  background: var(--surface2);
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.surgery-table td {
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  color: var(--text2);
+  line-height: 1.65;
+  vertical-align: top;
+}
+.surgery-table tr:nth-child(even) td { background: #f8fbf9; }
+
+.tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
+.tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 10px;
+}
+.tag.green { background: var(--green-light); color: var(--green-dark); }
+.tag.blue { background: var(--blue-light); color: var(--blue-dark); }
+.tag.purple { background: var(--purple-light); color: var(--purple-dark); }
+.tag.amber { background: var(--amber-light); color: var(--amber-dark); }
+
+.ref-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px;
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.8;
+}
+.ref-list ol { padding-left: 18px; }
+.ref-list a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
+.ref-list a:hover { text-decoration: underline; }
+
+.footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 18px 36px;
+  font-size: 12px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-logo { font-weight: 600; color: var(--text); }
+.footer-logo span { color: var(--green-mid); }
+
+@media (max-width: 980px) {
+  .principle-grid { grid-template-columns: repeat(2, 1fr); }
+  .flow { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .main { padding: 20px 16px 40px; }
+  .principle-grid,
+  .flow { grid-template-columns: 1fr; }
+  .surgery-table { font-size: 11.5px; }
+  .footer { padding: 16px; display: block; line-height: 1.8; }
+}
+</style>
+  <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <script src="/lungatlas/mobile.js" defer></script>
+  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    document.getElementById('nav-placeholder').innerHTML = h;
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="sb-section">
+    <div class="sb-head">肺の外科解剖</div>
+    <a class="sb-item active" href="#lobes">肺葉と区域</a>
+    <a class="sb-item" href="#external">外部リソース（図解）</a>
+    <a class="sb-item" href="#hilum">肺門の外科解剖</a>
+    <a class="sb-item" href="#fissures">葉間裂・肺靭帯</a>
+    <a class="sb-item" href="#references">参考文献</a>
+  </div>
+  <div class="sb-section" style="margin-top:16px">
+    <div class="sb-head">関連ページ</div>
+    <a class="sb-sub" href="/lungatlas/lung-surgery.html">肺癌外科手術（総論）</a>
+    <a class="sb-sub" href="/lungatlas/lymph-nodes.html">IASLCリンパ節マップ</a>
+    <!-- preop-pulmonary.html は未作成。次回作成予定（リンク切れを許容） -->
+    <a class="sb-sub" href="/lungatlas/preop-pulmonary.html">術前呼吸機能評価</a>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="crumb"><a href="/lungatlas/index.html#anatomy">胸腔内解剖</a> › <span>肺の外科解剖</span></div>
+  <div class="updated">2026年6月24日更新</div>
+  <h1 class="art-h1">肺の外科解剖</h1>
+  <p class="art-sub">葉・区域・肺門構造・葉間裂 ― 術野を理解するための解剖学的基盤</p>
+  <p class="lead">肺の区域解剖の理解は、<strong>肺葉切除・区域切除の安全な遂行と術前 CT 読影</strong>の基盤となる。区域の詳細な CT 画像やインタラクティブな図解は、質の高い外部サイトで参照できる。本ページでは、<strong>外科的文脈に絞った概説</strong>と、それらの外部リソースへの導線を提供する。</p>
+
+  <section id="lobes">
+    <h2 class="sec-h2">1. 肺葉と区域の概観</h2>
+
+    <h3 class="sec-h3">肺葉の構成</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75">右肺は<strong>3葉（上葉・中葉・下葉）</strong>、左肺は<strong>2葉（上葉・下葉）</strong>からなる。左上葉の<strong>舌区（lingula）</strong>は右の中葉に相当する部位だが、解剖学的には上葉の一部である。葉を単位とした切除（肺葉切除）が、肺癌に対して長く標準術式とされてきた。</p>
+
+    <h3 class="sec-h3">区域番号（Boyden 分類）</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75">区域番号は <strong>Boyden 分類（B1〜B10）</strong>が外科・呼吸器科で標準的に使用される。</p>
+
+    <p style="font-size:12.5px;font-weight:600;color:var(--text2);margin:14px 0 4px">右肺（10区域）</p>
+    <table class="surgery-table">
+      <thead>
+        <tr>
+          <th>番号</th>
+          <th>区域名（英語）</th>
+          <th>所属葉</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>S1 (RB1)</td><td>Apical</td><td>右上葉</td></tr>
+        <tr><td>S2 (RB2)</td><td>Posterior</td><td>右上葉</td></tr>
+        <tr><td>S3 (RB3)</td><td>Anterior</td><td>右上葉</td></tr>
+        <tr><td>S4 (RB4)</td><td>Lateral</td><td>右中葉</td></tr>
+        <tr><td>S5 (RB5)</td><td>Medial</td><td>右中葉</td></tr>
+        <tr><td>S6 (RB6)</td><td>Superior</td><td>右下葉</td></tr>
+        <tr><td>S7 (RB7)</td><td>Medial basal</td><td>右下葉</td></tr>
+        <tr><td>S8 (RB8)</td><td>Anterior basal</td><td>右下葉</td></tr>
+        <tr><td>S9 (RB9)</td><td>Lateral basal</td><td>右下葉</td></tr>
+        <tr><td>S10 (RB10)</td><td>Posterior basal</td><td>右下葉</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:12.5px;font-weight:600;color:var(--text2);margin:14px 0 4px">左肺（S7 欠損のため実質8〜9区域）</p>
+    <table class="surgery-table">
+      <thead>
+        <tr>
+          <th>番号</th>
+          <th>区域名（英語）</th>
+          <th>所属葉</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>S1+2 (LB1/2)</td><td>Apicoposterior（S1とS2が共通幹）</td><td>左上葉</td></tr>
+        <tr><td>S3 (LB3)</td><td>Anterior</td><td>左上葉</td></tr>
+        <tr><td>S4 (LB4)</td><td>Superior（lingula）</td><td>左上葉舌区</td></tr>
+        <tr><td>S5 (LB5)</td><td>Inferior（lingula）</td><td>左上葉舌区</td></tr>
+        <tr><td>S6 (LB6)</td><td>Superior</td><td>左下葉</td></tr>
+        <tr><td>S7</td><td>（左側は心臓の位置のため存在しない）</td><td>—</td></tr>
+        <tr><td>S8 (LB8)</td><td>Anterior basal</td><td>左下葉</td></tr>
+        <tr><td>S9 (LB9)</td><td>Lateral basal</td><td>左下葉</td></tr>
+        <tr><td>S10 (LB10)</td><td>Posterior basal</td><td>左下葉</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box">左上葉では S1 と S2 が共通幹を持ち apicoposterior（LB1/2）として扱われる場合が多い。左下葉に S7（medial basal）は通常存在しない（心臓による占拠）。文献によっては左下葉を S7/8 合体の anteromedial basal として記載するものもある。</div>
+    <!-- 出典: Radiology Assistant "Lung Segments and Bronchi" (Mets O, Heineman D, Smithuis R.
+         Amsterdam UMC / Alrijne Hospital. 2024-05-01)
+         https://radiologyassistant.nl/chest/lung-anatomy/lung-segments
+         Boyden 分類の区域番号・左側 S7 欠損・LB1/2 合体は上記に基づく -->
+  </section>
+
+  <section id="external">
+    <h2 class="sec-h2">2. 外部リソース（区域の詳細図・CT画像）</h2>
+    <div class="note-box">
+      区域解剖の詳細な CT 画像・インタラクティブ図解は以下の外部サイトで参照できる。いずれも無料・高品質。
+      <ul style="margin:6px 0 0;padding-left:20px;line-height:1.85">
+        <li><strong><a href="https://radiologyassistant.nl/chest/lung-anatomy/lung-segments" target="_blank" rel="noopener">Radiology Assistant — Lung Segments and Bronchi</a></strong><br>Mets O, Heineman D（胸部外科）, Smithuis R 著。2024年更新。区域イラスト・スクロール CT・術後変化・気管支バリアントを網羅。外科医との共著で術野への言及が豊富。</li>
+        <li><strong><a href="https://radiopaedia.org/cases/bronchopulmonary-segments-annotated-ct-2" target="_blank" rel="noopener">Radiopaedia — Bronchopulmonary segments (annotated CT)</a></strong><br>CT 断面上に区域番号をアノテートした症例。術前 CT 読影・セグメント同定の訓練に最適。</li>
+        <li><strong><a href="https://www.imaios.com/en/e-anatomy/thorax/thoracic-ct" target="_blank" rel="noopener">IMAIOS e-Anatomy — Thoracic CT anatomy</a></strong><br>インタラクティブな断面解剖図。肺・縦隔・血管を統合的に確認できる。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="hilum">
+    <h2 class="sec-h2">3. 肺門の外科解剖</h2>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75">肺門（hilum）は肺動脈・肺静脈・気管支・リンパ節が集合する領域で、肺葉切除・区域切除における血管・気管支処理の場である。右と左で主要構造の位置関係が異なるため、それぞれを別に理解する必要がある。</p>
+
+    <h3 class="sec-h3">右肺門</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75">右肺門では、<strong>右上肺静脈（最も前方）</strong>・<strong>右主肺動脈</strong>・<strong>右主気管支</strong>・<strong>右下肺静脈</strong>が位置関係をなす。右肺動脈の主要分枝としては、上葉へ向かう <strong>truncus anterior（前上幹、概ね A1＋A3 に相当）</strong>、および後区へ向かう <strong>A2（posterior）</strong>などが概念として知られる。<strong>上肺静脈が最も前方に位置し、肺門展開で最初に同定されやすい</strong>構造である。</p>
+    <!-- TODO: A6の起始など肺動脈の分枝・変異は未詳述。 -->
+
+    <h3 class="sec-h3">左肺門</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75">左肺門では、<strong>左主肺動脈が気管支の上方をアーチ状に走行する</strong>点が右側との大きな違いである。<strong>左上肺静脈・左下肺静脈・左主気管支</strong>が位置関係をなす。<strong>大動脈弓との近接</strong>により、右側に比べて展開が制限されやすい。</p>
+    <!-- TODO: 同上。左肺動脈の分枝（A1+2, A3, A4+5, A6 等）は後日詳述。-->
+
+    <div class="info-box">肺門での血管・気管支処理の順序（静脈先行か動脈先行か等）は、術者・施設・アプローチ・術式によって異なる。標準的な推奨は術式詳論ページで扱う。</div>
+  </section>
+
+  <section id="fissures">
+    <h2 class="sec-h2">4. 葉間裂・肺靭帯</h2>
+
+    <h3 class="sec-h3">葉間裂（fissures）</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75">右は、<strong>斜裂（oblique fissure：上葉＋中葉／下葉）</strong>と<strong>水平裂（horizontal fissure：上葉／中葉）</strong>の2裂をもつ。左は<strong>斜裂（oblique fissure：上葉／下葉）の1裂のみ</strong>である。葉間裂の完成度（complete／incomplete fissure）は術式選択に影響する。不完全裂（incomplete fissure）では葉間の組織を切離する必要があり、<strong>fissureless technique</strong>（先に気管支・血管を処理してから葉間を分ける手法）が選択されることがある。</p>
+
+    <h3 class="sec-h3">肺靭帯（pulmonary ligament）</h3>
+    <p style="font-size:13px;color:var(--text2);line-height:1.75">肺靭帯は、<strong>肺下葉の内側面から縦隔へ向かう胸膜の折り返し（反転部）</strong>である。下肺静脈の下方に存在し、肺葉切除や開胸時に切離することで肺の可動性を確保する。IASLC リンパ節マップの <strong>#9（pulmonary ligament nodes）</strong>はこの部位に存在する。</p>
+    <!-- TODO: fissureless technique の詳細・適応は未詳述。 -->
+  </section>
+
+  <section id="references">
+    <h2 class="sec-h2">5. 参考文献</h2>
+    <div class="ref-list">
+      <ol>
+        <li>Mets O, Heineman D, Smithuis R. Lung Segments and Bronchi. Radiology Assistant. Amsterdam UMC / Alrijne Hospital. 2024. URL: <a href="https://radiologyassistant.nl/chest/lung-anatomy/lung-segments" target="_blank" rel="noopener">https://radiologyassistant.nl/chest/lung-anatomy/lung-segments</a></li>
+        <li>Radiopaedia. Bronchopulmonary segments (annotated CT). URL: <a href="https://radiopaedia.org/cases/bronchopulmonary-segments-annotated-ct-2" target="_blank" rel="noopener">https://radiopaedia.org/cases/bronchopulmonary-segments-annotated-ct-2</a></li>
+        <li>Pearson's Thoracic and Esophageal Surgery, 3rd ed. 2008.（肺門解剖・葉間裂・肺靭帯）</li>
+        <li>Shields' General Thoracic Surgery, 8th ed. Wolters Kluwer, 2019. ISBN 9781451195224.（同上）</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TODO: thoracic-anatomy.html（縦隔・横隔膜・胸壁などの B+C スコープの外科解剖）は
+       別ページとして将来作成予定。本ページ（anatomy.html）は肺の外科解剖（スコープA）に限定する。 -->
+</main>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-logo"><span>Lung</span>Atlas</div>
+  <div>医療専門職向け教育資料。診療判断には最新ガイドラインと原著論文を確認してください。</div>
+</footer>
+
+</body>
+</html>

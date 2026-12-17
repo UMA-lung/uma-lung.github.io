@@ -1,0 +1,71 @@
+name: Verified Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 17 * * 0'
+permissions: {}
+concurrency:
+  group: verified-pages
+  cancel-in-progress: false
+jobs:
+  privacy:
+    if: github.repository == 'uma-lung/uma-lung.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify public archive against local approval
+        env:
+          APPROVED_SHA256: ${{ vars.LUNGATLAS_APPROVED_SHA256 }}
+        run: |
+          set -eu
+          test "${{ github.event.repository.private }}" = false
+          python3 -IB ci/owner.py build "$RUNNER_TEMP/artifact.tar"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: github.event_name != 'schedule'
+        with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+  integrity:
+    needs: privacy
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/checked
+      - name: Verify uploaded bytes
+        env:
+          APPROVED_SHA256: ${{ vars.LUNGATLAS_APPROVED_SHA256 }}
+        run: python3 -IB ci/owner.py verify "$RUNNER_TEMP/checked/artifact.tar"
+  deploy:
+    needs: [privacy, integrity]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'uma-lung/uma-lung.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

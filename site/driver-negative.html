@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IV期 NSCLC 1次治療：変異陰性 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* LAYOUT */
+.layout { display: flex; min-height: calc(100vh - 52px); }
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky;
+  top: 52px;
+  height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+.sb-head {
+  font-size: 10px; font-weight: 600; letter-spacing: .07em;
+  color: var(--text3); padding: 8px 18px 4px; text-transform: uppercase;
+}
+.sb-item {
+  display: block; padding: 8px 18px; font-size: 12.5px; color: var(--text2);
+  text-decoration: none; border-left: 2px solid transparent;
+  transition: all .15s; cursor: pointer; line-height: 1.4;
+}
+.sb-item:hover { background: var(--green-pale); color: var(--green-dark); }
+.sb-item.active {
+  background: var(--green-light); color: var(--green-dark);
+  font-weight: 500; border-left-color: var(--green-mid);
+}
+.sb-sub {
+  display: block; padding: 5px 18px 5px 30px; font-size: 11.5px;
+  color: var(--text3); text-decoration: none; cursor: pointer; transition: color .15s;
+}
+.sb-sub:hover, .sb-sub.active { color: var(--green-dark); font-weight: 500; }
+
+/* MAIN */
+.main { flex: 1; padding: 28px 36px 60px; max-width: 860px; }
+
+/* BREADCRUMB */
+.crumb { font-size: 11.5px; color: var(--text3); margin-bottom: 10px; }
+.crumb span { color: var(--green-mid); }
+
+
+.main [id] { scroll-margin-top: 65px; }
+.main :is(a, summary) { color: var(--green-dark); }
+.main .lead { max-width: 66ch; margin-bottom: 10px; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 17px; }
+.related-head { margin-top: 12px; }
+.mobile-toc { display: none; }
+
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary {
+  width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width));
+  margin-inline: auto;
+  padding-block: 5px;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: 11px;
+}
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+
+.main .panel-title { margin-top: 0; padding-top: 0; border-top: 0; }
+.main .panel[hidden] { display: none; }
+.panel-intro { margin-bottom: 10px; color: var(--text2); }
+.tabs { display: flex; flex-wrap: wrap; margin-bottom: 16px; }
+.tab { cursor: pointer; font-family: var(--font); }
+
+.trial-card { border: 1px solid var(--border); margin-bottom: 16px; background: var(--surface); }
+.tc-top, .tc-body { padding: 13px 16px; }
+.tc-top { border-bottom: 1px solid var(--border); }
+.tc-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 5px; }
+.tc-meta h3 { font-size: 14px; font-family: var(--mono); font-weight: 600; }
+.trial-source { color: var(--text3); font-size: 12px; }
+.drug-title { margin-bottom: 3px; font-weight: 600; }
+.drug-sub, .trial-desc { font-size: 13px; color: var(--text2); line-height: 1.75; }
+.drug-sub { margin-bottom: 11px; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr)); }
+.stat-val { font: 600 16px/1.4 var(--mono); color: var(--green-dark); }
+.stat-label, .stat-vs { color: var(--text2); font-size: 12px; }
+.stat-vs { color: var(--text3); }
+.trial-adverse { margin-top: 8px; color: var(--text2); font-size: 12px; }
+.trial-adverse strong { margin-right: 5px; color: var(--green-dark); }
+.trial-related { margin-top: 9px; font-size: 13px; }
+.trial-detail { margin-top: 9px; padding-top: 7px; border-top: 1px solid var(--border); font-size: 13px; }
+.trial-detail summary { cursor: pointer; font-weight: 600; }
+.trial-detail p { margin-top: 6px; }
+
+.pdl1-widget {
+  margin-bottom: 18px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.pdl1-widget h2 { color: var(--green-dark); font: 600 18px/1.4 var(--serif); }
+.pdl1-widget > a, .pdl1-sub, .pdl1-trial { font-size: 12px; }
+.pdl1-sub { margin: 4px 0 8px; color: var(--text3); }
+.slider-row { display: flex; align-items: center; gap: 12px; }
+.slider-row label { font-size: 12px; white-space: nowrap; }
+.slider-row input { flex: 1; min-width: 0; accent-color: var(--green-mid); cursor: pointer; }
+.tps-val { min-width: 44px; text-align: right; font: 600 14px/1.5 var(--mono); }
+.pdl1-rec { margin: 7px 0 3px; padding: 6px 9px; background: var(--surface2); color: var(--green-dark); font-weight: 600; }
+.pdl1-trial { color: var(--text2); margin-bottom: 3px; }
+
+.main .comparison-scroll { margin: 8px 0; border: 0; }
+.comparison-scroll:focus-visible { outline: 2px solid var(--green-dark); outline-offset: 2px; }
+.comparison-table { width: 100%; min-width: 790px; border-collapse: collapse; font-size: 13px; }
+.guideline-scroll .comparison-table { min-width: 540px; }
+.comparison-table :is(th, td) { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; }
+.comparison-table thead { background: var(--surface2); }
+.comparison-table tbody th { background: var(--surface); white-space: nowrap; }
+.comparison-table small { display: block; margin-top: 2px; color: var(--text3); font-size: 11px; }
+.table-note { margin-block: 5px 9px; color: var(--text3); font-size: 12px; }
+.editorial-list > div {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(0, 2.4fr);
+  gap: 4px 16px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--border);
+}
+.editorial-list dt { color: var(--green-dark); font-weight: 600; }
+.editorial-list dd { color: var(--text2); }
+.footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px var(--journal-gutter);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+}
+.footer a { color: var(--green-dark); }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .mobile-toc { display: block; margin: 8px 0 14px; border-block: 1px solid var(--border); }
+  .mobile-toc summary { padding: 8px 0; font-weight: 600; cursor: pointer; }
+  .mobile-toc nav { padding: 0 0 10px 18px; font-size: 13px; }
+  .mobile-toc ul ul { margin-left: 17px; }
+  .mobile-toc a { display: inline-block; padding-block: 3px; }
+  .editorial-list > div { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="/lungatlas/mobile.css">
+<link rel="stylesheet" href="/lungatlas/article-journal.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('/lungatlas/nav.html')
+  .then(function(r){ return r.text(); })
+  .then(function(h){
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
+    if (!document.getElementById('la-mobile')) {
+      var s = document.createElement('script');
+      s.id  = 'la-mobile';
+      s.src = '/lungatlas/mobile.js';
+      document.body.appendChild(s);
+    }
+  });
+</script>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div>
+    <nav aria-label="このページの目次">
+      <a class="sb-item" href="#pdl1-guide">PD-L1 TPSと治療選択</a>
+      <a class="sb-item" href="#p-nonsq">非扁平上皮癌</a>
+      <a class="sb-sub" href="#keynote-189">KEYNOTE-189</a>
+      <a class="sb-sub" href="#impower150">IMpower150</a>
+      <a class="sb-sub" href="#impower130">IMpower130</a>
+      <a class="sb-sub" href="#tasuki">TASUKI-52</a>
+      <a class="sb-sub" href="#empower3-nonsq">EMPOWER-Lung 3</a>
+      <a class="sb-item" href="#p-sq">扁平上皮癌</a>
+      <a class="sb-sub" href="#keynote-407">KEYNOTE-407</a>
+      <a class="sb-sub" href="#empower3-sq">EMPOWER-Lung 3</a>
+      <a class="sb-item" href="#p-mono">ICI単剤</a>
+      <a class="sb-sub" href="#keynote-024">KEYNOTE-024</a>
+      <a class="sb-sub" href="#impower110">IMpower110</a>
+      <a class="sb-sub" href="#empower1">EMPOWER-Lung 1</a>
+      <a class="sb-sub" href="#keynote042">KEYNOTE-042</a>
+      <a class="sb-item" href="#p-dual">ICI 2剤 ± 化学療法</a>
+      <a class="sb-sub" href="#checkmate-9la">CheckMate 9LA</a>
+      <a class="sb-sub" href="#poseidon">POSEIDON</a>
+      <a class="sb-sub" href="#cm227">CheckMate 227 Part 1</a>
+      <a class="sb-item" href="#p-chemo">ICIなし</a> <a class="sb-item" href="#ps2">PS 2以上</a>
+      <a class="sb-item" href="#p-global">試験比較とガイドライン</a>
+      <a class="sb-sub" href="#os-comparison">主な試験の生存成績</a>
+      <a class="sb-sub" href="#treatment-selection">治療選択で確認する点</a>
+      <a class="sb-sub" href="#guidelines">ガイドライン</a>
+    </nav>
+    <div class="sb-head related-head">関連ページ</div>
+    <a class="sb-sub" href="driver-positive.html">変異陽性NSCLC</a>
+    <a class="sb-sub" href="sclc-overview.html">SCLC総論</a>
+    <a class="sb-sub" href="perioperative.html">周術期薬物療法</a>
+    <a class="sb-sub" href="ae-management.html">副作用管理</a>
+  </aside>
+
+  <main class="main">
+    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <span>IV期 NSCLC › 1次治療：ドライバー変異陰性</span></div>
+    <div class="updated">最終更新 2026年12月16日（一次治療レジメンとPS別推奨を更新）</div>
+    <h1 class="art-h1">IV期 NSCLC 1次治療<br>ドライバー遺伝子変異陰性例</h1>
+    <p class="lead">治療標的となるドライバー遺伝子異常がないIV期非小細胞肺癌では、組織型、PD-L1発現、全身状態をもとに1次治療を検討する。免疫療法単剤や化学療法との併用について、主要試験の対象と成績を整理した。</p>
+    <nav class="quick-links" aria-label="主な節">
+      <a href="#pdl1-guide">PD-L1 TPSと治療選択</a>
+      <a href="#p-chemo">ICIなし</a> <a href="#ps2">PS 2以上</a>
+      <a href="#os-comparison">主な試験の生存成績</a>
+      <a href="#guidelines">ガイドライン</a>
+    </nav>
+    <details class="mobile-toc">
+      <summary>このページの目次</summary>
+      <nav aria-label="このページの目次">
+        <ul>
+          <li><a href="#pdl1-guide">PD-L1 TPSと治療選択</a></li>
+          <li><a href="#p-nonsq">非扁平上皮癌</a><ul><li><a href="#keynote-189">KEYNOTE-189</a></li><li><a href="#impower150">IMpower150</a></li><li><a href="#impower130">IMpower130</a></li><li><a href="#tasuki">TASUKI-52</a></li><li><a href="#empower3-nonsq">EMPOWER-Lung 3</a></li></ul></li>
+          <li><a href="#p-sq">扁平上皮癌</a><ul><li><a href="#keynote-407">KEYNOTE-407</a></li><li><a href="#empower3-sq">EMPOWER-Lung 3</a></li></ul></li>
+          <li><a href="#p-mono">ICI単剤</a><ul><li><a href="#keynote-024">KEYNOTE-024</a></li><li><a href="#impower110">IMpower110</a></li><li><a href="#empower1">EMPOWER-Lung 1</a></li><li><a href="#keynote042">KEYNOTE-042</a></li></ul></li>
+          <li><a href="#p-dual">ICI 2剤 ± 化学療法</a><ul><li><a href="#checkmate-9la">CheckMate 9LA</a></li><li><a href="#poseidon">POSEIDON</a></li><li><a href="#cm227">CheckMate 227 Part 1</a></li></ul></li>
+          <li><a href="#p-chemo">ICIなし</a></li> <li><a href="#ps2">PS 2以上</a></li>
+      <li><a href="#p-global">試験比較とガイドライン</a><ul><li><a href="#os-comparison">主な試験の生存成績</a></li><li><a href="#treatment-selection">治療選択で確認する点</a></li><li><a href="#guidelines">ガイドライン</a></li></ul></li>
+        </ul>
+      </nav>
+    </details>
+
+    <section class="pdl1-widget" aria-labelledby="pdl1-guide">
+      <h2 id="pdl1-guide">PD-L1 TPSと治療選択</h2>
+      <p class="pdl1-sub">日本肺癌学会2026年版に基づく、PS 0–1の患者での選択肢。組織型、併存症、各薬剤の適応も確認する。</p>
+      <div class="slider-row">
+        <label for="pdl1-slider">PD-L1 TPS</label>
+        <input type="range" min="0" max="100" value="55" id="pdl1-slider">
+        <output class="tps-val" id="pdl1-val" for="pdl1-slider" aria-live="off">55%</output>
+      </div>
+      <p id="pdl1-rec" class="pdl1-rec" aria-live="polite">単剤療法と化学療法併用が選択肢。</p>
+      <p id="pdl1-trial" class="pdl1-trial"></p>
+      <a href="#guidelines">推奨度と出典を確認</a>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="組織型と治療法別の解説">
+      <button type="button" id="t-nonsq" class="tab active" role="tab" aria-controls="p-nonsq" aria-selected="true" tabindex="0">非扁平上皮癌</button>
+      <button type="button" id="t-sq" class="tab" role="tab" aria-controls="p-sq" aria-selected="false" tabindex="-1">扁平上皮癌</button>
+      <button type="button" id="t-mono" class="tab" role="tab" aria-controls="p-mono" aria-selected="false" tabindex="-1">ICI単剤</button>
+      <button type="button" id="t-dual" class="tab" role="tab" aria-controls="p-dual" aria-selected="false" tabindex="-1">ICI 2剤 ± 化学療法</button>
+      <button type="button" id="t-chemo" class="tab" role="tab" aria-controls="p-chemo" aria-selected="false" tabindex="-1">ICIなし・PS別</button>
+      <button type="button" id="t-global" class="tab" role="tab" aria-controls="p-global" aria-selected="false" tabindex="-1">試験比較とガイドライン</button>
+    </div>
+
+    <section id="p-nonsq" class="panel active" role="tabpanel" aria-labelledby="t-nonsq" tabindex="0">
+      <h2 class="sec-h2 panel-title">非扁平上皮癌</h2>
+      <p class="panel-intro">白金製剤にペメトレキセドまたはタキサン系薬を併用する。IMpower150とTASUKI-52はベバシズマブを含む。</p>
+      <article class="trial-card" aria-labelledby="keynote-189">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="keynote-189"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/36809080/">KEYNOTE-189 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">J Clin Oncol 2023・5年解析</span>
+          </div>
+          <p class="drug-title">ペムブロリズマブ＋ペメトレキセド＋白金製剤</p>
+          <p class="drug-sub">未治療の転移性非扁平上皮NSCLC、EGFR・ALK異常なし（616例）。PD-L1 TPSを問わない。対照はペメトレキセド＋白金製剤。</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">19.4%／11.3%</div><div class="stat-label">5年OS率</div><div class="stat-vs">OS HR 0.60</div></div>
+            <div class="stat"><div class="stat-val">22.0／10.6か月</div><div class="stat-label">OS中央値</div><div class="stat-vs">初回解析のOS HR 0.49</div></div>
+            <div class="stat"><div class="stat-val">7.5%／0.6%</div><div class="stat-label">5年PFS率</div><div class="stat-vs">PFS HR 0.50</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">5年解析では、ペムブロリズマブ併用群のOSとPFSが化学療法群より長かった。両群でペメトレキセド維持療法が行われた。PD-L1 TPS 1%未満については、KEYNOTE-407などを含む<a href="https://pubmed.ncbi.nlm.nih.gov/38642841/">探索的統合解析</a>を参照。</p>
+          <p class="trial-adverse"><strong>主な有害事象</strong> <span>好中球減少、悪心・嘔吐、免疫関連有害事象、腎機能低下（シスプラチン）</span></p>
+          <p class="trial-related"><a href="scraps/kn189.html">KEYNOTE-189の試験解説</a></p>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="impower150">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="impower150"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/34311108/">IMpower150 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">J Thorac Oncol 2021・最終OS報告</span>
+          </div>
+          <p class="drug-title">アテゾリズマブ＋ベバシズマブ＋カルボプラチン＋パクリタキセル（ABCP）</p>
+          <p class="drug-sub">化学療法未治療の転移性非扁平上皮NSCLC（3群、1,202例）。下記はEGFR・ALK異常を除外したITT-WT集団でのABCP群と、アテゾリズマブを含まないBCP群の比較。</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">19.5／14.7か月</div><div class="stat-label">OS中央値</div></div>
+            <div class="stat"><div class="stat-val">0.80</div><div class="stat-label">OS HR</div><div class="stat-vs">95% CI 0.67–0.95</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">EGFR変異陽性例に関する<a href="https://pubmed.ncbi.nlm.nih.gov/34626838/">探索的解析</a>は別の集団を対象としており、推定値には幅がある。ベバシズマブを併用する際は出血リスクや血圧を確認する。</p>
+          <p class="trial-adverse"><strong>主な有害事象</strong> <span>出血、高血圧、免疫関連有害事象、末梢神経障害</span></p>
+          <p class="trial-related"><a href="scraps/impower150.html">IMpower150の試験解説</a></p>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="tasuki">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="tasuki"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/37641544/">TASUKI-52 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">更新解析・CQ63–65</span>
+          </div>
+          <p class="drug-title">ニボルマブ＋カルボプラチン＋パクリタキセル＋ベバシズマブ</p>
+          <p class="drug-sub">EGFR・ALK・ROS1異常のない非扁平上皮癌。ベバシズマブを含む3剤にニボルマブまたはプラセボを追加。OS中央値は30.8対24.7カ月、HR 0.74（95% CI 0.58–0.94）。</p>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="impower130">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="impower130"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/31122901/">IMpower130 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">第III相・CQ63–65</span>
+          </div>
+          <p class="drug-title">アテゾリズマブ＋カルボプラチン＋nab-パクリタキセル</p>
+          <p class="drug-sub">ベバシズマブを含まない3剤併用。EGFR・ALK異常のない集団で、化学療法単独と比べてOS中央値は18.6対13.9カ月、HR 0.79（95% CI 0.64–0.98）。</p>
+        </div>
+      </article>
+      <article class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="empower3-nonsq"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/36008722/">EMPOWER-Lung 3 ↗</a></h3>
+            <span class="trial-source">中間解析・CQ63–65</span>
+          </div>
+          <p class="drug-title">セミプリマブ＋（シスプラチンまたはカルボプラチン＋ペメトレキセド）</p>
+          <p class="drug-sub">4サイクル後に進行がなければ、ペメトレキセド＋セミプリマブでの維持を考慮する。</p>
+          <p class="drug-sub">両組織型を含む全体で、化学療法にセミプリマブまたはプラセボを追加した群のOS中央値は21.9対13.0カ月、HR 0.71（95% CI 0.53–0.93）。<a href="https://pubmed.ncbi.nlm.nih.gov/37001859/">2年解析</a>のTPS 1%未満群ではOS HR 0.94（95% CI 0.62–1.42）。発現別の結果は<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291466A1024_2">電子添文</a>も参照。</p>
+        </div>
+      </article>
+    </section>
+    <section id="p-sq" class="panel" role="tabpanel" aria-labelledby="t-sq" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">扁平上皮癌</h2>
+      <p class="panel-intro">KEYNOTE-407では、カルボプラチンにパクリタキセルまたはnab-パクリタキセルを組み合わせた。</p>
+      <article class="trial-card" aria-labelledby="keynote-407">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="keynote-407"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/36735893/">KEYNOTE-407 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">J Clin Oncol 2023・5年解析</span>
+          </div>
+          <p class="drug-title">ペムブロリズマブ＋カルボプラチン＋パクリタキセルまたはnab-パクリタキセル</p>
+          <p class="drug-sub">未治療の転移性扁平上皮NSCLC（559例）。PD-L1 TPSを問わない。対照はカルボプラチン＋同じタキサン。</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">18.4%／9.7%</div><div class="stat-label">5年OS率</div><div class="stat-vs">OS HR 0.71</div></div>
+            <div class="stat"><div class="stat-val">17.2／11.6か月</div><div class="stat-label">OS中央値</div></div>
+            <div class="stat"><div class="stat-val">10.8%／3.5%</div><div class="stat-label">5年PFS率</div><div class="stat-vs">PFS HR 0.62</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">5年解析で、ペムブロリズマブ併用群のOSとPFSが化学療法群より長かった。ペムブロリズマブを35サイクル完了した55例では、奏効率90.9%、完了から3年時点のOS率69.5%だった。いずれも完了例に限った集計。</p>
+          <p class="trial-adverse"><strong>主な有害事象</strong> <span>末梢神経障害、脱毛、血液毒性、免疫関連有害事象</span></p>
+          <p class="trial-related"><a href="scraps/kn407.html">KEYNOTE-407の試験解説</a></p>
+        </div>
+      </article>
+      <p class="table-note">扁平上皮癌を含むICI 2剤併用の成績は、<a href="#checkmate-9la">CheckMate 9LA</a>の節を参照。</p>
+      <article class="trial-card">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="empower3-sq"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/36008722/">EMPOWER-Lung 3 ↗</a></h3>
+            <span class="trial-source">中間解析・CQ63–65</span>
+          </div>
+          <p class="drug-title">セミプリマブ＋（カルボプラチン＋パクリタキセル）</p>
+          <p class="drug-sub">4サイクル後に進行がなければ、セミプリマブ単剤での維持を考慮する。</p>
+          <p class="drug-sub">両組織型を含む全体で、化学療法にセミプリマブまたはプラセボを追加した群のOS中央値は21.9対13.0カ月、HR 0.71（95% CI 0.53–0.93）。<a href="https://pubmed.ncbi.nlm.nih.gov/37001859/">2年解析</a>のTPS 1%未満群ではOS HR 0.94（95% CI 0.62–1.42）。発現別の結果は<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291466A1024_2">電子添文</a>も参照。</p>
+        </div>
+      </article>
+    </section>
+    <section id="p-mono" class="panel" role="tabpanel" aria-labelledby="t-mono" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">ICI単剤</h2>
+      <p class="panel-intro">単剤療法の試験を取り上げる。ペムブロリズマブとアテゾリズマブでは、高発現の判定法が異なる。</p>
+      <article class="trial-card" aria-labelledby="keynote-024">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="keynote-024"><a class="trial-link" href="https://doi.org/10.1200/JCO.21.00174">KEYNOTE-024 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">J Clin Oncol 2021・5年解析</span>
+          </div>
+          <p class="drug-title">ペムブロリズマブ単剤</p>
+          <p class="drug-sub">未治療の転移性NSCLCで、22C3によるPD-L1 TPS 50%以上かつEGFR・ALK異常なし（305例）。対照は白金製剤併用化学療法。</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">31.9%／16.3%</div><div class="stat-label">5年OS率</div><div class="stat-vs">OS HR 0.62</div></div>
+            <div class="stat"><div class="stat-val">26.3／13.4か月</div><div class="stat-label">OS中央値</div></div>
+            <div class="stat"><div class="stat-val">0.50</div><div class="stat-label">PFS HR</div><div class="stat-vs">主要評価項目（中間解析 p&lt;0.001）</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">試験ではペムブロリズマブ200 mgを3週ごとに投与した。<a href="https://www.annalsofoncology.org/article/S0923-7534%2825%2903634-8/fulltext">ESMO 2025の探索的追跡報告</a>では、KEYNOTE-024の8年成績に加え、対象の異なるKEYNOTE-001などの長期成績も報告された。</p>
+          <p class="trial-adverse"><strong>主な有害事象</strong> <span>免疫関連有害事象、甲状腺機能異常、免疫性肺臓炎</span></p>
+          <details class="trial-detail"><summary>TPS 50%以上で化学療法併用も検討する場面</summary><p>症状や病勢、全身状態、化学療法への忍容性を考慮する。KEYNOTE-024の対照群は化学療法で、化学免疫療法との優劣はこの試験から判断できない。<a href="https://ascopubs.org/doi/10.1200/OP.22.00365">ASCOの解説</a>も参照。</p></details>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="impower110">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="impower110"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/32997907/">IMpower110 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">N Engl J Med 2020・OS中間解析</span>
+          </div>
+          <p class="drug-title">アテゾリズマブ単剤</p>
+          <p class="drug-sub">未治療のPD-L1陽性NSCLC（554例を無作為化）。下記はEGFR・ALK異常がなく、SP142でTC 50%以上またはIC 10%以上だった集団。対照は白金製剤併用化学療法。</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">20.2／13.1か月</div><div class="stat-label">OS中央値</div><div class="stat-vs">OS HR 0.59、p＝0.0106</div></div>
+            <div class="stat"><div class="stat-val">0.63</div><div class="stat-label">PFS HR</div><div class="stat-vs">SP142高発現集団</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">SP142は腫瘍細胞（TC）と腫瘍浸潤免疫細胞（IC）を評価する。KEYNOTE-024の22C3によるTPSと、IMpower110の高発現基準（TC3またはIC3）は区別して扱う。</p>
+          <p class="trial-adverse"><strong>主な有害事象</strong> <span>免疫関連有害事象、疲労、食欲低下</span></p>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="keynote042">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="keynote042"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/36306479/">KEYNOTE-042 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">5年解析・CQ64d</span>
+          </div>
+          <p class="drug-title">ペムブロリズマブ単剤｜TPS 1–49%の解釈</p>
+          <p class="drug-sub">試験対象はTPS 1%以上。1–49%群の探索的解析では白金製剤併用療法に対するOS HRは0.88（95% CI 0.75–1.04）。PS 0–1のこの群では単剤を推奨する根拠が明確でない。</p>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="empower1">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="empower1"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/33581821/">EMPOWER-Lung 1 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">中間解析・CQ63a</span>
+          </div>
+          <p class="drug-title">セミプリマブ単剤｜TPS 50%以上</p>
+          <p class="drug-sub">EGFR・ALK・ROS1異常のない進行NSCLC。TPS 50%以上が確認された集団で、白金製剤併用療法に対するOS HRは0.57（95% CI 0.42–0.77）。</p>
+        </div>
+      </article>
+    </section>
+    <section id="p-dual" class="panel" role="tabpanel" aria-labelledby="t-dual" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">ICI 2剤 ± 化学療法</h2>
+      <p class="panel-intro">化学療法の併用は9LAで2サイクル、POSEIDONで4サイクル。CheckMate 227ではICI 2剤のみの群を示す。主な対象はPS 0–1で、治療時は免疫関連有害事象の管理を要する。</p>
+      <article class="trial-card" aria-labelledby="checkmate-9la">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="checkmate-9la"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/40446626/">CheckMate 9LA <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">ESMO Open 2025・6年解析</span>
+          </div>
+          <p class="drug-title">ニボルマブ＋イピリムマブ＋化学療法2サイクル</p>
+          <p class="drug-sub">未治療の転移性・再発NSCLC（719例）。組織型・PD-L1 TPSを問わない。対照は化学療法4サイクル。</p><p class="drug-sub">非扁平上皮癌では白金製剤＋ペメトレキセド、扁平上皮癌ではカルボプラチン＋パクリタキセル。国内の別試験（<a href="https://pubmed.ncbi.nlm.nih.gov/39159638/">JCOG2007 NIPPON</a>）ではニボルマブ＋イピリムマブ＋化学療法群で治療関連死が11例報告された。</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">16%／10%</div><div class="stat-label">6年OS率（全体）</div><div class="stat-vs">OS HR 0.74</div></div>
+            <div class="stat"><div class="stat-val">15.8／11.0か月</div><div class="stat-label">OS中央値（全体）</div></div>
+            <div class="stat"><div class="stat-val">20%／7%</div><div class="stat-label">6年OS率（PD-L1 1%未満）</div><div class="stat-vs">サブグループ解析</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc">全体集団の6年OS率は16%と10%だった。扁平上皮癌のサブグループでは14%と5%。化学療法の投与回数や後治療を含め、試験で比較した治療全体の成績として読む。</p>
+          <p class="trial-adverse"><strong>主な有害事象</strong> <span>大腸炎、下垂体炎、副腎機能不全</span></p>
+          <p class="trial-related"><a href="scraps/cm9la.html">CheckMate 9LAの試験解説</a></p>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="poseidon">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="poseidon"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/39243945/">POSEIDON <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">J Thorac Oncol 2025・5年解析</span>
+          </div>
+          <p class="drug-title">デュルバルマブ＋トレメリムマブ＋化学療法</p>
+          <p class="drug-sub">未治療の転移性NSCLC、EGFR・ALK異常なし（3群、1,013例）。併用薬は非扁平上皮癌で白金製剤＋ペメトレキセド、扁平上皮癌で白金製剤＋ゲムシタビン。カルボプラチン＋nab-パクリタキセルは両組織型で使用。下記はICI 2剤＋化学療法群と化学療法群の比較。</p>
+          <div class="stat-row">
+            <div class="stat"><div class="stat-val">15.7%／6.8%</div><div class="stat-label">5年OS率</div><div class="stat-vs">OS HR 0.76（5年解析）</div></div>
+            <div class="stat"><div class="stat-val">14.0／11.7か月</div><div class="stat-label">OS中央値</div><div class="stat-vs">OS HR 0.77（初回解析）</div></div>
+            <div class="stat"><div class="stat-val">0.72</div><div class="stat-label">PFS HR（初回解析）</div><div class="stat-vs">p＝0.0003</div></div>
+          </div>
+        </div>
+        <div class="tc-body">
+          <p class="trial-desc"><a href="https://doi.org/10.1200/JCO.22.00975">初回解析</a>では、ICI 2剤併用群で化学療法群に比べOSとPFSが延長した。5年解析でもOS差がみられた。</p>
+          <p class="trial-adverse"><strong>主な有害事象</strong> <span>大腸炎、下垂体炎、副腎機能不全</span></p>
+          <details class="trial-detail"><summary>STK11・KEAP1変異の探索的解析</summary><p><a href="https://pubmed.ncbi.nlm.nih.gov/39385035/">POSEIDONの探索的解析</a>では、STK11またはKEAP1変異を有する集団でCTLA-4阻害薬追加の効果が示唆された。<a href="https://clinicaltrials.gov/study/NCT06008093">TRITON試験</a>はSTK11、KEAP1、KRASの変異を持つ非扁平上皮癌を対象に、ペムブロリズマブ併用との直接比較を検討する試験。</p></details><p class="trial-related"><a href="scraps/poseidon.html">POSEIDONの試験解説</a></p>
+        </div>
+      </article>
+      <article class="trial-card" aria-labelledby="cm227">
+        <div class="tc-top">
+          <div class="tc-meta">
+            <h3 id="cm227"><a class="trial-link" href="https://pubmed.ncbi.nlm.nih.gov/36223558/">CheckMate 227 Part 1 <span aria-hidden="true">↗</span></a></h3>
+            <span class="trial-source">5年解析・CQ63–65</span>
+          </div>
+          <p class="drug-title">ニボルマブ＋イピリムマブ｜化学療法なし</p>
+          <p class="drug-sub">白金製剤併用療法に対するOS HR（95% CI）はTPS 1–49%群で0.90（0.72–1.12）、1%未満群で0.65（0.52–0.81）。後者は探索的評価。いずれも弱い推奨（2／C）。50%以上では推奨の根拠が明確でない。</p>
+        </div>
+      </article>
+    </section>
+    <section id="p-chemo" class="panel" role="tabpanel" aria-labelledby="t-chemo" tabindex="0" hidden>
+      <h2 class="sec-h2 panel-title">免疫チェックポイント阻害薬（ICI）を使わない一次治療</h2>
+      <p class="panel-intro"><a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#bq7">日本肺癌学会 2026年版 BQ7–11・薬物療法レジメン</a>をもとに整理。BQのA〜Dはエビデンスの強さを表し、個々の組み合わせの推奨順位を示すものではない。</p>
+      <dl class="editorial-list">
+        <div><dt>PS 0–1と年齢</dt><dd>75歳未満では白金製剤と第三世代以降の細胞傷害性抗癌薬の併用、75歳以上ではカルボプラチン併用に有効性の根拠がある（ともにA）。国内試験には非扁平上皮癌の<a href="https://pubmed.ncbi.nlm.nih.gov/32163097/">JCOG1210/WJOG7813L</a>（75歳以上）、扁平上皮癌の<a href="https://pubmed.ncbi.nlm.nih.gov/36098037/">CAPITAL</a>（70歳以上）がある。</dd></div>
+        <div><dt>シスプラチンの併用相手</dt><dd>ペメトレキセド（非扁平上皮癌）、ドセタキセル、ゲムシタビン、ビノレルビン、イリノテカン、S-1のいずれか。</dd></div>
+        <div><dt>カルボプラチンの併用相手</dt><dd>ペメトレキセド（非扁平上皮癌）、パクリタキセル、nab-パクリタキセル、ゲムシタビン、S-1のいずれか。</dd></div>
+        <div><dt>非扁平上皮癌</dt><dd>カルボプラチン＋パクリタキセル＋ベバシズマブ。ベバシズマブ追加の根拠は適応のある75歳未満・PS 0–1でA、75歳以上では限定的（C）。白金製剤＋ペメトレキセドを4サイクル施行後、進行がなく毒性が忍容可能ならペメトレキセド維持療法に有効性の根拠がある（B）。</dd></div>
+        <div><dt>扁平上皮癌</dt><dd>ネダプラチン＋ドセタキセル。PS 0–1ではシスプラチン＋ゲムシタビン＋ネシツムマブにも有効性の根拠がある（B、<a href="https://pubmed.ncbi.nlm.nih.gov/26045340/">SQUIRE</a>）。</dd></div>
+      </dl>
+      <h2 id="ps2" class="sec-h2">PS 2以上の一次治療</h2>
+      <p class="table-note"><a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#cq66">CQ66</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#cq68">CQ68</a>。上のTPSスライダーはPS 0–1が対象。PS 2の各推奨は比較対象が異なる。</p>
+      <dl class="editorial-list">
+        <div><dt>PS 2｜弱い推奨（2／B）</dt><dd>カルボプラチン併用療法（パクリタキセル、ゲムシタビン、非扁平上皮癌でのペメトレキセドなど）。ICIを使う場合はPD-1／PD-L1阻害薬単剤も弱い推奨（2／B）。<a href="#p-mono">薬剤別のPD-L1条件</a>を確認する。</dd></div>
+        <div><dt>PS 2｜弱い推奨（2／A）</dt><dd>細胞傷害性抗癌薬単剤。CQ66ではドセタキセル、パクリタキセル、ビノレルビン、ゲムシタビンの単剤療法を検討した解析を引用している。</dd></div>
+        <div><dt>PS 3–4｜CQ68</dt><dd>ドライバー遺伝子変異・転座陰性ではPD-L1発現を問わず、薬物療法を行わないことを強く推奨（1／D）。</dd></div>
+      </dl>
+    </section>
+    <section id="p-global" class="panel" role="tabpanel" aria-labelledby="t-global" tabindex="0" hidden>
+      <h2 id="os-comparison" class="sec-h2 panel-title">主な試験の生存成績</h2>
+      <p id="survival-note" class="table-note">数値は各試験の治療群／対照群の順。対象、対照治療、追跡時点、後治療が異なるため、試験をまたいで有効性の順位は付けられない。</p>
+      <div class="comparison-scroll table-scroll" role="region" aria-labelledby="os-comparison" tabindex="0">
+        <table class="comparison-table" aria-describedby="survival-note">
+          <thead>
+            <tr>
+              <th scope="col">試験・解析時点</th>
+              <th scope="col">対象集団</th>
+              <th scope="col">治療群／対照群</th>
+              <th scope="col">OS中央値（月）</th>
+              <th scope="col">OS HR</th>
+              <th scope="col">長期OS率</th>
+              <th scope="col">PFS HR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://pubmed.ncbi.nlm.nih.gov/36809080/">KEYNOTE-189</a><small>5年</small></th>
+              <td>非扁平上皮癌<br>TPSを問わない</td>
+              <td>ペムブロリズマブ＋ペメトレキセド＋白金製剤／ペメトレキセド＋白金製剤</td>
+              <td>22.0／10.6</td><td>0.60</td><td>5年 19.4%／11.3%</td><td>0.50</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://pubmed.ncbi.nlm.nih.gov/36735893/">KEYNOTE-407</a><small>5年</small></th>
+              <td>扁平上皮癌<br>TPSを問わない</td>
+              <td>ペムブロリズマブ＋カルボプラチン＋タキサン／カルボプラチン＋タキサン</td>
+              <td>17.2／11.6</td><td>0.71</td><td>5年 18.4%／9.7%</td><td>0.62</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://doi.org/10.1200/JCO.21.00174">KEYNOTE-024</a><small>5年</small></th>
+              <td>組織型を問わない<br>TPS 50%以上</td>
+              <td>ペムブロリズマブ単剤／白金製剤併用化学療法</td>
+              <td>26.3／13.4</td><td>0.62</td><td>5年 31.9%／16.3%</td><td>0.50</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://pubmed.ncbi.nlm.nih.gov/40446626/">CheckMate 9LA</a><small>6年</small></th>
+              <td>組織型・TPSを問わない</td>
+              <td>ニボルマブ＋イピリムマブ＋化学療法2サイクル／化学療法4サイクル</td>
+              <td>15.8／11.0</td><td>0.74</td><td>6年 16%／10%<small><a href="https://pubmed.ncbi.nlm.nih.gov/39270380/">5年 18%／11%</a></small></td><td>—</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://pubmed.ncbi.nlm.nih.gov/39243945/">POSEIDON</a><small>5年／<a href="https://doi.org/10.1200/JCO.22.00975">初回</a></small></th>
+              <td>組織型・TPSを問わない</td>
+              <td>デュルバルマブ＋トレメリムマブ＋化学療法／化学療法</td>
+              <td>14.0／11.7<small>初回解析</small></td><td>0.76</td><td>5年 15.7%／6.8%</td><td>0.72<small>初回解析</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://pubmed.ncbi.nlm.nih.gov/32997907/">IMpower110</a><small>OS中間解析</small></th>
+              <td>組織型を問わない<br>SP142でTC3またはIC3</td>
+              <td>アテゾリズマブ単剤／白金製剤併用化学療法</td>
+              <td>20.2／13.1</td><td>0.59</td><td>—</td><td>0.63</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://pubmed.ncbi.nlm.nih.gov/34311108/">IMpower150</a><small>最終OS報告</small></th>
+              <td>非扁平上皮癌<br>EGFR・ALK異常なし（ITT-WT）</td>
+              <td>アテゾリズマブ＋ベバシズマブ＋カルボプラチン＋パクリタキセル／ベバシズマブ＋カルボプラチン＋パクリタキセル</td>
+              <td>19.5／14.7</td><td>0.80</td><td>—</td><td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">OS＝全生存期間、PFS＝無増悪生存期間、HR＝ハザード比。—は表で扱う解析時点で未掲載。CheckMate 9LAのPD-L1 1%未満群は6年OS率20%／7%で、全体集団の値とは分けて記載した。</p>
+
+      <h2 id="treatment-selection" class="sec-h2">治療選択で確認する点</h2>
+      <dl class="editorial-list">
+        <div>
+          <dt>組織型と化学療法の組み合わせ</dt>
+          <dd>ペムブロリズマブ併用では、非扁平上皮癌の<a href="#keynote-189">KEYNOTE-189</a>はペメトレキセド＋白金製剤、扁平上皮癌の<a href="#keynote-407">KEYNOTE-407</a>はカルボプラチン＋パクリタキセルまたはnab-パクリタキセルを用いた。</dd>
+        </div>
+        <div>
+          <dt>PD-L1 TPS 50%以上</dt>
+          <dd>単剤と化学療法併用が選択肢になる。症状、病勢、全身状態、併存症を確認し、治療効果と有害事象を考慮する。アテゾリズマブ単剤は<a href="#impower110">SP142の判定条件</a>を確認する。</dd>
+        </div>
+        <div>
+          <dt>PD-L1 TPS 1%未満</dt>
+          <dd>プラチナ製剤併用化学療法＋PD-1／PD-L1阻害薬が選択肢になる。CTLA-4阻害薬を含む併用療法を検討する際は、日本肺癌学会の推奨度と免疫関連有害事象も確認する。<a href="#checkmate-9la">CheckMate 9LA</a>の低発現群の結果はサブグループ解析。</dd>
+        </div>
+        <div>
+          <dt>STK11・KEAP1変異</dt>
+          <dd><a href="#poseidon">POSEIDON</a>の探索的解析ではCTLA-4阻害薬を含む治療の効果が示唆された。変異の有無だけでレジメンを選べるかは、検証が必要。</dd>
+        </div>
+      </dl>
+      <p class="table-note">試験の資金提供元はKEYNOTEがMerck、CheckMateがBristol Myers Squibb、POSEIDONがAstraZeneca、IMpowerがRoche／Genentech。EMPOWER-Lung 1はRegeneron／Sanofi。各原著の資金提供・利益相反の開示を参照。</p>
+
+      <h2 id="guidelines" class="sec-h2">ガイドライン</h2>
+      <p id="guideline-note" class="table-note"><a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#cq63">日本肺癌学会 2026年版 CQ63–65</a>の要約。変異・転座陰性で全身状態良好（PS 0–1）の患者が対象。</p>
+      <div class="comparison-scroll table-scroll guideline-scroll" role="region" aria-labelledby="guidelines" tabindex="0">
+        <table class="comparison-table" aria-describedby="guideline-note">
+          <thead><tr><th scope="col">PD-L1 TPS</th><th scope="col">推奨される主な治療</th><th scope="col">推奨の強さ／エビデンス</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">50%以上</th><td>PD-1阻害薬単剤、またはSP142でTC3・IC3のいずれかを満たす場合のアテゾリズマブ単剤</td><td>強い（1）／A</td></tr>
+            <tr><th scope="row">全3区分</th><td>プラチナ製剤併用化学療法＋PD-1／PD-L1阻害薬</td><td>強い（1）／B</td></tr>
+            <tr><th scope="row">1–49%、1%未満</th><td>ニボルマブ＋イピリムマブ、またはプラチナ製剤併用化学療法＋PD-1／PD-L1阻害薬＋CTLA-4阻害薬</td><td>弱い（2）／C</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">TPS 50%以上のCTLA-4阻害薬を含む併用療法、およびTPS 1–49%のペムブロリズマブ単剤は、同ガイドラインで推奨に至る根拠が明確ではないとされている。</p>
+      <dl class="editorial-list">
+        <div><dt>米国</dt><dd><a href="https://www.nccn.org/guidelines/guidelines-detail?category=1&amp;id=1450">NCCN NSCLC</a>と<a href="https://ascopubs.org/guidelines/therapy-stage-iv-non-small-cell-lung-cancer-without-driver-alterations">ASCO Living Guideline</a>は、組織型とPD-L1発現に応じて治療を提示している。推奨区分は各文書で確認する。</dd></div>
+        <div><dt>欧州</dt><dd><a href="https://www.esmo.org/guidelines/living-guidelines/esmo-living-guideline-non-oncogene-addicted-metastatic-nsclc">ESMO Living Guideline</a>は、組織型とPD-L1発現に応じた治療アルゴリズムを掲載している。</dd></div>
+      </dl>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <span class="footer-logo">LungAtlas</span>
+  <a href="about.html">このサイトについて</a>
+</footer>
+
+<script>
+const tabList = document.querySelector('[role="tablist"]');
+const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+const tocLinks = document.querySelectorAll('.sidebar nav a, .mobile-toc nav a');
+
+function showDriverTab(selected) {
+  for (const tab of tabs) {
+    const active = tab === selected;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', active);
+    tab.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.hidden = !active;
+    panel.classList.toggle('active', active);
+  }
+
+  const sectionId = selected.getAttribute('aria-controls');
+  for (const link of tocLinks) {
+    const current = link.hash === location.hash;
+    link.classList.toggle('active', current || link.hash === '#' + sectionId);
+    if (current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+
+function activateDriverTab(tab) {
+  history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+  showDriverTab(tab);
+}
+
+tabList.addEventListener('click', event => {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) activateDriverTab(tab);
+});
+
+tabList.addEventListener('keydown', event => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const previous = (index - 1 + tabs.length) % tabs.length;
+  const next = (index + 1) % tabs.length;
+  const positions = {ArrowLeft: previous, ArrowRight: next, Home: 0, End: tabs.length - 1};
+  if (!Object.hasOwn(positions, event.key)) return;
+  event.preventDefault();
+  const tab = tabs[positions[event.key]];
+  activateDriverTab(tab);
+  tab.focus();
+});
+
+function showLinkedDriverSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  const panel = target?.closest('[role="tabpanel"]');
+  if (!panel) {
+    const selected = tabList.querySelector('[aria-selected="true"]');
+    showDriverTab(location.hash ? selected : tabs[0]);
+    return;
+  }
+  showDriverTab(document.getElementById(panel.getAttribute('aria-labelledby')));
+  return target;
+}
+
+function scrollToLinkedDriverSection() {
+  showLinkedDriverSection()?.scrollIntoView({block: 'start'});
+}
+
+window.addEventListener('hashchange', scrollToLinkedDriverSection);
+document.querySelector('.layout').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+
+  event.preventDefault();
+  if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+  const mobileToc = link.closest('.mobile-toc');
+  if (mobileToc) mobileToc.open = false;
+  showLinkedDriverSection();
+  if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+  target.focus({preventScroll: true});
+  target.scrollIntoView({block: 'start'});
+});
+scrollToLinkedDriverSection();
+
+const slider = document.getElementById('pdl1-slider');
+const pdl1Value = document.getElementById('pdl1-val');
+const pdl1Recommendation = document.getElementById('pdl1-rec');
+const pdl1Trial = document.getElementById('pdl1-trial');
+
+function updatePDL1() {
+  const tps = slider.valueAsNumber;
+  pdl1Value.value = tps + '%';
+  slider.setAttribute('aria-valuetext', tps + '%');
+
+  if (tps >= 50) {
+    pdl1Recommendation.textContent = '単剤療法と化学療法併用が選択肢。';
+    pdl1Trial.innerHTML = '<a href="#keynote-024">KEYNOTE-024</a>・<a href="#empower1">セミプリマブ単剤</a>・<a href="#impower110">アテゾリズマブの判定条件</a>。CTLA-4阻害薬を含む併用は推奨根拠が不明確。';
+  } else if (tps >= 1) {
+    pdl1Recommendation.textContent = '白金製剤併用化学療法＋PD-1／PD-L1阻害薬が主な選択肢。';
+    pdl1Trial.innerHTML = '非扁平上皮癌は<a href="#keynote-189">KEYNOTE-189</a>、扁平上皮癌は<a href="#keynote-407">KEYNOTE-407</a>を参照。<a href="#keynote042">ペムブロリズマブ単剤</a>は推奨根拠が不明確。<a href="#cm227">ICI 2剤</a>は弱い推奨。';
+  } else {
+    pdl1Recommendation.textContent = '白金製剤併用化学療法＋PD-1／PD-L1阻害薬が主な選択肢。';
+    pdl1Trial.innerHTML = '<a href="#cm227">ICI 2剤</a>とICI 2剤＋化学療法は弱い推奨。<a href="#checkmate-9la">CheckMate 9LA</a>ではPD-L1 1%未満群の成績も報告。';
+  }
+}
+
+slider.addEventListener('input', updatePDL1);
+updatePDL1();
+</script>
+</body>
+</html>
