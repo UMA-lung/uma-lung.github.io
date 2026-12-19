@@ -29,10 +29,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
 .sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
 .sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
-.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+a.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
 .sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
 .sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
-.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+a.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
 .main{flex:1;padding:28px 36px 60px;max-width:860px}
 .crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
 .crumb span{color:var(--green-mid)}
@@ -86,6 +86,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .divider{height:1px;background:var(--border);margin:20px 0}
 .next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
 .next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
+.pending{cursor:default;color:var(--text2)}
+.sidebar .pending small{display:block;font-size:11px}
+.next-row .pending{align-self:center;padding:8px 12px;font-size:12.5px}
 .next-btn:hover{background:#cce8d4}
 .footer{background:var(--surface);border-top:1px solid var(--border);padding:20px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
 .footer-logo{font-weight:600;color:var(--text)}
@@ -118,10 +121,10 @@ fetch('/lungatlas/nav.html')
     <a class="sb-item active" href="#">Stage IV NSCLC</a>
     <a class="sb-sub active" href="driver-positive-en.html">1st-line: Driver-positive</a>
     <a class="sb-sub" href="driver-negative.html">1st-line: Driver-negative</a>
-    <a class="sb-sub" href="#">Post-resistance strategies</a>
-    <a class="sb-item" href="#">Stage IV SCLC</a>
-    <a class="sb-item" href="#">Perioperative therapy</a>
-    <a class="sb-item" href="#">Toxicity management</a>
+    <span class="sb-sub pending">Post-resistance strategies <small>In preparation</small></span>
+    <span class="sb-item pending">Stage IV SCLC <small>In preparation</small></span>
+    <span class="sb-item pending">Perioperative therapy <small>In preparation</small></span>
+    <span class="sb-item pending">Toxicity management <small>In preparation</small></span>
   </aside>
 
   <main class="main">
@@ -461,7 +464,7 @@ fetch('/lungatlas/nav.html')
 
       <div class="next-row">
         <a class="next-btn" href="driver-negative.html">→ Driver-negative immunotherapy</a>
-        <a class="next-btn" href="#">→ SCLC (coming soon)</a>
+        <span class="pending">SCLC (In preparation)</span>
       </div>
     </div>
 
