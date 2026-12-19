@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>このページは現在作成中です | LungAtlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+* {box-sizing:border-box}
+body {margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#f7f3e9;color:#183e30;font:14px/1.7 Inter,"Hiragino Kaku Gothic ProN",sans-serif}
+#nav-placeholder {position:sticky;top:0;z-index:10}
+.brand {display:block;background:white;padding:10px 5%;font-size:19px;font-weight:600;text-decoration:none;color:#0d5c3a}
+main {flex:1;display:grid;place-items:center;padding:clamp(36px,7vh,88px) 16px}
+article {text-align:center;padding-bottom:5vh}
+.mascot {display:block;width:clamp(104px,29vw,138px);height:auto;margin:0 auto;filter:saturate(.82)}
+h1 {font:500 clamp(18px,4.9vw,26px)/1.65 "Source Serif 4","Noto Serif JP","Hiragino Mincho ProN",serif;margin:26px 0 20px;letter-spacing:.025em;text-wrap:balance}
+.home {display:inline-flex;align-items:center;gap:10px;color:#0d5c3a;padding:10px 4px;text-decoration:underline;text-decoration-color:#9bb3a5;text-underline-offset:6px}
+.home:hover {text-decoration-color:currentColor}
+a:focus-visible {outline:3px solid #b57819;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference) {
+  .pencil {transform-origin:0 0;animation:write 2s ease-in-out 2}
+  @keyframes write {0%,60%,100% {transform:translate(131px,146px) rotate(37deg)} 15%,45% {transform:translate(128px,147px) rotate(40deg)} 30% {transform:translate(130px,145px) rotate(36deg)}}
+}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<main>
+  <article>
+    <svg aria-hidden="true" class="mascot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 164" width="200" height="164"><g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="144" rx="68" ry="6" fill="#253d53" opacity=".09"/>
+ <g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><ellipse cx="68" cy="96" rx="5" ry="6" fill="#223e4c"/><circle cx="67" cy="94" r="1.6" fill="white"/><path d="M125 95q7 8 14 0" stroke="#223e4c" stroke-width="4" fill="none"/><path d="M93 104q7 10 14 0" fill="none" stroke="#223e4c" stroke-width="3.8"/><g class="pencil" transform="translate(131 146) rotate(37)" stroke="#79553e" stroke-width="2.5"><rect x="-9" y="-79" width="18" height="65" rx="4" fill="#ffcc51"/><rect x="-9" y="-85" width="18" height="15" rx="4" fill="#ff9893"/><path d="M-9-69H9v6H-9Z" fill="#fff"/><path d="M-9-15H9L0 1Z" fill="#ffedce"/><path d="M-3-5H3L0 0Z" fill="#473b37"/></g><ellipse cx="144" cy="116" rx="10" ry="8" fill="#ace3f8" stroke="#559bb8" stroke-width="2"/><path d="M127 149q-12-6-22 0t-21 0" fill="none" stroke="#536874" stroke-width="3"/></g></svg>
+    <h1>このページは現在作成中です</h1>
+    <a class="home" href="index.html"><span aria-hidden="true">←</span> LungAtlasのトップへ</a>
+    <small style="display:block;margin-top:18px;color:#62675d">最終更新日：<time datetime="2026-12-20">2026年12月20日</time></small>
+  </article>
+</main>
+<footer></footer>
+<script>
+if (location.protocol !== 'file:') {
+  fetch('nav.html').then(response => {
+    if (!response.ok) throw new Error('Navigation unavailable');
+    return response.text();
+  }).then(markup => {
+    const header = document.getElementById('nav-placeholder');
+    header.innerHTML = markup;
+    header.querySelectorAll('a[href^="/lungatlas/"]').forEach(link => {
+      link.href = link.getAttribute('href').slice('/lungatlas/'.length);
+    });
+    const disclaimer = header.querySelector('.disclaimer-footer');
+    if (disclaimer) document.querySelector('footer').append(disclaimer);
+    const script = document.createElement('script');
+    script.src = 'mobile.js';
+    document.body.append(script);
+  }).catch(error => console.warn(error));
+}
+</script>
+</body>
+</html>
