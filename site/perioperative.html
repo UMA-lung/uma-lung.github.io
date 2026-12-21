@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,7 +38,6 @@
 }
 /* 見出しserif（第2段階） */
 .art-h1,.sec-h2{font-family:var(--serif)}
-
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -105,27 +104,11 @@ body {
   background: var(--green-mid); border-radius: 2px; flex-shrink: 0;
 }
 
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
-.tab {
-  font-size: 12.5px; padding: 6px 16px; border-radius: 20px;
-  border: 1px solid var(--border); background: var(--surface);
-  color: var(--text2); cursor: pointer; font-family: var(--font);
-  transition: all .15s;
-}
-.tab:hover { border-color: var(--border2); color: var(--green-dark); }
-.tab.active {
-  background: var(--green-dark); color: #fff;
-  border-color: var(--green-dark); font-weight: 500;
-}
-
 .note-box {
   background: var(--surface2); border: 1px solid var(--border2);
   border-radius: var(--radius); padding: 12px 14px;
   font-size: 12.5px; color: var(--text2); line-height: 1.7;
 }
-
-.panel { display: none; }
-.panel.active { display: block; }
 
 .trial-card {
   background: var(--surface); border: 1px solid var(--border);
@@ -224,22 +207,83 @@ body {
   .nav-links { display: none; }
 }
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <link rel="stylesheet" href="article-journal.css">
+  <link rel="stylesheet" href="perioperative-guide.css">
+  <link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt .main :is(.trial-card,.review-card,.review-col,.checklist-card,.tc-body,.tc-top,.tip-box,.info-box,.warn-box,.note-box){
+ background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;min-width:0}
+.alt .main :is(.tc-body,.tc-top,.review-card,.checklist-card){margin-block:16px}
+.alt .main :is(.data-table,.comp-table){width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.alt .main .data-table :is(th,td){color:var(--text2);font-size:14px;line-height:1.65;padding:9px;border:0;border-bottom:1px solid var(--border);background:transparent;vertical-align:top}
+.alt .main .data-table th{color:var(--green-dark);font-weight:600;background:var(--surface2)}
+.alt .main .data-table tr{background:transparent}
+.alt .main .tc-body{max-width:100%;overflow-x:auto}
+.alt .main :is(.point-list,.checklist,.refs-list) li{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.alt .main .sec-h2{scroll-margin-top:80px}
+.alt .main :is(.drug-title,.drug-sub,.tc-meta,.tox-row){line-height:1.75;flex-wrap:wrap}
+.alt .main :is(.jbadge,.ybadge,.tox,.new-badge){background:transparent;border:0;padding:0 8px 0 0;color:var(--text2);font-size:13px}
+.alt .main .toc a{display:block;padding:7px 0}
+.alt .main .op-section{scroll-margin-top:80px}
+.alt .main .op-guide{margin:14px 0}
+.alt .main .op-back{display:none}
+@media(max-width:850px){.alt .main :is(.review-half,.checklist-grid){display:block}.alt .main .data-table{min-width:590px}}
+@media print{.alt .main .tc-body{overflow:visible}.alt .main .data-table{min-width:0}.alt .main .data-table :is(th,td){font-size:9pt;padding:3px;white-space:normal}}
+</style>
+<style>
+.alt .main{min-width:0}
+.alt .main .art-h1{text-wrap:balance;line-height:1.35}
+.alt .main .updated{display:block;margin:6px 0 12px;color:#52645c;font-size:12px}
+.updated summary{cursor:pointer;width:fit-content}
+.updated summary::marker{color:#617469}
+.alt .main .opening{border-bottom:0}
+.alt .main .toc summary{cursor:pointer;padding:10px 0}
+.alt .main .table-scroll{max-width:100%;overscroll-behavior-x:contain}
+.alt .main .table-scroll:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
+@media screen and (min-width:851px){.alt .layout>.sidebar{max-height:calc(100vh - 66px);overflow-y:auto}}
+@media screen and (max-width:850px){
+.alt .main .table-scroll{background:linear-gradient(to left,var(--bg) 60%,transparent) right/32px 100% no-repeat local,linear-gradient(to left,#16362722,transparent) right/12px 100% no-repeat scroll}
+.alt .main .toc{border-block:1px solid var(--border);margin:18px 0;padding:0}
+.alt .main .toc a{padding:9px 0}
+.alt .footer{flex-wrap:wrap;gap:8px}
+}
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+.alt .main :is(h2,h3,h4,[id]){scroll-margin-top:72px}
+
+.alt .main .op-map{display:block;border-top:1px solid var(--border)}
+.alt .main .op-map a{display:grid;grid-template-columns:30% 1fr;padding:10px 0;align-items:baseline;background:none;border:0;border-bottom:1px solid var(--border)}
+.alt .main .op-map a small{font-size:14px;line-height:1.65}
+.alt .main .op-map a strong{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+</style>
+<style>@media(max-width:680px){.alt .main .art-h1{font-size:clamp(21px,7.2vw,29px)}.art-h1 span{display:block}.opening a{white-space:nowrap}}</style>
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
-    document.getElementById('nav-placeholder').innerHTML = h;
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -251,488 +295,82 @@ fetch('/lungatlas/nav.html')
       <div class="sb-head">薬物療法</div>
       <div style="padding:2px 18px 4px">
         <div style="font-size:10.5px;color:var(--text3);padding:4px 0 2px">1次治療</div>
-        <a class="sb-sub" href="/lungatlas/driver-positive.html">変異陽性 NSCLC</a>
-        <a class="sb-sub" href="/lungatlas/driver-negative.html">変異陰性 NSCLC</a>
+        <a class="sb-sub" href="driver-positive.html">変異陽性 NSCLC</a>
+        <a class="sb-sub" href="driver-negative.html">変異陰性 NSCLC</a>
       </div>
-      <a class="sb-item active" href="perioperative.html">周術期薬物療法</a>
-      <a class="sb-sub" href="/lungatlas/cm816.html">└ CheckMate 816 詳細</a>
-      <a class="sb-sub" href="/lungatlas/kn671.html">└ KEYNOTE-671 詳細</a>
-      <a class="sb-item" href="/lungatlas/adjuvant.html">術後補助療法</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-adaura">└ ADAURA（EGFR）</a>
-      <a class="sb-sub" href="/lungatlas/adaura.html">　└ 詳細ページ</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-alina">└ ALINA（ALK）</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-impower">└ IMpower010（陰性）</a>
+      <a class="sb-item" href="perioperative.html">周術期薬物療法</a>
+
+        <a class="sb-sub" href="#p-neoadj">01　術前治療と手術｜CheckMate 816</a>
+        <a class="sb-sub" href="#p-periop">02　術前・術後の免疫療法</a>
+        <a class="sb-sub" href="#aegean">AEGEAN</a>
+        <a class="sb-sub" href="#p-compare">03　病理学的奏効と無イベント生存期間</a>
+        <a class="sb-sub" href="#surgery">04　手術実施率とR0切除率</a>
+        <a class="sb-sub" href="#selection">05　試験間で異なる対象と評価方法</a>
+      <div class="sb-head">関連ページ</div>
+      <a class="sb-sub" href="adjuvant.html">術後補助療法</a>
+      <a class="sb-sub" href="cm816.html">CheckMate 816 詳細</a>
+      <a class="sb-sub" href="kn671.html">KEYNOTE-671 詳細</a>
+      <a class="sb-sub" href="adaura.html">ADAURA 詳細</a>
     </div>
-  </aside>
+  <a class="sb-sub" href="#references">06　参考文献</a>
+</aside>
 
   <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <span>周術期薬物療法</span></div>
-    <div class="updated">最終更新 2026年6月 — ASCO 2025最終解析データ基準・KEYNOTE-671 5年追跡（ESMO 2025 LBA67）反映</div>
-    <h1 class="art-h1">切除可能 NSCLC<br>周術期薬物療法</h1>
-    <div class="note-box" style="margin-bottom:16px">
-      3試験はいずれも切除可能NSCLCを対象とした周術期免疫療法試験だが、設計・対象Stage・術後治療の有無・EGFR/ALK除外基準がそれぞれ異なる。直接比較試験は存在せず、数値の横断比較は参考程度にとどめる。CheckMate 816のみ術前のみの戦略、KEYNOTE-671はEGFR/ALK除外なしという点が3試験の中で特に異なる重要点。
+    <div class="crumb"><a href="index.html#chemo">薬物療法</a> › <span>周術期薬物療法</span></div>
+    <details class="updated"><summary>最終更新 2026年12月21日</summary>CheckMate 816最終OS解析と切除後再発・KEYNOTE-671手術解析・AEGEANの手術成績・EFSの判定方法</details>
+    <h1 class="art-h1">切除可能非小細胞肺癌の<span>周術期薬物療法</span></h1>
+    <div class="opening"><p>手術前に免疫チェックポイント阻害薬を化学療法に加え、手術後も投与を続けるか。<a href="#p-neoadj">CheckMate 816</a>では免疫療法を術前の3サイクルに限り、<a href="#p-periop">KEYNOTE-671</a>と<a href="#aegean">AEGEAN</a>では術後にも継続した。</p>
+    <p>後者の2試験では術前に治療群を割り付けた。術後の免疫療法だけを追加した場合の効果は、いずれの試験からも分からない。</p></div>
+    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#p-neoadj">01　術前治療と手術｜CheckMate 816</a><a class="sb-item" href="#p-periop">02　術前・術後の免疫療法</a><a class="sb-item" href="#p-compare">03　病理学的奏効と無イベント生存期間</a><a class="sb-item" href="#surgery">04　手術実施率とR0切除率</a><a class="sb-item" href="#selection">05　試験間で異なる対象と評価方法</a><a class="sb-item" href="#references">06　参考文献</a></details>
+    <div id="guide" class="op-guide">
+      <div class="op-map" aria-label="手術と薬物療法の時期">
+          <a href="perioperative.html#p-neoadj"><strong>術前のみ</strong><small>CheckMate 816</small></a>
+          <a href="perioperative.html#p-periop"><strong>術前＋術後</strong><small>KEYNOTE-671・AEGEAN</small></a>
+          <a href="adjuvant.html#guide"><strong>術後補助療法</strong><small>ADAURA・ALINA・IMpower010・細胞毒性化学療法</small></a>
+        </div>
+
     </div>
-    <p class="lead">術前化学免疫療法（neoadjuvant）と周術期（術前＋術後）化学免疫療法の3大試験を比較する。CheckMate 816（術前のみ）・AEGEAN（術前＋術後）はEGFR/ALK陰性の切除可能NSCLCを対象とし、KEYNOTE-671（術前＋術後）はEGFR/ALK変異陽性例の除外基準を設けていない。3試験ともに日米欧で承認済み。術後補助療法単独（ADAURA・ALINA・IMpower010）は別ページを参照。</p>
-
-    <div style="margin-bottom:8px;font-size:11px;color:var(--text3);font-weight:500;letter-spacing:.04em">試験・テーマで絞り込む</div>
-    <div class="tabs">
-      <button class="tab active" onclick="sw('neoadj',this)">術前のみ — CM816</button>
-      <button class="tab" onclick="sw('periop',this)">周術期 — KN671・AEGEAN</button>
-      <button class="tab" onclick="sw('compare',this)">3試験比較・使い分け</button>
+<div id="p-neoadj" class="op-section"><h2 class="sec-h2"><span>01</span>術前治療と手術｜CheckMate 816</h2>
+    <p>切除可能なⅠB期（腫瘍径4 cm以上）～ⅢA期（第7版）の358例を、ニボルマブと白金製剤を含む化学療法の併用群、化学療法単独群に割り付けた。術前治療は両群とも3サイクルで、術後の免疫療法は計画されていない。</p>
+    <p>初回解析の無イベント生存期間（EFS）中央値は31.6か月と20.8か月だった。追跡期間中央値68.4か月での最終解析では、5年全生存率は65.4%と55.0%、死亡のハザード比（HR）は0.72（95%信頼区間 0.523–0.998、p＝0.048）だった。</p>
+    <p>手術を受けた患者のうち、最終解析までに再発したのは併用群149例中47例（31.5%）、単独群135例中65例（48.1%）だった。<a href="cm816.html#recurrence">再発部位とR0切除例の成績</a></p>
+    <p>ニボルマブ併用群のうち、病理学的完全奏効（pCR）を得た患者と得られなかった患者の5年全生存率は、それぞれ95.3%と55.7%だった。治療後の反応に基づく探索的な比較で、pCRを理由に術後治療を省略できるかは検証していない。<a href="cm816.html">CheckMate 816の詳細</a></p>
     </div>
-
-    <!-- タブ1：術前のみ（CheckMate 816） -->
-    <div id="p-neoadj" class="panel active">
-      <div class="note-box" style="margin-bottom:16px">
-        <strong>対象：</strong>切除可能 NSCLC · Stage IB（≥4cm）–IIIA · EGFR/ALK陰性 · 術前化学免疫療法3サイクル → 手術（術後免疫療法なし）
-      </div>
-
-      <div class="trial-card">
-        <div class="tc-top">
-          <div class="tc-meta">
-            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2202170" target="_blank" rel="noopener">CheckMate 816 <span class="ext">↗</span></a>
-            <span class="jbadge j-nejm">NEJM 2022（EFS）</span>
-            <span class="jbadge j-nejm">NEJM 2025（OS最終解析）</span>
-            <span class="ybadge">Phase III · n=358 · Stage IB–IIIA</span>
-          </div>
-          <div class="drug-title">ニボルマブ 360mg + 白金製剤ベース化学療法 × 3サイクル → 手術</div>
-          <div class="drug-sub">切除可能 NSCLC · Stage IB（≥4cm）–IIIA · EGFR/ALK陰性 · <strong>術後免疫療法なし</strong></div>
-          <div class="stat-row">
-            <div class="stat">
-              <div class="stat-val">24.0%</div>
-              <div class="stat-label">pCR（病理学的完全奏効）率</div>
-              <div class="stat-vs">vs 2.2%（p&lt;0.001）</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.68</div>
-              <div class="stat-label">EFS ハザード比</div>
-              <div class="stat-vs">中央値 31.6 mo vs 20.8 mo（p=0.005）</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.71</div>
-              <div class="stat-label">OS ハザード比 ✅</div>
-              <div class="stat-vs">5年OS率 65% vs 55%（p=0.004）</div>
-            </div>
-          </div>
-        </div>
-        <div class="tc-body">
-          <p class="trial-desc">ASCO 2025での最終OS解析（PMID: 40454642）にてOS有意差（HR 0.71, p=0.004）が示された。pCR率24.0%（vs 2.2%）、MPR（major pathologic response）率36.9%（vs 8.9%）。術後免疫療法なし・3サイクルのみで5年OS絶対差は10%ポイント。pCR達成例の5年OS率は約80%に達し、pCR・MPRが長期EFS・OSの予測因子として機能することが示された。手術完遂率はニボルマブ群83% vs 化学療法群75%であり、免疫療法による手術delay・中止への悪影響は認められなかった。</p>
-          <div class="note-box" style="margin-bottom:12px;font-size:11.5px">
-            <strong>用語定義：</strong>
-            pCR（pathologic complete response）：原発巣および郭清リンパ節に残存腫瘍細胞が認められないこと。
-            MPR（major pathologic response）：残存生存腫瘍細胞≤10%。
-            EFS（event-free survival）：無作為化から疾患進行（手術不能化含む）・再発・死亡までの期間。
-          </div>
-
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>承認あり（ニボルマブ術前補助）Stage IB（≥4cm）–IIIA。</span></div>
-            <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>FDA：</strong>2022年承認。Stage IB（≥4cm）以上・リンパ節陽性の切除可能 NSCLC。</span></div>
-            <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>EMA：</strong>承認あり。</span></div>
-          </div>
-
-          <div class="trial-meta-row">
-            <div class="trial-meta-item"><span class="meta-label">MPR率</span><span class="meta-val">36.9% vs 8.9%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">手術完遂率</span><span class="meta-val">83% vs 75%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">術前 Grade 3+ irAE</span><span class="meta-val">11% vs 8%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">手術 delay・中止</span><span class="meta-val">影響なし</span></div>
-            <div class="trial-meta-item">
-              <span class="meta-label">OS最終解析</span>
-              <span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/40454642/" target="_blank" rel="noopener">PMID 40454642 ↗</a>（ASCO 2025 / NEJM 2025）</span>
-            </div>
-          </div>
-
-          <div class="tox-row">
-            <span class="tox">Grade 3+ irAE（術前 11%）</span>
-            <span class="tox">手術完遂率への悪影響なし</span>
-          </div>
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-            <a class="detail-link" href="/lungatlas/cm816.html" style="color:var(--green-dark);text-decoration:none">
-              CheckMate 816 詳細解説 → 外科アウトカム・術後90日死亡個票・サブグループ・pCR・ctDNA・安全性 ↗
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- タブ2：周術期（KEYNOTE-671 + AEGEAN） -->
-    <div id="p-periop" class="panel">
-      <div class="note-box" style="margin-bottom:16px">
-        <strong>対象：</strong>切除可能 NSCLC · Stage II–IIIB（N2）· <strong>術前＋術後</strong>免疫療法を組み合わせた周術期アプローチ（EGFR/ALK除外基準は試験により異なる → 各カード参照）
-      </div>
-
-      <!-- KEYNOTE-671 -->
-      <div class="trial-card">
-        <div class="tc-top">
-          <div class="tc-meta">
-            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2302983" target="_blank" rel="noopener">KEYNOTE-671 <span class="ext">↗</span></a>
-            <span class="jbadge j-nejm">NEJM 2023（EFS）</span>
-            <span class="jbadge j-lancet">Lancet 2024（OS）</span>
-            <span class="ybadge">Phase III · n=797 · Stage II–IIIB(N2)</span>
-          </div>
-          <div class="drug-title">ペムブロリズマブ 200mg + 白金製剤 × 4サイクル → 手術 → ペムブロリズマブ × 13サイクル</div>
-          <div class="drug-sub">切除可能 NSCLC · Stage II–IIIB（N2）· EGFR/ALK変異陽性例も一部含む（除外基準なし）· <strong>術後ペムブロリズマブ 13サイクル</strong>を含む</div>
-          <div class="stat-row">
-            <div class="stat">
-              <div class="stat-val">18.1%</div>
-              <div class="stat-label">pCR率</div>
-              <div class="stat-vs">vs 4.0%（p&lt;0.001）</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.59</div>
-              <div class="stat-label">EFS ハザード比</div>
-              <div class="stat-vs">中央値 47.2 mo vs 18.3 mo / 3年EFS 54.3% vs 35.4%</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.72</div>
-              <div class="stat-label">OS ハザード比 ✅</div>
-              <div class="stat-vs">5年OS率 64.6% vs 53.6%（ESMO 2025・探索的）</div>
-            </div>
-          </div>
-        </div>
-        <div class="tc-body">
-          <p class="trial-desc">EFS（HR 0.59）・OS（HR 0.72, p=0.0052）両エンドポイントで有意差が示された（EFS: NEJM 2023 / OS: Lancet 2024）。MPR率30.2%（vs 11.0%）。5年追跡（ESMO 2025 LBA67、探索的）では5年OS率64.6% vs 53.6%、5年EFS率49.9% vs 26.5%、対照群mOS 70.7か月が報告されており、新規安全性シグナルは認められなかった。PD-L1全TPS層でEFS・OSベネフィットが確認されており、術後ペムブロリズマブ13サイクルを組み込んだ周術期完結型設計が特徴。Grade 3+ irAE（術前）は約12%であり、全体の安全性プロファイルはプラセボと同等と評価されている。CheckMate 816・AEGEANがEGFR/ALK変異陽性例を除外しているのに対し、KEYNOTE-671はEGFR/ALK変異を除外基準に含めていない。登録患者の4.2%がEGFR変異陽性、2.7%がALK転座陽性であった（Lancet 2024）。EGFR/ALK変異陽性例での周術期免疫療法の位置づけは現在も議論中であり、ADUARAやALINAのような術後TKI補助療法との比較・選択は未解決の問題である。</p>
-
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>2024年承認（術前＋術後）。Stage II–IIIB(N2)。</span></div>
-            <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>FDA：</strong>2023年10月承認。Stage II・IIIA・IIIB（N2）。</span></div>
-            <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>EMA：</strong>承認あり。</span></div>
-          </div>
-
-          <div class="trial-meta-row">
-            <div class="trial-meta-item"><span class="meta-label">MPR率</span><span class="meta-val">30.2% vs 11.0%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">5年OS率</span><span class="meta-val">64.6% vs 53.6%（ESMO 2025・探索的）</span></div>
-            <div class="trial-meta-item"><span class="meta-label">手術完遂率</span><span class="meta-val">83.4% vs 85.5%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">術後サイクル</span><span class="meta-val">ペムブロ 13サイクル</span></div>
-            <div class="trial-meta-item"><span class="meta-label">Grade 3+ irAE（術前）</span><span class="meta-val">～12%</span></div>
-          </div>
-
-          <div class="tox-row">
-            <span class="tox">Grade 3+ irAE（術前 ～12%）</span>
-            <span class="tox">全体安全性はプラセボと同等</span>
-          </div>
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
-            <a class="detail-link" href="/lungatlas/kn671.html" style="color:var(--green-dark);text-decoration:none">
-              KEYNOTE-671 詳細解説 → 外科アウトカム・病期ダウンステージ・術後90日死亡・サブグループ・PD-L1別HR・安全性 ↗
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- AEGEAN -->
-      <div class="trial-card">
-        <div class="tc-top">
-          <div class="tc-meta">
-            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2304875" target="_blank" rel="noopener">AEGEAN <span class="ext">↗</span></a>
-            <span class="jbadge j-nejm">NEJM 2023（EFS）/ WCLC 2024（第2次中間解析）</span>
-            <span class="ybadge">Phase III · n=802 · Stage II–IIIB(N2)</span>
-          </div>
-          <div class="drug-title">デュルバルマブ 1500mg + 白金製剤 × 4サイクル → 手術 → デュルバルマブ × 12サイクル</div>
-          <div class="drug-sub">切除可能 NSCLC · Stage II–IIIB（N2）· EGFR/ALK陰性 · <strong>術後デュルバルマブ 12サイクル</strong>を含む</div>
-          <div class="stat-row">
-            <div class="stat">
-              <div class="stat-val">17.2%</div>
-              <div class="stat-label">pCR率</div>
-              <div class="stat-vs">vs 4.3%（p&lt;0.001）</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.69</div>
-              <div class="stat-label">EFS ハザード比</div>
-              <div class="stat-vs">中央値 未到達 vs 30.0 mo / 3年EFS 60.1% vs 47.9%（WCLC 2024）</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.88</div>
-              <div class="stat-label">OS（中間解析）</div>
-              <div class="stat-vs">⚠️ 現時点で有意差なし・最終解析待ち</div>
-            </div>
-          </div>
-        </div>
-        <div class="tc-body">
-          <p class="trial-desc">EFS（HR 0.69）で有意差が示されたが、OS中間解析（HR 0.88）は現時点で統計的有意差なく、OS最終解析を待つ段階にある。MPR率33.3%（vs 12.3%）。安全性プロファイルはKEYNOTE-671と類似しており、Grade 3+ irAE（術前）は約10%。PD-L1評価にはVentana SP263アッセイを使用（KEYNOTE系の22C3とは異なるアッセイ）。KEYNOTE-671との直接比較試験はなく、試験設計・患者背景は類似している。</p>
-
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>2024年承認。</span></div>
-            <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>FDA：</strong>2024年8月承認。Stage IIA–IIIB（N2）。</span></div>
-            <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>EMA：</strong>承認あり。</span></div>
-          </div>
-
-          <div class="trial-meta-row">
-            <div class="trial-meta-item"><span class="meta-label">MPR率</span><span class="meta-val">33.3% vs 12.3%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">手術完遂率</span><span class="meta-val">76.7% vs 75.8%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">術後サイクル</span><span class="meta-val">デュルバルマブ 12サイクル</span></div>
-            <div class="trial-meta-item"><span class="meta-label">Grade 3+ irAE（術前）</span><span class="meta-val">約10%</span></div>
-            <div class="trial-meta-item"><span class="meta-label">PD-L1アッセイ</span><span class="meta-val">Ventana SP263</span></div>
-          </div>
-
-          <div class="info-box">
-            <strong>OS最終解析待ち：</strong>中間解析でOS HR 0.88・統計的有意差なし。EFSのみ有意差が示されている段階。OS最終解析の結果によって位置づけが変わりうる。
-          </div>
-
-          <div class="tox-row">
-            <span class="tox">Grade 3+ irAE（術前 約10%）</span>
-            <span class="tox">PD-L1：SP263アッセイ（22C3と別）</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- タブ3：3試験比較・使い分け・GL序列 -->
-    <div id="p-compare" class="panel">
-
-      <h2 class="sec-h2">3試験 横断比較</h2>
-      <div class="trial-card">
-        <div class="tc-body" style="padding-top:16px;overflow-x:auto">
-          <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:580px">
-            <thead>
-              <tr style="background:var(--surface2);border-bottom:1px solid var(--border)">
-                <th style="padding:9px 12px;text-align:left;font-weight:600;color:var(--text);border-right:1px solid var(--border)">項目</th>
-                <th style="padding:9px 10px;text-align:center;font-weight:600;color:var(--green-dark);border-right:1px solid var(--border)">CheckMate 816</th>
-                <th style="padding:9px 10px;text-align:center;font-weight:600;color:var(--blue-dark);border-right:1px solid var(--border)">KEYNOTE-671</th>
-                <th style="padding:9px 10px;text-align:center;font-weight:600;color:var(--purple-dark)">AEGEAN</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid var(--border)">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">免疫療法戦略</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--green-dark);font-weight:500;border-right:1px solid var(--border)">術前のみ</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--blue-dark);font-weight:500;border-right:1px solid var(--border)">周術期（術前＋術後）</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--purple-dark);font-weight:500">周術期（術前＋術後）</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">薬剤</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2);border-right:1px solid var(--border)">ニボルマブ</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2);border-right:1px solid var(--border)">ペムブロリズマブ</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2)">デュルバルマブ</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border)">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">術前サイクル</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2);border-right:1px solid var(--border)">3サイクル</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2);border-right:1px solid var(--border)">4サイクル</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2)">4サイクル</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">術後免疫療法</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text3);border-right:1px solid var(--border)">なし</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2);border-right:1px solid var(--border)">あり（13サイクル）</td>
-                <td style="padding:8px 10px;text-align:center;color:var(--text2)">あり（12サイクル）</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border)">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">対象 Stage</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text2);border-right:1px solid var(--border)">IB（≥4cm）–IIIA<br><span style="font-size:10px;color:var(--text3)">AJCC 7版</span></td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text2);border-right:1px solid var(--border)">II–IIIB(N2)<br><span style="font-size:10px;color:var(--text3)">AJCC 8版</span></td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text2)">IIA–IIIB(N2)<br><span style="font-size:10px;color:var(--text3)">AJCC 8版</span></td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">AJCC版</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text2);border-right:1px solid var(--border)">第7版</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text2);border-right:1px solid var(--border)">第8版</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--text2)">第8版</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border)">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">EGFR/ALK</td>
-                <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text2);border-right:1px solid var(--border)">除外（陰性のみ）</td>
-                <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--blue-dark);font-weight:500;border-right:1px solid var(--border)">除外基準なし<br><span style="font-size:10px;font-weight:400;color:var(--text3)">CM816・AEGEANとの大きな違い</span></td>
-                <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text2)">除外（陰性のみ）</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">pCR率（介入 vs 対照）</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--green-dark);border-right:1px solid var(--border)">24.0% vs 2.2%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--blue-dark);border-right:1px solid var(--border)">18.1% vs 4.0%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--purple-dark)">17.2% vs 4.3%</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border)">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">MPR率</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);color:var(--green-dark);border-right:1px solid var(--border)">36.9% vs 8.9%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);color:var(--blue-dark);border-right:1px solid var(--border)">30.2% vs 11.0%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);color:var(--purple-dark)">33.3% vs 12.3%</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">EFS HR</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--green-dark);border-right:1px solid var(--border)">0.68</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--blue-dark);border-right:1px solid var(--border)">0.59</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--purple-dark)">0.69</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border)">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">OS HR</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--green-dark);border-right:1px solid var(--border)">0.71 ✅</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-weight:600;color:var(--blue-dark);border-right:1px solid var(--border)">0.72 ✅</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);color:var(--text3)">0.88（未有意）</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border)">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">長期OS率</td>
-                <td style="padding:8px 10px;text-align:center;font-size:11px;font-weight:500;color:var(--green-dark);border-right:1px solid var(--border)">5年 65% vs 55%</td>
-                <td style="padding:8px 10px;text-align:center;font-size:11px;font-weight:500;color:var(--blue-dark);border-right:1px solid var(--border)">5年 64.6% vs 53.6%（探索的）</td>
-                <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text3)">最終解析待ち</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">手術完遂率</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--green-dark);border-right:1px solid var(--border)">83% vs 75%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--blue-dark);border-right:1px solid var(--border)">83.4% vs 85.5%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--purple-dark)">76.7% vs 75.8%</td>
-              </tr>
-              <tr>
-                <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">R0切除率</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--green-dark);border-right:1px solid var(--border)">83% vs 78%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--blue-dark);border-right:1px solid var(--border)">92% vs 84%</td>
-                <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--purple-dark)">94.7% vs 91.3%</td>
-              </tr>
-            </tbody>
-          </table>
-          <div style="margin-top:10px;padding:10px 12px;background:var(--surface2);border-radius:8px;font-size:11px;color:var(--text3);line-height:1.7">
-            <strong style="color:var(--text2)">読み方の注意：</strong>3試験間で対象Stage・術後治療の有無・追跡期間が異なるため直接比較は不可。EFS HRの差は術前サイクル数・術後継続治療の有無を含む設計差を反映している可能性がある。✅はOS有意差あり。<br>
-            ※CheckMate 816はAJCC第7版、KEYNOTE-671・AEGEANは第8版を使用。同じ病期表記でも版により対象範囲が異なる点に注意。<br>
-            ※R0切除率の分母・解析集団は試験ごとに異なるため、単純比較はできない。KEYNOTE-671およびAEGEANでは手術施行例におけるR0切除率として報告されている。
-          </div>
-        </div>
-      </div>
-
-      <h2 class="sec-h2">Surgical Feasibility：手術到達性と外科的アウトカム</h2>
-      <div class="trial-card">
-        <div class="tc-body" style="padding-top:16px">
-          <p class="trial-desc">周術期治療では、pCR/MPRやEFSだけでなく、術前治療後に予定手術まで到達できるかが重要である。CheckMate 816、KEYNOTE-671、AEGEANでは、いずれも約80%前後の患者が手術に到達しており、ICI追加により手術実施率が大きく低下する傾向は示されていない。ただし、試験ごとに対象Stage、術前治療サイクル数、術後治療の有無、手術到達の定義が異なるため、直接比較はできない。</p>
-
-          <div style="overflow-x:auto;margin-bottom:12px">
-            <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:620px">
-              <thead>
-                <tr style="background:var(--surface2);border-bottom:1px solid var(--border)">
-                  <th style="padding:9px 12px;text-align:left;font-weight:600;color:var(--text);border-right:1px solid var(--border)">項目</th>
-                  <th style="padding:9px 10px;text-align:center;font-weight:600;color:var(--green-dark);border-right:1px solid var(--border)">CheckMate 816</th>
-                  <th style="padding:9px 10px;text-align:center;font-weight:600;color:var(--blue-dark);border-right:1px solid var(--border)">KEYNOTE-671</th>
-                  <th style="padding:9px 10px;text-align:center;font-weight:600;color:var(--purple-dark)">AEGEAN</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid var(--border)">
-                  <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">手術実施率</td>
-                  <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--green-dark);border-right:1px solid var(--border)">83% vs 75%<br><span style="font-size:10px;color:var(--text3);font-family:var(--font)">definitive surgery</span></td>
-                  <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--blue-dark);border-right:1px solid var(--border)">約82%<br><span style="font-size:10px;color:var(--text3);font-family:var(--font)">術前治療後</span></td>
-                  <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--purple-dark)">80.6% vs 80.7%<br><span style="font-size:10px;color:var(--text3);font-family:var(--font)">手術完遂 77.6% vs 76.7%</span></td>
-                </tr>
-                <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                  <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">R0切除率</td>
-                  <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--green-dark);border-right:1px solid var(--border)">83% vs 78%</td>
-                  <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--blue-dark);border-right:1px solid var(--border)">92% vs 84%<br><span style="font-size:10px;color:var(--text3);font-family:var(--font)">手術施行例中</span></td>
-                  <td style="padding:8px 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--purple-dark)">94.7% vs 91.3%<br><span style="font-size:10px;color:var(--text3);font-family:var(--font)">手術施行例中</span></td>
-                </tr>
-                <tr style="border-bottom:1px solid var(--border)">
-                  <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">手術遅延</td>
-                  <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text2);border-right:1px solid var(--border)">明らかな増加は示されていない</td>
-                  <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text3);border-right:1px solid var(--border)">要確認</td>
-                  <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text2)">17.3% vs 22.2%<br><span style="font-size:10px;color:var(--text3)">多くはロジスティックな理由</span></td>
-                </tr>
-                <tr style="border-bottom:1px solid var(--border);background:#f6fbf7">
-                  <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">術後ICI到達率</td>
-                  <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text3);border-right:1px solid var(--border)">—（術後ICI なし）</td>
-                  <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text2);border-right:1px solid var(--border)">約73%<br><span style="font-size:10px;color:var(--text3)">術後ペムブロリズマブ開始</span></td>
-                  <td style="padding:8px 10px;text-align:center;font-size:11px;color:var(--text3)">要確認</td>
-                </tr>
-                <tr>
-                  <td style="padding:8px 12px;font-weight:500;color:var(--text2);border-right:1px solid var(--border)">外科的所見のポイント</td>
-                  <td style="padding:8px 10px;text-align:left;font-size:11px;color:var(--text2);border-right:1px solid var(--border)">術前3サイクルのみ。ICI追加により手術実施率・R0切除率の明らかな低下は示されていない。</td>
-                  <td style="padding:8px 10px;text-align:left;font-size:11px;color:var(--text2);border-right:1px solid var(--border)">術後ペムブロリズマブまで含めた治療完遂性を考慮する必要がある。術後継続中のirAEにも注意。</td>
-                  <td style="padding:8px 10px;text-align:left;font-size:11px;color:var(--text2)">デュルバルマブ追加で手術到達性はプラセボ群と同程度。手術遅延の多くはロジスティックな理由と報告。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div style="margin-bottom:14px;padding:10px 12px;background:var(--surface2);border-radius:8px;font-size:11px;color:var(--text3);line-height:1.7">
-            <strong style="color:var(--text2)">注：</strong>3試験はいずれも術前治療後に約80%前後の患者が手術まで到達しており、ICI併用により手術実施率が明らかに低下する傾向は示されていない。一方で、対象Stage、N2症例の割合、術前治療サイクル数、術後ICIの有無、手術到達の定義が異なるため、手術到達率やR0切除率の単純比較は避けるべきである。
-          </div>
-
-          <div class="note-box" style="border-left:3px solid var(--green-mid);border-radius:0 var(--radius) var(--radius) 0;background:var(--green-pale)">
-            <div style="font-size:12.5px;font-weight:600;color:var(--green-dark);margin-bottom:8px">手術到達性からみた整理</div>
-            <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text2);line-height:1.75">
-              <div><strong style="color:var(--green-dark)">CheckMate 816：</strong>術前3サイクルのみで、手術到達性を保ちながらpCR/EFS/OS改善を示した。術後ICI継続がないため、手術後の治療負担は比較的少ない。</div>
-              <div><strong style="color:var(--blue-dark)">KEYNOTE-671：</strong>EFS・OSともに有意差を示した周術期レジメン。ただし、術後ペムブロリズマブ継続まで含めた治療完遂性を意識する必要がある。</div>
-              <div><strong style="color:var(--purple-dark)">AEGEAN：</strong>EFS改善を示し、手術実施率はプラセボ群と同程度。OS最終解析は今後の確認が必要。</div>
-              <div><strong>共通：</strong>いずれの試験でも、術前治療後の再評価、手術時期の管理、irAE・血液毒性・肺臓炎の鑑別が重要である。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <h2 class="sec-h2">使い分けガイド — 患者背景・状況別の考え方</h2>
-      <div class="trial-card">
-        <div class="tc-body" style="padding-top:16px">
-          <div style="display:flex;flex-direction:column;gap:10px">
-
-            <div style="background:var(--amber-light);border:2px solid #d97a00;border-radius:10px;padding:14px 16px">
-              <div style="font-size:13px;font-weight:600;color:var(--amber-dark);margin-bottom:6px">⚠️ Stage IB（≥4cm）–IIA の患者：試験対象の確認が必要</div>
-              <div style="font-size:12px;color:var(--amber-dark);line-height:1.75">
-                CheckMate 816のみ対象（Stage IB ≥4cm から）。KEYNOTE-671・AEGEANはStage II以上（AJCC 8版）が対象。ただしAJCC版の違いに注意（7版IIIAと8版IIIAは範囲が異なる）。
-              </div>
-            </div>
-
-            <div style="background:var(--green-pale);border-radius:10px;padding:14px 16px">
-              <div style="font-size:13px;font-weight:600;color:var(--green-dark);margin-bottom:6px">Stage IB（≥4cm）の場合</div>
-              <div style="font-size:12px;color:var(--text2);line-height:1.75">
-                CheckMate 816が選択肢。KEYNOTE-671・AEGEANの対象はStage II以上であり、Stage IBへの適用データはCM816のみ提供されている。
-              </div>
-            </div>
-
-            <div style="background:var(--green-pale);border-radius:10px;padding:14px 16px">
-              <div style="font-size:13px;font-weight:600;color:var(--green-dark);margin-bottom:6px">術後継続治療の省略が望ましい場合・術後状態が懸念される場合</div>
-              <div style="font-size:12px;color:var(--text2);line-height:1.75">
-                CheckMate 816が有力な選択肢。術後免疫療法なしの3サイクルのみで完結し、OS有意差（HR 0.71, p=0.004）が示されている。術後の忍容性・患者の希望・合併症を考慮する場合に利点がある。
-              </div>
-            </div>
-
-            <div style="background:#eef4fb;border-radius:10px;padding:14px 16px">
-              <div style="font-size:13px;font-weight:600;color:var(--blue-dark);margin-bottom:6px">術後継続治療が可能な場合（Stage II–IIIB · PS良好）</div>
-              <div style="font-size:12px;color:var(--text2);line-height:1.75">
-                KEYNOTE-671が選択肢。EFS HR 0.59（3試験中最良のHR値）・OS有意差（HR 0.72, p=0.0052）が示されている。術後ペムブロリズマブ13サイクルの継続が必要であり、患者の術後状態・忍容性を確認した上で判断する。
-              </div>
-            </div>
-
-            <div style="background:#eef4fb;border-radius:10px;padding:14px 16px">
-              <div style="font-size:13px;font-weight:600;color:var(--blue-dark);margin-bottom:6px">AEGEAN vs KEYNOTE-671 の使い分け（Stage II–IIIB）</div>
-              <div style="font-size:12px;color:var(--text2);line-height:1.75">
-                直接比較試験はなく、試験設計・患者背景は類似している。AEGEANはOS有意差が現時点で未確認（最終解析待ち）であり、この点がKN671との主な差異。薬剤・施設環境・コスト・PD-L1アッセイ（SP263 vs 22C3）環境によって使い分けを検討する。
-              </div>
-            </div>
-
-            <div style="background:#fdf4e7;border-radius:10px;padding:14px 16px">
-              <div style="font-size:13px;font-weight:600;color:var(--amber-dark);margin-bottom:6px">PD-L1 TPS別の考慮</div>
-              <div style="font-size:12px;color:var(--text2);line-height:1.75">
-                3試験ともPD-L1 TPS問わず全患者でベネフィットが示されており、TPS低発現を理由に除外する根拠はない。TPS高発現例でより大きなベネフィットの傾向が探索的解析で示唆されているが、直接比較ではない点に注意する。
-              </div>
-            </div>
-
-            <div style="background:var(--red-light);border-left:3px solid #c0392b;border-radius:0 10px 10px 0;padding:14px 16px">
-              <div style="font-size:13px;font-weight:600;color:var(--red-dark);margin-bottom:6px">EGFR/ALK変異陽性例</div>
-              <div style="font-size:12px;color:var(--text2);line-height:1.75">
-                CheckMate 816・AEGEANはEGFR/ALK変異陽性例を除外しているが、KEYNOTE-671は除外基準を設けていない（登録例の4.2%がEGFR変異陽性、2.7%がALK転座陽性）。EGFR/ALK変異陽性例における周術期免疫療法の位置づけは現在も議論中であり、ADUARAやALINAのような術後TKI補助療法との比較・選択は未解決の問題である。
-              </div>
-            </div>
-
-            <div class="note-box" style="border-left:3px solid var(--border2);border-radius:0 10px 10px 0">
-              <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px">【未解決の論点】術前のみ vs 周術期</div>
-              <div style="font-size:12px;color:var(--text2);line-height:1.8">
-                CheckMate 816（術前のみ）とKEYNOTE-671・AEGEAN（周術期）の直接比較試験は存在しない。術後免疫療法の上乗せによる追加ベネフィットは証明されておらず、術前のみで十分か・術後継続が必要かは現在も議論が続いている。pCR達成例では術後治療の必要性が低い可能性も指摘されており、今後のctDNA等のバイオマーカー研究が選択の鍵となる可能性がある。
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /p-compare -->
+    <div id="p-periop" class="op-section"><h2 class="sec-h2"><span>02</span>術前・術後の免疫療法</h2>
+    <h3 class="sec-h3">KEYNOTE-671</h3>
+    <p>Ⅱ～ⅢB期（N2、第8版）の797例を対象に、術前のシスプラチン併用化学療法4サイクルにペムブロリズマブまたはプラセボを加え、術後も同じ割付で最大13サイクル投与した。</p>
+    <p>第2回中間解析で、死亡のHRは0.72（95%信頼区間 0.56–0.93、片側p＝0.0052）だった。術前にペムブロリズマブを開始した396例のうち、術後投与を開始したのは290例（73%）、術後13回の投与を完了したのは191例（48%）だった。<a href="kn671.html#surgical-outcomes">手術時期と切除成績</a></p>
+    <h3 class="sec-h3" id="aegean">AEGEAN</h3>
+    <p>切除可能なⅡ～ⅢB期（N2、第8版）を対象に、術前に白金製剤を含む化学療法とデュルバルマブまたはプラセボを4サイクル投与し、術後はデュルバルマブまたはプラセボを最大12サイクル投与した。無作為化した802例からEGFRまたはALKの異常が確認された62例を除く740例が有効性の解析対象となった。</p>
+    <p>2023年の報告では、EFSの第1回中間解析でHR 0.68（95%信頼区間 0.53–0.88、p＝0.004）、pCRの最終解析で17.2%と4.3%だった。</p></div>
+    <div id="p-compare" class="op-section"><h2 class="sec-h2"><span>03</span>病理学的奏効と無イベント生存期間</h2>
+    <p>pCRは原発巣と評価したリンパ節に生存腫瘍細胞が残っていない状態を指す。表の割合は各試験の免疫療法群、対照群の順に示す。EFSのHRは各試験の初回報告にそろえた。</p>
+    <p>CheckMate 816は第7版のⅠB期（腫瘍径4 cm以上）を含み、ほかの2試験は第8版のⅡ～ⅢB期（N2）を対象とした。EFSの判定はCheckMate 816とAEGEANが盲検下独立中央判定、KEYNOTE-671が治験医師判定だった。対象と判定方法が異なるため、pCR率やHRの大小から治療の優劣は判断できない。</p>
+    <div class="table-scroll" role="region" aria-label="各試験の初回報告" tabindex="0"><table class="comp-table"><caption>各試験の初回報告</caption><thead><tr><th scope="col">試験</th><th scope="col">pCR率</th><th scope="col">EFSのHR（信頼区間）</th></tr></thead><tbody>
+<tr><th scope="row">CheckMate 816</th><td>24.0% ／ 2.2%</td><td>0.63（97.38% CI 0.43–0.91）</td></tr>
+<tr><th scope="row">KEYNOTE-671</th><td>18.1% ／ 4.0%</td><td>0.58（95% CI 0.46–0.72）</td></tr>
+<tr><th scope="row">AEGEAN</th><td>17.2% ／ 4.3%</td><td>0.68（95% CI 0.53–0.88）</td></tr></tbody></table></div>
+    <p>追跡期間が延びるとEFSの推定値も変わる。CheckMate 816の5年追跡でのHRは0.68、KEYNOTE-671の第2回中間解析では0.59だった。</p>
+    <h2 class="sec-h2" id="surgery"><span>04</span>手術実施率とR0切除率</h2>
+    <p>手術を受けた割合と、手術を受けた患者のうち切除断端が陰性だった割合では、分母が異なる。AEGEANでは手術を開始しても完遂できなかった患者をR0切除率の分母から除いている。</p>
+    <div class="table-scroll" role="region" aria-label="手術実施と完全切除（免疫療法群 ／ 対照群）" tabindex="0"><table class="comp-table"><caption>手術実施と完全切除（免疫療法群 ／ 対照群）</caption><thead><tr><th scope="col">試験</th><th scope="col">手術実施</th><th scope="col">R0切除</th></tr></thead><tbody>
+<tr><th scope="row">CheckMate 816</th><td>149/179（83.2%）／135/179（75.4%）</td><td>124/149（83.2%）／105/135（77.8%）</td></tr>
+<tr><th scope="row">KEYNOTE-671</th><td>325/396（82.1%）／317/399（79.4%）</td><td>299/325（92.0%）／267/317（84.2%）</td></tr>
+<tr><th scope="row">AEGEAN</th><td>295/366（80.6%）／302/374（80.7%）</td><td>269/284（94.7%）／262/287（91.3%）</td></tr></tbody></table></div>
+    <p class="fine">手術実施率の分母はCheckMate 816では無作為化例、KEYNOTE-671では術前治療開始例、AEGEANでは有効性解析対象例。</p>
+    <p>KEYNOTE-671で手術時期が規定を超えたのは16/325例（4.9%）と24/317例（7.6%）だった。AEGEANで術後の試験薬を開始したのは241/366例（65.8%）と237/374例（63.4%）だった。</p>
+    <h2 class="sec-h2" id="selection"><span>05</span>試験間で異なる対象と評価方法</h2>
+    <p>CheckMate 816と他の2試験では病期分類の版が異なる。病期名だけで対象を対応させず、腫瘍径とリンパ節転移の範囲を確認する必要がある。既知のEGFR変異・ALK融合陽性例はCheckMate 816では登録対象外だった。KEYNOTE-671では登録が可能で、AEGEANでは有効性解析から除外された。</p>
+    <p>有害事象も集計方法が異なる。CheckMate 816の治療関連Grade 3–4は33.5%と36.9%、KEYNOTE-671の全治療期間の治療関連Grade 3以上は44.9%と37.3%、AEGEANで因果関係を問わず最も重い事象がGrade 3–4だった割合は42.4%と43.2%だった。これらの値で薬剤間の安全性を順位付けすることはできない。</p>
+    <h2 class="sec-h2" id="references"><span>06</span>参考文献</h2><ol class="refs"><li><a href="https://doi.org/10.1056/NEJMoa2202170">Forde PM, et al. CheckMate 816. N Engl J Med. 2022;386:1973–1985.</a></li><li><a href="https://doi.org/10.1056/NEJMoa2502931">Forde PM, et al. CheckMate 816 最終OS解析. N Engl J Med. 2025;393:741–752. Supplementary Appendix.</a></li><li><a href="https://doi.org/10.1056/NEJMoa2302983">Wakelee H, et al. KEYNOTE-671. N Engl J Med. 2023;389:491–503.</a></li><li><a href="https://doi.org/10.1016/S0140-6736(24)01756-2">Spicer JD, et al. KEYNOTE-671 第2回中間解析. Lancet. 2024;404:1240–1252.</a></li><li><a href="https://doi.org/10.1016/j.athoracsur.2025.10.016">Liberman M, et al. KEYNOTE-671 手術解析. Ann Thorac Surg. 2026;121:281–289.</a></li><li><a href="https://doi.org/10.1056/NEJMoa2304875">Heymach JV, et al. AEGEAN. N Engl J Med. 2023;389:1672–1684.</a></li></ol></div>
 
   </main>
 </div>
 
 <footer class="footer">
   <span class="footer-logo"><span>lung</span>atlas</span>
-  <span>Built on trials, not textbooks. — lungatlas.io</span>
+  <a href="about.html">このサイトについて</a>
 </footer>
 
-<script>
-function sw(id, btn) {
-  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
-  document.getElementById('p-' + id).classList.add('active');
-  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-}
-</script>
 </body>
 </html>

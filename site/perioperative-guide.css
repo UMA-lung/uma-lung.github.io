@@ -1,0 +1,26 @@
+/* 手術を基準にした薬物療法の目次 */
+.op-map, .op-toc { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-block:1px solid #aac4b6; margin:10px 0; }
+.op-map a, .op-toc a { padding:14px 10px; text-decoration:none; color:var(--green-dark); }
+.op-map a + a { border-left:1px solid #cedbd3; }
+.op-map a:hover, .op-toc a:hover { background:#edf5ef; text-decoration:underline; }
+.op-map strong { font-size:15px; }
+.op-map small { display:block; font-size:12px; line-height:1.65; color:#40584d; }
+.op-time { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; text-align:center; background:#edf5ef; margin:10px 0; font-size:12px; }
+.op-time b { color:white; background:var(--green-dark); padding:4px 8px; }
+.op-links,.op-toc { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; }
+.op-toc { border-top:0; margin-bottom:22px; }
+.op-toc a { padding:9px 0; text-decoration:underline; text-underline-offset:4px; }
+.op-guide, .op-back { font-size:14px; }
+.op-back { display:block; text-align:right; margin:22px 0 4px; }
+.op-section, .op-guide, #surgery, #selection, #references, #aegean, #perioperative { scroll-margin-top:96px; }
+.op-section:target > h2:first-child, .main h2:target, .main h3:target { border-left:3px solid var(--green-dark); padding-left:10px; }
+.main:has(.op-guide) { min-width:0; }
+.op-section .tc-body { overflow-x:auto; }
+@media(max-width:760px) {
+  .op-map { grid-template-columns:1fr; }
+  .op-map a { display:grid; grid-template-columns:1fr minmax(158px,58%); align-items:center; gap:4px; padding:12px 0; }
+  .op-map a + a { border-left:0; border-top:1px solid #cedbd3; }
+  .op-time { margin:0; }
+  .op-map small { grid-column:1/-1; }
+  .op-toc { display:grid; grid-template-columns:1fr; }
+}

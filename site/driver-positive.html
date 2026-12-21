@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IV期 NSCLC 1次治療：変異陽性 — LungAtlas</title>
+<title>ドライバー遺伝子異常陽性の進行非小細胞肺癌 — LungAtlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
@@ -170,14 +170,14 @@ html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3p
   .tc-body, .tc-top { padding-inline: 12px; }
 }
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="article-journal.css">
+  <link rel="stylesheet" href="article-journal-v1.css">
 </head>
 <body>
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
     const placeholder = document.getElementById('nav-placeholder');
@@ -195,7 +195,7 @@ fetch('/lungatlas/nav.html')
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -208,6 +208,8 @@ fetch('/lungatlas/nav.html')
       <a class="sb-item" href="#p-egfr">EGFR変異</a>
       <a class="sb-sub" href="#egfr-drugs">薬剤一覧</a>
       <a class="sb-sub" href="#egfr-trials">FLAURA / FLAURA2</a>
+      <a class="sb-sub" href="#mariposa">MARIPOSA</a>
+      <a class="sb-sub" href="#kiseki">T790MとKISEKI</a>
       <a class="sb-sub" href="#egfr-exon20">exon 20挿入変異</a>
       <a class="sb-item" href="#p-alk">ALK融合</a>
       <a class="sb-sub" href="#alk-drugs">薬剤一覧</a>
@@ -219,6 +221,7 @@ fetch('/lungatlas/nav.html')
       <a class="sb-sub" href="#met-trials">MET exon 14スキッピング</a>
       <a class="sb-sub" href="#met-drugs">MET阻害薬の比較</a>
       <a class="sb-sub" href="#other-drugs">RET・NTRK・BRAFの薬剤</a>
+      <a class="sb-sub" href="#libretto431">LIBRETTO-431</a>
       <a class="sb-item" href="#p-kras">KRAS G12C（2次治療以降）</a>
       <a class="sb-item" href="#p-flow">治療フロー</a>
     </nav>
@@ -232,13 +235,15 @@ fetch('/lungatlas/nav.html')
 
   <main class="main">
     <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <span>IV期 NSCLC › 1次治療：ドライバー変異陽性</span></div>
-    <div class="updated">最終更新 2026年12月16日（誌面・試験出典・比較表を整理）</div>
-    <h1 class="art-h1">IV期 NSCLC 1次治療<br>ドライバー遺伝子変異陽性例</h1>
-    <p class="lead">ドライバー遺伝子異常を有するIV期非小細胞肺癌について、変異・融合ごとに薬剤、主な試験結果、有害事象を整理する。対象となる治療ラインは試験や薬剤ごとに示す。</p>
+    <div class="updated">最終更新 2026年12月21日（LIBRETTO-431・KISEKIと電子添文改訂を反映、CROWNの脳転移別成績と安全性を追記）</div>
+    <h1 class="art-h1">ドライバー遺伝子異常陽性の進行非小細胞肺癌</h1>
+    <div class="opening">
+      <p>進行非小細胞肺癌の薬物療法は、ドライバー遺伝子異常の種類と治療歴によって異なる。<a href="#p-flow">診断から一次治療までの流れ</a>に沿って、各遺伝子異常に対応する薬剤と臨床試験を示す。</p>
+      <p>一次治療の試験には、EGFR変異陽性例の<a href="#egfr-trials">FLAURA・FLAURA2</a>と<a href="#mariposa">MARIPOSA</a>、ALK融合陽性例の<a href="#alk-crown">CROWN</a>、RET融合陽性例の<a href="#libretto431">LIBRETTO-431</a>がある。既治療例については、<a href="#kiseki">EGFR-TKIによる治療後</a>と<a href="#p-kras">KRAS G12C変異陽性例の二次治療以降</a>の項を参照。</p>
+    </div>
+
     <nav class="quick-links" aria-label="関連する解説">
-      <a href="#egfr-drugs">EGFRの薬剤一覧</a>
       <a href="egfr-firstline.html">EGFR 1次治療選択ガイド</a>
-      <a href="#p-flow">診断から治療選択まで</a>
     </nav>
     <details class="mobile-toc">
       <summary>このページの目次</summary>
@@ -247,6 +252,8 @@ fetch('/lungatlas/nav.html')
           <ul>
             <li><a href="#egfr-drugs">薬剤一覧</a></li>
             <li><a href="#egfr-trials">FLAURA / FLAURA2</a></li>
+            <li><a href="#mariposa">MARIPOSA</a></li>
+            <li><a href="#kiseki">T790MとKISEKI</a></li>
             <li><a href="#egfr-exon20">exon 20挿入変異</a></li>
           </ul>
         </li>
@@ -267,6 +274,7 @@ fetch('/lungatlas/nav.html')
             <li><a href="#met-trials">MET exon 14スキッピング</a></li>
             <li><a href="#met-drugs">MET阻害薬の比較</a></li>
             <li><a href="#other-drugs">RET・NTRK・BRAFの薬剤</a></li>
+            <li><a href="#libretto431">LIBRETTO-431</a></li>
           </ul>
         </li>
         <li><a href="#p-kras">KRAS G12C（2次治療以降）</a>
@@ -287,20 +295,21 @@ fetch('/lungatlas/nav.html')
 
     <!-- EGFR -->
     <section id="p-egfr" class="panel active" role="tabpanel" aria-labelledby="t-egfr" tabindex="0">
-      <h2 class="sec-h2 panel-title">EGFR遺伝子変異</h2>
+      <h2 class="sec-h2 panel-title"><span>01</span>EGFR遺伝子変異</h2>
 
-      <div class="note-box" style="margin-bottom:16px">EGFR exon 19欠失・L858R変異の1次治療では、オシメルチニブ単剤、オシメルチニブ＋化学療法、アミバンタマブ＋ラゼルチニブを検討する。exon 20挿入変異と非典型変異は区別して評価する。</div>
-
+      <h3 class="sec-h3">Exon 19欠失またはL858R変異の一次治療</h3>
+      <p>一次治療の3試験は、比較した薬剤の組み合わせが異なる。<a href="#egfr-trials">FLAURA</a>はオシメルチニブと第1世代EGFR-TKIを比較した。FLAURA2と<a href="#mariposa">MARIPOSA</a>では、オシメルチニブ単剤を対照に、前者は化学療法の追加、後者はアミバンタマブとラゼルチニブの併用を検討した。</p>
+      <p>これらの試験は主に全身状態が良好な患者を対象とした。PS 2–4では、EGFR-TKI単剤による治療が選択肢となる。</p>
       <nav class="quick-links" aria-label="関連する解説"><a href="chemoradiation.html#laura">切除不能Ⅲ期のCRT後治療（LAURA試験）</a></nav>
       <!-- 全薬剤一覧表 -->
       <div class="trial-card">
         <div class="tc-body" style="padding-top:16px">
-          <h3 class="table-heading" id="egfr-drugs">EGFR変異陽性の薬剤一覧</h3>
+          <h3 class="table-heading" id="egfr-drugs">EGFR変異別の主な薬剤と試験</h3>
           <div class="table-scroll comparison-scroll wide" role="region" aria-labelledby="egfr-drugs" tabindex="0">
             <table class="comparison-table">
               <thead>
                 <tr>
-                  <th scope="col">世代</th>
+                  <th scope="col">薬剤の分類</th>
                   <th scope="col">一般名（商品名）</th>
                   <th scope="col">対象変異</th>
                   <th scope="col">投与経路</th>
@@ -340,17 +349,17 @@ fetch('/lungatlas/nav.html')
                   <td>皮膚毒性、下痢、口内炎</td>
                 </tr>
                 <tr>
-                  <td>第3世代<br><span style="color:var(--green-dark);font-weight:600">標準治療</span></td>
-                  <td><strong style="color:var(--green-dark)">オシメルチニブ</strong><br><span style="font-size:11px;color:var(--text3)">タグリッソ® 80mg/日</span></td>
-                  <td>exon19del<br>L858R<br><span style="font-size:10px;color:var(--green-dark)">T790M陽性の既治療例は適応条件を確認</span></td>
+                  <td>第3世代</td>
+                  <td><strong>オシメルチニブ</strong><br><span style="font-size:11px;color:var(--text3)">タグリッソ® 80mg/日</span></td>
+                  <td>exon19del<br>L858R<br><span style="font-size:10px;color:var(--green-dark)"><a href="#kiseki">他のEGFR-TKIで増悪した場合の投与条件</a></span></td>
                   <td>経口</td>
                   <td>FLAURA<br>FLAURA2（＋化療）<br>ADAURA（術後）</td>
                   <td>皮疹、下痢、QTc延長</td>
                 </tr>
                 <tr>
-                  <td>EGFR-MET<br>二重特異性抗体<br>＋第3世代TKI<br><span style="color:var(--green-dark);font-weight:600">2025年承認</span></td>
+                  <td>EGFR-MET<br>二重特異性抗体<br>＋第3世代TKI</td>
                   <td>
-                    <strong style="color:var(--green-dark)">アミバンタマブ（IV）＋ラゼルチニブ</strong><br>
+                    <strong>アミバンタマブ（IV）＋ラゼルチニブ</strong><br>
                     <span style="font-size:11px;color:var(--text3)">ライブリバント®点滴静注 ＋ ラズクルーズ®</span><br>
                     <span class="table-note">皮下注製剤：リブロファズ®</span>
                   </td>
@@ -377,6 +386,8 @@ fetch('/lungatlas/nav.html')
         </div>
       </div>
 
+      <h3 class="sec-h3">まれなEGFR変異の一次治療</h3>
+      <p>EGFRの非典型変異では、変異の種類によって検討する薬剤が異なる。アファチニブやオシメルチニブの単剤療法を検討する際には、<a href="#egfr-exon20">exon 20挿入変異</a>とT790Mを区別する。治療前にT790Mが検出された場合にもオシメルチニブ単剤が選択肢となる。<a href="#kiseki">EGFR-TKIで増悪した後の投与条件</a>は後述する。</p>
       <h3 class="sec-h2" id="egfr-trials">FLAURA・FLAURA2の試験結果</h3>
       <div class="trial-card">
         <div class="tc-body">
@@ -391,40 +402,31 @@ fetch('/lungatlas/nav.html')
             </table>
           </div>
           <p class="table-note">PFS＝無増悪生存期間、OS＝全生存期間、HR＝ハザード比。</p>
-          <p class="trial-desc"><strong>原著：</strong>FLAURAの<a href="https://doi.org/10.1056/NEJMoa1713137" target="_blank" rel="noopener">PFS初回報告</a>・<a href="https://doi.org/10.1056/NEJMoa1913662" target="_blank" rel="noopener">OS最終解析</a>、FLAURA2の<a href="https://doi.org/10.1056/NEJMoa2306434" target="_blank" rel="noopener">PFS初回報告</a>・<a href="https://doi.org/10.1056/NEJMoa2510308" target="_blank" rel="noopener">OS最終解析</a>。両試験の資金提供はAstraZeneca。</p>
+          <p class="trial-desc"><strong>原著：</strong>FLAURAの<a href="https://doi.org/10.1056/NEJMoa1713137" target="_blank" rel="noopener">PFS初回報告</a>・<a href="https://doi.org/10.1056/NEJMoa1913662" target="_blank" rel="noopener">OS最終解析</a>、FLAURA2の<a href="https://doi.org/10.1056/NEJMoa2306434" target="_blank" rel="noopener">PFS初回報告</a>・<a href="https://doi.org/10.1056/NEJMoa2510308" target="_blank" rel="noopener">OS最終解析</a>。</p>
           <p class="trial-desc">化学療法を併用する場合は、好中球減少や悪心などの有害事象も考慮する。術後補助療法の<a href="adaura.html">ADAURA試験</a>は対象と評価項目が異なるため、別項で扱う。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本：</strong>単剤・化学療法併用ともに推奨。術後補助療法の適応はADAURAの解説を参照。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN：</strong>1次治療でCategory 1。推奨条件はガイドラインの該当版を参照。</span></div>
-            <div class="gl-item gl-eu"><span><strong>ESMO：</strong>標準的選択肢として記載。MARIPOSAレジメンを含め、患者背景や治療体制に応じて検討する。</span></div>
-          </div>
+
         </div>
       </div>
 
-      <!-- MARIPOSA -->
+      <h3 class="sec-h2" id="mariposa">アミバンタマブとラゼルチニブの併用（MARIPOSA）</h3>
       <div class="trial-card">
         <div class="tc-top">
           <div class="tc-meta">
             <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2503001" target="_blank" rel="noopener">MARIPOSA（OS最終解析）<span class="ext">↗</span></a>
             <span class="jbadge j-nejm">NEJM 2024 / 2025年9月</span>
-            <span class="ybadge">第III相 · n=1,074</span>
+            <span class="ybadge">第Ⅲ相 · n=1,074</span>
             <span class="new-badge">2025年国内承認</span>
           </div>
           <div class="drug-title">アミバンタマブ＋ラゼルチニブ vs オシメルチニブ単剤</div>
           <div class="drug-sub">未治療のEGFR exon 19欠失・L858R変異陽性NSCLC。MARIPOSAではアミバンタマブを静脈内投与。</div>
-          <div class="stat-row">
-            <div class="stat"><div class="stat-val">23.7か月</div><div class="stat-label">中央値 PFS</div><div class="stat-vs">vs 16.6か月（HR 0.70, p&lt;0.001）</div></div>
-            <div class="stat"><div class="stat-val">HR 0.75</div><div class="stat-label">OS 最終解析（NEJM 2025）</div><div class="stat-vs">3年OS率：併用群60%、単剤群51%。OSの群間比較 p = 0.005</div></div>
-            <div class="stat"><div class="stat-val">25.8か月</div><div class="stat-label">奏効持続期間</div><div class="stat-vs">vs 16.8か月（オシメルチニブ）</div></div>
-          </div>
+          <div class="table-scroll" role="region" aria-label="試験成績" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">比較・補足</th></tr></thead><tbody>
+<tr><th scope="row">PFS中央値</th><td>23.7か月</td><td>vs 16.6か月（HR 0.70, p&lt;0.001）</td></tr>
+<tr><th scope="row">OS 最終解析（NEJM 2025）</th><td>HR 0.75</td><td>3年OS率：併用群60%、単剤群51%。OSの群間比較 p = 0.005</td></tr>
+<tr><th scope="row">奏効持続期間</th><td>25.8か月</td><td>vs 16.8か月（オシメルチニブ）</td></tr></tbody></table></div>
         </div>
         <div class="tc-body">
           <p class="trial-desc">MARIPOSAでは、オシメルチニブ単剤群と比較して併用群のPFSとOSが延長した。別試験の<a href="https://pubmed.ncbi.nlm.nih.gov/38857463/" target="_blank" rel="noopener">PALOMA-3</a>では既治療例を対象に投与経路を比較した。投与時反応は皮下注群13%、静注群66%、初回投与時間の中央値はそれぞれ4.8分と5時間だった。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本（GL 2025年版）：</strong>1次治療として推奨。IV版承認2025年3月→SC版（リブロファズ®）2026年3月発売。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN v4.2026 / ASCO Living GL：</strong>Category 1。FDA承認 2024年。</span></div>
-            <div class="gl-item gl-eu"><span><strong>ESMO 2025：</strong>グレードA推奨。EMA承認 2025年初頭。</span></div>
-          </div>
+
           <div class="tox-row"><span class="tox">投与時反応（IV）</span><span class="tox">皮膚毒性</span><span class="tox">静脈血栓塞栓症</span><span class="tox">投与経路別の結果はPALOMA-3を参照</span></div>
           <div class="tox-warning"><strong>VTE（静脈血栓塞栓症）：</strong>治療前にVTEと出血のリスクを評価し、予防的抗凝固療法の適否を検討する。</div>
         </div>
@@ -433,29 +435,36 @@ fetch('/lungatlas/nav.html')
       <p class="related-reading"><a href="egfr-firstline.html">EGFR 1次治療選択ガイド</a>では、3試験の治療成績と、脳転移や全身状態など患者背景別の検討事項をまとめている。</p>
 
       <div class="divider"></div>
+      <h3 class="sec-h2" id="kiseki">他のEGFR-TKIで増悪した場合のオシメルチニブ</h3>
+      <p>EGFR遺伝子変異陽性の手術不能または再発非小細胞肺癌で、他のEGFRチロシンキナーゼ阻害薬（EGFR-TKI）による治療後に増悪した場合、国内の電子添文では次のいずれかに該当する患者を投与対象としている。</p>
+      <ul style="padding-left:1.4em">
+        <li><strong>T790M陽性</strong>　白金製剤による前治療は5.4項の要件に含まれない。</li>
+        <li><strong>T790M陰性</strong>　白金製剤による治療後にも増悪が確認された患者。他の治療を行うことも慎重に検討する。</li>
+      </ul>
+      <p class="fine">陰性例の条件は2026年12月に追加された。<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">タグリッソ錠 電子添文（第10版）5.4項</a></p>
+
+      <h4 class="sec-h3">KISEKI試験（WJOG12819L）コホート2</h4>
+      <p>国内の単群第Ⅱ相試験で、第1世代または第2世代のEGFR-TKIと白金製剤を含む化学療法の後に増悪し、腫瘍組織でT790M陰性を確認した55例にオシメルチニブを投与した。</p>
+      <p>主要評価項目の独立中央判定による奏効率は29.1%（16/55例、95% CI 17.6–42.9%）だった。無増悪生存期間の中央値は4.07か月（95% CI 2.07–4.30）、奏効した16例の奏効期間中央値は5.24か月だった。対照群がなく、他の治療との優劣は判断できない。</p>
+      <p class="fine">Takeda M, Shimokawa M, Nakamura A, et al. A phase II study (WJOG12819L) to assess the efficacy of osimertinib in patients with EGFR mutation-positive NSCLC in whom systemic disease (T790M-negative) progressed after treatment with first- or second-generation EGFR TKIs and platinum-based chemotherapy. <a href="https://doi.org/10.1016/j.lungcan.2023.01.011">Lung Cancer. 2023;177:44–50.</a> <a href="https://pubmed.ncbi.nlm.nih.gov/36731290/">PMID 36731290</a> ／ <a href="https://doi.org/10.1016/j.lungcan.2024.107852">訂正記事（Lung Cancer. 2024;193:107852）</a></p>
       <h3 class="sec-h2" id="egfr-exon20">EGFR exon 20挿入変異</h3>
       <div class="trial-card">
         <div class="tc-top">
           <div class="tc-meta">
             <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2306441" target="_blank" rel="noopener">PAPILLON <span class="ext">↗</span></a>
             <span class="jbadge j-nejm">NEJM 2023</span>
-            <span class="ybadge">第III相 · n=308</span>
-            <span class="new-badge">GL 2025年版 新規推奨</span>
-          </div>
+            <span class="ybadge">第Ⅲ相 · n=308</span>
+            </div>
           <div class="drug-title">アミバンタマブ＋カルボプラチン＋ペメトレキセド / カルボプラチン＋ペメトレキセド</div>
           <div class="drug-sub">未治療のEGFR exon 20挿入変異陽性NSCLC</div>
-          <div class="stat-row">
-            <div class="stat"><div class="stat-val">11.4か月</div><div class="stat-label">中央値 PFS（併用群）</div><div class="stat-vs">vs 6.7か月（HR 0.40, p&lt;0.001）</div></div>
-            <div class="stat"><div class="stat-val">73% / 47%</div><div class="stat-label">ORR</div><div class="stat-vs">奏効率</div></div>
-            <div class="stat"><div class="stat-val">exon20</div><div class="stat-label">適応変異</div><div class="stat-vs">exon 19欠失・L858Rとは別の試験集団</div></div>
-          </div>
+          <div class="table-scroll" role="region" aria-label="試験成績" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">比較・補足</th></tr></thead><tbody>
+<tr><th scope="row">PFS中央値（併用群）</th><td>11.4か月</td><td>vs 6.7か月（HR 0.40, p&lt;0.001）</td></tr>
+<tr><th scope="row">ORR</th><td>73% / 47%</td><td>奏効率</td></tr>
+<tr><th scope="row">適応変異</th><td>exon20</td><td>exon 19欠失・L858Rとは別の試験集団</td></tr></tbody></table></div>
         </div>
         <div class="tc-body">
           <p class="trial-desc">PAPILLONでは、未治療のEGFR exon 20挿入変異陽性例を対象に、カルボプラチン＋ペメトレキセドにアミバンタマブを加えた群と化学療法単独群を比較した。PFS中央値は11.4か月と6.7か月、データカットオフ時点の奏効率は73%と47%だった。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本（GL 2025年版）：</strong>exon20挿入変異の1次治療として新規推奨。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN：</strong>Category 1。exon20挿入はexon19del/L858Rと別カテゴリーとして明記。</span></div>
-          </div>
+
         </div>
       </div>
 
@@ -467,9 +476,9 @@ fetch('/lungatlas/nav.html')
 
     <!-- ALK -->
     <section id="p-alk" class="panel" role="tabpanel" aria-labelledby="t-alk" tabindex="0" hidden>
-      <h2 class="sec-h2 panel-title">ALK融合遺伝子</h2>
+      <h2 class="sec-h2 panel-title"><span>02</span>ALK融合遺伝子</h2>
 
-      <div class="note-box" style="margin-bottom:16px">1次治療では、アレクチニブやロルラチニブなどのALK阻害薬を検討する。下の表は薬剤ごとの根拠試験と主な有害事象を示す。各試験の結果を薬剤間の順位としては扱わない。</div>
+      <p>一次治療のJ-ALEXとCROWNは、どちらもクリゾチニブを対照とした。J-ALEXで検討したのはアレクチニブ、CROWNではロルラチニブであり、両薬剤を直接比較した結果は得られない。</p>
 
       <!-- 全薬剤一覧表 -->
       <div class="trial-card">
@@ -481,8 +490,7 @@ fetch('/lungatlas/nav.html')
                 <tr>
                   <th scope="col">世代</th>
                   <th scope="col">一般名（商品名）</th>
-                  <th scope="col">1次治療</th>
-                  <th scope="col">用法・用量</th>
+                  <th scope="col">投与経路</th>
                   <th scope="col">根拠試験</th>
                   <th scope="col">主な有害事象</th>
                 </tr>
@@ -491,7 +499,6 @@ fetch('/lungatlas/nav.html')
                 <tr>
                   <td>第1世代</td>
                   <td><strong>クリゾチニブ</strong><br><span style="font-size:11px;color:var(--text3)">ザーコリ® 250mg×2/日<br>（ROS1融合陽性NSCLCにも適応）</span></td>
-                  <td>後世代のALK阻害薬を優先することが多い</td>
                   <td>経口</td>
                   <td>PROFILE 1014</td>
                   <td>視覚障害、浮腫、肝毒性</td>
@@ -499,41 +506,37 @@ fetch('/lungatlas/nav.html')
                 <tr>
                   <td rowspan="3">第2世代</td>
                   <td>
-                    <strong style="color:var(--green-dark)">アレクチニブ</strong><br>
+                    <strong>アレクチニブ</strong><br>
                     <span style="font-size:11px;color:var(--text3)">アレセンサ® 300mg 1日2回（日本承認用量）/ 600mg 1日2回（海外）</span>
                   </td>
-                  <td>推奨</td>
                   <td>経口</td>
                   <td>
                     <a href="https://pubmed.ncbi.nlm.nih.gov/31812890/" target="_blank" rel="noopener">J-ALEX PFS最終解析</a><br>
                     34.1 / 10.2か月（HR 0.37）<br>
                     <a href="https://pubmed.ncbi.nlm.nih.gov/32418886/" target="_blank" rel="noopener">ALEX PFS最終解析</a><br>
                     34.8 / 10.9か月（HR 0.43）<br>
-                    <span style="font-size:10px;color:var(--green-dark);font-weight:500">OS中央値 81.1か月（ESMO 2025）</span>
+
                   </td>
                   <td>筋肉痛、光線過敏、便秘、浮腫</td>
                 </tr>
                 <tr>
                   <td><strong>セリチニブ</strong><br><span style="font-size:11px;color:var(--text3)">ジカディア® 450mg/日（食後）</span></td>
-                  <td>適応あり<br>（クリゾ耐性後が主）</td>
                   <td>経口</td>
                   <td>ASCEND-4</td>
                   <td>下痢・悪心（強）、肝毒性</td>
                 </tr>
                 <tr>
-                  <td><strong>ブリガチニブ</strong><br><span style="font-size:11px;color:var(--text3)">アルンブリグ® 180mg/日（90mgから漸増）</span></td>
-                  <td>適応あり</td>
+                  <td><strong>ブリグチニブ</strong><br><span style="font-size:11px;color:var(--text3)">アルンブリグ® 180mg/日（90mgから漸増）</span></td>
                   <td>経口</td>
                   <td>ALTA-1L</td>
                   <td>早期肺毒性（開始初期）、高血圧</td>
                 </tr>
                 <tr>
-                  <td>第3世代<br><span style="color:var(--green-dark);font-weight:600">代表的選択肢</span></td>
+                  <td>第3世代</td>
                   <td>
-                    <strong style="color:var(--green-dark)">ロルラチニブ</strong><br>
+                    <strong>ロルラチニブ</strong><br>
                     <span style="font-size:11px;color:var(--text3)">ローブレナ® 100mg/日</span>
                   </td>
-                  <td>代表的選択肢</td>
                   <td>経口</td>
                   <td>CROWN<br>（JCO 2024, 5年解析）</td>
                   <td>高脂血症（高頻度）、浮腫、認知・気分変化、体重増加</td>
@@ -541,7 +544,7 @@ fetch('/lungatlas/nav.html')
               </tbody>
             </table>
           </div>
-          <p style="font-size:10.5px;color:var(--text3);margin-top:8px;line-height:1.6">クリゾチニブは上位世代への置換により現在は使用機会が限定的。セリチニブ・ブリガチニブはクリゾチニブ耐性後や特定耐性変異の文脈での使用が主。</p>
+          <p>PS 2–4の一次治療ではアレクチニブ単剤が選択肢となる。アレクチニブによる治療後に増悪した場合には、ブリグチニブ、ロルラチニブ、セリチニブなどの単剤療法が検討される。</p>
         </div>
       </div>
 
@@ -551,27 +554,37 @@ fetch('/lungatlas/nav.html')
           <div class="tc-meta">
             <a class="trial-link" href="https://doi.org/10.1200/JCO.24.00581" target="_blank" rel="noopener">CROWN（5年解析）<span class="ext">↗</span></a>
             <span class="jbadge j-jco">J Clin Oncol 2024</span>
-            <span class="ybadge">第III相 · 296例 · 5年追跡</span>
+            <span class="ybadge">第Ⅲ相 · 296例 · 5年追跡</span>
 
           </div>
-          <div class="drug-title">ロルラチニブ 100mg/日 vs クリゾチニブ</div>
-          <div class="drug-sub">未治療 ALK陽性 進行期NSCLC · 脳転移例25%含む</div>
-          <div class="stat-row">
-            <div class="stat"><div class="stat-val">未到達</div><div class="stat-label">中央値 PFS（ロルラチニブ）</div><div class="stat-vs">vs 9.1か月（クリゾチニブ）</div></div>
-            <div class="stat"><div class="stat-val">60% / 8%</div><div class="stat-label">5年PFS率</div><div class="stat-vs">HR 0.19（95% CI 0.13–0.27）</div></div>
-            <div class="stat"><div class="stat-val">HR 0.06</div><div class="stat-label">頭蓋内進行までの期間</div><div class="stat-vs">ロルラチニブ群で未到達、クリゾチニブ群で16.4か月</div></div>
+          <p>未治療の進行ALK融合陽性非小細胞肺癌296例を、ロルラチニブ群とクリゾチニブ群に無作為に割り付けた。5年追跡の報告は治験医師判定による事後解析で、新たな仮説検定は行っていない。</p>
+          <div class="table-scroll" role="region" aria-label="CROWNの5年追跡成績" tabindex="0">
+            <table class="comp-table">
+              <caption>治験医師判定による有効性（括弧内は95%信頼区間）</caption>
+              <thead><tr><th scope="col">評価項目</th><th scope="col">ロルラチニブ<br>149例</th><th scope="col">クリゾチニブ<br>147例</th><th scope="col">ハザード比</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">無増悪生存期間の中央値</th><td>未到達（64.3か月–未到達）</td><td>9.1か月（7.4–10.9）</td><td>0.19（0.13–0.27）</td></tr>
+                <tr><th scope="row">5年無増悪生存率</th><td>60%（51–68）</td><td>8%（3–14）</td><td>—</td></tr>
+                <tr><th scope="row">頭蓋内進行までの期間の中央値</th><td>未到達</td><td>16.4か月（12.7–21.9）</td><td>0.06（0.03–0.12）</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
         <div class="tc-body">
-          <p class="trial-desc">CROWNの5年追跡では、ロルラチニブ群のPFS中央値は未到達、対照のクリゾチニブ群では9.1か月だった。5年PFS率は60%と8%。<a href="https://pubmed.ncbi.nlm.nih.gov/40024442/" target="_blank" rel="noopener">アジア人の事後サブグループ解析</a>では63%と7%だった。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本（GL 2025年版）：</strong>ALK融合陽性の1次治療として有力な推奨。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN：</strong>1次治療でCategory 1。</span></div>
-            <div class="gl-item gl-eu"><span><strong>ESMO：</strong>1次治療の推奨に記載。</span></div>
-          </div>
-          <div class="tox-row"><span class="tox">脂質異常症</span><span class="tox">浮腫</span><span class="tox">認知・気分変化</span><span class="tox">体重増加</span></div>
-          <button type="button" class="expand-btn" aria-expanded="false" aria-controls="alk-sequence" onclick="tog(this)"><span class="chev">▼</span> アレクチニブの試験と治療の順序</button>
-          <div class="extra" id="alk-sequence">J-ALEXでは、日本人のALK融合陽性NSCLCを対象にアレクチニブとクリゾチニブを比較した。CROWNはロルラチニブとクリゾチニブの比較であり、J-ALEXとの比較からアレクチニブとロルラチニブの優劣や治療の順序は判断できない。ロルラチニブでは脂質異常症や認知・気分の変化に注意する。</div>
+          <h4 class="sec-h3">脳転移の有無と頭蓋内進行</h4>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="治療開始時の脳転移の有無別にみた無増悪生存期間（治験医師判定、95%信頼区間）"><table class="comp-table"><caption>治療開始時の脳転移の有無別にみた無増悪生存期間（治験医師判定、95%信頼区間）</caption>
+<thead><tr><th scope="col">脳転移</th><th scope="col">例数<br>ロルラチニブ／クリゾチニブ</th><th scope="col">5年無増悪生存率<br>ロルラチニブ</th><th scope="col">5年無増悪生存率<br>クリゾチニブ</th><th scope="col">増悪・死亡のHR</th></tr></thead>
+<tbody>
+<tr><th scope="row">あり</th><td>35 / 38</td><td>53%（35–68）</td><td>推定不能</td><td>0.08（0.04–0.19）</td></tr>
+<tr><th scope="row">なし</th><td>114 / 109</td><td>63%（52–71）</td><td>10%（5–18）</td><td>0.24（0.16–0.36）</td></tr>
+</tbody></table></div>
+          <p>表の無増悪生存期間には頭蓋外での増悪も含む。治験医師が治療開始時に脳転移なしと判断したロルラチニブ群114例のうち、4例で開始後16か月以内に頭蓋内病変を認めた。このうち3例では、治療開始時の脳転移の有無または頭蓋内進行の判定が、盲検下独立中央判定と異なった。</p>
+          <h4 class="sec-h3">長期投与と有害事象</h4>
+          <p>安全性解析の対象はロルラチニブ群149例、クリゾチニブ群142例で、投与期間中央値はそれぞれ57.0か月と9.6か月だった。因果関係を問わないGrade 3～4の有害事象は77%と57%、有害事象による永久中止は両群とも11%だった。</p>
+          <p>ロルラチニブ群では中枢神経系の有害事象が63例（42%）にみられ、54例はGrade 1～2だった。認知機能の変化は41例（28%）、気分の変化は31例（21%）に報告された。</p>
+          <p class="fine">Solomon BJ, Liu G, Felip E, et al. Lorlatinib Versus Crizotinib in Patients With Advanced ALK-Positive Non–Small Cell Lung Cancer: 5-Year Outcomes From the Phase III CROWN Study. <a href="https://doi.org/10.1200/JCO.24.00581">J Clin Oncol. 2024;42:3400–3409.</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38819031/">PMID 38819031</a>（本文付録・Data Supplementを含む） ／ <a href="https://pubmed.ncbi.nlm.nih.gov/40024442/">アジア人集団の追加解析</a></p>
+
+          <p id="alk-sequence">J-ALEXとCROWNはいずれも一次治療の試験であり、アレクチニブとロルラチニブの投与順序を比較していない。CROWNの補足資料にある単剤療法の文献レビューも、米国で一次治療に承認された薬剤の試験成績を集めたもので、試験間で薬剤の優劣は判断できない。</p>
         </div>
       </div>
 
@@ -580,12 +593,10 @@ fetch('/lungatlas/nav.html')
       </div>
     </section>
 
-
     <!-- ROS1 / HER2 -->
     <section id="p-ros1" class="panel" role="tabpanel" aria-labelledby="t-ros1" tabindex="0" hidden>
-      <h2 class="sec-h2 panel-title">ROS1融合とHER2変異</h2>
-      <h3 class="sec-h2" id="ros1-trials">ROS1融合</h3>
-      <h2 class="sec-h2">ROS1融合遺伝子陽性</h2>
+      <h2 class="sec-h2 panel-title"><span>03</span>ROS1融合とHER2変異</h2>
+      <h3 class="sec-h2" id="ros1-trials">ROS1融合遺伝子陽性</h3>
       <div class="trial-card">
         <div class="tc-top">
           <div class="tc-meta">
@@ -596,18 +607,14 @@ fetch('/lungatlas/nav.html')
           </div>
           <div class="drug-title">タレトレクチニブ（イブトロジー®）</div>
           <div class="drug-sub">ROS1融合陽性NSCLC。ROS1阻害薬の未治療例と既治療例を含む。</div>
-          <div class="stat-row">
-            <div class="stat"><div class="stat-val">88.8% / 55.8%</div><div class="stat-label">確認奏効率（ROS1阻害薬未治療 / 既治療）</div><div class="stat-vs">有効性評価対象：160例 / 113例</div></div>
-            <div class="stat"><div class="stat-val">76.5% / 65.6%</div><div class="stat-label">頭蓋内確認奏効率（ROS1阻害薬未治療 / 既治療）</div><div class="stat-vs">投与中にみられた有害事象：めまい21%、味覚異常15%</div></div>
-            <div class="stat"><div class="stat-val">2025年9月19日</div><div class="stat-label">国内承認</div><div class="stat-vs">FDA承認も2025年</div></div>
-          </div>
+          <div class="table-scroll" role="region" aria-label="試験成績" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">比較・補足</th></tr></thead><tbody>
+<tr><th scope="row">確認奏効率（ROS1阻害薬未治療 / 既治療）</th><td>88.8% / 55.8%</td><td>有効性評価対象：160例 / 113例</td></tr>
+<tr><th scope="row">頭蓋内確認奏効率（ROS1阻害薬未治療 / 既治療）</th><td>76.5% / 65.6%</td><td>投与中にみられた有害事象：めまい21%、味覚異常15%</td></tr>
+<tr><th scope="row">国内承認</th><td>2025年9月19日</td><td>FDA承認も2025年</td></tr></tbody></table></div>
         </div>
         <div class="tc-body">
           <p class="trial-desc">TRUST-I・TRUST-IIの統合解析では、ROS1阻害薬の治療歴別に全身と頭蓋内の奏効が評価された。他のROS1阻害薬との直接比較ではない。TRIDENT-1は<a href="https://pubmed.ncbi.nlm.nih.gov/38197815/" target="_blank" rel="noopener">レポトレクチニブの試験</a>。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本：</strong>ROS1融合遺伝子陽性の切除不能な進行・再発NSCLCに対して<a href="https://www.pmda.go.jp/RMP/www/530191/0f22e2ff-f0f0-46a4-bc80-c8800def1f9b/530191_4291095M1024_01_002RMPm.pdf#page=3" target="_blank" rel="noopener">国内承認</a>（2025年9月）。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN：</strong>推奨条件はガイドラインの該当版を参照。</span></div>
-          </div>
+          <p>ROS1融合陽性例に用いる薬剤には、タレトレクチニブのほか、クリゾチニブ、エヌトレクチニブ、レポトレクチニブがある。</p>
         </div>
       </div>
 
@@ -622,18 +629,14 @@ fetch('/lungatlas/nav.html')
           </div>
           <div class="drug-title">トラスツズマブ デルクステカン（T-DXd / エンハーツ®）</div>
           <div class="drug-sub">HER2遺伝子変異陽性NSCLC · 既治療例 · ADC製剤</div>
-          <div class="stat-row">
-            <div class="stat"><div class="stat-val">49.0% / 56.0%</div><div class="stat-label">ORR（5.4 mg/kg群 / 6.4 mg/kg群）</div><div class="stat-vs">確認奏効率</div></div>
-            <div class="stat"><div class="stat-val">ADC</div><div class="stat-label">抗体薬物複合体</div><div class="stat-vs">HER2標的 + トポI阻害</div></div>
-            <div class="stat"><div class="stat-val">12.9% / 28.0%</div><div class="stat-label">薬剤関連間質性肺疾患（5.4 mg/kg群 / 6.4 mg/kg群）</div><div class="stat-vs">Grade 3以上は各群2.0%</div></div>
-          </div>
+          <div class="table-scroll" role="region" aria-label="試験成績" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">比較・補足</th></tr></thead><tbody>
+<tr><th scope="row">ORR（5.4 mg/kg群 / 6.4 mg/kg群）</th><td>49.0% / 56.0%</td><td>確認奏効率</td></tr>
+<tr><th scope="row">抗体薬物複合体</th><td>ADC</td><td>HER2標的 + トポI阻害</td></tr>
+<tr><th scope="row">薬剤関連間質性肺疾患（5.4 mg/kg群 / 6.4 mg/kg群）</th><td>12.9% / 28.0%</td><td>Grade 3以上は各群2.0%</td></tr></tbody></table></div>
         </div>
         <div class="tc-body">
           <p class="trial-desc">DESTINY-Lung02は既治療例を対象とした用量比較試験。間質性肺疾患は投与中に注意する有害事象で、症状の観察と定期的な画像評価を行う。ゾンゲルチニブ（ヘルネクシオス®）は2026年11月の<a href="https://www.pmda.go.jp/drugs/2026/P20261124001/530353000_30700AMX00225_A100_1.pdf#page=2" target="_blank" rel="noopener">国内の効能変更</a>で化学療法歴による制限が外れた。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本：</strong>国内適応は薬剤ごとに確認する。DESTINY-Lung02は既治療例のデータ。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN：</strong>T-DXdをCategory 1。ILDの早期発見・管理プロトコルの整備が重要と明記。</span></div>
-          </div>
+
           <div class="tox-row">
             <span class="tox">間質性肺疾患（ILD）</span><span class="tox">悪心</span><span class="tox">骨髄抑制</span>
           </div>
@@ -648,7 +651,7 @@ fetch('/lungatlas/nav.html')
 
     <!-- OTHERS: MET / RET / NTRK / BRAF -->
     <section id="p-others" class="panel" role="tabpanel" aria-labelledby="t-others" tabindex="0" hidden>
-      <h2 class="sec-h2 panel-title">MET・RET・NTRK・BRAF</h2>
+      <h2 class="sec-h2 panel-title"><span>04</span>MET・RET・NTRK・BRAF</h2>
       <h3 class="sec-h2" id="met-trials">MET exon 14スキッピング</h3>
       <div class="note-box" style="margin-bottom:16px">MET exon 14スキッピング、RET・NTRK融合、BRAF V600Eに対応する薬剤を示す。国内適応と治療ラインは薬剤ごとに確認する。<a href="#p-kras">KRAS G12Cは別項</a>を参照。</div>
       <div class="trial-card">
@@ -660,33 +663,14 @@ fetch('/lungatlas/nav.html')
           </div>
           <div class="drug-title">カプマチニブ（タブレクタ®）/ テポチニブ（オフタブ®）/ グマロンチニブ（ハイイータン®）</div>
           <div class="drug-sub">MET exon14スキッピング変異陽性NSCLC · 高齢・喫煙者に多い · 肉腫様癌に注意 · 日本で3剤が承認</div>
-          <div class="stat-row">
-            <div class="stat">
-              <div style="font-size:10px;font-weight:600;color:var(--green-dark);margin-bottom:2px">カプマチニブ（GEOMETRY）</div>
-              <div class="stat-val">約41% / 約68%</div>
-              <div class="stat-label">ORR（既治療例 / 未治療例）</div>
-              <div class="stat-vs">GEOMETRY mono-1の初回報告</div>
-            </div>
-            <div class="stat">
-              <div style="font-size:10px;font-weight:600;color:var(--green-dark);margin-bottom:2px">テポチニブ（<a href="https://pubmed.ncbi.nlm.nih.gov/37270698/" target="_blank" rel="noopener">VISION長期追跡</a>）</div>
-              <div class="stat-val">51.4%</div>
-              <div class="stat-label">ORR（全患者）</div>
-              <div class="stat-vs">中央値PFS 11.2か月</div>
-            </div>
-            <div class="stat">
-              <div style="font-size:10px;font-weight:600;color:var(--green-dark);margin-bottom:2px">グマロンチニブ（GLORY）</div>
-              <div class="stat-val">65.8%</div>
-              <div class="stat-label">ORR（BICR評価）</div>
-              <div class="stat-vs">全体のPFS中央値7.7か月（長期追跡）</div>
-            </div>
-          </div>
+          <div class="table-scroll" role="region" aria-label="試験成績" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">比較・補足</th></tr></thead><tbody>
+<tr><th scope="row">カプマチニブ（GEOMETRY）<br>ORR（既治療例 / 未治療例）</th><td>約41% / 約68%</td><td>GEOMETRY mono-1の初回報告</td></tr>
+<tr><th scope="row">テポチニブ（<a href="https://pubmed.ncbi.nlm.nih.gov/37270698/" target="_blank" rel="noopener">VISION長期追跡</a>）<br>ORR（全患者）</th><td>51.4%</td><td>PFS中央値 11.2か月</td></tr>
+<tr><th scope="row">グマロンチニブ（GLORY）<br>ORR（BICR評価）</th><td>65.8%</td><td>全体のPFS中央値7.7か月（長期追跡）</td></tr></tbody></table></div>
         </div>
         <div class="tc-body">
           <p class="trial-desc">カプマチニブ、テポチニブ、グマロンチニブはMET exon 14スキッピング変異に対するMET阻害薬。GEOMETRY mono-1、VISION、<a href="https://pubmed.ncbi.nlm.nih.gov/41132955/" target="_blank" rel="noopener">GLORY</a>は患者集団や解析時点が異なり、奏効率の横並びから薬剤間の優劣や同等性は判断できない。投与条件、コンパニオン診断、有害事象を確認する。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本（GL 2024/2025年版）：</strong>3剤ともに保険適用・推奨。1次治療から使用可能。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN：</strong>カプマチニブ・テポチニブはCategory 1。グマロンチニブは日本・中国承認だが米国未承認。</span></div>
-          </div>
+
           <div class="trial-card" style="margin-top:10px;box-shadow:none;border:0.5px solid var(--border)">
             <div class="tc-body" style="padding:12px 14px">
               <h3 class="table-heading" id="met-drugs">MET阻害薬の用量とコンパニオン診断</h3>
@@ -737,11 +721,10 @@ fetch('/lungatlas/nav.html')
           </div>
           <div class="drug-title">アミバンタマブ（ライブリバント®）単剤 — MET exon14 skipping</div>
           <div class="drug-sub">MET exon 14スキッピング変異陽性の進行NSCLC。第I相試験のコホート。</div>
-          <div class="stat-row">
-            <div class="stat"><div class="stat-val">50%</div><div class="stat-label">奏効率（未治療16例）</div></div>
-            <div class="stat"><div class="stat-val">19%</div><div class="stat-label">奏効率（MET標的治療歴のある53例）</div></div>
-            <div class="stat"><div class="stat-val">32%</div><div class="stat-label">奏効率（全97例）</div><div class="stat-vs">第I相、非比較試験</div></div>
-          </div>
+          <div class="table-scroll" role="region" aria-label="試験成績" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">比較・補足</th></tr></thead><tbody>
+<tr><th scope="row">奏効率（未治療16例）</th><td>50%</td><td>—</td></tr>
+<tr><th scope="row">奏効率（MET標的治療歴のある53例）</th><td>19%</td><td>—</td></tr>
+<tr><th scope="row">奏効率（全97例）</th><td>32%</td><td>第I相、非比較試験</td></tr></tbody></table></div>
         </div>
         <div class="tc-body">
           <p class="trial-desc">CHRYSALISのMET exon 14スキッピング変異コホートでは、未治療例、MET標的治療歴のない既治療例、MET標的治療歴のある例の奏効率はそれぞれ50%、46%、19%だった。他のMET阻害薬との直接比較はない。</p>
@@ -765,7 +748,7 @@ fetch('/lungatlas/nav.html')
                 <tr>
                   <td>RET融合</td>
                   <td>セルペルカチニブ（レットヴィモ®）<br>プラルセチニブ（<a href="https://www.ncch-accel.ncc.go.jp/jp/senshiniryo/iyakuhin/20260331_itiran.pdf#page=13" target="_blank" rel="noopener">国内未承認、2026年3月確認</a>）<!-- 国立がん研究センター承認状況一覧、整理番号128 --></td>
-                  <td>セルペルカチニブは1次治療から検討</td>
+                  <td>セルペルカチニブは1次治療から検討（<a href="#libretto431">LIBRETTO-431</a>）</td>
                   <td>肺腺癌の約1–2%。非喫煙者・若年に多い傾向</td>
                 </tr>
                 <tr>
@@ -785,6 +768,12 @@ fetch('/lungatlas/nav.html')
           </div>
         </div>
       </div>
+
+      <p>NTRK融合陽性例では、表に挙げた2剤のほかにレポトレクチニブも治療の選択肢となる。</p>
+      <h3 class="sec-h2" id="libretto431">RET融合陽性肺癌の一次治療（LIBRETTO-431）</h3>
+      <p class="trial-desc">進行RET融合陽性NSCLCの一次治療を比較した第3相試験。対照群に割り付けられた場合にペムブロリズマブの併用を予定していた212例を対象に、セルペルカチニブ群（129例）と白金製剤＋ペメトレキセド＋ペムブロリズマブ群（83例）を比較した。</p>
+      <p class="trial-desc">事前に計画した中間解析で、盲検下独立中央判定によるPFS中央値は、セルペルカチニブ群で24.8か月（95% CI 16.9–推定不能）、対照群で11.2か月（95% CI 8.8–16.8）だった。増悪または死亡のHRは0.46（95% CI 0.31–0.70、p&lt;0.001）。</p>
+      <p class="trial-desc"><a href="https://doi.org/10.1056/NEJMoa2309457" target="_blank" rel="noopener">Zhou C, Solomon B, Loong HH, et al. First-Line Selpercatinib or Chemotherapy and Pembrolizumab in RET Fusion–Positive NSCLC. N Engl J Med. 2023;389:1839–1850.</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37870973/" target="_blank" rel="noopener">PMID 37870973</a></p>
       <div class="next-row">
         <a class="next-btn" href="#p-kras">→ KRAS G12C（2次治療〜）へ</a>
         <a class="next-btn" href="#p-flow">→ 治療フローを確認</a>
@@ -793,7 +782,7 @@ fetch('/lungatlas/nav.html')
 
     <!-- KRAS G12C: 2次治療〜 -->
     <section id="p-kras" class="panel" role="tabpanel" aria-labelledby="t-kras" tabindex="0" hidden>
-      <h2 class="sec-h2 panel-title">KRAS G12C（2次治療以降）</h2>
+      <h2 class="sec-h2 panel-title"><span>05</span>KRAS G12C（2次治療以降）</h2>
       <div class="info-box" style="margin-bottom:16px">
         <strong>治療ライン：</strong>ここでは既治療例のソトラシブのデータを扱う。1次治療は組織型やPD-L1発現などに応じて選択する。
       </div>
@@ -802,22 +791,18 @@ fetch('/lungatlas/nav.html')
           <div class="tc-meta">
             <a class="trial-link" href="https://doi.org/10.1016/S0140-6736(23)00221-0" target="_blank" rel="noopener">CodeBreaK 200 <span class="ext">↗</span></a>
             <span class="jbadge j-nejm">Lancet 2023</span>
-            <span class="ybadge">第III相 · 345例 · 既治療</span>
+            <span class="ybadge">第Ⅲ相 · 345例 · 既治療</span>
           </div>
           <div class="drug-title">ソトラシブ（ルマケラス®）vs ドセタキセル</div>
           <div class="drug-sub">KRAS G12C変異陽性 · 既治療NSCLC · 肺腺癌の約12%に存在 · 喫煙者・男性に多い</div>
-          <div class="stat-row">
-            <div class="stat"><div class="stat-val">5.6か月</div><div class="stat-label">中央値 PFS</div><div class="stat-vs">vs 4.5か月（HR 0.66）</div></div>
-            <div class="stat"><div class="stat-val">28% vs 13%</div><div class="stat-label">ORR</div><div class="stat-vs">奏効率</div></div>
-            <div class="stat"><div class="stat-val">HR 1.01</div><div class="stat-label">OS ハザード比</div><div class="stat-vs">OSに統計学的有意差なし</div></div>
-          </div>
+          <div class="table-scroll" role="region" aria-label="試験成績" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">結果</th><th scope="col">比較・補足</th></tr></thead><tbody>
+<tr><th scope="row">PFS中央値</th><td>5.6か月</td><td>vs 4.5か月（HR 0.66）</td></tr>
+<tr><th scope="row">ORR</th><td>28% vs 13%</td><td>奏効率</td></tr>
+<tr><th scope="row">死亡のハザード比</th><td>HR 1.01</td><td>OSに統計学的有意差なし</td></tr></tbody></table></div>
         </div>
         <div class="tc-body">
           <p class="trial-desc">CodeBreaK 200では、白金製剤を含む化学療法と免疫チェックポイント阻害薬の治療歴がある患者を対象に、ソトラシブとドセタキセルを比較した。ソトラシブ群でPFSは延長したが、OSに統計学的有意差は認めなかった。主な有害事象の種類はレジメンによって異なる。</p>
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span><strong>日本：</strong>ソトラシブは、がん化学療法後に増悪したKRAS G12C変異陽性の切除不能な進行・再発NSCLCに国内適応がある。</span></div>
-            <div class="gl-item gl-us"><span><strong>NCCN：</strong>2次治療以降でCategory 1。1次治療での承認は現時点でなし。</span></div>
-          </div>
+
           <div class="tox-row"><span class="tox">下痢</span><span class="tox">悪心</span><span class="tox">疲労</span><span class="tox">肝機能異常</span></div>
         </div>
       </div>
@@ -826,12 +811,11 @@ fetch('/lungatlas/nav.html')
       </div>
     </section>
 
-
     <!-- FLOW -->
     <section id="p-flow" class="panel" role="tabpanel" aria-labelledby="t-flow" tabindex="0" hidden>
       <div class="trial-card">
         <div class="tc-body" style="padding-top:18px">
-          <h2 class="sec-h2" style="margin-top:0">診断から1次治療開始までのフロー</h2>
+          <h2 class="sec-h2" style="margin-top:0"><span>06</span>診断から1次治療開始までのフロー</h2>
           <div style="display:flex;flex-direction:column;gap:0">
             <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
               <div style="width:24px;height:24px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">1</div>
@@ -844,7 +828,7 @@ fetch('/lungatlas/nav.html')
               <div style="width:24px;height:24px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px">2</div>
               <div>
                 <div style="font-size:13px;font-weight:600;margin-bottom:3px">ドライバー遺伝子異常とPD-L1の検査</div>
-                <div style="font-size:12px;color:var(--text2);line-height:1.65"><a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/1/260101000000.html" target="_blank" rel="noopener">日本肺癌学会の診断指針</a>に沿って、対象遺伝子と検体に応じた検査を選ぶ。PD-L1発現は免疫組織化学で評価する。</div>
+                <p>薬物療法を検討する非小細胞肺癌では、EGFR、ALK、ROS1、BRAF、MET、RET、KRAS、HER2の遺伝子検査と、PD-L1発現を調べる免疫組織化学検査を並行して行う。</p>
               </div>
             </div>
             <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)">
@@ -871,6 +855,7 @@ fetch('/lungatlas/nav.html')
       </div>
     </section>
 
+    <p class="fine" id="guidelines">日本肺癌学会編『肺癌診療ガイドライン2026年版』　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/1/260101050100.html">分子診断</a> ／ <a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html">Ⅳ期非小細胞肺癌</a></p>
   </main>
 </div>
 

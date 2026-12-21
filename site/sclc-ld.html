@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -167,22 +167,22 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .trial-ref-btn.detail{background:#0d5c3a;color:#fff}
 .trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="article-journal.css">
+  <link rel="stylesheet" href="article-journal-v1.css">
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
     document.getElementById('nav-placeholder').innerHTML = h;
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -191,13 +191,10 @@ fetch('/lungatlas/nav.html')
 <div class="layout">
   <aside class="sidebar">
     <div class="sb-head">このページの内容</div>
-    <a class="sb-item active" href="#overview">治療方針の概要</a>
-    <a class="sb-item" href="#chemoradiation">化学放射線療法</a>
-    <a class="sb-item" href="#rt-schedule">放射線：分割・タイミング</a>
-    <a class="sb-item" href="#pci">予防的全脳照射（PCI）</a>
-    <a class="sb-item" href="#immuno">免疫地固め療法</a>
-    <a class="sb-item" href="#surgery">外科の役割</a>
-    <a class="sb-item" href="#guidelines">ガイドライン比較</a>
+    <a class="sb-item" href="#chemoradiation">01　化学放射線療法</a>
+    <a class="sb-item" href="#immuno">02　免疫地固め療法</a>
+    <a class="sb-item" href="#pci">03　予防的全脳照射</a>
+    <a class="sb-item" href="#surgery">04　早期例の外科治療</a>
     <div class="sb-head" style="margin-top:12px">関連ページ</div>
     <a class="sb-sub" href="/lungatlas/sclc-overview.html">SCLC 総論</a>
     <a class="sb-sub" href="/lungatlas/sclc-ed.html">進展型（ED-SCLC）</a>
@@ -205,78 +202,54 @@ fetch('/lungatlas/nav.html')
 
   <main class="main">
     <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › SCLC › <span>限局型（LD-SCLC）</span></div>
-    <div class="updated">最終更新 2026年7月8日 — 免疫地固め療法（ADRIATIC）追加</div>
-    <h1 class="art-h1">限局型小細胞肺癌<br>（LD-SCLC）治療</h1>
-    <p class="lead">限局型小細胞肺癌に対する化学放射線療法、放射線分割・タイミング、予防的全脳照射、免疫地固め療法、外科の役割について、原著試験データに基づき整理する。</p>
+    <div class="updated">最終更新 2026年12月21日 — ADRIATICのサブグループ解析・安全性・書誌情報を更新。誌面を改訂</div>
+    <h1 class="art-h1">限局型小細胞肺癌の治療</h1>
+    <div class="opening" id="overview"><p>限局型小細胞肺癌（LD-SCLC）では、化学療法と胸部放射線療法の同時併用（cCRT）後に病勢が進行していないかを評価する。</p>
+    <p><a href="#adriatic">ADRIATIC試験</a>では、根治的cCRT後に増悪のなかった患者を対象にデュルバルマブとプラセボを比較した。全生存期間（OS）の中央値はそれぞれ55.9か月、33.4か月だった。</p></div>
 
-    <h2 class="sec-h2" id="overview">治療方針の概要</h2>
-    <!-- 要確認：vaultから流し込み -->
+    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#chemoradiation">01　化学放射線療法</a>
+    <a class="sb-item" href="#immuno">02　免疫地固め療法</a>
+    <a class="sb-item" href="#pci">03　予防的全脳照射</a>
+    <a class="sb-item" href="#surgery">04　早期例の外科治療</a></details>
 
-    <h2 class="sec-h2" id="chemoradiation">化学放射線療法</h2>
+    <h2 class="sec-h2" id="chemoradiation"><span>01</span>化学放射線療法</h2>
 
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">限局型SCLC（LD-SCLC）は病変が放射線照射野に収まる病期であり、化学放射線療法（cCRT）による根治が治療目標となる。化学療法単独では胸部の局所制御が不十分で再発が多く、胸部放射線療法（TRT）の早期同時併用がLD-SCLCの標準治療として確立している。</p>
+    <p>限局型小細胞肺癌でPS 0–2の場合、白金製剤とエトポシドによる化学療法の早い段階から胸部放射線療法を併用する。</p>
 
-    <div class="note-box"><strong>エビデンスの根拠（Pignon 1992）：</strong>16のランダム化試験の個別患者データによるメタ解析で、胸部放射線療法の併用が化学療法単独と比べ3年全生存を約5.4%改善することが示された。これによりcCRTがLD-SCLCの標準治療として確立した。</div>
+    <h3 class="sec-h3" id="rt-schedule">胸部照射を1日1回とするか、2回とするか</h3>
+    <p>CONVERT試験は、1日2回の加速過分割照射（45 Gy／30回）に対して、1日1回の照射（66 Gy／33回）が全生存期間を延ばすかを検討した。</p>
+    <p>2017年の報告で、全生存期間の中央値は1日2回群で30か月、1日1回群で25か月だった。1日2回群を対照とした死亡のハザード比は1.18（95%信頼区間 0.95–1.45、p＝0.14）で、1日1回照射の優越性は示されなかった。この試験から両照射法が同等とは結論できない。</p>
 
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">放射線療法と同時に行う化学療法はシスプラチン+エトポシド（CDDP+ETP、PE療法）が標準レジメンである。通常4サイクル（3サイクルも許容される）が実施される。</p>
-
-    <div class="info-box"><strong>早期同時併用の原則：</strong>胸部放射線療法は化学療法のサイクル1〜2に同時に開始することが原則である。放射線の線量・分割方法・タイミングの詳細は <a href="#rt-schedule">放射線：分割・タイミング</a> セクションで扱う。</div>
-
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">cCRTの対象は、組織または細胞学的に確認されたLD-SCLCで、病変が放射線照射野に収まり、全身状態（PS）が良好な患者である。I/II期の一部では手術が選択肢となる場合もあるが、外科的役割の詳細は <a href="#surgery">外科の役割</a> セクションに譲る。</p>
-
-    <div class="warn-box">cCRTは食道炎・骨髄抑制・放射線肺臓炎などの毒性を伴う。cCRT完了後に病勢進行（PD）がなければ、免疫地固め療法（デュルバルマブ）が新たな標準となった（→ <a href="#immuno">免疫地固め療法セクション</a> 参照）。</div>
+    <div class="warn-box">cCRTは食道炎・骨髄抑制・放射線肺臓炎などの毒性を伴う。cCRT後に増悪がなかった患者については、<a href="#immuno">デュルバルマブによる地固め療法</a>を参照。</div>
 
     <!-- 出典 -->
-    <h3 class="sec-h3">出典</h3>
+    <h3 class="sec-h3">胸部放射線療法の参考文献</h3>
     <ol class="ref-list">
+      <li>Faivre-Finn C, Snee M, Ashcroft L, et al. Concurrent once-daily versus twice-daily chemoradiotherapy in patients with limited-stage small-cell lung cancer (CONVERT): an open-label, phase 3, randomised, superiority trial. <a href="https://doi.org/10.1016/S1470-2045(17)30318-2">Lancet Oncol. 2017;18:1116–1125.</a></li>
       <li>Pignon JP, et al. A meta-analysis of thoracic radiotherapy for small-cell lung cancer. <em>N Engl J Med.</em> 1992;327:1618-1624. <a href="https://doi.org/10.1056/NEJM199212033272302" target="_blank" rel="noopener">doi:10.1056/NEJM199212033272302</a> PMID 1331787</li>
     </ol>
 
-    <h2 class="sec-h2" id="rt-schedule">放射線：分割・タイミング</h2>
-    <!-- 要確認：vaultから流し込み -->
+    <h2 class="sec-h2" id="immuno"><span>02</span>免疫地固め療法</h2>
 
-    <h2 class="sec-h2" id="pci">予防的全脳照射（PCI）</h2>
-    <!-- 要確認：vaultから流し込み -->
-
-    <h2 class="sec-h2" id="immuno">免疫地固め療法</h2>
-
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">LD-SCLCでは根治的cCRT（±奏効例へのPCI）が標準だが、多くが再発する。ADRIATIC試験はcCRT後にPDがなかった患者へのデュルバルマブ地固めがOS・PFSを有意に改善することを示し、2025年3月に「根治的化学放射線療法後の維持療法」として本邦でも承認された。CRT後PDなしLD-SCLCへの免疫療法として本邦初の承認である。</p>
-
-    <div class="info-box"><strong>国内承認（2025/3/27）：</strong>デュルバルマブ（イミフィンジ）が「限局型小細胞肺癌における根治的化学放射線療法後の維持療法」として承認。用法：1500mg 4週ごと（Q4W）。CRT後PDなしLD-SCLCへの免疫療法として本邦初。ADRIATIC試験に基づく。</div>
+    <p>ADRIATIC試験では、同時化学放射線療法後に増悪のなかったPS 0–1の患者を、治療終了から42日以内に無作為に割り付けた。</p>
 
     <!-- ADRIATIC 詳細 -->
     <h3 class="sec-h3" id="adriatic">ADRIATIC</h3>
     <div class="flow-card">
-      <div class="stat-row">
-        <div class="stat">
-          <div class="stat-val">HR 0.73</div>
-          <div class="stat-label">OS ハザード比</div>
-          <div class="stat-vs">98.321%CI 0.54–0.98、p=0.01 ※</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">55.9ヶ月</div>
-          <div class="stat-label">中央値 OS（デュルバルマブ群）</div>
-          <div class="stat-vs">vs 33.4ヶ月（プラセボ群）</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">HR 0.76</div>
-          <div class="stat-label">PFS ハザード比</div>
-          <div class="stat-vs">97.195%CI 0.59–0.98、p=0.02 ※</div>
-        </div>
-      </div>
-      <p style="font-size:10.5px;color:var(--text3);margin:-4px 0 12px;line-height:1.5">※ CIは中間解析のα調整値（通常の95%CIではない）。追跡期間中央値 37.2ヶ月。</p>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">試験デザイン</p>
+      <p style="font-size:10.5px;color:var(--text3);margin:-4px 0 12px;line-height:1.5">OS・PFSのハザード比の信頼区間は中間解析に伴う多重性を調整した値である。OSの打ち切り例における追跡期間中央値は両群とも37.2か月。</p>
+
+      <h4>試験デザイン</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>第3相、ランダム化、二重盲検、プラセボ対照</li>
-        <li>対象：I-III期LD-SCLC（I/II期は手術不能例のみ）、根治的cCRT（プラチナ+エトポシド、放射線はCT2サイクル終了までに開始）後にPDなし（CR/PR/SD）、WHO PS0-1、cCRT完了後42日以内</li>
-        <li>介入群：デュルバルマブ 1500mg Q4W、最長24ヶ月</li>
+        <li>対象：I-III期LD-SCLC（I/II期は手術不能例のみ）、根治的cCRT（プラチナ+エトポシド、放射線は化学療法の第2サイクル終了までに開始）後にPDなし（CR/PR/SD）、WHO PS0-1、cCRT完了後42日以内</li>
+        <li>介入群：デュルバルマブ 1500mg Q4W、最長24か月</li>
         <li>対照群：プラセボ Q4W。※デュルバルマブ+トレメリムマブ群は盲検維持のため本報告に含まれず</li>
         <li>層別化因子：病期（I/II vs III）、PCIの有無</li>
         <li>主要評価項目：OS、PFS（第1回計画中間解析、データカットオフ2024/1/15）</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">患者背景</p>
+      <h4>患者背景</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>登録数：デュルバルマブ群264例、プラセボ群266例</li>
         <li>年齢中央値：両群62歳</li>
@@ -285,52 +258,44 @@ fetch('/lungatlas/nav.html')
         <li>PCI施行：両群53.8%</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">有効性データ（中間解析）</p>
+      <h4>有効性（中間解析）</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：55.9ヶ月（95%CI 37.3-NR） vs 33.4ヶ月（95%CI 25.5-39.9）、HR 0.73（98.321%CI 0.54–0.98）、p=0.01</li>
-        <li>OS率：24ヶ月 68.0% vs 58.5%、36ヶ月 56.5% vs 47.6%</li>
-        <li>PFS：16.6ヶ月（95%CI 10.2-28.2） vs 9.2ヶ月（95%CI 7.4-12.9）、HR 0.76（97.195%CI 0.59–0.98）、p=0.02</li>
-        <li>PFS率：24ヶ月 46.2% vs 34.2%</li>
-        <li>サブグループ解析（放射線分割別・PCI別・病期別のOS-HR）：転記精度の確認が未完了のため現時点では値を掲載しない。原著 Figure 1B（NEJM 2024;391:1318）の直接照合後に追記予定【要原著照合】。</li>
+        <li>OS：55.9か月（95%CI 37.3-NR） vs 33.4か月（95%CI 25.5-39.9）、HR 0.73（98.321%CI 0.54–0.98）、p=0.01</li>
+        <li>OS率：24か月 68.0% vs 58.5%、36か月 56.5% vs 47.6%</li>
+        <li>PFS：16.6か月（95%CI 10.2-28.2） vs 9.2か月（95%CI 7.4-12.9）、HR 0.76（97.195%CI 0.59–0.98）、p=0.02</li>
+        <li>PFS率：24か月 46.2% vs 34.2%</li>
+        <li>病期別の死亡HR（95% CI）は、I–II期で0.92（0.40–2.11）、III期で0.71（0.55–0.91）。</li>
+        <li>胸部照射が1日1回の群では死亡HR 0.72（95% CI 0.55–0.95）、1日2回の群では0.68（0.40–1.14）。</li>
+        <li>予防的全脳照射（PCI）ありでは死亡HR 0.75（95% CI 0.52–1.07）、なしでは0.71（0.51–0.99）。いずれも各層内でデュルバルマブとプラセボを比較した探索的解析で、照射法やPCIの有無による優劣は判断できない。</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">安全性データ</p>
+      <h4>安全性</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>Grade3以上有害事象：24.4% vs 24.2%（両群同等）</li>
-        <li>肺臓炎 Grade3/4：3.1%（8/262） vs 2.6%（7/265）、致死例：デュルバルマブ群1例</li>
-        <li>肺臓炎 全Grade：38.2%（100/262） vs 30.2%（80/265）【付録Table S3ベース・要原著確認】</li>
+        <li>全原因のGrade 3–4有害事象はデュルバルマブ群で64/262例（24.4%）、プラセボ群で64/265例（24.2%）。</li>
+        <li>肺臓炎または放射線肺臓炎（因果関係を問わず集計）は全Gradeで100/262例（38.2%） vs 80/265例（30.2%）。</li>
+        <li>このうちGrade 3–4は8例（3.1%） vs 7例（2.6%）、Grade 5は1例（0.4%） vs 0例。</li>
         <li>治療中止に至ったAE：16.4%（43/262） vs 10.6%（28/265）</li>
         <li>致死的AE：2.7%（7/262） vs 1.9%（5/265）</li>
       </ul>
 
-      <div class="trial-meta-row">
-        <div class="trial-meta-item"><span class="meta-label">スポンサー</span><span class="meta-val">AstraZeneca</span></div>
-        <div class="trial-meta-item"><span class="meta-label">NCT番号</span><span class="meta-val">NCT03703297</span></div>
-        <div class="trial-meta-item"><span class="meta-label">DOI</span><span class="meta-val"><a href="https://doi.org/10.1056/NEJMoa2404873" target="_blank" rel="noopener">10.1056/NEJMoa2404873 ↗</a></span></div>
-      </div>
     </div>
 
-    <div class="warn-box">cCRT後の投与のため放射線肺臓炎/肺臓炎が最重要AE。Grade3/4は両群同等（3.1% vs 2.6%）だが致死例が報告されており、投与中の呼吸器症状・画像モニタリングが必要。</div>
-
-    <div class="note-box">ADRIATICはcCRT後LD-SCLCの地固めでOS・PFSを改善した初の第3相二重盲検RCT（対照プラセボ、直接比較）。本報告はデュルバルマブ群 vs プラセボ群の中間解析。デュルバルマブ+トレメリムマブ群は盲検維持のため未報告。OS/PFSのCIは中間解析のα調整値（通常の95%CIではない）。サブグループ別（放射線分割・PCI・病期）のハザード比は原著Figure 1Bの直接照合後に追記予定。COI: スポンサーはAstraZeneca。</div>
-
-    <!-- COI開示 -->
-    <div class="coi-bar">
-      <strong>スポンサー（COI）：</strong>ADRIATICはAstraZenecaが資金提供・試験実施。著者の多くがスポンサーとの利益相反を開示している。
-    </div>
+    <div class="warn-box">肺臓炎または放射線肺臓炎による試験薬の中止は、デュルバルマブ群で23/262例（8.8%）、プラセボ群で8/265例（3.0%）だった。</div>
 
     <!-- 出典 -->
-    <h3 class="sec-h3">出典</h3>
+    <h3 class="sec-h3">参考文献</h3>
     <ol class="ref-list">
-      <li>Spigel DR, et al. Durvalumab after chemoradiotherapy in limited-stage small-cell lung cancer (ADRIATIC): a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial. <em>N Engl J Med.</em> 2024;391:1313-1327. doi: <a href="https://doi.org/10.1056/NEJMoa2404873" target="_blank" rel="noopener">10.1056/NEJMoa2404873</a>（ADRIATIC、NCT03703297）</li>
+      <li>Cheng Y, Spigel DR, Cho BC, et al. Durvalumab after Chemoradiotherapy in Limited-Stage Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2024;391:1313-1327. doi: <a href="https://doi.org/10.1056/NEJMoa2404873" target="_blank" rel="noopener">10.1056/NEJMoa2404873</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/39268857/" target="_blank" rel="noopener">PMID 39268857</a>（ADRIATIC）</li>
     </ol>
 
-    <h2 class="sec-h2" id="surgery">外科の役割</h2>
-    <!-- 要確認：vaultから流し込み -->
+    <h2 class="sec-h2" id="pci"><span>03</span>予防的全脳照射</h2>
+    <p>限局型で予防的全脳照射（PCI）の対象となるのは、初回治療で完全寛解を得た患者である。照射線量の目安は25 Gy／10回。<a href="sclc-ed.html#rt-pci">進展型で頭部MRIによる経過観察と比較した試験</a>とは対象が異なる。</p>
+    <h2 class="sec-h2" id="surgery"><span>04</span>早期例の外科治療</h2>
+    <p>小細胞肺癌でも、臨床病期Ⅰ～ⅡA期でリンパ節転移のない症例（TNM第9版、N0）は切除の対象となる。完全切除後には白金製剤を含む併用化学療法を検討する。</p>
 
-    <h2 class="sec-h2" id="guidelines">ガイドライン比較</h2>
-    <!-- 要確認：vaultから流し込み -->
+    <p class="fine">各試験の著者の利益相反については、参考文献に挙げた原著の開示欄を参照。</p>
 
+    <p class="fine" id="guidelines">日本肺癌学会編『肺癌診療ガイドライン2026年版』　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103010100.html">限局型小細胞肺癌</a> ／ <a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103030100.html">予防的全脳照射</a></p>
   </main>
 </div>
 
@@ -339,15 +304,5 @@ fetch('/lungatlas/nav.html')
   <span>Built on trials, not textbooks. — lungatlas.io</span>
 </footer>
 
-<script>
-// スムーズスクロール
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const id=a.getAttribute('href').slice(1);
-    const el=document.getElementById(id);
-    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
-  });
-});
-</script>
 </body>
 </html>

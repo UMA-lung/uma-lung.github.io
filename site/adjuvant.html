@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,7 +38,6 @@
 }
 /* 見出しserif（第2段階） */
 .art-h1,.sec-h2{font-family:var(--serif)}
-
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -113,19 +112,6 @@ body {
   font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 12px;
 }
 
-.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
-.tab {
-  font-size: 12.5px; padding: 6px 16px; border-radius: 20px;
-  border: 1px solid var(--border); background: var(--surface);
-  color: var(--text2); cursor: pointer; font-family: var(--font);
-  transition: all .15s;
-}
-.tab:hover { border-color: var(--border2); color: var(--green-dark); }
-.tab.active {
-  background: var(--green-dark); color: #fff;
-  border-color: var(--green-dark); font-weight: 500;
-}
-
 .note-box {
   background: var(--surface2); border: 1px solid var(--border2);
   border-radius: var(--radius); padding: 12px 14px;
@@ -137,9 +123,6 @@ body {
   border-radius: var(--radius); padding: 12px 14px;
   font-size: 12px; color: var(--amber-dark); line-height: 1.75; margin: 14px 0;
 }
-
-.panel { display: none; }
-.panel.active { display: block; }
 
 .trial-card {
   background: var(--surface); border: 1px solid var(--border);
@@ -302,22 +285,44 @@ body {
   .nav-links { display: none; }
 }
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <link rel="stylesheet" href="article-journal.css">
+  <link rel="stylesheet" href="perioperative-guide.css">
+  <link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt .main :is(.trial-card,.review-card,.review-col,.checklist-card,.tc-body,.tc-top,.tip-box,.info-box,.warn-box,.note-box){
+ background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;min-width:0}
+.alt .main :is(.tc-body,.tc-top,.review-card,.checklist-card){margin-block:16px}
+.alt .main :is(.data-table,.comp-table){width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.alt .main .data-table :is(th,td){color:var(--text2);font-size:14px;line-height:1.65;padding:9px;border:0;border-bottom:1px solid var(--border);background:transparent;vertical-align:top}
+.alt .main .data-table th{color:var(--green-dark);font-weight:600;background:var(--surface2)}
+.alt .main .data-table tr{background:transparent}
+.alt .main .tc-body{max-width:100%;overflow-x:auto}
+.alt .main :is(.point-list,.checklist,.refs-list) li{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.alt .main .sec-h2{scroll-margin-top:80px}
+.alt .main :is(.drug-title,.drug-sub,.tc-meta,.tox-row){line-height:1.75;flex-wrap:wrap}
+.alt .main :is(.jbadge,.ybadge,.tox,.new-badge){background:transparent;border:0;padding:0 8px 0 0;color:var(--text2);font-size:13px}
+.alt .main .toc a{display:block;padding:7px 0}
+.alt .main .op-section{scroll-margin-top:80px}
+.alt .main .op-guide{margin:14px 0}
+.alt .main .op-back{display:none}
+@media(max-width:850px){.alt .main :is(.review-half,.checklist-grid){display:block}.alt .main .data-table{min-width:590px}}
+@media print{.alt .main .tc-body{overflow:visible}.alt .main .data-table{min-width:0}.alt .main .data-table :is(th,td){font-size:9pt;padding:3px;white-space:normal}}
+</style>
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
     document.getElementById('nav-placeholder').innerHTML = h;
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -329,40 +334,38 @@ fetch('/lungatlas/nav.html')
       <div class="sb-head">薬物療法</div>
       <div style="padding:2px 18px 4px">
         <div style="font-size:10.5px;color:var(--text3);padding:4px 0 2px">1次治療</div>
-        <a class="sb-sub" href="/lungatlas/driver-positive.html">変異陽性 NSCLC</a>
-        <a class="sb-sub" href="/lungatlas/driver-negative.html">変異陰性 NSCLC</a>
+        <a class="sb-sub" href="driver-positive.html">変異陽性 NSCLC</a>
+        <a class="sb-sub" href="driver-negative.html">変異陰性 NSCLC</a>
       </div>
-      <a class="sb-item" href="/lungatlas/perioperative.html">周術期薬物療法</a>
-      <a class="sb-sub" href="/lungatlas/cm816.html">└ CheckMate 816 詳細</a>
-      <a class="sb-item active" href="/lungatlas/adjuvant.html">術後補助療法</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-adaura">└ ADAURA（EGFR）</a>
-      <a class="sb-sub" href="/lungatlas/adaura.html">　└ 詳細ページ</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-alina">└ ALINA（ALK）</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-impower">└ IMpower010（PD-L1陽性）</a>
+      <a class="sb-item" href="perioperative.html">周術期薬物療法</a>
+
+        <a class="sb-sub" href="#p-adaura">01　EGFR｜ADAURA</a>
+        <a class="sb-sub" href="#p-alina">02　ALK｜ALINA</a>
+        <a class="sb-sub" href="#p-impower">03　PD-L1｜IMpower010</a>
+        <a class="sb-sub" href="#p-cyto">04　細胞毒性化学療法｜UFT・白金併用</a>
+        <a class="sb-sub" href="#references">05　参考文献</a>
+      <div class="sb-head">関連ページ</div>
+      <a class="sb-sub" href="perioperative.html">術前・術前＋術後の治療</a>
+      <a class="sb-sub" href="cm816.html">CheckMate 816 詳細</a>
+      <a class="sb-sub" href="kn671.html">KEYNOTE-671 詳細</a>
+      <a class="sb-sub" href="adaura.html">ADAURA 詳細</a>
     </div>
   </aside>
 
   <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <span>術後補助療法</span></div>
-    <div class="updated">最終更新 2026年6月 — IMpower010 5年最終解析（JCO 2025）・ALINA 4年フォローアップ（ESMO 2025）・ALCHEMIST陰性結果（ASCO 2026）反映</div>
-    <h1 class="art-h1">完全切除 NSCLC<br>術後補助療法</h1>
+    <div class="crumb"><a href="index.html#chemo">薬物療法</a> › <span>術後補助療法</span></div>
+    <div class="updated">最終更新 2026年12月21日（ADAURAの術後化学療法別解析・ALINAの解析対象・IMpower010のPD-L1別解析を更新）</div>
+    <h1 class="art-h1">完全切除後の非小細胞肺癌に対する補助療法</h1>
+    <div class="opening"><p>術後に分子標的薬を使う試験でも、白金製剤による化学療法の位置づけは異なる。<a href="#p-adaura">ADAURA</a>では術後化学療法を行うかどうかを無作為化の前に決め、<a href="#p-alina">ALINA</a>では術後化学療法そのものを対照とした。</p>
+    <p><a href="#p-impower">IMpower010</a>で比較したのは、シスプラチン併用化学療法を受けた後のアテゾリズマブと支持療法である。</p></div>
+    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#p-adaura">01　EGFR｜ADAURA</a><a class="sb-item" href="#p-alina">02　ALK｜ALINA</a><a class="sb-item" href="#p-impower">03　PD-L1｜IMpower010</a><a class="sb-item" href="#p-cyto">04　細胞毒性化学療法｜UFT・白金併用</a><a class="sb-item" href="#references">05　参考文献</a></details>
+    <div id="guide" class="op-guide">
+      <a href="perioperative.html">← 手術前から始める治療と3試験の比較</a>
 
-    <div class="note-box" style="margin-bottom:16px">
-      術後補助療法の主要試験は対象変異・対象Stage・術後化学療法の有無・対照群がそれぞれ異なる。直接比較試験は存在せず、数値の横断比較は参考程度にとどめる。ADAURA（オシメルチニブ）・ALINA（アレクチニブ）はドライバー変異陽性に限定、IMpower010（アテゾリズマブ）は実臨床上EGFR/ALK陰性例のPD-L1陽性でベネフィットが明確（試験自体はEGFR/ALK検査必須ではなかった）。UFTはStage I腺癌を対象とした日本発のデータで、ドライバー変異が考慮されていない時代の試験である点に注意。なお、術後ニボルマブはALCHEMIST試験（ASCO 2026）でEGFR/ALK陰性例に有意差を示さなかった。
     </div>
 
-    <p class="lead">完全切除NSCLCに対する術後補助療法を、ドライバー変異の有無で整理する。EGFR陽性にはオシメルチニブ（ADAURA）、ALK陽性にはアレクチニブ（ALINA）、実臨床上EGFR/ALK陰性のPD-L1陽性例ではアテゾリズマブ（IMpower010、術後化学療法後）が選択肢となる。細胞毒性化学療法（白金併用・UFT）は変異の有無を問わない古典的選択肢として併載する。</p>
-
-    <div style="margin-bottom:8px;font-size:11px;color:var(--text3);font-weight:500;letter-spacing:.04em">試験・テーマで絞り込む</div>
-    <div class="tabs">
-      <button class="tab active" onclick="sw('adaura',this)">EGFR陽性 — ADAURA</button>
-      <button class="tab" onclick="sw('alina',this)">ALK陽性 — ALINA</button>
-      <button class="tab" onclick="sw('impower',this)">IMpower010（PD-L1陽性例）</button>
-      <button class="tab" onclick="sw('cyto',this)">細胞毒性化学療法 — UFT・白金併用</button>
-    </div>
-
-    <!-- ===== タブ1：ADAURA ===== -->
-    <div id="p-adaura" class="panel active">
+    <a class="op-back" href="#guide">目次へ ↑</a>
+    <div id="p-adaura" class="op-section"><h2 class="sec-h2"><span>01</span>EGFR｜ADAURA</h2>
       <div class="trial-card">
         <div class="tc-top">
           <div class="tc-meta">
@@ -375,23 +378,6 @@ fetch('/lungatlas/nav.html')
           <div class="drug-title">オシメルチニブ 80mg/日 経口 ×最長3年 vs プラセボ</div>
           <div class="drug-sub">完全切除NSCLC · EGFR exon19del/L858R · Stage IB–IIIA（UICC/AJCC第7版）· 術後化学療法は施行・不施行を問わない</div>
 
-          <div class="stat-row">
-            <div class="stat">
-              <div class="stat-val">HR 0.17</div>
-              <div class="stat-label">DFS（Stage II–IIIA, 主要評価）</div>
-              <div class="stat-vs">vs プラセボ（0.11–0.26）NEJM 2020</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.49</div>
-              <div class="stat-label">OS（IB–IIIA, 最終解析）</div>
-              <div class="stat-vs">5年OS 88% vs 78% · NEJM 2023</div>
-            </div>
-            <div class="stat">
-              <div class="stat-val">HR 0.24</div>
-              <div class="stat-label">CNS DFS（II–IIIA）</div>
-              <div class="stat-vs">0.14–0.42 · 中枢神経再発抑制</div>
-            </div>
-          </div>
         </div>
         <div class="tc-body">
           <div style="overflow-x:auto;margin-bottom:14px">
@@ -401,13 +387,13 @@ fetch('/lungatlas/nav.html')
                   <th>エンドポイント</th>
                   <th>オシメルチニブ</th>
                   <th>プラセボ</th>
-                  <th>HR (95%CI)</th>
+                  <th>HR（記載がなければ95%信頼区間）</th>
                   <th>出典</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td class="td-key">DFS Stage II–IIIA（24ヶ月・主要評価）</td><td>90%</td><td>44%</td><td style="font-family:var(--mono)">0.17（0.11–0.26）</td><td>NEJM 2020</td></tr>
-                <tr><td class="td-key">DFS IB–IIIA全体（24ヶ月）</td><td>89%</td><td>52%</td><td style="font-family:var(--mono)">0.20（0.15–0.27）</td><td>NEJM 2020</td></tr>
+                <tr><td class="td-key">DFS Stage II–IIIA（24か月・主要評価）</td><td>90%</td><td>44%</td><td style="font-family:var(--mono)">0.17（99.06% CI 0.11–0.26）</td><td>NEJM 2020</td></tr>
+                <tr><td class="td-key">DFS IB–IIIA全体（24か月）</td><td>89%</td><td>52%</td><td style="font-family:var(--mono)">0.20（99.12% CI 0.14–0.30）</td><td>NEJM 2020</td></tr>
                 <tr><td class="td-key">DFS II–IIIA（4年DFS率）</td><td>70%</td><td>29%</td><td style="font-family:var(--mono)">0.23（0.18–0.30）</td><td>JCO 2023</td></tr>
                 <tr><td class="td-key">OS Stage II–IIIA（5年OS率）</td><td>85%</td><td>73%</td><td style="font-family:var(--mono)">0.49（0.33–0.73）</td><td>NEJM 2023</td></tr>
                 <tr><td class="td-key">OS IB–IIIA全体（5年OS率）</td><td>88%</td><td>78%</td><td style="font-family:var(--mono)">0.49（0.34–0.70）</td><td>NEJM 2023</td></tr>
@@ -415,29 +401,27 @@ fetch('/lungatlas/nav.html')
             </table>
           </div>
 
-          <div class="note-box" style="margin-bottom:14px">
-            OS最終解析（データカットオフ2023年1月）でIB–IIIA全体のOS HR 0.49（p&lt;0.001、5年OS 88% vs 78%）と強力な結果。ただしイベント成熟度は約18%と低く、プラセボ群の一部が再発後にオシメルチニブへ移行している。DFS改善がOS改善に寄与した一方、後治療による交絡の評価は今後の課題。CNS再発抑制（CNS DFS HR 0.24）は副次評価項目。Stage IBの適応はGL間でニュアンスが異なる。
-          </div>
-
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>EGFR変異陽性の完全切除NSCLCに対する術後補助療法として承認・保険適用あり（2021年）。推奨Stageや術後化学療法との位置づけは、日本肺癌学会GLに従って判断する。</span></div>
-            <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>NCCN：</strong>Stage IB–IIIAでカテゴリー1。術後化学療法との逐次投与を推奨</span></div>
-            <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>ESMO：</strong>Stage II–IIIAに推奨。Stage IBは個別判断</span></div>
-          </div>
+<h3 class="sec-h3">術後化学療法の有無と無病生存期間</h3>
+          <p>ADAURAでは、完全切除後のⅠB～ⅢA期682例中410例（60%）が、オシメルチニブまたはプラセボへの割付前に術後化学療法を受けた。化学療法の有無で分けた初回解析の結果を示す。</p>
+          <div class="table-scroll" role="region" aria-label="再発または死亡のハザード比" tabindex="0"><table class="comp-table"><caption>再発または死亡のハザード比</caption><thead><tr><th scope="col">術後化学療法</th><th scope="col">オシメルチニブ</th><th scope="col">プラセボ</th><th scope="col">HR（95%信頼区間）</th></tr></thead><tbody>
+<tr><th scope="row">あり</th><td>203例</td><td>207例</td><td>0.16（0.10–0.26）</td></tr>
+<tr><th scope="row">なし</th><td>136例</td><td>136例</td><td>0.23（0.13–0.40）</td></tr></tbody></table></div>
+          <p>いずれの集団でも、比較したのはオシメルチニブとプラセボである。術後化学療法の実施は無作為に決めていないため、この結果から化学療法を省略できるかどうかは判断できない。</p>
 
           <div class="tox-row">
             <span class="tox">皮疹</span><span class="tox">下痢</span><span class="tox">爪囲炎</span><span class="tox">口内炎</span><span class="tox">まれにILD・QTc延長</span>
           </div>
-          <div class="coi-note">AstraZeneca資金提供</div>
+
           <div style="margin-top:12px">
-            <a href="/lungatlas/adaura.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">ADAURA 詳細解説 →</a>
+            <a href="adaura.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">ADAURA 詳細解説 →</a>
           </div>
         </div>
       </div>
     </div><!-- /p-adaura -->
 
     <!-- ===== タブ2：ALINA ===== -->
-    <div id="p-alina" class="panel">
+    <a class="op-back" href="#guide">目次へ ↑</a>
+    <div id="p-alina" class="op-section"><h2 class="sec-h2"><span>02</span>ALK｜ALINA</h2>
       <div class="trial-card">
         <div class="tc-top">
           <div class="tc-meta">
@@ -447,26 +431,9 @@ fetch('/lungatlas/nav.html')
             <span class="ybadge">Phase III · n=257</span>
             <span class="new-badge">国内承認 2024年8月</span>
           </div>
-          <div class="drug-title">アレクチニブ 600mg×2/日 経口 ×24ヶ月 vs 白金製剤ベース化学療法</div>
+          <div class="drug-title">アレクチニブ 600mg×2/日 経口 ×24か月 vs 白金製剤ベース化学療法</div>
           <div class="drug-sub">完全切除NSCLC · ALK融合遺伝子陽性 · Stage IB（腫瘍≥4cm）–IIIA（UICC/AJCC第7版）· 対照：CDDP 75mg/m² + VNR/GEM/PEM 4サイクル · 化学療法の併用は義務付けられていない</div>
 
-          <div class="stat-row">
-            <div class="stat blue">
-              <div class="stat-val">HR 0.24</div>
-              <div class="stat-label">DFS（ITT・IB–IIIA, 主要評価）</div>
-              <div class="stat-vs">再発・死亡リスク76%低下（0.13–0.43, p&lt;0.001）</div>
-            </div>
-            <div class="stat blue">
-              <div class="stat-val">HR 0.22</div>
-              <div class="stat-label">CNS DFS（ITT）</div>
-              <div class="stat-vs">0.08–0.58 · 中枢神経再発抑制</div>
-            </div>
-            <div class="stat blue">
-              <div class="stat-val">98.4%</div>
-              <div class="stat-label">4年OS率（アレクチニブ群）</div>
-              <div class="stat-vs">ESMO 2025学会報告 · OSは依然未成熟</div>
-            </div>
-          </div>
         </div>
         <div class="tc-body">
           <div style="overflow-x:auto;margin-bottom:14px">
@@ -481,36 +448,29 @@ fetch('/lungatlas/nav.html')
                 </tr>
               </thead>
               <tbody>
-                <tr><td class="td-key">DFS Stage II–IIIA（主要評価）</td><td>中央値NR</td><td>44.4ヶ月</td><td style="font-family:var(--mono)">0.24（0.13–0.45）</td><td>NEJM 2024</td></tr>
-                <tr><td class="td-key">DFS ITT（IB–IIIA, 主要評価）</td><td>中央値NR</td><td>41.3ヶ月</td><td style="font-family:var(--mono)">0.24（0.13–0.43）</td><td>NEJM 2024</td></tr>
+                <tr><td class="td-key">DFS Stage II–IIIA（主要評価）</td><td>中央値NR</td><td>44.4か月</td><td style="font-family:var(--mono)">0.24（0.13–0.45）</td><td>NEJM 2024</td></tr>
+                <tr><td class="td-key">DFS ITT（IB–IIIA, 主要評価）</td><td>中央値NR</td><td>41.3か月</td><td style="font-family:var(--mono)">0.24（0.13–0.43）</td><td>NEJM 2024</td></tr>
                 <tr><td class="td-key">2年DFS率（ITT）</td><td>93.6%</td><td>63.7%</td><td>—</td><td>NEJM 2024</td></tr>
                 <tr><td class="td-key">3年DFS率（ITT）</td><td>88.7%</td><td>54.0%</td><td>—</td><td>NEJM 2024</td></tr>
                 <tr><td class="td-key">CNS DFS（ITT）</td><td>—</td><td>—</td><td style="font-family:var(--mono)">0.22（0.08–0.58）</td><td>NEJM 2024</td></tr>
-                <tr><td class="td-key">OS</td><td colspan="2" style="text-align:center">未成熟（4年OS率 98.4%）</td><td>データ未成熟</td><td>ESMO 2025学会報告</td></tr>
+                <tr><td class="td-key">OS</td><td colspan="2" style="text-align:center">未成熟（アレクチニブ群の4年OS率 98.4%）</td><td>データ未成熟</td><td>ESMO 2025学会報告</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="note-box" style="margin-bottom:14px">
-            対照群が白金製剤化学療法である点がADAURA（プラセボ対照）と異なるため、HRの解釈に注意。追跡期間中央値27.9ヶ月（初回・NEJM 2024）→約47ヶ月（ESMO 2025学会報告、Abstract 1787MO）でOSは依然未成熟だが、4年OS率98.4%と良好なトレンド。査読論文化後に更新予定。多くの再発イベントは2年の投与終了後に発生しており、至適投与期間は議論がある。ALK検査法（IHC/FISH/NGS）により検出に差が出うる。術後補助の用量600mg×2/日は進行・再発の国内承認用量（300mg×2/日）の2倍で、日本人集団の安全性・PKはJSMO 2025で別途報告。
-          </div>
-
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>2024年8月に「ALK融合遺伝子陽性NSCLCにおける術後補助療法」として適応追加承認（希少疾病用医薬品・優先審査）。肺癌診療GLでの推奨Stageは原典（日本肺癌学会ガイドライン）に基づき確認する。<!-- 要確認：GL推奨Stage・推奨グレード --></span></div>
-            <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>NCCN/FDA：</strong>Stage IB–IIIAでカテゴリー1。FDA承認2024年4月</span></div>
-            <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>ESMO/EMA：</strong>Stage IB–IIIAに推奨</span></div>
-          </div>
+<p>ALINAの主要評価項目は無病生存期間（DFS）で、まずⅡ～ⅢA期、続いてⅠB期を含む全体集団の順に検定した。Ⅱ～ⅢA期の2年DFS率はアレクチニブ群93.8%、化学療法群63.0%だった。全体集団もHRは0.24だが、対象と信頼区間が異なる。</p>
 
           <div class="tox-row">
             <span class="tox">肝機能障害</span><span class="tox">CK上昇・筋肉痛</span><span class="tox">便秘</span><span class="tox">浮腫</span><span class="tox">光線過敏</span><span class="tox">徐脈</span><span class="tox">貧血</span>
           </div>
-          <div class="coi-note">F. Hoffmann–La Roche資金提供</div>
+
         </div>
       </div>
     </div><!-- /p-alina -->
 
     <!-- ===== タブ3：IMpower010 ===== -->
-    <div id="p-impower" class="panel">
+    <a class="op-back" href="#guide">目次へ ↑</a>
+    <div id="p-impower" class="op-section"><h2 class="sec-h2"><span>03</span>PD-L1｜IMpower010</h2>
       <div class="trial-card">
         <div class="tc-top">
           <div class="tc-meta">
@@ -524,27 +484,10 @@ fetch('/lungatlas/nav.html')
           <div class="drug-title">アテゾリズマブ 1200mg q3w ×16サイクル vs 最良支持療法（BSC）</div>
           <div class="drug-sub">完全切除NSCLC（Stage IB≥4cm–IIIA, UICC/AJCC第7版）· 術後シスプラチン併用化学療法 1–4サイクル完了後に1:1無作為化 · 試験登録時EGFR/ALK検査は必須ではなく、既知陽性例も一部含まれ得た</div>
 
-          <div class="stat-row">
-            <div class="stat purple">
-              <div class="stat-val">HR 0.70</div>
-              <div class="stat-label">DFS（II–IIIA PD-L1≥1%, 5年最終）</div>
-              <div class="stat-vs">n=476 · JCO 2025</div>
-            </div>
-            <div class="stat purple">
-              <div class="stat-val">HR 0.43</div>
-              <div class="stat-label">DFS（II–IIIA PD-L1≥50%, 初回）</div>
-              <div class="stat-vs">0.27–0.68 · 最も明確</div>
-            </div>
-            <div class="stat purple">
-              <div class="stat-val">HR 0.85</div>
-              <div class="stat-label">DFS（ITT IB–IIIA, 5年最終）</div>
-              <div class="stat-vs">0.71–1.01, p=0.07 · 有意性未到達</div>
-            </div>
-          </div>
         </div>
         <div class="tc-body">
 
-          <div class="sec-h3">DFSテーブル（5年最終解析 · JCO 2025、cutoff 2024年1月）</div>
+          <div class="sec-h3">無病生存期間（5年最終解析 · JCO 2025、cutoff 2024年1月）</div>
           <div style="overflow-x:auto;margin-bottom:14px">
             <table class="data-table">
               <thead>
@@ -553,60 +496,54 @@ fetch('/lungatlas/nav.html')
               <tbody>
                 <tr><td class="td-key">ITT（IB–IIIA, n=1,005）</td><td style="font-family:var(--mono)">0.85（0.71–1.01）p=0.07</td><td>ITTでは有意性に未到達</td><td>JCO 2025</td></tr>
                 <tr><td class="td-key">全Stage II–IIIA（n=882）</td><td style="font-family:var(--mono)">0.83（0.69–1.00）</td><td>—</td><td>JCO 2025</td></tr>
-                <tr><td class="td-key">II–IIIA PD-L1 TC≥1%（n=476）</td><td style="font-family:var(--mono)">0.70（0.55–0.91）</td><td>明確なベネフィット</td><td>JCO 2025</td></tr>
+                <tr><td class="td-key">II–IIIA PD-L1 TC≥1%（n=476）</td><td style="font-family:var(--mono)">0.70（0.55–0.91）</td><td>階層検定の第1集団</td><td>JCO 2025</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="sec-h3">PD-L1別DFSテーブル（初回解析 · SP142アッセイ）</div>
+          <div class="sec-h3">Ⅱ～ⅢA期のPD-L1別DFS（初回解析）</div>
+          <p>無作為割り付けの層別化にはSP142を用いた。下表はSP263で測定したPD-L1陽性腫瘍細胞の割合（TC）別の非層別HRを示す。</p>
           <div style="overflow-x:auto;margin-bottom:14px">
             <table class="data-table">
               <thead>
-                <tr><th>PD-L1（SP142 TC）</th><th>DFS HR (95%CI)</th><th>コメント</th></tr>
+                <tr><th>PD-L1（SP263 TC）</th><th>DFS HR (95%CI)</th><th>コメント</th></tr>
               </thead>
               <tbody>
-                <tr><td class="td-key">TC≥50%</td><td style="font-family:var(--mono)">0.43（0.27–0.68）</td><td>最も明確</td></tr>
-                <tr><td class="td-key">TC 1–49%</td><td style="font-family:var(--mono)">0.87（0.60–1.26）</td><td>有意差なし</td></tr>
-                <tr><td class="td-key">TC&lt;1%</td><td style="font-family:var(--mono)">1.12（0.79–1.57）</td><td>ベネフィット示されず</td></tr>
+                <tr><td class="td-key">TC≥50%</td><td style="font-family:var(--mono)">0.43（0.27–0.68）</td><td>探索的解析</td></tr>
+                <tr><td class="td-key">TC 1–49%</td><td style="font-family:var(--mono)">0.87（0.60–1.26）</td><td>事後探索的解析</td></tr>
+                <tr><td class="td-key">TC&lt;1%</td><td style="font-family:var(--mono)">0.97（0.72–1.31）</td><td>事後探索的解析</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="sec-h3">OSテーブル（第1回中間解析 · Ann Oncol 2023、cutoff 2022年4月）</div>
+          <div class="sec-h3">全生存期間（2024年1月26日データカットオフ、JCO 2025）</div>
           <div style="overflow-x:auto;margin-bottom:14px">
             <table class="data-table">
               <thead>
                 <tr><th>集団</th><th>OS HR (95%CI)</th></tr>
               </thead>
               <tbody>
-                <tr><td class="td-key">ITT（IB–IIIA）</td><td style="font-family:var(--mono)">0.995（0.78–1.28）</td></tr>
-                <tr><td class="td-key">全II–IIIA</td><td style="font-family:var(--mono)">0.95（0.74–1.24）</td></tr>
-                <tr><td class="td-key">II–IIIA PD-L1≥1%</td><td style="font-family:var(--mono)">0.71（0.49–1.03）</td></tr>
-                <tr><td class="td-key">II–IIIA PD-L1≥50%</td><td style="font-family:var(--mono)">0.43（0.24–0.78）</td></tr>
+                <tr><td class="td-key">ITT（IB–IIIA）</td><td style="font-family:var(--mono)">0.97（0.78–1.22）</td></tr>
+                <tr><td class="td-key">全II–IIIA</td><td style="font-family:var(--mono)">0.94（0.75–1.19）</td></tr>
+                <tr><td class="td-key">II–IIIA PD-L1≥1%</td><td style="font-family:var(--mono)">0.77（0.56–1.06）</td></tr>
+                <tr><td class="td-key">II–IIIA PD-L1≥50%</td><td style="font-family:var(--mono)">0.47（0.28–0.77）</td></tr>
               </tbody>
             </table>
           </div>
 
-          <div class="note-box" style="margin-bottom:14px">
-            術後シスプラチン併用化学療法（1–4サイクル）完了後に無作為化した試験であり、術後化学療法が前提。試験ではEGFR/ALK検査は必須ではなく既知陽性例も一部含まれ得るが、実臨床上はEGFR変異陽性例にはオシメルチニブ（ADAURA）、ALK陽性例にはアレクチニブ（ALINA）を優先し、アテゾリズマブはEGFR/ALK陰性のPD-L1陽性例での適用を検討する。PD-L1はSP142アッセイで評価され、22C3等とは互換性に注意。JCO 2025の5年最終解析ではITT集団のDFSは有意性に未到達（HR 0.85, p=0.07）で、ベネフィットはPD-L1陽性、特にTC≥50%に集中。OSは中間解析段階で依然未成熟、確定的なOS改善は示されていない。承認条件は地域によって異なる（日本・FDAはPD-L1 TC≥1%、EMAはTC≥50%かつEGFR/ALK陰性に限定）。詳細は各ページ参照予定。<br><strong>参考（陰性試験）：</strong>同じEGFR/ALK陰性NSCLC（StageIB–IIIA）を対象とした術後ニボルマブのALCHEMIST試験（ECOG-ACRIN EA5142、n=935、ASCO 2026 Abstr 8000）では、術後化学療法（および一部放射線療法）完了後のニボルマブ追加投与（480mg q4w×1年）はDFS HR 0.97（95%CI 0.81–1.17、p=0.39、ITT）、PD-L1≥50%集団でもDFS HR 0.86（p=0.43）と有意差を示さなかった。同じPD-1/PD-L1阻害薬でもアテゾリズマブ（SP142 TC≥1%のPD-L1陽性例）と異なる結果であり、患者選択・薬剤・承認条件の差に留意する。
-          </div>
-
-          <div class="gl-list">
-            <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>Stage II–IIIAのPD-L1 TC≥1%に承認（2022年）。承認条件にEGFR/ALK陰性の規定はないが、実臨床上はEGFR/ALK陽性例にはTKIを優先する。</span></div>
-            <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>NCCN/FDA：</strong>PD-L1≥1%のStage II–IIIAでカテゴリー1。PD-L1&lt;1%は推奨せず。</span></div>
-            <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>EMA：</strong>EUの承認はPD-L1 TC≥50%かつEGFR/ALK陰性のStage II–IIIAに限定。日本・米国と承認条件が異なる。</span></div>
-          </div>
+<p>IMpower010では術後シスプラチン併用化学療法を1～4サイクル受けた患者を無作為に割り付けた。OSのHRは上の3集団では層別解析、TC 50%以上の集団（229例）では非層別解析による。TC 1%以上の集団では、OSの95%信頼区間は1を含んだ。</p>
 
           <div class="tox-row">
             <span class="tox">irAE（甲状腺機能障害）</span><span class="tox">肺臓炎</span><span class="tox">肝炎</span><span class="tox">大腸炎</span><span class="tox">皮疹</span><span class="tox">内分泌障害</span><span class="tox">疲労</span>
           </div>
-          <div class="coi-note">F. Hoffmann–La Roche / Genentech資金提供</div>
+
         </div>
       </div>
     </div><!-- /p-impower -->
 
     <!-- ===== タブ4：細胞毒性化学療法 ===== -->
-    <div id="p-cyto" class="panel">
+    <a class="op-back" href="#guide">目次へ ↑</a>
+    <div id="p-cyto" class="op-section"><h2 class="sec-h2"><span>04</span>細胞毒性化学療法｜UFT・白金併用</h2>
 
       <!-- UFT -->
       <div class="trial-card">
@@ -619,23 +556,6 @@ fetch('/lungatlas/nav.html')
           <div class="drug-title">UFT（テガフール・ウラシル）250mg/m²/日 経口 ×2年間 vs 無治療観察</div>
           <div class="drug-sub">完全切除 病理病期I期 腺癌のみ · 主要評価項目：OS · 日本肺癌研究グループ（JLCRG）· 1994–1997年登録</div>
 
-          <div class="stat-row">
-            <div class="stat amber">
-              <div class="stat-val">HR 0.71</div>
-              <div class="stat-label">OS（Stage I腺癌全体）</div>
-              <div class="stat-vs">5年OS 88% vs 85%（0.52–0.98, p=0.04）</div>
-            </div>
-            <div class="stat amber">
-              <div class="stat-val">OS：UFT優位</div>
-              <div class="stat-label">T2（Stage IB相当）サブグループ</div>
-              <div class="stat-vs">n=263 · 有意に良好</div>
-            </div>
-            <div class="stat amber">
-              <div class="stat-val">OS：有意差なし</div>
-              <div class="stat-label">T1サブグループ</div>
-              <div class="stat-vs">n=716</div>
-            </div>
-          </div>
         </div>
         <div class="tc-body">
           <div style="overflow-x:auto;margin-bottom:14px">
@@ -655,7 +575,6 @@ fetch('/lungatlas/nav.html')
             全体の5年OSは88% vs 85%（HR 0.71, p=0.04）と絶対差は小さいが統計的に有意。ベネフィットはT2（Stage IB相当）サブグループで顕著で、T1では有意差なし。対象はStage I腺癌のみで、扁平上皮癌・II期以降は対象外。EGFR/ALK等のドライバー変異が考慮されていない時代の試験。後年のメタ解析（Hamada et al. JCO 2005）でもStage Iでの有用性が支持された。欧米では術後補助の標準的承認なし。日本のGLでは選択肢として残るが、ドライバー変異精査後の適応判断が前提。
           </div>
 
-          <div class="coi-note">UFT試験：大鵬薬品の関与あり。詳細は原著参照。</div>
         </div>
       </div>
 
@@ -670,9 +589,6 @@ fetch('/lungatlas/nav.html')
         </div>
         <div class="tc-body">
           <p class="body-text">ドライバー変異陰性のStage II–IIIA（および高リスクIB）では、シスプラチン併用術後補助化学療法が標準。代表的試験とメタ解析を以下に示す。ドライバー変異陽性例では、これら化学療法完了後にTKIを逐次追加する戦略が現在の標準である。</p>
-          <div class="note-box" style="margin-bottom:14px">
-            現在は、EGFR陽性では術後化学療法後にオシメルチニブ（ADAURA）、ALK陽性ではアレクチニブ（ALINA）、EGFR/ALK陰性PD-L1陽性では術後化学療法後にアテゾリズマブ（IMpower010）を検討するため、白金併用術後補助化学療法は「単独で完結する治療」ではなく、後続の分子標的薬・ICIとの順序を含めて考える。なお、UFT（経口フッ化ピリミジン系）は白金併用レジメンとは別カテゴリの試験（Stage I腺癌・日本発）であり、混同に注意する。
-          </div>
 
           <div style="overflow-x:auto;margin-bottom:14px">
             <table class="data-table">
@@ -706,17 +622,16 @@ fetch('/lungatlas/nav.html')
           </div>
 
           <div class="note-box">
-            LACEメタ解析ではStage II–IIIAで最もベネフィットが明確、Stage IAではベネフィットなし。IALT（NEJM 2004）は5年OS 44.5% vs 40.4%（HR 0.86）。ドライバー変異陽性例では術後化学療法後にオシメルチニブ/アレクチニブを逐次追加する。
+            LACEメタ解析ではStage II–IIIAで生存期間の延長が示され、Stage IAでは延長が示されなかった。IALT（NEJM 2004）は5年OS 44.5% vs 40.4%（HR 0.86）。ドライバー変異陽性例では術後化学療法後にオシメルチニブ/アレクチニブを逐次追加する。
           </div>
 
-          <div class="coi-note">UFT試験は大鵬薬品の関与あり。各試験の詳細COIは原著参照。</div>
         </div>
       </div>
     </div><!-- /p-cyto -->
 
-
     <!-- References -->
-    <h2 class="sec-h2" style="margin-top:40px">References</h2>
+    <a class="op-back" href="#guide">目次へ ↑</a>
+      <h2 class="sec-h2" style="margin-top:40px" id="references"><span>05</span>参考文献</h2>
     <div class="trial-card">
       <div class="tc-body" style="padding-top:16px">
         <ol class="refs-list">
@@ -731,6 +646,7 @@ fetch('/lungatlas/nav.html')
           <li data-n="9">Hamada C, et al. Meta-analysis of Postoperative Adjuvant Chemotherapy with Tegafur-Uracil in NSCLC. <em>J Clin Oncol</em> 2005;23:4999-5006. PMID 16087941. <a href="https://doi.org/10.1200/JCO.2005.09.017" target="_blank" rel="noopener">DOI 10.1200/JCO.2005.09.017 ↗</a></li>
           <li data-n="10">Pignon JP, et al. Lung Adjuvant Cisplatin Evaluation (LACE) Meta-analysis. <em>J Clin Oncol</em> 2008;26:3552-3559. PMID 18506026. <a href="https://doi.org/10.1200/JCO.2007.13.9030" target="_blank" rel="noopener">DOI 10.1200/JCO.2007.13.9030 ↗</a></li>
           <li data-n="11">Chaft JE, et al. Randomized phase III study of nivolumab after surgery and adjuvant chemotherapy in NSCLC (ECOG-ACRIN EA5142, ALCHEMIST). <em>J Clin Oncol.</em> 2026;44(suppl):Abstr 8000.（DFS HR 0.97 ITT・0.86 PD-L1≥50%、いずれも有意差なし）</li>
+          <li data-n="12"><a href="https://doi.org/10.1016/j.jtho.2021.10.014">Wu YL, John T, Grohe C, et al. Postoperative Chemotherapy Use and Outcomes From ADAURA: Osimertinib as Adjuvant Therapy for Resected EGFR-Mutated NSCLC. J Thorac Oncol. 2022;17:423–433.</a></li>
         </ol>
       </div>
     </div>
@@ -743,26 +659,5 @@ fetch('/lungatlas/nav.html')
   <span>Built on trials, not textbooks.</span>
 </footer>
 
-<script>
-function sw(id, btn) {
-  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
-  document.getElementById('p-' + id).classList.add('active');
-  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-}
-
-/* ハッシュによる直接リンク対応 */
-window.addEventListener('DOMContentLoaded', function() {
-  var hash = window.location.hash;
-  if (!hash) return;
-  var panelId = hash.substring(1);
-  var el = document.getElementById(panelId);
-  if (!el || !el.classList.contains('panel')) return;
-  var idSuffix = panelId.replace('p-', '');
-  var tabs = document.querySelectorAll('.tab');
-  var orderMap = { 'adaura': 0, 'alina': 1, 'impower': 2, 'cyto': 3 };
-  sw(idSuffix, tabs[orderMap[idSuffix]]);
-});
-</script>
 </body>
 </html>

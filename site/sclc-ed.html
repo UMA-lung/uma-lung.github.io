@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -171,22 +171,64 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .ref-list a:hover{text-decoration:underline}
 @media(max-width:768px){.stat-row{grid-template-columns:1fr 1fr}}
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="article-journal.css">
+  <link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt .main{min-width:0}
+.alt .main .art-h1{text-wrap:balance;line-height:1.35}
+.alt .main .updated{display:block;margin:6px 0 12px;color:#52645c;font-size:12px}
+.updated summary{cursor:pointer;width:fit-content}
+.updated summary::marker{color:#617469}
+.alt .main .opening{border-bottom:0}
+.alt .main .toc summary{cursor:pointer;padding:10px 0}
+.alt .main .table-scroll{max-width:100%;overscroll-behavior-x:contain}
+.alt .main .table-scroll:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
+@media screen and (min-width:851px){.alt .layout>.sidebar{max-height:calc(100vh - 66px);overflow-y:auto}}
+@media screen and (max-width:850px){
+.alt .main .table-scroll{background:linear-gradient(to left,var(--bg) 60%,transparent) right/32px 100% no-repeat local,linear-gradient(to left,#16362722,transparent) right/12px 100% no-repeat scroll}
+.alt .main .toc{border-block:1px solid var(--border);margin:18px 0;padding:0}
+.alt .main .toc a{padding:9px 0}
+.alt .footer{flex-wrap:wrap;gap:8px}
+}
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+.alt .main :is(h2,h3,h4,[id]){scroll-margin-top:72px}
+
+.alt .main h4{margin:16px 0 4px;font-size:15px;color:var(--green-dark)}
+.alt .main h4+ul li{font-size:14px;line-height:1.8;margin:4px 0}
+</style>
+<style>
+.alt .main .trial-results{min-width:0;table-layout:fixed}
+.alt .main .trial-results tbody th{white-space:normal}
+.alt .main .trial-results tr>:first-child{width:27%}
+@media(max-width:550px){.alt .main .trial-results :is(th,td){padding:8px 4px;line-height:1.55!important}}
+</style>
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
-    document.getElementById('nav-placeholder').innerHTML = h;
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -195,90 +237,57 @@ fetch('/lungatlas/nav.html')
 <div class="layout">
   <aside class="sidebar">
     <div class="sb-head">このページの内容</div>
-    <a class="sb-item active" href="#overview">治療方針の概要</a>
-    <a class="sb-item" href="#chemo-io">化学免疫療法</a>
-    <a class="sb-item" href="#maintenance">維持療法</a>
-    <a class="sb-item" href="#second-line">2次治療以降</a>
-    <a class="sb-item" href="#rt-pci">胸部RT・PCI</a>
-    <a class="sb-item" href="#guidelines">ガイドライン比較</a>
+    <a class="sb-item" href="#chemo-io">01　化学免疫療法</a>
+    <a class="sb-item" href="#maintenance">02　維持療法</a>
+    <a class="sb-item" href="#second-line">03　二次治療以降</a>
+    <a class="sb-item" href="#rt-pci">04　予防的全脳照射</a>
     <div class="sb-head" style="margin-top:12px">関連ページ</div>
-    <a class="sb-sub" href="/lungatlas/sclc-overview.html">SCLC 総論</a>
-    <a class="sb-sub" href="/lungatlas/sclc-ld.html">限局型（LD-SCLC）</a>
+    <a class="sb-sub" href="sclc-overview.html">SCLC 総論</a>
+    <a class="sb-sub" href="sclc-ld.html">限局型（LD-SCLC）</a>
   </aside>
 
   <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › SCLC › <span>進展型（ED-SCLC）</span></div>
-    <div class="updated">最終更新 2026年7月8日 — 維持療法（IMforte）追加</div>
-    <h1 class="art-h1">進展型小細胞肺癌<br>（ED-SCLC）治療</h1>
-    <p class="lead">進展型小細胞肺癌に対する化学免疫療法、維持療法、2次治療以降、胸部放射線・予防的全脳照射について、原著試験データに基づき整理する。</p>
+    <div class="crumb"><a href="index.html#chemo">薬物療法</a> › SCLC › <span>進展型（ED-SCLC）</span></div>
+    <details class="updated"><summary>最終更新 2026年12月21日</summary>DeLLphi-304のPFS解析・ICANS・書誌情報を更新。CASPIANのPFSと両試験の有害事象の集計区分を訂正</details>
+    <h1 class="art-h1">進展型小細胞肺癌の治療</h1>
+    <div class="opening" id="overview"><p>進展型小細胞肺癌（ED-SCLC）の一次治療では、<a href="#impower133">IMpower133</a>と<a href="#caspian">CASPIAN</a>で、白金製剤とエトポシドにPD-L1阻害薬を加えることで全生存期間（OS）が延長した。</p>
+    <p>導入療法後に増悪がなかった患者を対象としたのが<a href="#imforte">IMforte</a>、白金製剤を含む一次治療後に増悪した患者を対象としたのが<a href="#dellphi304">DeLLphi-304</a>である。</p></div>
 
-    <h2 class="sec-h2" id="overview">治療方針の概要</h2>
-    <!-- 要確認：vaultから流し込み -->
+    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#chemo-io">01　化学免疫療法</a>
+    <a class="sb-item" href="#maintenance">02　維持療法</a>
+    <a class="sb-item" href="#second-line">03　二次治療以降</a>
+    <a class="sb-item" href="#rt-pci">04　予防的全脳照射</a></details>
 
-    <h2 class="sec-h2" id="chemo-io">化学免疫療法</h2>
+    <h2 class="sec-h2" id="chemo-io"><span>01</span>化学免疫療法</h2>
+    <p>IMpower133とCASPIANはいずれもPS 0–1の患者を対象とした。白金製剤とエトポシドに加えたPD-L1阻害薬は、IMpower133ではアテゾリズマブ、CASPIANではデュルバルマブだった。</p>
 
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">進展型小細胞肺癌（ED-SCLC）の1次治療では、プラチナ製剤＋エトポシド（EP療法）に免疫チェックポイント阻害薬（PD-L1阻害薬）を加えた化学免疫療法が標準的な選択肢となっている。IMpower133（アテゾリズマブ）およびCASPIAN（デュルバルマブ）の2試験が主要な根拠であり、いずれも中間解析においてOSの統計学的有意な延長を示した。</p>
+    <p>IMpower133ではカルボプラチンを用いた。CASPIANではシスプラチンも選択でき、対照群では最大6サイクルの化学療法と予防的全脳照射（PCI）が許容された。表の数値は各試験内での比較である。</p>
 
     <!-- 2試験比較表 -->
-    <div style="overflow-x:auto;margin-bottom:8px">
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th>試験名</th>
-            <th>介入群レジメン</th>
-            <th>対照群</th>
-            <th>OS<br>HR（95%CI）・p値・中央値</th>
-            <th>PFS<br>HR（95%CI）・p値</th>
-            <th>ORR<br>介入 vs 対照</th>
-            <th>Grade3以上AE<br>介入 vs 対照</th>
-          </tr>
-        </thead>
+    <div class="table-scroll" role="region" aria-label="一次治療の試験成績" tabindex="0">
+      <table class="comp-table trial-results">
+        <caption>一次治療の中間解析（介入群／対照群）</caption>
+        <thead><tr><th scope="col">評価項目</th><th scope="col">IMpower133</th><th scope="col">CASPIAN</th></tr></thead>
         <tbody>
-          <tr>
-            <td><strong>IMpower133</strong><br><span style="font-size:10.5px;color:var(--text3)">中間解析</span></td>
-            <td>アテゾリズマブ 1200mg+カルボプラチン AUC5+エトポシド 100mg/m² D1-3 Q3W ×4→アテゾリズマブ維持（Q3W）</td>
-            <td>プラセボ+同化療→プラセボ維持</td>
-            <td class="best">HR 0.70（95%CI 0.54–0.91）p=0.007<br><span style="font-size:10.5px">12.3ヶ月 vs 10.3ヶ月</span></td>
-            <td>HR 0.77（95%CI 0.62–0.96）p=0.02<br><span style="font-size:10.5px">5.2ヶ月 vs 4.3ヶ月</span></td>
-            <td>60.2% vs 64.4%</td>
-            <td>56.6% vs 56.1%</td>
-          </tr>
-          <tr>
-            <td><strong>CASPIAN</strong><br><span style="font-size:10.5px;color:var(--text3)">中間解析</span></td>
-            <td>デュルバルマブ 1500mg+EP（カルボプラチンまたはシスプラチン選択）Q3W ×4→デュルバルマブ維持（Q4W）</td>
-            <td>EP単独（最大6サイクル、PCI可）</td>
-            <td class="best">HR 0.73（95%CI 0.59–0.91）p=0.0047<br><span style="font-size:10.5px">13.0ヶ月 vs 10.3ヶ月</span></td>
-            <td>HR 0.80（95%CI 0.66–0.96）<br><span style="font-size:10.5px">中央値の記載なし</span></td>
-            <td>68% vs 58%</td>
-            <td>62% vs 62%</td>
-          </tr>
+          <tr><th scope="row">併用薬</th><td>アテゾリズマブ</td><td>デュルバルマブ</td></tr>
+          <tr><th scope="row">対照群</th><td>化学療法＋プラセボ</td><td>化学療法単独</td></tr>
+          <tr><th scope="row">OS中央値<br>（か月）</th><td>12.3／10.3</td><td>13.0／10.3</td></tr>
+          <tr><th scope="row">OSのHR<br>（95% CI）</th><td>0.70<br>（0.54–0.91）<br>p=0.007</td><td>0.73<br>（0.59–0.91）<br>p=0.0047</td></tr>
+          <tr><th scope="row">PFS中央値<br>（か月）</th><td>5.2／4.3</td><td>5.1／5.4</td></tr>
+          <tr><th scope="row">PFSのHR<br>（95% CI）</th><td>0.77<br>（0.62–0.96）<br>p=0.02</td><td>0.78<br>（0.65–0.94）</td></tr>
+          <tr><th scope="row">奏効率</th><td>60.2%／64.4%</td><td>68%／58%</td></tr>
+          <tr><th scope="row">Grade 3～4<br>有害事象</th><td>56.6%／56.1%</td><td>62%／62%</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note-box" style="margin-bottom:24px">両試験ともに中間解析の結果。直接比較試験はなく、患者背景・試験デザインが異なるため数値の直接比較は不可。</div>
+    <div class="note-box" style="margin-bottom:24px">アテゾリズマブとデュルバルマブを直接比較した試験ではない。</div>
 
     <!-- IMpower133 詳細 -->
+    <p>PS 2では白金製剤とエトポシドまたはイリノテカンの併用が中心となる。カルボプラチン＋エトポシド＋デュルバルマブも選択肢だが、PS 2はCASPIANの対象外だった。</p>
     <h3 class="sec-h3" id="impower133">IMpower133</h3>
     <div class="flow-card">
-      <div class="stat-row">
-        <div class="stat">
-          <div class="stat-val">HR 0.70</div>
-          <div class="stat-label">OS ハザード比</div>
-          <div class="stat-vs">95%CI 0.54–0.91、p=0.007</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">12.3ヶ月</div>
-          <div class="stat-label">中央値 OS（アテゾ群）</div>
-          <div class="stat-vs">vs 10.3ヶ月（プラセボ群）</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">HR 0.77</div>
-          <div class="stat-label">PFS ハザード比</div>
-          <div class="stat-vs">95%CI 0.62–0.96、p=0.02</div>
-        </div>
-      </div>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">試験デザイン</p>
+      <h4>試験デザイン</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>第1相（安全性）/第3相（有効性）、ランダム化、二重盲検、プラセボ対照</li>
         <li>対象：未治療ED-SCLC、PS 0-1、安定した無症候性脳転移は許容</li>
@@ -288,56 +297,34 @@ fetch('/lungatlas/nav.html')
         <li>副次評価項目：ORR、DOR、1年生存率等</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">患者背景</p>
+      <h4>患者背景</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>登録数：アテゾリズマブ群201例、プラセボ群202例</li>
         <li>年齢中央値64歳、PS1が約65%、脳転移あり約9%</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">有効性データ（中間解析）</p>
+      <h4>有効性（中間解析）</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：12.3ヶ月 vs 10.3ヶ月、HR 0.70（95%CI 0.54–0.91）、p=0.007</li>
-        <li>PFS：5.2ヶ月 vs 4.3ヶ月、HR 0.77（95%CI 0.62–0.96）、p=0.02</li>
+        <li>OS：12.3か月 vs 10.3か月、HR 0.70（95%CI 0.54–0.91）、p=0.007</li>
+        <li>PFS：5.2か月 vs 4.3か月、HR 0.77（95%CI 0.62–0.96）、p=0.02</li>
         <li>ORR：60.2% vs 64.4%</li>
         <li>サブグループ：TMB（10/Mb、16/Mbカットオフ）問わず一貫したベネフィット（探索的解析）</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">安全性データ</p>
+      <h4>安全性</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>Grade3以上有害事象：56.6% vs 56.1%</li>
+        <li>全原因のGrade 3～4有害事象：112/198例（56.6%）vs 110/196例（56.1%）</li>
         <li>治療関連死：各群3例（1.5%）</li>
         <li>免疫関連有害事象：39.9%（発疹、甲状腺機能低下症等）</li>
       </ul>
 
-      <div class="trial-meta-row">
-        <div class="trial-meta-item"><span class="meta-label">スポンサー</span><span class="meta-val">F. Hoffmann-La Roche/Genentech</span></div>
-        <div class="trial-meta-item"><span class="meta-label">NCT番号</span><span class="meta-val" style="color:var(--amber-dark)">要確認（規約コードGO30081のみ確認）</span></div>
-        <div class="trial-meta-item"><span class="meta-label">PMID</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/30280641/" target="_blank" rel="noopener">30280641 ↗</a></span></div>
-      </div>
     </div>
 
     <!-- CASPIAN 詳細 -->
     <h3 class="sec-h3" id="caspian">CASPIAN</h3>
     <div class="flow-card">
-      <div class="stat-row">
-        <div class="stat">
-          <div class="stat-val">HR 0.73</div>
-          <div class="stat-label">OS ハザード比</div>
-          <div class="stat-vs">95%CI 0.59–0.91、p=0.0047</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">13.0ヶ月</div>
-          <div class="stat-label">中央値 OS（デュルバルマブ群）</div>
-          <div class="stat-vs">vs 10.3ヶ月（EP単独群）</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">HR 0.80</div>
-          <div class="stat-label">PFS ハザード比</div>
-          <div class="stat-vs">95%CI 0.66–0.96</div>
-        </div>
-      </div>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">試験デザイン</p>
+      <h4>試験デザイン</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>第3相、ランダム化、非盲検</li>
         <li>対象：未治療ED-SCLC、PS 0-1、無症候性/安定した脳転移は許容</li>
@@ -347,37 +334,28 @@ fetch('/lungatlas/nav.html')
         <li>副次評価項目：PFS、ORR、安全性等</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">患者背景</p>
+      <h4>患者背景</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>登録数：デュルバルマブ+EP群268例、EP群269例</li>
         <li>年齢中央値62–63歳、PS1が約65%、脳転移あり約10%</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">有効性データ（中間解析）</p>
+      <h4>有効性（中間解析）</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：13.0ヶ月 vs 10.3ヶ月、HR 0.73（95%CI 0.59–0.91）、p=0.0047</li>
-        <li>PFS：HR 0.80（95%CI 0.66–0.96）</li>
-        <li>ORR：68% vs 58%</li>
-        <li>サブグループ解析：<span style="color:var(--amber-dark);font-weight:500">要確認</span>（一貫傾向の記述はあるが具体的数値の記載なし）</li>
+        <li>OS：13.0か月 vs 10.3か月、HR 0.73（95%CI 0.59–0.91）、p=0.0047</li>
+        <li>PFS中央値はデュルバルマブ併用群5.1か月（95% CI 4.7–6.2）、EP群5.4か月（4.8–6.2）。HR 0.78（95% CI 0.65–0.94）</li>
+        <li>12か月無増悪生存率は18%と5%だった。中間解析では多重性を調整する検定手順上、PFSの有意差検定は行われていない。</li>
+        <li>確認奏効率は68%と58%だった。</li>
+
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">安全性データ</p>
+      <h4>安全性</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>Grade3以上有害事象：62% vs 62%</li>
+        <li>全原因のGrade 3～4有害事象：163/265例（62%）vs 166/266例（62%）</li>
         <li>治療関連死：5例（2%）vs 2例（1%）</li>
         <li>免疫関連有害事象：デュルバルマブ+EP群20%（甲状腺機能低下症・亢進症等）</li>
       </ul>
 
-      <div class="trial-meta-row">
-        <div class="trial-meta-item"><span class="meta-label">スポンサー</span><span class="meta-val">AstraZeneca</span></div>
-        <div class="trial-meta-item"><span class="meta-label">NCT番号</span><span class="meta-val" style="color:var(--amber-dark)">要確認</span></div>
-        <div class="trial-meta-item"><span class="meta-label">PMID</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/31590988/" target="_blank" rel="noopener">31590988 ↗</a></span></div>
-      </div>
-    </div>
-
-    <!-- COI開示 -->
-    <div class="coi-bar">
-      <strong>スポンサー（COI）：</strong>IMpower133はF. Hoffmann-La Roche/Genentech、CASPIANはAstraZenecaが資金提供・試験実施。著者の多くが各スポンサーとの利益相反を開示している。
     </div>
 
     <!-- 出典 -->
@@ -387,34 +365,17 @@ fetch('/lungatlas/nav.html')
       <li>Paz-Ares L, Dvorkin M, Chen Y, et al. Durvalumab plus platinum–etoposide versus platinum–etoposide in first-line treatment of extensive-stage small-cell lung cancer (CASPIAN): a randomised, controlled, open-label, phase 3 trial. <em>Lancet.</em> 2019;394(10212):1929-1939. doi: <a href="https://doi.org/10.1016/S0140-6736(19)32222-6" target="_blank" rel="noopener">10.1016/S0140-6736(19)32222-6</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/31590988/" target="_blank" rel="noopener">PMID: 31590988</a>（CASPIAN）</li>
     </ol>
 
-    <h2 class="sec-h2" id="maintenance">維持療法</h2>
+    <h2 class="sec-h2" id="maintenance"><span>02</span>維持療法</h2>
 
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">ED-SCLCでは、プラチナ製剤＋エトポシド＋PD-L1阻害薬（アテゾリズマブまたはデュルバルマブ）4サイクルの誘導療法後、増悪がなければPD-L1阻害薬単剤での維持療法が国内標準となっている。IMforte試験は、アテゾリズマブ+CE誘導後の維持にルルビネクテジンを上乗せする新規レジメンを検証し、OS・PFSの有意な改善を示した第3相RCTだが、ルルビネクテジンは2025年7月時点で本邦未承認のため国内では適用不可である。</p>
+    <p>IMforteでは、アテゾリズマブ、カルボプラチン、エトポシドによる導入療法に660例が登録された。4サイクル後に増悪がなく維持療法に移行した483例を、アテゾリズマブにルルビネクテジンを追加する群とアテゾリズマブ単剤群に無作為に割り付けた。</p>
 
-    <div class="warn-box">本セクションのIMforteレジメン（アテゾリズマブ＋ルルビネクテジン維持）は<strong>国内未承認</strong>。ルルビネクテジンは肺癌診療ガイドライン2025年版に「2025年7月時点 本邦未承認」と明記されており、IMforteレジメン全体が国内では実施不可。</div>
+    <p class="fine">IMforteのOSとPFSの起点は維持療法への無作為割付時であり、導入療法の開始時とは異なる。</p>
 
     <!-- IMforte 詳細 -->
     <h3 class="sec-h3" id="imforte">IMforte</h3>
     <div class="flow-card">
-      <div class="stat-row">
-        <div class="stat">
-          <div class="stat-val">HR 0.73</div>
-          <div class="stat-label">OS ハザード比</div>
-          <div class="stat-vs">95%CI 0.57–0.95、p=0.017（中間解析）</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">13.2ヶ月</div>
-          <div class="stat-label">中央値 OS（介入群）</div>
-          <div class="stat-vs">vs 10.6ヶ月（アテゾ単独群）</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">HR 0.54</div>
-          <div class="stat-label">PFS ハザード比（IRF判定）</div>
-          <div class="stat-vs">95%CI 0.43–0.67、p&lt;0.0001</div>
-        </div>
-      </div>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">試験デザイン</p>
+      <h4>試験デザイン</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>第3相、ランダム化（1:1）、非盲検（open-label）</li>
         <li>対象：アテゾリズマブ+カルボプラチン+エトポシドの4サイクル誘導療法後にPDなし（CR/PR/SD）、PS0-1、CNS転移なし</li>
@@ -424,7 +385,7 @@ fetch('/lungatlas/nav.html')
         <li>副次評価項目：治験医師判定PFS、ORR、DOR、PFS率・OS率、安全性、HRQoL等</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">患者背景</p>
+      <h4>患者背景</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>登録数：介入群242例、アテゾ単独群241例</li>
         <li>年齢中央値：介入群65.0歳、対照群67.0歳</li>
@@ -433,69 +394,40 @@ fetch('/lungatlas/nav.html')
         <li>PCI既往：介入群14%、対照群15%</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">有効性データ（中間解析）</p>
+      <h4>有効性（中間解析）</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：13.2ヶ月（95%CI 11.9–16.4） vs 10.6ヶ月（95%CI 9.5–12.2）、HR 0.73（95%CI 0.57–0.95）、p=0.017</li>
-        <li>PFS（IRF判定）：5.4ヶ月（95%CI 4.2–5.8） vs 2.1ヶ月（95%CI 1.6–2.7）、HR 0.54（95%CI 0.43–0.67）、p&lt;0.0001</li>
+        <li>OS：13.2か月（95%CI 11.9–16.4） vs 10.6か月（95%CI 9.5–12.2）、HR 0.73（95%CI 0.57–0.95）、p=0.017</li>
+        <li>PFS（IRF判定）：5.4か月（95%CI 4.2–5.8） vs 2.1か月（95%CI 1.6–2.7）、HR 0.54（95%CI 0.43–0.67）、p&lt;0.0001</li>
         <li>ORR（維持開始後・IRF判定）：19%（34/175） vs 10%（19/182）</li>
-        <li>サブグループ解析：肝転移の有無、PS（0 vs 1）、PCIの有無等で探索的解析（多くで介入群良好）</li>
+        <li>サブグループ解析：肝転移の有無、PS（0 vs 1）、PCIの有無等で探索的に解析</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">安全性データ</p>
+      <h4>安全性</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>Grade3以上有害事象：38%（92/242） vs 22%（53/240）</li>
+        <li>Grade 3以上有害事象：38%（92/242） vs 22%（53/240）</li>
         <li>治療関連死：介入群2例（敗血症、発熱性好中球減少症）、対照群1例（敗血症）</li>
         <li>血液毒性（Grade3–4）：貧血 8% vs 1%、好中球数減少 7% vs 0%、血小板数減少 7% vs 0%（介入群で高頻度）</li>
       </ul>
 
-      <div class="trial-meta-row">
-        <div class="trial-meta-item"><span class="meta-label">スポンサー</span><span class="meta-val">F. Hoffmann-La Roche / Jazz Pharmaceuticals</span></div>
-        <div class="trial-meta-item"><span class="meta-label">NCT番号</span><span class="meta-val">NCT05091567</span></div>
-        <div class="trial-meta-item"><span class="meta-label">PMID</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/40473449/" target="_blank" rel="noopener">40473449 ↗</a></span></div>
-      </div>
-    </div>
-
-    <div class="note-box">IMforteは維持設定でOS・PFS双方の有意改善を示した初の第3相RCT（対照はアテゾリズマブ単剤維持との直接比較）。ただし中間解析の結果であり最終解析ではない。ルルビネクテジンが本邦未承認のため国内では適用不可。承認状況の変化により将来的な適用可能性がある。</div>
-
-    <!-- COI開示 -->
-    <div class="coi-bar">
-      <strong>スポンサー（COI）：</strong>IMforteはF. Hoffmann-La Roche（Jazz Pharmaceuticals共同出資）が資金提供・試験実施。著者の多くがスポンサーとの利益相反を開示している。
     </div>
 
     <!-- 出典 -->
     <h3 class="sec-h3">出典</h3>
     <ol class="ref-list">
-      <li>Paz-Ares L, et al. Lurbinectedin plus atezolizumab versus atezolizumab alone as maintenance therapy in patients with extensive-stage small-cell lung cancer (IMforte): a randomised, open-label, phase 3 study. <em>Lancet.</em> 2025;405:2129-2143. doi: <a href="https://doi.org/10.1016/S0140-6736(25)01011-6" target="_blank" rel="noopener">10.1016/S0140-6736(25)01011-6</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40473449/" target="_blank" rel="noopener">PMID: 40473449</a>（IMforte、NCT05091567）</li>
+      <li>Paz-Ares L, et al. Lurbinectedin plus atezolizumab versus atezolizumab alone as maintenance therapy in patients with extensive-stage small-cell lung cancer (IMforte): a randomised, open-label, phase 3 study. <em>Lancet.</em> 2025;405:2129-2143. doi: <a href="https://doi.org/10.1016/S0140-6736(25)01011-6" target="_blank" rel="noopener">10.1016/S0140-6736(25)01011-6</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40473449/" target="_blank" rel="noopener">PMID: 40473449</a>（IMforte）</li>
     </ol>
 
-    <h2 class="sec-h2" id="second-line">2次治療以降</h2>
+    <h2 class="sec-h2" id="second-line"><span>03</span>二次治療以降</h2>
 
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:18px">プラチナ製剤ベース1次治療後に増悪したSCLCの標準的な選択肢は、化学療法（トポテカン・アムルビシン・ルルビネクテジン等）であった。2024年12月、DLL3標的BiTE抗体タルラタマブが国内承認され新たな選択肢が加わった。第III相DeLLphi-304試験は2次治療として治験医師選択化学療法に対しOS・PFSの有意な改善を示した。</p>
+    <p>PS 0–1の再発例では、二次治療からタルラタマブが選択肢になる。</p>
 
-    <div class="info-box"><strong>国内承認・GL推奨レベル：</strong>タルラタマブ（商品名 イムデトラ）は2024年12月27日製造販売承認、2025年4月16日薬価収載・発売。効能・効果「がん化学療法後に増悪した小細胞肺癌」（承認根拠はDeLLphi-301第II相）。DeLLphi-304は2次治療での第III相検証だが、肺癌診療ガイドライン2024/2025年版の推奨は再発SCLCの<strong>3次治療以降に弱く推奨</strong>であり、適応ラベルとGL推奨レベルにズレがある点に注意。</div>
+    <p>DeLLphi-304では、白金製剤を含む一次治療後に増悪した患者を対象に、タルラタマブと治験医師が選択した化学療法を比較した。</p>
 
     <!-- DeLLphi-304 詳細 -->
     <h3 class="sec-h3" id="dellphi304">DeLLphi-304</h3>
     <div class="flow-card">
-      <div class="stat-row">
-        <div class="stat">
-          <div class="stat-val">HR 0.60</div>
-          <div class="stat-label">OS ハザード比</div>
-          <div class="stat-vs">95%CI 0.47–0.77、p&lt;0.001</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">13.6ヶ月</div>
-          <div class="stat-label">中央値 OS（タルラタマブ群）</div>
-          <div class="stat-vs">vs 8.3ヶ月（化学療法群）</div>
-        </div>
-        <div class="stat">
-          <div class="stat-val">35% vs 20%</div>
-          <div class="stat-label">ORR（確定奏効）</div>
-          <div class="stat-vs">12ヶ月OS率 53% vs 37%</div>
-        </div>
-      </div>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">試験デザイン</p>
+      <h4>試験デザイン</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>第3相、ランダム化（1:1）、非盲検（open-label）</li>
         <li>対象：1ラインのプラチナ製剤ベース化学療法後に進行・再発したSCLC、PS0-1、DLL3発現不問、無症候性・臨床的に安定なら脳転移許容</li>
@@ -505,7 +437,7 @@ fetch('/lungatlas/nav.html')
         <li>副次評価項目：PFS、ORR、DOR、DCR、安全性・耐容性、PRO</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">患者背景</p>
+      <h4>患者背景</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
         <li>登録数：タルラタマブ群254例、化学療法群255例</li>
         <li>年齢中央値：64歳 vs 66歳</li>
@@ -514,70 +446,53 @@ fetch('/lungatlas/nav.html')
         <li>前治療 抗PD-(L)1使用：71% vs 71%</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">有効性データ</p>
+      <h4>有効性</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：13.6ヶ月（95%CI 11.1-NR） vs 8.3ヶ月（95%CI 7.0-10.2）、HR 0.60（95%CI 0.47–0.77）、p&lt;0.001</li>
-        <li>OS率：6ヶ月 76% vs 62%、12ヶ月 53% vs 37%</li>
-        <li>PFS：4.2ヶ月（95%CI 3.4-4.5） vs 3.7ヶ月（95%CI 2.9-4.2）、HR 0.72（95%CI 0.59–0.87）、p&lt;0.001（比例ハザード性不成立のため加重平均HR 0.71 [0.59–0.86]も報告）</li>
+        <li>OS：13.6か月（95%CI 11.1-NR） vs 8.3か月（95%CI 7.0-10.2）、HR 0.60（95%CI 0.47–0.77）、p&lt;0.001</li>
+        <li>OS率：6か月 76% vs 62%、12か月 53% vs 37%</li>
+        <li>治験医師判定のPFS中央値はタルラタマブ群4.2か月（95% CI 3.4–4.5）、化学療法群3.7か月（2.9–4.2）。6か月PFS率は31% vs 23%、12か月PFS率は20% vs 4%。</li>
+        <li>比例ハザードの仮定が成立しなかったため、無作為化から12か月までの制限平均無増悪生存時間（RMST）を比較した。タルラタマブ群は5.3か月、化学療法群は4.3か月（p=0.002）。3か月を境に各期間のイベント数で重み付けした平均HRは0.71（95% CI 0.59–0.86）。</li>
         <li>ORR（確定奏効）：35%（95%CI 29–41） vs 20%（95%CI 16–26）</li>
-        <li>DOR中央値：6.9ヶ月（95%CI 4.5–12.4） vs 5.5ヶ月（95%CI 4.2–5.7）</li>
-        <li>サブグループOS-HR（探索的解析）：脳転移あり 0.45（0.31–0.65）／なし 0.81（0.58–1.13）、前治療IO使用あり 0.61（0.45–0.82）／なし 0.65（0.42–1.03）</li>
+        <li>DOR中央値：6.9か月（95%CI 4.5–12.4） vs 5.5か月（95%CI 4.2–5.7）</li>
+        <li>サブグループ別の死亡HR（95% CI、探索的解析）：脳転移あり（既往を含む） 0.45（0.31–0.65）／なし 0.81（0.58–1.13）、前治療IO使用あり 0.61（0.45–0.82）／なし 0.65（0.42–1.03）</li>
       </ul>
 
-      <p style="font-size:12px;font-weight:600;color:var(--text);margin:14px 0 6px">安全性データ</p>
+      <h4>安全性</h4>
       <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>Grade3以上有害事象（全原因）：54% vs 80%（化学療法群で高い）</li>
-        <li>CRS（サイトカイン放出症候群）：全Grade 56%（142/252）、Grade1 42%、Grade2 13%、Grade3以上 1%（3/252）。大半が低Grade</li>
-        <li>ICANS：低頻度・概して低Gradeと報告（具体的発現割合は原著に明示なし）</li>
+        <li>Grade 3以上有害事象（全原因）：54% vs 80%（化学療法群で高い）</li>
+        <li>CRS（サイトカイン放出症候群）：全Grade 56%（142/252）、Grade1 42%、Grade2 13%、Grade 3以上 1%（3/252）。大半が低Grade</li>
+        <li>免疫エフェクター細胞関連神経毒性症候群（ICANS）はタルラタマブ群の15/252例（6.0%）に発現した。Grade 2以上は8例（3.2%）で、うち1例（0.4%）はGrade 5だった。</li>
         <li>味覚障害：24%（61/252） vs 2%（4/244）</li>
         <li>治療中止に至ったAE：5% vs 12%</li>
       </ul>
 
-      <div class="trial-meta-row">
-        <div class="trial-meta-item"><span class="meta-label">スポンサー</span><span class="meta-val">Amgen</span></div>
-        <div class="trial-meta-item"><span class="meta-label">NCT番号</span><span class="meta-val">NCT05740566</span></div>
-        <div class="trial-meta-item"><span class="meta-label">PMID</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/40454646/" target="_blank" rel="noopener">40454646 ↗</a></span></div>
-      </div>
     </div>
 
     <div class="warn-box">タルラタマブはDLL3標的BiTE抗体。CRSが高頻度（56%）のため、step-up dosingプロトコルに従ったCRS/ICANSモニタリングと対応体制（入院管理等）が必要。</div>
 
-    <div class="note-box">DeLLphi-304は治験医師選択化学療法に対する直接比較（RCT）でOS改善を示した初の第III相試験。ただし対照化学療法が国・地域で異なる点、PFSで比例ハザード性が不成立だった点に留意。サブグループ解析は探索的。COI: スポンサーはAmgen。</div>
-
-    <!-- COI開示 -->
-    <div class="coi-bar">
-      <strong>スポンサー（COI）：</strong>DeLLphi-304はAmgenが資金提供・試験実施。著者の多くがスポンサーとの利益相反を開示している。
-    </div>
+    <p>DeLLphi-304の対照群では、国・地域によって選択できる化学療法が異なった。全体の結果は、対照群の各薬剤に対する効果を個別に示すものではない。</p>
 
     <!-- 出典 -->
     <h3 class="sec-h3">出典</h3>
     <ol class="ref-list">
-      <li>Mountzios G, et al. Tarlatamab versus chemotherapy in relapsed small-cell lung cancer (DeLLphi-304): a randomised, open-label, phase 3 trial. <em>N Engl J Med.</em> 2025;393:349-361. doi: <a href="https://doi.org/10.1056/NEJMoa2502099" target="_blank" rel="noopener">10.1056/NEJMoa2502099</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40454646/" target="_blank" rel="noopener">PMID: 40454646</a>（DeLLphi-304、NCT05740566）</li>
+      <li>Mountzios G, Sun L, Cho BC, et al. Tarlatamab in Small-Cell Lung Cancer after Platinum-Based Chemotherapy. <em>N Engl J Med.</em> 2025;393:349-361. doi: <a href="https://doi.org/10.1056/NEJMoa2502099" target="_blank" rel="noopener">10.1056/NEJMoa2502099</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40454646/" target="_blank" rel="noopener">PMID: 40454646</a>（DeLLphi-304）</li>
     </ol>
 
-    <h2 class="sec-h2" id="rt-pci">胸部RT・PCI</h2>
-    <!-- 要確認：vaultから流し込み -->
+    <h2 class="sec-h2" id="rt-pci"><span>04</span>予防的全脳照射</h2>
+    <p>進展型での予防的全脳照射（PCI）を検討した国内第Ⅲ相試験では、白金製剤を含む化学療法に奏効し、頭部MRIで脳転移を認めなかった224例をPCI群と経過観察群に割り付けた。両群とも登録後1年間は3か月ごと、その後は18か月と24か月に頭部MRIを行った。</p>
+    <p>全生存期間の中央値はPCI群11.6か月、経過観察群13.7か月だった（死亡のハザード比 1.27、95%信頼区間 0.96–1.68、p＝0.094）。定期的に頭部MRIを行う条件下で、PCIによる全生存期間の延長は示されなかった。</p>
+    <p class="fine">Takahashi T, Yamanaka T, Seto T, et al. Prophylactic cranial irradiation versus observation in patients with extensive-disease small-cell lung cancer: a multicentre, randomised, open-label, phase 3 trial. <a href="https://doi.org/10.1016/S1470-2045(17)30230-9">Lancet Oncol. 2017;18:663–671.</a></p>
 
-    <h2 class="sec-h2" id="guidelines">ガイドライン比較</h2>
-    <!-- 要確認：vaultから流し込み -->
+    <p class="fine">各試験の著者の利益相反については、参考文献に挙げた原著の開示欄を参照。</p>
 
+    <p class="fine" id="guidelines">日本肺癌学会編『肺癌診療ガイドライン2026年版』　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103020100.html">進展型小細胞肺癌</a> ／ <a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103040100.html">再発小細胞肺癌</a> ／ <a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103030100.html">予防的全脳照射</a></p>
   </main>
 </div>
 
 <footer class="footer">
   <span class="footer-logo"><span>lung</span>atlas</span>
-  <span>Built on trials, not textbooks. — lungatlas.io</span>
+  <a href="about.html">このサイトについて</a>
 </footer>
 
-<script>
-// スムーズスクロール
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const id=a.getAttribute('href').slice(1);
-    const el=document.getElementById(id);
-    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
-  });
-});
-</script>
 </body>
 </html>

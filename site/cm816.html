@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,7 +38,6 @@
 }
 /* 見出しserif（第2段階） */
 .art-h1,.sec-h2{font-family:var(--serif)}
-
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -364,22 +363,92 @@ sup.ref {
   .checklist-grid { grid-template-columns: 1fr; }
 }
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <link rel="stylesheet" href="article-journal.css">
+  <link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt .main :is(.trial-card,.review-card,.review-col,.checklist-card,.tc-body,.tc-top,.tip-box,.info-box,.warn-box,.note-box){
+ background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;min-width:0}
+.alt .main :is(.tc-body,.tc-top,.review-card,.checklist-card){margin-block:16px}
+.alt .main :is(.data-table,.comp-table){width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.alt .main .data-table :is(th,td){color:var(--text2);font-size:14px;line-height:1.65;padding:9px;border:0;border-bottom:1px solid var(--border);background:transparent;vertical-align:top}
+.alt .main .data-table th{color:var(--green-dark);font-weight:600;background:var(--surface2)}
+.alt .main .data-table tr{background:transparent}
+.alt .main .tc-body{max-width:100%;overflow-x:auto}
+.alt .main :is(.point-list,.checklist,.refs-list) li{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.alt .main .sec-h2{scroll-margin-top:80px}
+.alt .main :is(.drug-title,.drug-sub,.tc-meta,.tox-row){line-height:1.75;flex-wrap:wrap}
+.alt .main :is(.jbadge,.ybadge,.tox,.new-badge){background:transparent;border:0;padding:0 8px 0 0;color:var(--text2);font-size:13px}
+.alt .main .toc a{display:block;padding:7px 0}
+.alt .main .op-section{scroll-margin-top:80px}
+.alt .main .op-guide{margin:14px 0}
+.alt .main .op-back{display:none}
+@media(max-width:850px){.alt .main :is(.review-half,.checklist-grid){display:block}.alt .main .data-table{min-width:590px}}
+@media print{.alt .main .tc-body{overflow:visible}.alt .main .data-table{min-width:0}.alt .main .data-table :is(th,td){font-size:9pt;padding:3px;white-space:normal}}
+</style>
+<style>
+.alt .main{min-width:0}
+.alt .main .art-h1{text-wrap:balance;line-height:1.35}
+.alt .main .updated{display:block;margin:6px 0 12px;color:#52645c;font-size:12px}
+.updated summary{cursor:pointer;width:fit-content}
+.updated summary::marker{color:#617469}
+.alt .main .opening{border-bottom:0}
+.alt .main .toc summary{cursor:pointer;padding:10px 0}
+.alt .main .table-scroll{max-width:100%;overscroll-behavior-x:contain}
+.alt .main .table-scroll:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
+@media screen and (min-width:851px){.alt .layout>.sidebar{max-height:calc(100vh - 66px);overflow-y:auto}}
+@media screen and (max-width:850px){
+.alt .main .table-scroll{background:linear-gradient(to left,var(--bg) 60%,transparent) right/32px 100% no-repeat local,linear-gradient(to left,#16362722,transparent) right/12px 100% no-repeat scroll}
+.alt .main .toc{border-block:1px solid var(--border);margin:18px 0;padding:0}
+.alt .main .toc a{padding:9px 0}
+.alt .footer{flex-wrap:wrap;gap:8px}
+}
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+.alt .main :is(h2,h3,h4,[id]){scroll-margin-top:72px}
+
+.alt .main .art-h1 .title-treatment{display:block;font-size:.76em;margin-top:5px}
+.alt .main .schedule{min-width:0;table-layout:fixed}
+.alt .main .schedule th:first-child{width:22%}
+.alt .main .schedule tbody th,.alt .main .data-table .td-key{white-space:normal}
+.alt .main .schedule :is(th,td){overflow-wrap:anywhere;line-height:1.6!important}
+.alt .main .tc-body{overflow:visible}
+.alt .main .tc-body>.table-scroll{margin-block:12px}
+.alt .main :is(.caution-box,.note-box,.info-box,.warn-box){border:0!important;padding:0!important;background:transparent!important;font-size:14px!important;line-height:1.8!important;color:var(--text2)!important}
+.alt .main .data-table{table-layout:auto}
+@media(max-width:600px){
+.alt .main .schedule :is(th,td){padding:8px 5px}
+.alt .main .schedule th:first-child{width:21%}
+.alt .main .schedule tbody th{white-space:normal}
+.alt .main .data-table tr>:first-child{min-width:108px!important;max-width:155px}
+}
+</style>
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
-    document.getElementById('nav-placeholder').innerHTML = h;
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -391,128 +460,61 @@ fetch('/lungatlas/nav.html')
       <div class="sb-head">薬物療法</div>
       <div style="padding:2px 18px 4px">
         <div style="font-size:10.5px;color:var(--text3);padding:4px 0 2px">1次治療</div>
-        <a class="sb-sub" href="/lungatlas/driver-positive.html">変異陽性 NSCLC</a>
-        <a class="sb-sub" href="/lungatlas/driver-negative.html">変異陰性 NSCLC</a>
+        <a class="sb-sub" href="driver-positive.html">変異陽性 NSCLC</a>
+        <a class="sb-sub" href="driver-negative.html">変異陰性 NSCLC</a>
       </div>
-      <a class="sb-item" href="/lungatlas/perioperative.html">周術期薬物療法</a>
+      <a class="sb-item" href="perioperative.html">周術期薬物療法</a>
       <a class="sb-item active" href="cm816.html">CheckMate 816 詳細</a>
       <a class="sb-item" href="kn671.html">KEYNOTE-671 詳細</a>
     </div>
     <div class="sb-section">
       <div class="sb-head">このページ</div>
       <a class="sb-sub" href="#trial-overview">試験概要</a>
-      <a class="sb-sub" href="#background">試験背景</a>
-      <a class="sb-sub" href="#design">試験デザイン</a>
-      <a class="sb-sub" href="#regimen-details">Regimen Details</a>
-      <a class="sb-sub" href="#primary-data">主要データ表</a>
-      <a class="sb-sub" href="#adjuvant-therapy">術後治療・後治療</a>
-      <a class="sb-sub" href="#surgical-outcomes">外科アウトカム</a>
+      <a class="sb-sub" href="#background">01　試験背景</a>
+      <a class="sb-sub" href="#design">02　試験デザイン・患者背景</a>
+      <a class="sb-sub" href="#regimen-details">03　治療レジメン</a>
+      <a class="sb-sub" href="#primary-data">04　有効性と解析時点</a>
+      <a class="sb-sub" href="#adjuvant-therapy">05　術後補助療法・再発・後治療</a>
+      <a class="sb-sub" href="#surgical-outcomes">06　手術実施率と切除成績</a>
       <a class="sb-sub" href="#surgery-non-completion">手術未施行理由</a>
-      <a class="sb-sub" href="#safety">安全性</a>
-      <a class="sb-sub" href="#ae-details">AE Details</a>
-      <a class="sb-sub" href="#subgroup">サブグループ解析</a>
-      <a class="sb-sub" href="#japanese-subgroup">日本人サブ解析</a>
-      <a class="sb-sub" href="#pcr-surrogate">pCRサロゲート</a>
-      <a class="sb-sub" href="#ctdna">ctDNA</a>
-      <a class="sb-sub" href="#checklist">実臨床チェックリスト</a>
-      <a class="sb-sub" href="#neutral-review">総合評価</a>
-      <a class="sb-sub" href="#references">参考文献</a>
+      <a class="sb-sub" href="#safety">07　安全性</a>
+      <a class="sb-sub" href="#ae-details">08　有害事象の内訳</a>
+      <a class="sb-sub" href="#subgroup">09　サブグループ解析</a>
+      <a class="sb-sub" href="#japanese-subgroup">10　日本人集団の解析</a>
+      <a class="sb-sub" href="#pcr-surrogate">11　病理学的完全奏効と生存期間</a>
+      <a class="sb-sub" href="#ctdna">12　術前のctDNA消失と予後</a>
+      <a class="sb-sub" href="#checklist">13　治療前後の確認事項</a>
+      <a class="sb-sub" href="#neutral-review">14　結果の解釈と限界</a>
+      <a class="sb-sub" href="#references">15　参考文献</a>
     </div>
   </aside>
 
   <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <a href="/lungatlas/perioperative.html">周術期薬物療法</a> › <span>CheckMate 816</span></div>
-    <div class="updated">最終更新 2026年6月 — ASCO 2025・NEJM 2025（5年追跡）データ基準</div>
-    <h1 class="art-h1" id="trial-overview">CheckMate 816<br>詳細解説</h1>
+    <div class="crumb"><a href="index.html#chemo">薬物療法</a> › <a href="perioperative.html">周術期薬物療法</a> › <span>CheckMate 816</span></div>
+    <details class="updated"><summary>最終更新 2026年12月21日</summary>最終OS解析と手術成績を照合、切除後再発・後治療・ctDNA解析を追記、術後死亡の定義を明記</details>
+    <h1 class="art-h1" id="trial-overview">CheckMate 816<span class="title-treatment">術前ニボルマブ併用療法</span></h1>
+    <div class="opening"><p>CheckMate 816は、切除可能な非小細胞肺癌358例を対象に、術前の白金製剤併用化学療法にニボルマブを加える効果を検討した。両群とも術前治療は3サイクルで、術後免疫療法は組み込まなかった。</p>
+    <p><a href="#primary-data">最終解析</a>での5年全生存率はニボルマブ併用群65.4%、化学療法単独群55.0%だった。<a href="#surgical-outcomes">手術</a>を受けたのは各群179例のうち149例と135例だった。</p></div>
+    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#background">01　試験背景</a><a class="sb-item" href="#design">02　試験デザイン・患者背景</a><a class="sb-item" href="#regimen-details">03　治療レジメン</a><a class="sb-item" href="#primary-data">04　有効性と解析時点</a><a class="sb-item" href="#adjuvant-therapy">05　術後補助療法・再発・後治療</a><a class="sb-item" href="#surgical-outcomes">06　手術実施率と切除成績</a><a class="sb-item" href="#safety">07　安全性</a><a class="sb-item" href="#ae-details">08　有害事象の内訳</a><a class="sb-item" href="#subgroup">09　サブグループ解析</a><a class="sb-item" href="#japanese-subgroup">10　日本人集団の解析</a><a class="sb-item" href="#pcr-surrogate">11　病理学的完全奏効と生存期間</a><a class="sb-item" href="#ctdna">12　術前のctDNA消失と予後</a><a class="sb-item" href="#checklist">13　治療前後の確認事項</a><a class="sb-item" href="#neutral-review">14　結果の解釈と限界</a><a class="sb-item" href="#references">15　参考文献</a></details>
 
-    <!-- Hero Banner -->
-    <div class="hero-banner">
-      <div class="hero-message">
-        切除可能NSCLCに対する術前のみの化学免疫療法（3サイクル）で、OSの有意な改善を示したPhase III試験。術後免疫療法を用いない治療戦略のエビデンスとして注目されている。
-      </div>
-      <div class="hero-sub">
-        CheckMate 816は、切除可能NSCLCに対して術前nivolumab＋プラチナ併用化学療法を3サイクル行い手術を行う戦略を検証したPhase III試験。EFS・pCRに加え5年追跡でOSの統計学的有意差が報告された。EGFR/ALK陽性例は除外されており、周術期免疫療法との直接比較データは存在しない。
-      </div>
-    </div>
-
-    <!-- 試験概要 -->
-    <div class="trial-card">
-      <div class="tc-top">
-        <div class="tc-meta">
-          <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2202170" target="_blank" rel="noopener">CheckMate 816 <span class="ext">↗</span></a>
-          <span class="jbadge j-nejm">NEJM 2022（EFS・pCR・安全性）</span>
-          <span class="jbadge j-nejm">NEJM 2025（OS最終解析）</span>
-          <span class="ybadge">Phase III · n=358 · Stage IB–IIIA（AJCC第7版）</span>
-        </div>
-        <div class="drug-title">ニボルマブ 360mg ＋ 白金製剤ベース化学療法 × 3サイクル → 手術（術後免疫療法なし）</div>
-        <div class="drug-sub">切除可能 NSCLC · Stage IB（≥4cm）–IIIA · EGFR/ALK陰性 · <strong>術後免疫療法なし</strong></div>
-        <div class="stat-row">
-          <div class="stat">
-            <div class="stat-val">24.0%</div>
-            <div class="stat-label">pCR（病理学的完全奏効）率</div>
-            <div class="stat-vs">vs 2.2%（OR 13.94, p&lt;0.001）<sup class="ref">[1]</sup></div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">HR 0.68</div>
-            <div class="stat-label">EFS ハザード比（最終・2025）</div>
-            <div class="stat-vs">中央値 59.6 vs 21.1か月<sup class="ref">[2]</sup></div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">HR 0.72</div>
-            <div class="stat-label">OS HR 0.72／95%CI 0.523–0.998, p=0.0479／統計学的有意差あり</div>
-            <div class="stat-vs">5年OS率 65.4% vs 55.0%（p=0.0479）<sup class="ref">[2]</sup></div>
-          </div>
-        </div>
-      </div>
-      <div class="tc-body">
-        <p class="trial-desc">
-          切除可能NSCLCに対して術前nivolumab＋プラチナ併用化学療法3サイクルを行い手術を実施する戦略を、化学療法単独と比較したPhase III試験。EGFR/ALK変異陽性例は除外。術後免疫療法は設計に含まれない。NEJM 2022でpCR・EFSの有意差<sup class="ref">[1]</sup>、NEJM 2025（ASCO 2025）で5年追跡によるOSの統計学的有意差が報告された<sup class="ref">[2,3]</sup>。
-        </p>
-        <div class="gl-list">
-          <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>承認あり（ニボルマブ術前補助）。Stage IB（≥4cm）–IIIA。</span></div>
-          <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>FDA：</strong>2022年承認。成人の切除可能NSCLCで、腫瘍径4 cm以上またはリンパ節転移陽性例に対する術前nivolumab＋白金製剤併用化学療法として承認。</span></div>
-          <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>EMA：</strong>承認あり。</span></div>
-        </div>
-        <div class="trial-meta-row">
-          <div class="trial-meta-item"><span class="meta-label">PMID（EFS）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/35403841/" target="_blank" rel="noopener">35403841 ↗</a></span></div>
-          <div class="trial-meta-item"><span class="meta-label">PMID（OS最終）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/40454642/" target="_blank" rel="noopener">40454642 ↗</a></span></div>
-          <div class="trial-meta-item"><span class="meta-label">Stage分類</span><span class="meta-val">AJCC第7版</span></div>
-          <div class="trial-meta-item"><span class="meta-label">除外基準</span><span class="meta-val">EGFR変異・ALK転座陽性例</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 試験背景 -->
-    <h2 class="sec-h2" id="background">試験背景：なぜこの試験が行われたか</h2>
+    <h2 class="sec-h2" id="background"><span>01</span>試験背景</h2>
     <div class="note-box">
       切除可能NSCLCでは、根治切除後も一定割合が再発する。従来、術前または術後の白金製剤ベース化学療法による上乗せ効果は限定的であった（5年生存の絶対的改善は数%程度）。免疫チェックポイント阻害薬を腫瘍が体内に存在する術前に投与することで、腫瘍特異的T細胞応答をより広く惹起できるのではないかという理論的仮説（neoantigen提示が豊富な術前のほうが免疫応答を引き出しやすい）に基づき、術前nivolumab＋化学療法の有効性を検証する目的でCheckMate 816が計画された。
     </div>
 
     <!-- 試験デザイン・患者背景 -->
-    <h2 class="sec-h2" id="design">試験デザイン・患者背景</h2>
+    <h2 class="sec-h2" id="design"><span>02</span>試験デザイン・患者背景</h2>
 
     <h3 class="sec-h3">投与スケジュール</h3>
     <div class="trial-card">
       <div class="tc-body">
-        <div class="flow-diagram">
-          <div class="flow-row">
-            <div class="flow-label">NIVO群<br>（n=179）</div>
-            <div class="flow-box f-nivo">ニボルマブ 360mg<br>＋白金製剤ベース化学療法<br>3週ごと × 3サイクル</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-surgery">手術<br>（最終投与から<br>6週以内）</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-postop">術後免疫療法<br>なし</div>
-          </div>
-          <div class="flow-row">
-            <div class="flow-label">化療群<br>（n=179）</div>
-            <div class="flow-box f-chemo">白金製剤ベース化学療法<br>3週ごと × 3サイクル</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-surgery">手術</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-postop">術後免疫療法<br>なし</div>
-          </div>
-        </div>
-        <div class="note-box" style="margin-top:12px">両群とも術後免疫療法は試験設計に含まれない。</div>
+        <div class="table-scroll" role="region" aria-label="投与スケジュール" tabindex="0"><table class="comp-table schedule">
+<thead><tr><th scope="col">時期</th><th scope="col">ニボルマブ併用群<br>179例</th><th scope="col">化学療法群<br>179例</th></tr></thead>
+<tbody><tr><th scope="row">術前</th><td>ニボルマブ 360 mg＋白金製剤を含む化学療法</td><td>白金製剤を含む化学療法</td></tr>
+<tr><th scope="row">投与間隔</th><td colspan="2">3週ごとに3サイクル</td></tr>
+<tr><th scope="row">手術</th><td colspan="2">最終投与から6週以内</td></tr>
+<tr><th scope="row">術後</th><td colspan="2">免疫療法の規定なし</td></tr></tbody></table></div>
+
       </div>
     </div>
 
@@ -531,8 +533,8 @@ fetch('/lungatlas/nav.html')
 
     <h3 class="sec-h3">患者背景（Baseline Characteristics）</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="患者背景（Baseline Characteristics）" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">項目</th>
@@ -565,7 +567,7 @@ fetch('/lungatlas/nav.html')
               <td>約90%</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:8px">出典：NEJM 2022<sup class="ref">[1]</sup></div>
       </div>
     </div>
@@ -583,14 +585,14 @@ fetch('/lungatlas/nav.html')
       </div>
     </div>
 
-    <!-- Regimen Details -->
-    <h2 class="sec-h2" id="regimen-details">Regimen Details：実際に用いられた術前治療</h2>
+    <!-- 治療レジメン -->
+    <h2 class="sec-h2" id="regimen-details"><span>03</span>治療レジメン</h2>
     <p class="body-text">
       CheckMate 816では、nivolumab 360 mgを3週ごとに投与し、組織型に応じた白金製剤併用化学療法と併用した。術前治療は3サイクル行われ、術前治療完了から6週以内に手術が予定された。術後は両群とも最大4サイクルの補助化学療法・放射線療法（またはその両方）が許可されていたが、術後免疫療法は設計に含まれない。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="治療レジメン" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:180px">組織型・状況</th>
@@ -616,7 +618,7 @@ fetch('/lungatlas/nav.html')
               <td class="td-key">扁平上皮</td>
               <td>Nivolumab 360 mg + CDDP + GEM</td>
               <td>q3w × 3 cycles</td>
-              <td>GEMはday1/8投与を含む可能性があるため原典/レジメン表で確認</td>
+              <td>ゲムシタビン＋シスプラチン</td>
             </tr>
             <tr>
               <td class="td-key">化学療法単独群・術後補助で追加選択可</td>
@@ -625,17 +627,17 @@ fetch('/lungatlas/nav.html')
               <td>術前NIVO併用レジメンではなく、化学療法単独群・術後補助で選択可能だった</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
-          パクリタキセル＋カルボプラチンは全組織型、ゲムシタビン＋シスプラチンは扁平上皮、ペメトレキセド＋シスプラチンは非扁平上皮で用いられた。化学療法単独群および術後補助ではビノレルビン＋シスプラチン、ドセタキセル＋シスプラチンも選択可能だった（Cancer Sci. 2024日本人サブ解析の記載に準拠）。用量・day1/8の詳細は原典プロトコール・添付文書・eviQ等で確認できる範囲のみ記載し、確認できない用量は断定しない。「日本で推奨」等の表現は避け、CheckMate 816で用いられた術前治療の整理として記載する。
+          パクリタキセル＋カルボプラチンは全組織型、ゲムシタビン＋シスプラチンは扁平上皮、ペメトレキセド＋シスプラチンは非扁平上皮で用いられた。化学療法単独群および術後補助ではビノレルビン＋シスプラチン、ドセタキセル＋シスプラチンも選択可能だった（Cancer Sci. 2024日本人サブ解析の記載に準拠）。
         </div>
       </div>
     </div>
 
     <h3 class="sec-h3">白金製剤内訳（NEJM 2022<sup class="ref">[1]</sup>）</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="白金製剤内訳（NEJM 2022[1]）" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:140px">白金製剤</th>
@@ -655,7 +657,7 @@ fetch('/lungatlas/nav.html')
               <td class="td-chemo">18.4%</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           白金製剤の選択は腎機能・PS・聴力・併存症・組織型・施設方針により異なる。CheckMate 816のレジメン内訳は実臨床での治療選択をそのまま規定するものではない。
         </div>
@@ -666,76 +668,13 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 主要データ表 -->
-    <h2 class="sec-h2" id="primary-data">主要データ表</h2>
+    <h2 class="sec-h2" id="primary-data"><span>04</span>有効性と解析時点</h2>
+<p>無イベント生存期間（EFS）の初回解析と、全生存期間（OS）の最終解析では追跡期間が異なる。2025年の報告で更新された5年EFS率はニボルマブ併用群49.2%、化学療法単独群34.4%だった。</p>
+    <p>最終OS解析は死亡150件、追跡期間中央値68.4か月で行われた。中間解析を考慮した有意水準は0.0482で、死亡のHRは0.72（95%信頼区間 0.523–0.998、p＝0.048）だった。<sup class="ref">[2]</sup></p>
 
-    <!-- ミニ棒グラフ -->
-    <div class="mini-bar-section">
-      <div class="mini-bar-title">主要アウトカム概観（CheckMate 816報告値）</div>
-      <div class="mini-bar-grid">
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">pCR率</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">NIVO群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:24%"></div></div>
-            <span class="mini-bar-pct">24.0%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">化療群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:2.2%"></div></div>
-            <span class="mini-bar-pct">2.2%</span>
-          </div>
-        </div>
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">MPR率</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">NIVO群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:36.9%"></div></div>
-            <span class="mini-bar-pct">36.9%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">化療群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:8.9%"></div></div>
-            <span class="mini-bar-pct">8.9%</span>
-          </div>
-        </div>
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">5年EFS率</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">NIVO群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:49%"></div></div>
-            <span class="mini-bar-pct">49%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">化療群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:34%"></div></div>
-            <span class="mini-bar-pct">34%</span>
-          </div>
-        </div>
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">5年OS率</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">NIVO群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-nivo" style="width:65.4%"></div></div>
-            <span class="mini-bar-pct">65.4%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">化療群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:55%"></div></div>
-            <span class="mini-bar-pct">55.0%</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:10.5px;color:var(--text3);margin-top:10px">
-        数値はCheckMate 816の報告に基づく模式的な棒グラフ。OSの解釈ではHR・95%CI・p値・後治療の影響を考慮する。原著Kaplan–Meier曲線の再現ではありません。
-      </p>
-    </div>
-
-    <div class="info-box">
-      EFS HRは初回報告（NEJM 2022, HR 0.63）と5年最終解析（NEJM 2025, HR 0.68）で異なる時点・追跡期間の値であり、単純に同一視しない。OSの有意差はp=0.0479、95%信頼区間上限は0.998と1に近い。統計学的有意差は示されたが、効果量の解釈には追跡期間・イベント数・後治療の影響も考慮する必要がある。
-    </div>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="有効性と解析時点" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:180px">項目</th>
@@ -767,14 +706,9 @@ fetch('/lungatlas/nav.html')
               <td class="td-key">EFS HR（初回・2022）</td>
               <td class="td-nivo">0.63</td>
               <td class="td-chemo">—</td>
-              <td>97.8%CI 0.43–0.91, p=0.005<sup class="ref">[1]</sup></td>
+              <td>97.38% CI 0.43–0.91, p=0.005<sup class="ref">[1]</sup></td>
             </tr>
-            <tr>
-              <td class="td-key">EFS中央値（最終・2025）</td>
-              <td class="td-nivo">59.6か月</td>
-              <td class="td-chemo">21.1か月</td>
-              <td>5年追跡で更新<sup class="ref">[2]</sup></td>
-            </tr>
+
             <tr>
               <td class="td-key">EFS HR（最終・2025）</td>
               <td class="td-nivo">0.68</td>
@@ -783,8 +717,8 @@ fetch('/lungatlas/nav.html')
             </tr>
             <tr>
               <td class="td-key">5年EFS率</td>
-              <td class="td-nivo">49%</td>
-              <td class="td-chemo">34%</td>
+              <td>49.2%</td><td>34.4%</td>
+
               <td>長期EFS差が維持<sup class="ref">[2]</sup></td>
             </tr>
             <tr>
@@ -797,7 +731,7 @@ fetch('/lungatlas/nav.html')
               <td class="td-key">OS HR</td>
               <td class="td-nivo">0.72</td>
               <td class="td-chemo">—</td>
-              <td>95%CI 0.523–0.998, p=0.0479<sup class="ref">[2]</sup></td>
+              <td>95%CI 0.523–0.998, p=0.048<sup class="ref">[2]</sup></td>
             </tr>
             <tr>
               <td class="td-key">手術施行率（Definitive surgery）</td>
@@ -824,80 +758,46 @@ fetch('/lungatlas/nav.html')
               <td>増加傾向を示さず<sup class="ref">[1]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
     <!-- 術後治療・後治療 -->
-    <h2 class="sec-h2" id="adjuvant-therapy">Adjuvant and Subsequent Therapy：術後治療・後治療</h2>
-    <p class="body-text">
-      CheckMate 816は術後免疫療法を組み込まない治療設計である。試験設計上、術後は両群とも最大4サイクルの補助化学療法・放射線療法（またはその両方）が許可されていた。術後化学療法や再発後治療は一定割合で行われており、OSの解釈では後治療の影響も考慮する必要がある。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">術後・後治療</th>
-              <th style="min-width:160px">NIVO＋化学療法</th>
-              <th style="min-width:120px">化学療法単独</th>
-              <th style="min-width:160px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">Adjuvant chemotherapy</td>
-              <td class="td-nivo">11.9%</td>
-              <td class="td-chemo">22.2%</td>
-              <td>NEJM 2022<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">Any subsequent cancer therapy</td>
-              <td class="td-nivo">21.2%</td>
-              <td class="td-chemo">43.6%</td>
-              <td>NEJM 2022<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">Subsequent systemic therapy</td>
-              <td class="td-nivo">17.3%</td>
-              <td class="td-chemo">36.3%</td>
-              <td>NEJM 2022<sup class="ref">[1]</sup></td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="note-box" style="margin-top:10px">
-          本試験は術後免疫療法を前提としない設計である。nivolumab併用群では後治療を要した患者が少なかったが、KEYNOTE-671やAEGEANなどの周術期ICIレジメンとの直接比較は存在しないため、術前のみと周術期治療の優劣は断定しない。
-        </div>
-      </div>
-    </div>
+    <h2 class="sec-h2" id="adjuvant-therapy"><span>05</span>術後補助療法・再発・後治療</h2>
+    <p>両群とも術後に補助化学療法（最大4サイクル）や放射線療法を行うことができた。術後免疫療法は計画されていない。初回報告で術後補助化学療法を受けた割合は、ニボルマブ併用群で11.9%、化学療法単独群で22.2%だった。<sup class="ref">[1]</sup></p>
+    <h3 class="sec-h3" id="recurrence">切除後の再発</h3>
+    <p>手術を受けた284例のうち、R0切除例に限ると、再発はニボルマブ併用群で124例中39例（31.5%）、化学療法単独群で105例中50例（47.6%）にみられた。下表は切除の完全性を問わず、手術を受けた全例を対象とした。いずれも最終解析までに再発した患者の割合で、手術に至らなかった患者は含まない。<sup class="ref">[2]</sup></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="手術施行例の再発部位"><table class="comp-table"><caption>手術施行例の再発部位</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">ニボルマブ併用群（149例）</th><th scope="col">化学療法単独群（135例）</th></tr></thead>
+<tbody>
+<tr><th scope="row">再発全体</th><td>47例（31.5%）</td><td>65例（48.1%）</td></tr>
+<tr><th scope="row">局所・領域再発のみ</th><td>29例（19.5%）</td><td>34例（25.2%）</td></tr>
+<tr><th scope="row">遠隔転移のみ</th><td>17例（11.4%）</td><td>28例（20.7%）</td></tr>
+<tr><th scope="row">局所・領域再発と遠隔転移の両方</th><td>1例（0.7%）</td><td>3例（2.2%）</td></tr>
+</tbody></table></div>
+
+    <h3 class="sec-h3">後治療と解析対象</h3>
+    <p>後治療には試験で規定した術後補助療法を含めず、複数の治療を受けた場合は各項目に計上した。初回報告で後治療を受けた割合はそれぞれ21.2%と43.6%、全身療法を受けた割合は17.3%と36.3%だった。<sup class="ref">[1,2]</sup></p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="最終OS解析時の後治療（無作為化集団）"><table class="comp-table"><caption>最終OS解析時の後治療（無作為化集団）</caption>
+<thead><tr><th scope="col">項目</th><th scope="col">ニボルマブ併用群（179例）</th><th scope="col">化学療法単独群（179例）</th></tr></thead>
+<tbody>
+<tr><th scope="row">後治療あり</th><td>56例（31.3%）</td><td>92例（51.4%）</td></tr>
+<tr><th scope="row">全身療法</th><td>45例（25.1%）</td><td>77例（43.0%）</td></tr>
+<tr><th scope="row">うち免疫療法</th><td>19例（10.6%）</td><td>49例（27.4%）</td></tr>
+<tr><th scope="row">放射線療法</th><td>28例（15.6%）</td><td>44例（24.6%）</td></tr>
+<tr><th scope="row">手術</th><td>6例（3.4%）</td><td>9例（5.0%）</td></tr>
+</tbody></table></div>
+
+    <p>担当医が進行または再発と判定した患者に限ると、後治療として全身療法を受けたのは併用群67例中39例（58.2%）、単独群94例中73例（77.7%）だった。このうち免疫療法を受けたのは、進行・再発例を分母としてそれぞれ17例（25.4%）と48例（51.1%）だった。<sup class="ref">[2]</sup></p>
 
     <!-- 外科アウトカムセクション -->
-    <h2 class="sec-h2" id="surgical-outcomes">Surgical Outcomes：手術到達性と外科的アウトカム</h2>
+    <h2 class="sec-h2" id="surgical-outcomes"><span>06</span>手術実施率と切除成績</h2>
+<p>ニボルマブ併用群では、手術実施率と手術例におけるR0切除率がどちらも83.2%だった。前者は無作為化した179例中149例、後者は手術を受けた149例中124例を指す。手術例に限定した術式や合併症の比較は記述的な解析である。</p>
 
-    <!-- 外科アウトカム要約カード -->
-    <div class="surgical-summary">
-      <div class="surgical-summary-title">Surgical Takeaways（NIVO＋化学療法 vs 化学療法単独）</div>
-      <div class="surgical-summary-grid">
-        <div class="ss-item"><span class="ss-label">Definitive surgery</span><span class="ss-val">83% vs 75%</span></div>
-        <div class="ss-item"><span class="ss-label">R0切除率</span><span class="ss-val">83% vs 78%</span></div>
-        <div class="ss-item"><span class="ss-label">Minimally invasive surgery</span><span class="ss-val">30% vs 22%</span></div>
-        <div class="ss-item"><span class="ss-label">Conversion to thoracotomy</span><span class="ss-val">11% vs 16%</span></div>
-        <div class="ss-item"><span class="ss-label">Pneumonectomy</span><span class="ss-val">17% vs 25%</span></div>
-        <div class="ss-item"><span class="ss-label">Grade 5 surgery-related AE</span><span class="ss-val">2例 vs 0例</span></div>
-      </div>
-      <p style="font-size:10.5px;color:var(--text3);margin-top:10px">
-        これらの外科アウトカムは探索的・記述的な解析であり、術前nivolumab＋化学療法が手術を容易にしたと断定するものではない。
-      </p>
-    </div>
-
-    <p class="body-text">
-      周術期治療では腫瘍縮小やpCRだけでなく、予定手術への到達、R0切除、手術遅延、術式、肺全摘率、conversion、手術関連合併症、周術期死亡が重要である。CheckMate 816ではdefinitive surgery 83% vs 75%、R0切除率83% vs 78%と報告された。手術時間中央値は184分 vs 217分であり、nivolumab追加により手術時間の延長は示されなかった。ただし術式・病期・施設経験により実臨床での手術難度は異なりうる。一方で、Grade 5 surgery-related AEも報告されており、術前治療後の手術では腫瘍縮小効果だけでなく、肺門・縦隔操作の難度、血管処理、塞栓症リスクなどを含めて周術期リスクを評価する必要がある。
-    </p>
-
-    <h3 class="sec-h3" id="surgical-feasibility">5-1. 手術到達性・完全切除</h3>
+    <h3 class="sec-h3" id="surgical-feasibility">手術到達性・完全切除</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="手術到達性・完全切除" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">外科アウトカム</th>
@@ -909,15 +809,12 @@ fetch('/lungatlas/nav.html')
           <tbody>
             <tr>
               <td class="td-key">Definitive surgery（手術施行率）</td>
-              <td class="td-nivo">83%</td>
-              <td class="td-chemo">75%</td>
-              <td>JCO 2021<sup class="ref">[6]</sup></td>
+              <td>149/179（83.2%）</td><td>135/179（75.4%）</td><td>初回報告・補足資料 [1]</td>
+
             </tr>
             <tr>
-              <td class="td-key">R0切除率</td>
-              <td class="td-nivo">83%</td>
-              <td class="td-chemo">78%</td>
-              <td>JCO 2021<sup class="ref">[6]</sup></td>
+              <td class="td-key">R0切除率（手術例）</td><td>124/149（83.2%）</td><td>105/135（77.8%）</td><td>初回報告・補足資料 [1]</td>
+
             </tr>
             <tr>
               <td class="td-key">手術遅延（AEによる）</td>
@@ -932,18 +829,18 @@ fetch('/lungatlas/nav.html')
               <td>NEJM 2022<sup class="ref">[1]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
     <!-- 手術未施行理由 -->
-    <h3 class="sec-h3" id="surgery-non-completion">5-1b. Why surgery was not performed：手術未施行・キャンセル理由</h3>
+    <h3 class="sec-h3" id="surgery-non-completion">手術未施行・キャンセル理由</h3>
     <p class="body-text">
       術前治療では有効性だけでなく、予定手術まで到達できるかが重要である。CheckMate 816ではNIVO群の15.6%が手術に至らなかった。手術中止をStage別にみると、Stage IB–IIで12%、Stage IIIAで17%が手術に進まなかったと報告されている<sup class="ref">[8]</sup>。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="手術未施行・キャンセル理由" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">手術未施行・キャンセル理由</th>
@@ -972,17 +869,17 @@ fetch('/lungatlas/nav.html')
               <td>NEJM 2022／Supplement<sup class="ref">[1]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
-          手術未施行理由の分母・定義は原典に従う。疾患進行・AE・患者判断・その他の理由は同義ではないため、表中で混同しない。早期Stageでも一定割合が手術に至らなかった点は術前治療の選択時に考慮すべきである。
+          早期Stageでも一定割合が手術に至らなかった点は術前治療の選択時に考慮すべきである。
         </div>
       </div>
     </div>
 
-    <h3 class="sec-h3" id="surgical-approach">5-2. 術式・アプローチ・肺全摘</h3>
+    <h3 class="sec-h3" id="surgical-approach">術式・アプローチ・肺全摘</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="術式・アプローチ・肺全摘" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">術式・アプローチ</th>
@@ -1029,20 +926,20 @@ fetch('/lungatlas/nav.html')
               <td>JCO 2021<sup class="ref">[6]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           肺全摘率は数値上nivolumab群で低かったが、sleeve lobectomy・気管支形成・血管形成・胸壁合併切除などの拡大手術の詳細な内訳は主要公表データでは限定的であり、拡大手術への影響は断定しない。
         </div>
       </div>
     </div>
 
-    <h3 class="sec-h3" id="surgical-complications">5-3. 手術関連合併症・死亡</h3>
+    <h3 class="sec-h3" id="surgical-complications">手術関連合併症・死亡</h3>
     <p class="body-text">
-      nivolumab追加によりGrade 3/4 surgery-related AEの増加傾向は示されなかった。Grade 5 surgery-related AEはnivolumab＋化学療法群で2例、化学療法単独群で0例報告された。nivolumab＋化学療法群の2例はいずれも治験薬との関連なしと判断され、死因は肺塞栓および大動脈破裂であった。治療関連死亡はnivolumab群では報告されず、化学療法単独群で3例報告された。
+      手術関連有害事象の集計対象は手術を受けた患者である。治療関連死亡は、治験薬との因果関係に基づき別に集計された。<sup class="ref">[1]</sup>
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="手術関連合併症・死亡" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:220px">安全性・合併症</th>
@@ -1074,30 +971,22 @@ fetch('/lungatlas/nav.html')
               <td class="td-key">Treatment-related death（治療関連死亡）</td>
               <td class="td-nivo">0例</td>
               <td class="td-chemo">3例（1.7%）</td>
-              <td>化学療法単独群で報告。死因は原典脚注に準拠<sup class="ref">[1]</sup></td>
+              <td>汎血球減少・下痢・急性腎障害を併発した1例、腸炎1例、肺炎1例<sup class="ref">[1]</sup></td>
             </tr>
           </tbody>
-        </table>
-        <div class="caution-box" style="margin-top:10px">
-          <strong>定義の区別：</strong>治療関連死亡・手術関連Grade 5 AE・30日死亡・90日死亡は異なる指標であり、同義ではない。
-        </div>
-        <div class="note-box" style="margin-top:8px">
-          <strong>Grade 5 surgery-related AEについて：</strong>Grade 5 surgery-related AEは、手術関連AEとして報告された死亡であり、治療関連死亡とは別に集計されている。NIVO＋化学療法群の2例は、治験薬との関連なしと判断された。
-        </div>
-        <div class="note-box" style="margin-top:8px">
-          30日死亡・90日死亡は、治療関連死亡や手術関連Grade 5 AEとは異なる指標である。CheckMate 816では術後90日以内の死亡がSupplement Table S15に個票で報告されており、下表に整理した。なお30日死亡率（分母つきの率）としての集計は原典に明示されていない。
-        </div>
+        </table></div>
+
       </div>
     </div>
 
     <!-- 術後90日以内死亡（Supplement Table S15） -->
-    <h3 class="sec-h3" id="postop-death">術後90日以内の死亡（個票・Supplement Table S15）</h3>
+    <h3 class="sec-h3" id="postop-death">術後90日以内の死亡</h3>
     <p class="body-text">
-      NEJM 2022のSupplement Table S15には、手術を妨げた致死的有害事象および術後90日以内の死亡が個票（患者単位）で報告されている。これは「率」ではなく症例の列挙であり、術式・術後日数・baseline stageが併記されている。手術関連Grade 5 AE（24時間以内死亡と定義）とは集計範囲が異なる点に注意する。本試験では術式別の死亡「率」（分母つき）は提示されていない。
+      本試験では、手術関連有害事象の発現から24時間以内に死亡した場合をGrade 5として集計した。一方、術後90日以内の死亡は手術日を起点とし、死因を問わない。術式別の死亡率は報告されていない。<sup class="ref">[1]</sup>
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="術後90日以内の死亡" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:140px">群</th>
@@ -1165,16 +1054,10 @@ fetch('/lungatlas/nav.html')
               <td style="text-align:center">IIB</td>
             </tr>
           </tbody>
-        </table>
-        <div class="caution-box" style="margin-top:10px">
-          <strong>件数と定義の対応：</strong>本表の「術後死亡」（90日以内）は、手術関連Grade 5 AE（24時間以内死亡）とは集計範囲が異なる。NIVO群の術後0日死亡2例（大動脈破裂・術中出血）のうち、Grade 5 surgery-related AEとして治験薬関連なしと判定されたのは大動脈破裂・肺塞栓の2例である（死亡日と判定区分が一致しない点に注意。原典の集計定義に従う）。
-        </div>
-        <div class="note-box" style="margin-top:8px">
-          <sup class="ref">†</sup> 化学療法単独群の2例は手術前に治療関連有害事象により死亡した症例であり、術後死亡ではない。化学療法単独群の治療関連死亡3例（本文）とは集計が異なる場合があるため、原典脚注を参照のこと。
-        </div>
-        <div class="note-box" style="margin-top:8px">
-          <strong>解釈上の注意：</strong>これは個票（NIVO群5例 vs 化学療法群の術後2例）であり、術式別の死亡率（分母つき）ではない。「肺全摘の死亡率○%」のような率としての記載は本試験データからはできない。少数例であり、群間比較や術式別リスクの定量的結論を導くことは適切でない。
-        </div>
+        </table></div>
+
+        <p><sup>†</sup> 化学療法単独群で手術前に死亡した2例は、術後90日以内の死亡に含まれない。</p>
+
         <div class="note-box" style="margin-top:6px">
           出典：Forde PM, et al. <em>N Engl J Med.</em> 2022;386(21):1973-1985. Supplementary Appendix, Table S15. <a href="https://pubmed.ncbi.nlm.nih.gov/35403841/" target="_blank" rel="noopener">PMID: 35403841</a>. doi:10.1056/NEJMoa2202170.
         </div>
@@ -1182,13 +1065,13 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 安全性 -->
-    <h2 class="sec-h2" id="safety">Safety：安全性まとめ</h2>
+    <h2 class="sec-h2" id="safety"><span>07</span>安全性</h2>
     <p class="body-text">
       nivolumab追加によりGrade 3/4 treatment-related AEの増加傾向は示されなかった。5年追跡でも新たな安全性シグナルは報告されていない<sup class="ref">[2]</sup>。ただしirAE・肺臓炎・内分泌障害・感染症・化学療法毒性の鑑別は実臨床で重要。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="安全性" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:220px">安全性項目</th>
@@ -1241,20 +1124,18 @@ fetch('/lungatlas/nav.html')
               <td>NEJM 2025<sup class="ref">[2]</sup></td>
             </tr>
           </tbody>
-        </table>
-        <div class="note-box" style="margin-top:10px">
-          30日死亡・90日死亡は、治療関連死亡や手術関連Grade 5 AEとは異なる指標である。本ページでは、原典Supplementで定義と数値を確認できる場合のみ記載する。
-        </div>
+        </table></div>
+
       </div>
     </div>
 
     <!-- AE Details -->
-    <h2 class="sec-h2" id="ae-details">AE Details：有害事象の詳細</h2>
+    <h2 class="sec-h2" id="ae-details"><span>08</span>有害事象の内訳</h2>
 
     <h3 class="sec-h3">全体AE・治療関連AE</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="全体AE・治療関連AE" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:240px">AE分類</th>
@@ -1301,7 +1182,7 @@ fetch('/lungatlas/nav.html')
               <td>NEJM 2022<sup class="ref">[1]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <p class="body-text" style="margin-top:10px">
           nivolumab追加によりGrade 3/4 treatment-related AEが増加する傾向は示されなかった。一方で、免疫関連AEや肺臓炎、内分泌障害などICI特有の毒性には注意が必要である。
         </p>
@@ -1310,8 +1191,8 @@ fetch('/lungatlas/nav.html')
 
     <h3 class="sec-h3">主なGrade 3/4 AE（血液毒性中心）</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="主なGrade 3/4 AE（血液毒性中心）" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:220px">Grade 3/4 AE</th>
@@ -1334,7 +1215,7 @@ fetch('/lungatlas/nav.html')
               <td>NEJM 2022<sup class="ref">[1]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           術前治療では、好中球減少・発熱性好中球減少・感染症・腎機能障害・悪心・倦怠感などが手術時期に影響しうる。Grade 3/4 AEの有無だけでなく、手術予定日への影響も考慮する。
         </div>
@@ -1343,8 +1224,8 @@ fetch('/lungatlas/nav.html')
 
     <h3 class="sec-h3">高頻度の任意グレードAE（FDA label）</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="高頻度の任意グレードAE（FDA label）" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:220px">AE（any grade, &gt;20%）</th>
@@ -1359,18 +1240,18 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">Decreased appetite</td><td class="td-nivo">20%</td><td>FDA label</td></tr>
             <tr><td class="td-key">Rash</td><td class="td-nivo">20%</td><td>FDA label</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:8px">FDA labelに基づく任意グレードの高頻度AE。一次文献で確認できる数値は一次文献を優先する。参照：<a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/125554s132lbl.pdf" target="_blank" rel="noopener">Opdivo FDA prescribing information (2025年版, 125554s132)</a>（アクセス日：2026年6月19日）。</div>
       </div>
     </div>
 
     <h3 class="sec-h3">免疫関連AE</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
+      <div class="tc-body">
         <p class="body-text">
           免疫関連AEとしては皮疹・肺臓炎・内分泌障害・肝障害・大腸炎などに注意する。術前治療では、irAEが手術時期・ステロイド使用・感染症リスク・周術期管理に影響しうる。
         </p>
-        <table class="data-table">
+        <div class="table-scroll" role="region" aria-label="免疫関連AE" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">免疫関連AE</th>
@@ -1390,21 +1271,18 @@ fetch('/lungatlas/nav.html')
               <td>報告例はGrade 1/2。術前画像で感染症・癌進行との鑑別が重要</td>
             </tr>
           </tbody>
-        </table>
-        <div class="note-box" style="margin-top:10px">
-          免疫関連AEの頻度・定義は報告により異なるため、原典の分類に従って記載する。
-        </div>
+        </table></div>
       </div>
     </div>
 
     <!-- サブグループ解析 -->
-    <h2 class="sec-h2" id="subgroup">Subgroup Analysis：どの患者で効果が大きそうか</h2>
+    <h2 class="sec-h2" id="subgroup"><span>09</span>サブグループ解析</h2>
     <div class="info-box">
       これらのサブグループ解析はいずれも探索的解析であり、各サブグループで検出力を設定した検定ではない。交互作用検定も主目的ではないためHRは点推定値として参考にとどめる。特にPD-L1&lt;1%・組織型別・Stage別では症例数が限られ信頼区間が広い可能性がある。これらの数値だけで個別患者の治療適応を決定することは避けるべきである。PD-L1別・Stage別・組織型別のHRは、治療適応を決めるための確定的な閾値ではない。
     </div>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="サブグループ解析" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:180px">サブグループ</th>
@@ -1459,18 +1337,18 @@ fetch('/lungatlas/nav.html')
               <td>NEJM 2025<sup class="ref">[2]</sup> / ASCO 2025<sup class="ref">[3]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
     <!-- 日本人サブ解析 -->
-    <h2 class="sec-h2" id="japanese-subgroup">Japanese Subpopulation：日本人サブ解析</h2>
+    <h2 class="sec-h2" id="japanese-subgroup"><span>10</span>日本人集団の解析</h2>
     <p class="body-text">
       日本人サブ解析（Cancer Sci. 2024）では、日本国内の患者を対象としてCheckMate 816の有効性・安全性が検討された。症例数は限られており、効果量・安全性の推定には不確実性がある。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="日本人集団の解析" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:180px">項目</th>
@@ -1517,7 +1395,7 @@ fetch('/lungatlas/nav.html')
               <td>Cancer Sci. 2024<sup class="ref">[7]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           日本人サブ解析は少数例解析であり、global populationと単純比較しない。特にGrade 3/4 treatment-related AEは数値上高く見えるが、症例数が限られるため解釈には注意が必要である。手術施行率は数値上高かったが、これも少数例に基づく。
         </div>
@@ -1528,11 +1406,11 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- pCRサロゲート論 -->
-    <h2 class="sec-h2" id="pcr-surrogate">pCRはOSの代替指標になるのか</h2>
+    <h2 class="sec-h2" id="pcr-surrogate"><span>11</span>病理学的完全奏効と生存期間</h2>
     <div class="trial-card">
       <div class="tc-body">
         <p class="body-text">
-          5年追跡でnivolumab群のpCR達成例の5年OS率は95.3%、非pCR例は55.7%と報告された<sup class="ref">[2]</sup>。pCRが強い予後予測因子である可能性を示唆する。ただしOSの代替エンドポイントとして確立するには慎重な議論が必要である：
+ニボルマブ併用群の5年OS率は、pCR達成例で95.3%（95%信頼区間 82.7–98.8%）、非達成例で55.7%（95%信頼区間 46.9–63.7%）だった。併用群でpCRを達成した43例のうち3例（7.0%）に再発が報告され、3例ともデータ固定時点で生存していた。治療後の反応で分けた探索的解析であり、pCR率の改善がどの程度OSの延長につながるかを直接検証したものではない。<sup class="ref">[2]</sup>
         </p>
         <ul class="point-list cons">
           <li>pCR達成群は治療で選択された集団であり、pCR自体が予後良好な腫瘍生物学を反映している可能性がある。</li>
@@ -1541,26 +1419,18 @@ fetch('/lungatlas/nav.html')
           <li>pCR達成例に術後補助療法が必要かは未解決であり、今後の試験・バイオマーカー研究が必要。</li>
         </ul>
         <div class="note-box" style="margin-top:10px">
-          <strong>注：</strong>NEJM CorrespondenceにOS最終解析（NEJMoa2502931）へのレター（Li X, Mu X. <em>N Engl J Med.</em> 2025;393(20):2068-2069. PMID: 41259770. doi:10.1056/NEJMc2513316）が掲載されている<sup class="ref">[9]</sup>。内容の要約は確認が取れ次第追記する。
+          <strong>注：</strong>NEJM CorrespondenceにOS最終解析（NEJMoa2502931）へのレター（Li X, Mu X. <em>N Engl J Med.</em> 2025;393(20):2068-2069. PMID: 41259770. doi:10.1056/NEJMc2513316）が掲載されている<sup class="ref">[9]</sup>。
         </div>
       </div>
     </div>
 
     <!-- ctDNA -->
-    <h2 class="sec-h2" id="ctdna">ctDNA：個別化治療への可能性</h2>
-    <div class="trial-card">
-      <div class="tc-body">
-        <p class="body-text">
-          探索的解析では術前ctDNA clearance率はnivolumab群56%・化学療法単独群35%、評価可能例は各群43例。ctDNA clearanceは治療群によらず良好なOSと関連した<sup class="ref">[2]</sup>。ただし探索的・少数例であり、測定法・閾値・タイミング・術後治療への反映方法は標準化されていない。現時点でctDNAは有望な個別化マーカーだが、治療省略や術後治療追加を決定する単独の根拠としては不十分である。
-        </p>
-        <div class="info-box">
-          <strong>注意：</strong>ctDNAに基づく術後治療省略・追加の可否については現時点で前向き検証データがなく、探索的知見として参照する。
-        </div>
-      </div>
-    </div>
+    <h2 class="sec-h2" id="ctdna"><span>12</span>術前のctDNA消失と予後</h2>
+    <p>術前の血中循環腫瘍DNA（ctDNA）を評価できたのは両群各43例だった。ニボルマブ併用群では24例（56%）、化学療法単独群では15例（35%）でctDNAが消失した。<sup class="ref">[2]</sup></p>
+    <p>各群内でctDNAが残存した患者を基準にすると、消失した患者の死亡のHRは併用群で0.38（95%信頼区間 0.15–1.00）、単独群で0.39（0.14–1.11）だった。いずれも少数例の探索的解析で、信頼区間は1を含む。ctDNAの結果に応じて術後治療を追加・省略する戦略は、この試験では検証していない。<sup class="ref">[2]</sup></p>
 
-    <!-- 実臨床チェックリスト -->
-    <h2 class="sec-h2" id="checklist">Clinical Checklist：実臨床で確認したいポイント</h2>
+    <!-- 治療前後の確認事項 -->
+    <h2 class="sec-h2" id="checklist"><span>13</span>治療前後の確認事項</h2>
     <div class="checklist-grid">
       <div class="checklist-card">
         <div class="checklist-title">Before Treatment：治療開始前</div>
@@ -1602,7 +1472,7 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 総合評価 -->
-    <h2 class="sec-h2" id="neutral-review">この試験をどう読むか——第三者的視点からの整理</h2>
+    <h2 class="sec-h2" id="neutral-review"><span>14</span>結果の解釈と限界</h2>
     <div class="review-card">
       <div class="review-half">
         <div class="review-col">
@@ -1618,7 +1488,7 @@ fetch('/lungatlas/nav.html')
         <div class="review-col">
           <div class="review-col-title rc-cons">留意点・限界</div>
           <ul class="point-list cons">
-            <li>OS HR 0.72・p=0.0479、95%CI上限0.998と1に近い</li>
+            <li>OS HR 0.72・p=0.048、95%CI上限0.998と1に近い</li>
             <li>EGFR/ALK陽性例は除外されており適用できない</li>
             <li>術前のみ（CM816）と周術期（KN671・AEGEAN）の直接比較データはない</li>
             <li>サブグループ解析は探索的でPD-L1低発現例などの確実性は限定的</li>
@@ -1628,18 +1498,16 @@ fetch('/lungatlas/nav.html')
           </ul>
         </div>
       </div>
-      <div class="note-box">
-        <strong>総括：</strong>CheckMate 816は、切除可能NSCLC、特にドライバー変異陰性例に対する術前化学免疫療法を支持する主要エビデンスの一つである。術前3サイクルのみでOS改善を示した点は臨床的に重要である。一方で、術後治療を追加すべき集団、pCR/ctDNAに基づく個別化、周術期レジメンとの使い分け、周術期リスク評価は未解決であり今後の研究結果が待たれる。
-      </div>
+
     </div>
 
     <!-- 参考文献（末尾へ移動） -->
-    <h2 class="sec-h2" id="references">参考文献</h2>
+    <h2 class="sec-h2" id="references"><span>15</span>参考文献</h2>
     <div class="trial-card">
       <div class="tc-body">
         <ol class="ref-list">
           <li>Forde PM, et al. Neoadjuvant Nivolumab plus Chemotherapy in Resectable Lung Cancer. <em>N Engl J Med.</em> 2022;386(21):1973-1985. <a href="https://pubmed.ncbi.nlm.nih.gov/35403841/" target="_blank" rel="noopener">PMID: 35403841</a>. doi:10.1056/NEJMoa2202170（EFS・pCR初回・安全性・手術関連AE・手術遅延/中止）</li>
-          <li>Forde PM, et al. Overall Survival with Neoadjuvant Nivolumab plus Chemotherapy in Lung Cancer. <em>N Engl J Med.</em> 2025;393(8):741-752. <a href="https://pubmed.ncbi.nlm.nih.gov/40454642/" target="_blank" rel="noopener">PMID: 40454642</a>. doi:10.1056/NEJMoa2502931（OS最終解析・5年追跡・最終EFS）</li>
+          <li>Forde PM, et al. Overall Survival with Neoadjuvant Nivolumab plus Chemotherapy in Lung Cancer. <em>N Engl J Med.</em> 2025;393(8):741-752. <a href="https://pubmed.ncbi.nlm.nih.gov/40454642/" target="_blank" rel="noopener">PMID: 40454642</a>. <a href="https://doi.org/10.1056/NEJMoa2502931">doi:10.1056/NEJMoa2502931</a>（最終OS解析・5年追跡、Supplementary Appendixを含む）</li>
           <li>Spicer J, et al. Overall survival with neoadjuvant nivolumab + chemotherapy in CheckMate 816. <em>J Clin Oncol.</em> 2025;43(17_suppl):LBA8000（ASCO 2025）</li>
           <li>CheckMate 816 PD-L1別3年解析. <em>Ann Oncol.</em> 2023;34(suppl_2):LBA57（ESMO 2023）</li>
           <li>Wang C, et al. Subpopulation analysis of Chinese patients in CheckMate 816. <em>ESMO Open.</em> 2023;8(6):102040. doi:10.1016/j.esmoop.2023.102040</li>
@@ -1655,7 +1523,7 @@ fetch('/lungatlas/nav.html')
     <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
       <div style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px">関連ページ</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/lungatlas/perioperative.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
+        <a href="perioperative.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
           ← 周術期薬物療法 概要（CM816・KN671・AEGEAN）
         </a>
       </div>

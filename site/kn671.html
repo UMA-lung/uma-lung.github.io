@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,7 +38,6 @@
 }
 /* 見出しserif（第2段階） */
 .art-h1,.sec-h2{font-family:var(--serif)}
-
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -351,22 +350,92 @@ sup.ref {
   .checklist-grid { grid-template-columns: 1fr; }
 }
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+
+  <link rel="stylesheet" href="article-journal.css">
+  <link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt .main :is(.trial-card,.review-card,.review-col,.checklist-card,.tc-body,.tc-top,.tip-box,.info-box,.warn-box,.note-box){
+ background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;min-width:0}
+.alt .main :is(.tc-body,.tc-top,.review-card,.checklist-card){margin-block:16px}
+.alt .main :is(.data-table,.comp-table){width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.alt .main .data-table :is(th,td){color:var(--text2);font-size:14px;line-height:1.65;padding:9px;border:0;border-bottom:1px solid var(--border);background:transparent;vertical-align:top}
+.alt .main .data-table th{color:var(--green-dark);font-weight:600;background:var(--surface2)}
+.alt .main .data-table tr{background:transparent}
+.alt .main .tc-body{max-width:100%;overflow-x:auto}
+.alt .main :is(.point-list,.checklist,.refs-list) li{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.alt .main .sec-h2{scroll-margin-top:80px}
+.alt .main :is(.drug-title,.drug-sub,.tc-meta,.tox-row){line-height:1.75;flex-wrap:wrap}
+.alt .main :is(.jbadge,.ybadge,.tox,.new-badge){background:transparent;border:0;padding:0 8px 0 0;color:var(--text2);font-size:13px}
+.alt .main .toc a{display:block;padding:7px 0}
+.alt .main .op-section{scroll-margin-top:80px}
+.alt .main .op-guide{margin:14px 0}
+.alt .main .op-back{display:none}
+@media(max-width:850px){.alt .main :is(.review-half,.checklist-grid){display:block}.alt .main .data-table{min-width:590px}}
+@media print{.alt .main .tc-body{overflow:visible}.alt .main .data-table{min-width:0}.alt .main .data-table :is(th,td){font-size:9pt;padding:3px;white-space:normal}}
+</style>
+<style>
+.alt .main{min-width:0}
+.alt .main .art-h1{text-wrap:balance;line-height:1.35}
+.alt .main .updated{display:block;margin:6px 0 12px;color:#52645c;font-size:12px}
+.updated summary{cursor:pointer;width:fit-content}
+.updated summary::marker{color:#617469}
+.alt .main .opening{border-bottom:0}
+.alt .main .toc summary{cursor:pointer;padding:10px 0}
+.alt .main .table-scroll{max-width:100%;overscroll-behavior-x:contain}
+.alt .main .table-scroll:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
+@media screen and (min-width:851px){.alt .layout>.sidebar{max-height:calc(100vh - 66px);overflow-y:auto}}
+@media screen and (max-width:850px){
+.alt .main .table-scroll{background:linear-gradient(to left,var(--bg) 60%,transparent) right/32px 100% no-repeat local,linear-gradient(to left,#16362722,transparent) right/12px 100% no-repeat scroll}
+.alt .main .toc{border-block:1px solid var(--border);margin:18px 0;padding:0}
+.alt .main .toc a{padding:9px 0}
+.alt .footer{flex-wrap:wrap;gap:8px}
+}
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+.alt .main :is(h2,h3,h4,[id]){scroll-margin-top:72px}
+
+.alt .main .art-h1 .title-treatment{display:block;font-size:.76em;margin-top:5px}
+.alt .main .schedule{min-width:0;table-layout:fixed}
+.alt .main .schedule th:first-child{width:22%}
+.alt .main .schedule tbody th,.alt .main .data-table .td-key{white-space:normal}
+.alt .main .schedule :is(th,td){overflow-wrap:anywhere;line-height:1.6!important}
+.alt .main .tc-body{overflow:visible}
+.alt .main .tc-body>.table-scroll{margin-block:12px}
+.alt .main :is(.caution-box,.note-box,.info-box,.warn-box){border:0!important;padding:0!important;background:transparent!important;font-size:14px!important;line-height:1.8!important;color:var(--text2)!important}
+.alt .main .data-table{table-layout:auto}
+@media(max-width:600px){
+.alt .main .schedule :is(th,td){padding:8px 5px}
+.alt .main .schedule th:first-child{width:21%}
+.alt .main .schedule tbody th{white-space:normal}
+.alt .main .data-table tr>:first-child{min-width:108px!important;max-width:155px}
+}
+</style>
 </head>
 <body>
 
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
-    document.getElementById('nav-placeholder').innerHTML = h;
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -378,133 +447,67 @@ fetch('/lungatlas/nav.html')
       <div class="sb-head">薬物療法</div>
       <div style="padding:2px 18px 4px">
         <div style="font-size:10.5px;color:var(--text3);padding:4px 0 2px">1次治療</div>
-        <a class="sb-sub" href="/lungatlas/driver-positive.html">変異陽性 NSCLC</a>
-        <a class="sb-sub" href="/lungatlas/driver-negative.html">変異陰性 NSCLC</a>
+        <a class="sb-sub" href="driver-positive.html">変異陽性 NSCLC</a>
+        <a class="sb-sub" href="driver-negative.html">変異陰性 NSCLC</a>
       </div>
-      <a class="sb-item" href="/lungatlas/perioperative.html">周術期薬物療法</a>
+      <a class="sb-item" href="perioperative.html">周術期薬物療法</a>
       <a class="sb-item" href="cm816.html">CheckMate 816 詳細</a>
       <a class="sb-item active" href="kn671.html">KEYNOTE-671 詳細</a>
     </div>
     <div class="sb-section">
       <div class="sb-head">このページ</div>
       <a class="sb-sub" href="#trial-overview">試験概要</a>
-      <a class="sb-sub" href="#background">試験背景</a>
-      <a class="sb-sub" href="#design">試験デザイン</a>
-      <a class="sb-sub" href="#regimen-details">Regimen Details</a>
-      <a class="sb-sub" href="#primary-data">主要データ表</a>
-      <a class="sb-sub" href="#followup">長期追跡データ</a>
-      <a class="sb-sub" href="#surgical-outcomes">外科アウトカム</a>
-      <a class="sb-sub" href="#downstaging">病期ダウンステージ</a>
-      <a class="sb-sub" href="#postop-death">術後90日以内死亡</a>
-      <a class="sb-sub" href="#surgery-non-completion">手術未施行理由</a>
-      <a class="sb-sub" href="#adjuvant-therapy">術後・後治療</a>
-      <a class="sb-sub" href="#safety">安全性</a>
-      <a class="sb-sub" href="#ae-details">AE Details</a>
-      <a class="sb-sub" href="#subgroup">サブグループ解析</a>
-      <a class="sb-sub" href="#pdl1-detail">PD-L1別 HR</a>
-      <a class="sb-sub" href="#pcr-surrogate">pCRサロゲート</a>
-      <a class="sb-sub" href="#qol">QoL（健康関連QOL）</a>
-      <a class="sb-sub" href="#vs-cm816">CM816との比較</a>
-      <a class="sb-sub" href="#checklist">実臨床チェックリスト</a>
-      <a class="sb-sub" href="#neutral-review">総合評価</a>
-      <a class="sb-sub" href="#references">参考文献</a>
+      <a class="sb-sub" href="#background">01　試験背景</a>
+      <a class="sb-sub" href="#design">02　試験デザイン・患者背景</a>
+      <a class="sb-sub" href="#regimen-details">03　治療レジメン</a>
+      <a class="sb-sub" href="#primary-data">04　有効性と解析時点</a>
+      <a class="sb-sub" href="#followup">05　中間解析と長期追跡</a>
+      <a class="sb-sub" href="#surgical-outcomes">06　手術実施率と切除成績</a>
+      <a class="sb-sub" href="#downstaging">07　リンパ節と原発巣の病期変化</a>
+      <a class="sb-sub" href="#postop-death">08　術後30日・90日以内の死亡</a>
+      <a class="sb-sub" href="#surgery-non-completion">09　手術に至らなかった理由</a>
+      <a class="sb-sub" href="#adjuvant-therapy">10　術後補助療法と後治療</a>
+      <a class="sb-sub" href="#safety">11　安全性</a>
+      <a class="sb-sub" href="#ae-details">12　有害事象の内訳</a>
+      <a class="sb-sub" href="#subgroup">13　サブグループ解析</a>
+      <a class="sb-sub" href="#pdl1-detail">14　PD-L1発現別の解析</a>
+      <a class="sb-sub" href="#pcr-surrogate">15　病理学的完全奏効と生存期間</a>
+      <a class="sb-sub" href="#qol">16　健康関連QOL</a>
+      <a class="sb-sub" href="#vs-cm816">17　CheckMate 816との試験設計の違い</a>
+      <a class="sb-sub" href="#checklist">18　治療前後の確認事項</a>
+      <a class="sb-sub" href="#neutral-review">19　結果の解釈と限界</a>
+      <a class="sb-sub" href="#references">20　参考文献</a>
     </div>
   </aside>
 
   <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <a href="/lungatlas/perioperative.html">周術期薬物療法</a> › <span>KEYNOTE-671</span></div>
-    <div class="updated">最終更新 2026年6月 — Lancet 2024（OS第2回中間解析）・NEJM 2023（EFS第1回中間解析）・Ann Thorac Surg 2026（外科アウトカム）原著基準</div>
-    <h1 class="art-h1" id="trial-overview">KEYNOTE-671<br>詳細解説</h1>
+    <div class="crumb"><a href="index.html#chemo">薬物療法</a> › <a href="perioperative.html">周術期薬物療法</a> › <span>KEYNOTE-671</span></div>
+    <details class="updated"><summary>最終更新 2026年12月21日</summary>術式別の死亡数と術後治療の開始・完了例数を追記</details>
+    <h1 class="art-h1" id="trial-overview">KEYNOTE-671<span class="title-treatment">周術期ペムブロリズマブ療法</span></h1>
+    <div class="opening"><p>KEYNOTE-671は、切除可能なⅡ～ⅢB期（N2）の非小細胞肺癌797例を対象とした。術前のシスプラチン併用化学療法にペムブロリズマブまたはプラセボを加え、術後も同じ割付で最大13サイクル投与した。</p>
+    <p><a href="#followup">第2回中間解析</a>で死亡のハザード比は0.72（95%信頼区間 0.56–0.93、片側p＝0.0052）だった。術後に再度割り付けていないため、<a href="#adjuvant-therapy">術後投与</a>だけの効果は分離できない。</p></div>
+    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#background">01　試験背景</a><a class="sb-item" href="#design">02　試験デザイン・患者背景</a><a class="sb-item" href="#regimen-details">03　治療レジメン</a><a class="sb-item" href="#primary-data">04　有効性と解析時点</a><a class="sb-item" href="#followup">05　中間解析と長期追跡</a><a class="sb-item" href="#surgical-outcomes">06　手術実施率と切除成績</a><a class="sb-item" href="#downstaging">07　リンパ節と原発巣の病期変化</a><a class="sb-item" href="#postop-death">08　術後30日・90日以内の死亡</a><a class="sb-item" href="#surgery-non-completion">09　手術に至らなかった理由</a><a class="sb-item" href="#adjuvant-therapy">10　術後補助療法と後治療</a><a class="sb-item" href="#safety">11　安全性</a><a class="sb-item" href="#ae-details">12　有害事象の内訳</a><a class="sb-item" href="#subgroup">13　サブグループ解析</a><a class="sb-item" href="#pdl1-detail">14　PD-L1発現別の解析</a><a class="sb-item" href="#pcr-surrogate">15　病理学的完全奏効と生存期間</a><a class="sb-item" href="#qol">16　健康関連QOL</a><a class="sb-item" href="#vs-cm816">17　CheckMate 816との試験設計の違い</a><a class="sb-item" href="#checklist">18　治療前後の確認事項</a><a class="sb-item" href="#neutral-review">19　結果の解釈と限界</a><a class="sb-item" href="#references">20　参考文献</a></details>
 
-    <!-- Hero Banner -->
-    <div class="hero-banner">
-      <div class="hero-message">
-        切除可能NSCLCに対する周術期（術前化学免疫療法＋術後ペムブロリズマブ単剤）レジメンで、EFS・OSの両方で有意な改善を示したPhase III試験。術後免疫療法を組み込む「周術期」戦略の代表的エビデンス。
-      </div>
-      <div class="hero-sub">
-        KEYNOTE-671は、切除可能Stage II・IIIA・IIIB(N2) NSCLCに対し、術前ペムブロリズマブ＋シスプラチン併用化学療法を4サイクル行い、手術後にペムブロリズマブ単剤を最大13サイクル投与する周術期戦略を、術前化学療法＋手術＋術後プラセボと比較したPhase III二重盲検試験（n=797）。EFSとOSを共同主要評価項目とし、いずれも統計学的有意差を示した。EGFR/ALK変異は適格基準で必須除外とされておらず少数が登録された（解析対象外）。CheckMate 816（術前のみ・3サイクル）との直接比較データは存在しない。
-      </div>
-    </div>
-
-    <!-- 試験概要 -->
-    <div class="trial-card">
-      <div class="tc-top">
-        <div class="tc-meta">
-          <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2302983" target="_blank" rel="noopener">KEYNOTE-671 <span class="ext">↗</span></a>
-          <span class="jbadge j-nejm">NEJM 2023（EFS第1回中間解析）</span>
-          <span class="jbadge j-lancet">Lancet 2024（OS第2回中間解析）</span>
-          <span class="ybadge">Phase III · n=797 · Stage II–IIIB(N2)（AJCC第8版）</span>
-        </div>
-        <div class="drug-title">術前 ペムブロリズマブ 200mg ＋ シスプラチンベース化学療法 ×4サイクル → 手術 → 術後 ペムブロリズマブ単剤 ×最大13サイクル</div>
-        <div class="drug-sub">切除可能 NSCLC · Stage II–IIIA–IIIB(N2) · PD-L1発現問わず · <strong>術後ペムブロリズマブあり（周術期レジメン）</strong></div>
-        <div class="stat-row">
-          <div class="stat">
-            <div class="stat-val">18.1%</div>
-            <div class="stat-label">pCR（病理学的完全奏効）率</div>
-            <div class="stat-vs">vs 4.0%（差14.2%, p&lt;0.0001）<sup class="ref">[1]</sup></div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">HR 0.58</div>
-            <div class="stat-label">EFS HR（第1回中間解析）</div>
-            <div class="stat-vs">95%CI 0.46–0.72, p&lt;0.001<sup class="ref">[1]</sup></div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">HR 0.72</div>
-            <div class="stat-label">OS HR（第2回中間解析）</div>
-            <div class="stat-vs">95%CI 0.56–0.93, one-sided p=0.0052<sup class="ref">[2]</sup></div>
-          </div>
-        </div>
-      </div>
-      <div class="tc-body">
-        <p class="trial-desc">
-          切除可能NSCLCに対し、周術期ペムブロリズマブ（術前化学療法併用4サイクル＋術後単剤最大13サイクル）を、術前化学療法単独＋術後プラセボと比較したPhase III二重盲検プラセボ対照試験（189施設）。共同主要評価項目はEFSとOS。NEJM 2023で第1回中間解析（中央値25.2か月）のEFS・pCR・mPRの有意差<sup class="ref">[1]</sup>、Lancet 2024で第2回中間解析（中央値36.6か月）のOSの統計学的有意差<sup class="ref">[2]</sup>が報告された。EGFR/ALK陽性例は適格基準で必須除外とされず少数が登録されたが、サブグループ解析の確定的解釈には不十分。CheckMate 816（術前のみ3サイクル・術後ICIなし）とは試験デザインが大きく異なり、直接比較データはない。
-        </p>
-        <div class="gl-list">
-          <div class="gl-item gl-jp"><span class="gl-flag">🇯🇵</span><span><strong>日本：</strong>承認あり（ペムブロリズマブ術前・術後補助）。切除可能NSCLC。<strong>具体的な適応範囲・投与法は最新の添付文書で確認すること。</strong></span></div>
-          <div class="gl-item gl-us"><span class="gl-flag">🇺🇸</span><span><strong>FDA：</strong>2023年10月16日承認。切除可能（腫瘍径≥4cmまたはリンパ節転移陽性）NSCLCに対する術前ペムブロリズマブ＋白金製剤併用化学療法、および術後ペムブロリズマブ単剤として承認。</span></div>
-          <div class="gl-item gl-eu"><span class="gl-flag">🇪🇺</span><span><strong>EMA：</strong>承認あり（2024年）。</span></div>
-        </div>
-        <div class="trial-meta-row">
-          <div class="trial-meta-item"><span class="meta-label">PMID（EFS・NEJM）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/37272513/" target="_blank" rel="noopener">37272513 ↗</a></span></div>
-          <div class="trial-meta-item"><span class="meta-label">PMID（OS・Lancet）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/39288781/" target="_blank" rel="noopener">39288781 ↗</a> ／ DOI <a href="https://doi.org/10.1016/S0140-6736(24)01756-2" target="_blank" rel="noopener">10.1016/S0140-6736(24)01756-2 ↗</a></span></div>
-          <div class="trial-meta-item"><span class="meta-label">NCT</span><span class="meta-val">NCT03425643</span></div>
-          <div class="trial-meta-item"><span class="meta-label">Stage分類</span><span class="meta-val">AJCC第8版</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 試験背景 -->
-    <h2 class="sec-h2" id="background">試験背景：なぜこの試験が行われたか</h2>
+    <h2 class="sec-h2" id="background"><span>01</span>試験背景</h2>
     <div class="note-box">
       切除可能NSCLCでは、根治切除後も一定割合が再発する。1994年以降30年にわたり、周術期化学療法による上乗せは限定的（5年生存の絶対的改善は数%程度）で、有意なOS改善を示した周術期・術前レジメンは存在しなかった。免疫チェックポイント阻害薬を術前（腫瘍が体内に存在し腫瘍特異的T細胞応答を惹起しやすい時点）と術後（微小残存病変の制御）の両方に用いる「周術期」アプローチが、単独アプローチを上回る可能性が仮説とされた。KEYNOTE-671は、術前ペムブロリズマブ＋化学療法に術後ペムブロリズマブ単剤を加えた周術期レジメンの有効性を検証する目的で計画された。なお本試験は、術前免疫療法と術後免疫療法それぞれの寄与を分離評価する設計ではない（原著が明示的に限界として記載）。
     </div>
 
     <!-- 試験デザイン・患者背景 -->
-    <h2 class="sec-h2" id="design">試験デザイン・患者背景</h2>
+    <h2 class="sec-h2" id="design"><span>02</span>試験デザイン・患者背景</h2>
 
     <h3 class="sec-h3">投与スケジュール</h3>
     <div class="trial-card">
       <div class="tc-body">
-        <div class="flow-diagram">
-          <div class="flow-row">
-            <div class="flow-label">ペムブロ群<br>（n=397）</div>
-            <div class="flow-box f-pembro">術前<br>ペムブロリズマブ 200mg<br>＋シスプラチンベース化学療法<br>q3w × 4サイクル</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-surgery">手術<br>（初回投与から<br>20週以内）</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-postop">術後<br>ペムブロリズマブ単剤<br>q3w × 最大13サイクル</div>
-          </div>
-          <div class="flow-row">
-            <div class="flow-label">対照群<br>（n=400）</div>
-            <div class="flow-box f-chemo">術前<br>プラセボ<br>＋シスプラチンベース化学療法<br>q3w × 4サイクル</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-surgery">手術</div>
-            <div class="flow-arr">→</div>
-            <div class="flow-box f-postop-pbo">術後<br>プラセボ<br>× 最大13サイクル</div>
-          </div>
-        </div>
+        <div class="table-scroll" role="region" aria-label="投与スケジュール" tabindex="0"><table class="comp-table schedule">
+<thead><tr><th scope="col">時期</th><th scope="col">ペムブロリズマブ群<br>397例</th><th scope="col">対照群<br>400例</th></tr></thead>
+<tbody><tr><th scope="row">術前</th><td>ペムブロリズマブ 200 mg</td><td>プラセボ</td></tr>
+<tr><th scope="row">併用療法</th><td colspan="2">シスプラチンを含む化学療法とともに3週ごとに4サイクル</td></tr>
+<tr><th scope="row">手術</th><td colspan="2">初回投与から20週以内（4サイクル完遂例）</td></tr>
+<tr><th scope="row">術後</th><td>ペムブロリズマブ単剤</td><td>プラセボ</td></tr>
+<tr><th scope="row">投与期間</th><td colspan="2">術後4～12週に開始し、3週ごとに最大13サイクル</td></tr></tbody></table></div>
         <div class="note-box" style="margin-top:12px">
-          総治療サイクルは最大17サイクル（術前4＋術後13）。手術は術前初回投与から20週以内（4サイクル完遂例）。術後治療は手術後4〜12週以内に開始。無作為化は病期（II vs III）・PD-L1 TPS（&lt;50% vs ≥50%）・組織型（扁平 vs 非扁平）・地域（東アジア vs その他）で層別化。CheckMate 816（術前のみ3サイクル・術後ICIなし）とはサイクル数・術後相の有無が大きく異なる。
+          術前と術後を合わせて最大17サイクル。無作為化は病期（II vs III）・PD-L1 TPS（&lt;50% vs ≥50%）・組織型（扁平 vs 非扁平）・地域（東アジア vs その他）で層別化。
         </div>
       </div>
     </div>
@@ -527,8 +530,8 @@ fetch('/lungatlas/nav.html')
 
     <h3 class="sec-h3">患者背景（Baseline Characteristics・ITT集団）</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="患者背景（Baseline Characteristics・ITT集団）" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">項目</th>
@@ -549,7 +552,7 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">PD-L1 TPS &lt;1%</td><td>34.8%</td><td>37.8%</td></tr>
             <tr><td class="td-key">現/既喫煙</td><td>86.4%</td><td>88.3%</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:8px">出典：NEJM 2023 Table 1<sup class="ref">[1]</sup>。両群でバランス良好。黒人は全体で2%（797例中16例）と少数だが、米国登録例78例中では10%（8例）を占めた。</div>
       </div>
     </div>
@@ -569,14 +572,14 @@ fetch('/lungatlas/nav.html')
       </div>
     </div>
 
-    <!-- Regimen Details -->
-    <h2 class="sec-h2" id="regimen-details">Regimen Details：実際に用いられた治療</h2>
+    <!-- 治療レジメン -->
+    <h2 class="sec-h2" id="regimen-details"><span>03</span>治療レジメン</h2>
     <p class="body-text">
       KEYNOTE-671では、術前にペムブロリズマブ 200 mgを3週ごとに投与し、組織型に応じたシスプラチンベース化学療法と4サイクル併用した。手術後はペムブロリズマブ単剤を3週ごとに最大13サイクル投与した。化学療法はシスプラチンを基盤とし、組織型によりペメトレキセドまたはゲムシタビンが併用された。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="治療レジメン" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:160px">相</th>
@@ -605,7 +608,7 @@ fetch('/lungatlas/nav.html')
               <td>術後4〜12週以内に開始。irAEに注意</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           用量・スケジュールはNEJM 2023本文に準拠<sup class="ref">[1]</sup>。手術はlobectomy・bilobectomy・pneumonectomy・sleeve lobectomy/pneumonectomy（胸壁合併切除の有無を問わず）が許容され、楔状切除・区域切除は不可。縦隔リンパ節（N2）郭清が推奨された。<strong>本試験はシスプラチンベースに限定</strong>されたが、転移期データに基づき結果はカルボプラチンベースにも一般化可能と原著が記載し、各国の承認もこれを反映している。
         </div>
@@ -616,76 +619,12 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 主要データ表 -->
-    <h2 class="sec-h2" id="primary-data">主要データ表</h2>
+    <h2 class="sec-h2" id="primary-data"><span>04</span>有効性と解析時点</h2>
+<p>無イベント生存期間（EFS）は第1回中間解析でHR 0.58（95%信頼区間 0.46–0.72）だった。第2回中間解析の更新値は0.59（0.48–0.72）で、同時点の全生存期間（OS）は事前に定めた片側有意水準0.0054を満たした。<sup class="ref">[1,2]</sup></p>
 
-    <!-- ミニ棒グラフ -->
-    <div class="mini-bar-section">
-      <div class="mini-bar-title">主要アウトカム概観（KEYNOTE-671報告値）</div>
-      <div class="mini-bar-grid">
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">pCR率（第1回中間解析）</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">ペムブロ群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-pembro" style="width:18.1%"></div></div>
-            <span class="mini-bar-pct">18.1%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">対照群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:4%"></div></div>
-            <span class="mini-bar-pct">4.0%</span>
-          </div>
-        </div>
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">mPR率（第1回中間解析）</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">ペムブロ群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-pembro" style="width:30.2%"></div></div>
-            <span class="mini-bar-pct">30.2%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">対照群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:11%"></div></div>
-            <span class="mini-bar-pct">11.0%</span>
-          </div>
-        </div>
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">24か月EFS率（第1回中間解析）</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">ペムブロ群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-pembro" style="width:62.4%"></div></div>
-            <span class="mini-bar-pct">62.4%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">対照群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:40.6%"></div></div>
-            <span class="mini-bar-pct">40.6%</span>
-          </div>
-        </div>
-        <div class="mini-bar-item">
-          <div class="mini-bar-metric">36か月OS率（第2回中間解析）</div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">ペムブロ群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-pembro" style="width:71%"></div></div>
-            <span class="mini-bar-pct">71%</span>
-          </div>
-          <div class="mini-bar-row">
-            <span class="mini-bar-name">対照群</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill-chemo" style="width:64%"></div></div>
-            <span class="mini-bar-pct">64%</span>
-          </div>
-        </div>
-      </div>
-      <p style="font-size:10.5px;color:var(--text3);margin-top:10px">
-        数値はKEYNOTE-671の報告に基づく模式的な棒グラフ。pCR/mPR/24か月EFSは第1回中間解析（NEJM 2023, 中央値25.2か月）、36か月OSは第2回中間解析（Lancet 2024, 中央値36.6か月）の値で、解析時点が異なるため横並びの単純比較には注意。原著Kaplan–Meier曲線の再現ではありません。
-      </p>
-    </div>
-
-    <div class="info-box">
-      KEYNOTE-671のEFS・OSは複数の解析時点で報告されている。確定的・検定済みの値は、EFSが第1回中間解析（HR 0.58）、OSが第2回中間解析（HR 0.72, one-sided p=0.0052）である。第1回中間解析時点ではOSは有意水準に達していなかった（p=0.02、境界未達）。追跡延長に伴う4年・5年データは探索的（検定なし）であり、効果量の確定的主張には検定済みの値を用いる。
-    </div>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="有効性と解析時点" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">項目</th>
@@ -741,7 +680,7 @@ fetch('/lungatlas/nav.html')
               <td class="td-key">OS HR（第2回中間解析）</td>
               <td class="td-pembro">0.72（0.56–0.93）</td>
               <td class="td-chemo">—</td>
-              <td>one-sided p=0.0052（境界0.0054）。統計学的有意<sup class="ref">[2]</sup></td>
+              <td>片側p=0.0052（境界0.0054）。統計学的有意<sup class="ref">[2]</sup></td>
             </tr>
             <tr>
               <td class="td-key">OS中央値（第2回中間解析）</td>
@@ -750,10 +689,8 @@ fetch('/lungatlas/nav.html')
               <td>ペムブロ群は中央値・95%CI下限とも未到達<sup class="ref">[2]</sup></td>
             </tr>
             <tr>
-              <td class="td-key">手術施行率（in-study surgery）</td>
-              <td class="td-pembro">82.1%（325/397）</td>
-              <td class="td-chemo">79.4%（317/400）</td>
-              <td>ITTを分母<sup class="ref">[1,3]</sup></td>
+              <td class="td-key">試験内手術実施率（術前治療開始例）</td><td>82.1%（325/396）</td><td>79.4%（317/399）</td><td>第2回中間解析・手術解析 [2,3]</td>
+
             </tr>
             <tr>
               <td class="td-key">R0切除率（手術施行例中）</td>
@@ -774,7 +711,7 @@ fetch('/lungatlas/nav.html')
               <td>ペムブロ群で増加<sup class="ref">[1,2]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:8px">
           OS中央値の対照群「52.4か月」は第2回中間解析（Lancet 2024）の値。第1回中間解析（NEJM 2023）時点では対照群OS中央値45.5か月と報告されており、追跡期間が異なる別カットの値である点に注意。
         </div>
@@ -782,13 +719,13 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 長期追跡データ -->
-    <h2 class="sec-h2" id="followup">解析時点別データ（検定済み vs 探索的）</h2>
+    <h2 class="sec-h2" id="followup"><span>05</span>中間解析と長期追跡</h2>
     <p class="body-text">
-      KEYNOTE-671は複数回の解析が報告されている。<strong>事前規定の検定を満たした確定値は、EFSが第1回中間解析（NEJM 2023）、OSが第2回中間解析（Lancet 2024）</strong>である。それ以降の4年・5年追跡は探索的解析（統計学的検定なし）として報告された。
+      KEYNOTE-671は複数回の解析が報告されている。<strong>事前に規定した有意水準を満たしたのは、EFSが第1回中間解析（NEJM 2023）、OSが第2回中間解析（Lancet 2024）</strong>である。それ以降の4年・5年追跡は探索的解析（統計学的検定なし）として報告された。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="中間解析と長期追跡" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">解析時点</th>
@@ -802,7 +739,7 @@ fetch('/lungatlas/nav.html')
             <tr>
               <td class="td-key">第1回中間解析（IA1）</td>
               <td>25.2か月</td>
-              <td class="td-pembro">0.58（0.46–0.72）★検定済</td>
+              <td class="td-pembro">0.58（0.46–0.72）（事前規定の検定）</td>
               <td>OS未達（p=0.02・境界未達）</td>
               <td>NEJM 2023<sup class="ref">[1]</sup></td>
             </tr>
@@ -810,7 +747,7 @@ fetch('/lungatlas/nav.html')
               <td class="td-key">第2回中間解析（IA2）</td>
               <td>36.6か月</td>
               <td class="td-pembro">0.59（0.48–0.72）</td>
-              <td class="td-pembro">0.72（0.56–0.93）★検定済</td>
+              <td class="td-pembro">0.72（0.56–0.93）（事前規定の検定）</td>
               <td>Lancet 2024<sup class="ref">[2]</sup></td>
             </tr>
             <tr>
@@ -828,9 +765,9 @@ fetch('/lungatlas/nav.html')
               <td>ESMO 2025 LBA67<sup class="ref">[5]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
-          ★＝事前規定の検定を満たした確定値。4年・5年は探索的（検定なし）。5年追跡時点（ESMO 2025）の探索的数値：5年OS率 64.6%（95%CI 59.5–69.2）vs 53.6%（48.3–58.6）、対照群OS中央値70.7か月、5年EFS率 49.9% vs 26.5%、新たな安全性シグナルなし<sup class="ref">[5]</sup>。HR点推定値は時点間で概ね安定。
+          4年・5年は探索的（検定なし）。5年追跡時点（ESMO 2025）の探索的数値：5年OS率 64.6%（95%CI 59.5–69.2）vs 53.6%（48.3–58.6）、対照群OS中央値70.7か月、5年EFS率 49.9% vs 26.5%、新たな安全性シグナルなし<sup class="ref">[5]</sup>。HR点推定値は時点間で概ね安定。
         </div>
         <div class="info-box" style="margin-top:8px">
           <strong>制限時間平均生存（RMST）：</strong>第2回中間解析の感度解析では、60か月時点のRMSTがペムブロ群46.6か月 vs 対照群42.5か月（差4.2か月、95%CI 1.1–7.3）。比例ハザード性の検証として報告された<sup class="ref">[2]</sup>。
@@ -839,29 +776,14 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 外科アウトカム -->
-    <h2 class="sec-h2" id="surgical-outcomes">Surgical Outcomes：手術到達性と外科的アウトカム</h2>
-    <div class="surgical-summary">
-      <div class="surgical-summary-title">Surgical Takeaways（ペムブロ vs プラセボ・外科解析論文）</div>
-      <div class="surgical-summary-grid">
-        <div class="ss-item"><span class="ss-label">手術施行率</span><span class="ss-val">82.1% vs 79.4%</span></div>
-        <div class="ss-item"><span class="ss-label">R0切除率（手術例中）</span><span class="ss-val">92.0% vs 84.2%</span></div>
-        <div class="ss-item"><span class="ss-label">手術遅延</span><span class="ss-val">4.9% vs 7.6%</span></div>
-        <div class="ss-item"><span class="ss-label">Lobectomy</span><span class="ss-val">78.8% vs 75.1%</span></div>
-        <div class="ss-item"><span class="ss-label">Pneumonectomy</span><span class="ss-val">11.4% vs 12.3%</span></div>
-        <div class="ss-item"><span class="ss-label">入院期間中央値</span><span class="ss-val">8日 vs 8日</span></div>
-      </div>
-      <p style="font-size:10.5px;color:var(--text3);margin-top:10px">
-        外科アウトカムはAnn Thorac Surg 2026（Liberman/Jones et al.、IA2データ・手術集団）の探索的・記述的解析。術前ペムブロリズマブが手術選択・手術時期・入院期間に大きな影響を与えなかったことを示す。
-      </p>
-    </div>
-    <p class="body-text">
-      KEYNOTE-671の外科アウトカム解析（Ann Thorac Surg 2026）<sup class="ref">[3]</sup>では、術前ペムブロリズマブは術式選択を変えず、手術を遅延させず、入院期間を延長しなかった。R0切除率は数値上ペムブロリズマブ群で高く（92.0% vs 84.2%、R0非達成は約半分）、これは病期・地域を問わず一貫した。手術遅延の原因はペムブロリズマブ群でAEがやや多かったが（3.1% vs 2.5%）、全体の遅延率は両群とも低い。
-    </p>
+    <h2 class="sec-h2" id="surgical-outcomes"><span>06</span>手術実施率と切除成績</h2>
+<p>無作為化されたのはペムブロリズマブ群397例、プラセボ群400例で、術前治療を開始したのはそれぞれ396例と399例だった。このうち325例と317例が手術を受けた。手術時期や切除断端の解析は、手術を受けた患者に限られる。<sup class="ref">[2,3]</sup></p>
+    <p>手術遅延の定義は術前治療の回数で異なる。4サイクル投与例では初回投与から20週を超えた場合、1～3サイクル投与例では最終投与から8週を超えた場合を遅延とした。<sup class="ref">[3]</sup></p>
 
     <h3 class="sec-h3">術式・アプローチ・手術時期（手術集団）</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="術式・アプローチ・手術時期（手術集団）" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:220px">外科アウトカム</th>
@@ -881,17 +803,17 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">その他（開胸等）</td><td>1.8%（6例）</td><td>4.4%（14例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
             <tr><td class="td-key">入院期間中央値</td><td>8日（1–50）</td><td>8日（1–65）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
-          術式分布は両群で概ね同等。肺全摘率はむしろペムブロリズマブ群でわずかに低い（11.4% vs 12.3%）。北米・西欧・東アジア以外の地域で肺全摘率がやや高く、入院期間も長い傾向（地域診療慣行の差と考察）。楔状切除・区域切除は本試験では許容されていない。
+手術例の入院期間中央値は両群とも8日だった。術式と手術時期の解析は、群間の同等性を検証する目的では行われていない。
         </div>
       </div>
     </div>
 
     <h3 class="sec-h3">完全切除（surgical completeness・病期別）</h3>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="完全切除（surgical completeness・病期別）" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">切除完全性</th>
@@ -908,21 +830,21 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">R2</td><td>1.2%（4例）</td><td>1.3%（4例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
             <tr><td class="td-key">切除不能（術中判明）</td><td>1.5%（5例）</td><td>4.7%（15例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
-          R0非達成（R1/R2/切除不能）はプラセボ群で約2倍（ペムブロ8.0% vs プラセボ15.8%）。R0切除は予後と関連するため、R0率の改善がEFS便益の一因と考察されている。EFSサブ解析でもR0切除例ではペムブロリズマブが便益を示した（HR 0.53, 95%CI 0.41–0.68）が、R1/R2例では示さなかった（HR 1.04, 0.54–2.03）。
+R0切除を得たのはペムブロリズマブ群299/325例、プラセボ群267/317例だった。切除断端の状態は割付後に決まるため、R0切除例に限った比較から治療効果の差を断定できない。
         </div>
       </div>
     </div>
 
     <!-- 病期ダウンステージ -->
-    <h2 class="sec-h2" id="downstaging">Nodal/Tumor Downstaging：病期ダウンステージ</h2>
+    <h2 class="sec-h2" id="downstaging"><span>07</span>リンパ節と原発巣の病期変化</h2>
     <p class="body-text">
       術前ペムブロリズマブは、リンパ節・原発巣・全体病期のいずれでもダウンステージを増加させた。特にN（リンパ節）ダウンステージは臨床的に重要であり、ペムブロリズマブ群でより高頻度であった。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="リンパ節と原発巣の病期変化" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:220px">ダウンステージ（手術集団）</th>
@@ -939,7 +861,7 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">全体病期ダウンステージ</td><td class="td-pembro">69.2%</td><td class="td-chemo">47.5%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
             <tr><td class="td-key">うち病期0（術後）</td><td class="td-pembro">27.4%</td><td class="td-chemo">6.9%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           術前ペムブロリズマブは、リンパ節・原発巣・全体病期のダウンステージをいずれも増加させた。これは病理学的奏効（pCR/mPR）の高さと整合する。ただしダウンステージは記述的所見であり、術後治療の要否を直接規定するものではない。
         </div>
@@ -947,45 +869,45 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 術後90日以内死亡 -->
-    <h2 class="sec-h2" id="postop-death">術後30日・90日以内の死亡</h2>
+    <h2 class="sec-h2" id="postop-death"><span>08</span>術後30日・90日以内の死亡</h2>
     <p class="body-text">
-      外科アウトカム解析（IA2・手術集団）では、術後早期死亡が術式別・群別に報告されている。ペムブロリズマブ群で30日・90日死亡がわずかに高かったが、術後早期死亡（≤30日）はすべて手術関連と判定された。
+      第2回中間解析時に手術を受けていた642例を対象に、術後30日以内と90日以内の全死亡を集計した。術後30日以内の死亡8例はすべて手術関連と判定された。<sup class="ref">[3]</sup>
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="術後30日・90日以内の死亡" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">術後死亡</th>
-              <th style="min-width:160px">ペムブロ群（n=325）</th>
-              <th style="min-width:140px">プラセボ群（n=317）</th>
+              <th style="min-width:160px">ペムブロリズマブ群</th>
+              <th style="min-width:140px">プラセボ群</th>
               <th style="min-width:130px">出典</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td class="td-key">術後30日以内死亡</td><td class="td-pembro">6例（1.8%）</td><td class="td-chemo">2例（0.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">術後90日以内死亡（累積）</td><td class="td-pembro">13例（4.0%）</td><td class="td-chemo">5例（1.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">Lobectomy/bilobectomy 90日死亡率</td><td>3.5%</td><td>1.5%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">Pneumonectomy 90日死亡率</td><td>8.1%</td><td>2.6%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
+            <tr><td class="td-key">術後30日以内死亡</td><td class="td-pembro">6/325（1.8%）</td><td class="td-chemo">2/317（0.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
+            <tr><td class="td-key">術後90日以内死亡（累積）</td><td class="td-pembro">13/325（4.0%）</td><td class="td-chemo">5/317（1.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
+            <tr><td class="td-key">肺葉・二葉切除後90日以内</td><td>10/282（3.5%）</td><td>4/264（1.5%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
+            <tr><td class="td-key">肺全摘後90日以内</td><td>3/37（8.1%）</td><td>1/39（2.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="caution-box" style="margin-top:10px">
           <strong>術後30日以内死亡の死因（ペムブロ群6例）：</strong>肺塞栓2例、術中動脈損傷による肺出血・肺敗血症・呼吸不全・敗血症性ショック各1例——いずれも手術関連と判定。<strong>プラセボ群2例：</strong>肺炎・呼吸不全各1例（手術関連）。31〜90日の追加死亡（ペムブロ7例・プラセボ3例）は手術関連ではなく、悪性腫瘍進行3例、心停止・肺出血・免疫関連肺疾患（治験薬関連）・原因不明各1例（ペムブロ群）等。
         </div>
         <div class="note-box" style="margin-top:8px">
-          肺全摘（pneumonectomy）の90日死亡率は葉切除/二葉切除より高く（8.1% vs 3.5%、ペムブロ群）、これは術式そのもののリスクを反映する既知の傾向と一致する。地域差もみられ、北米0%〜北米/西欧/東アジア以外7.7%（ペムブロ群90日）。少数例に基づくため、術式別リスクの定量的結論には注意。術後早期死亡率は歴史的報告と概ね同等と考察されている。
+          術式別の死亡数は原著の手術例数と公表割合から算出した。肺全摘後の死亡は両群合わせて4例だった。術式は無作為に割り付けられておらず、少数例の比較から薬剤や術式による死亡リスクの差は判断できない。
         </div>
       </div>
     </div>
 
     <!-- 手術未施行理由 -->
-    <h2 class="sec-h2" id="surgery-non-completion">Why surgery was not performed：手術未施行・キャンセル</h2>
+    <h2 class="sec-h2" id="surgery-non-completion"><span>09</span>手術に至らなかった理由</h2>
     <p class="body-text">
       術前治療を受けたペムブロリズマブ群の<strong>6.3%</strong>が、術前相のAEにより手術を受けなかった（外科解析論文）。NEJM本文・FDA labelでも、AEによる手術未施行は約6%と報告されている。手術キャンセルに至ったirAE/輸注反応による治療中止は1.8%（7例）で、その内訳は免疫関連肺疾患・心筋炎・大腸炎・筋炎・間質性肺疾患(2例)・呼吸困難・肺臓炎であった。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="手術に至らなかった理由" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:260px">手術関連の中断・遅延（ペムブロ群）</th>
@@ -998,7 +920,7 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">irAE/輸注反応による治療中止</td><td class="td-pembro">1.8%（7例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
             <tr><td class="td-key">術後治療を受けられず（AE）</td><td class="td-pembro">19例（術後）</td><td>NEJM Fig.1<sup class="ref">[2]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           手術未施行の理由は疾患進行・AE・患者/医師判断・切除不能などに分かれ、同義ではない。Lancet試験プロファイル（Fig.1）では、ペムブロ群で「手術意図なく術前治療中止」31例（AE 16例・進行5例・同意撤回6例等）、「術前完遂も手術未施行」23例（AE 8例・進行10例等）が報告されている。術前治療を行っても一定割合が予定手術に至らない点は、術前治療の選択時に考慮すべきである。
         </div>
@@ -1006,13 +928,17 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 術後・後治療 -->
-    <h2 class="sec-h2" id="adjuvant-therapy">Adjuvant and Subsequent Therapy：術後・後治療</h2>
-    <p class="body-text">
-      KEYNOTE-671は術後ペムブロリズマブ単剤（最大13サイクル）を治療設計に組み込む点がCheckMate 816と本質的に異なる。第2回中間解析（Lancet 2024）では、ITT全体で後治療（subsequent therapy）を受けた患者はペムブロ群30% vs 対照群52%、うちPD-1/PD-L1阻害薬は8% vs 29%であった。
-    </p>
+    <h2 class="sec-h2" id="adjuvant-therapy"><span>10</span>術後補助療法と後治療</h2>
+<p>術後の試験薬を1回以上投与した患者と、予定した13回を完了した患者を区別する。以下は術前治療を開始した患者を分母とした第2回中間解析の集計である。<sup class="ref">[2]</sup></p>
+    <div class="table-scroll" role="region" aria-label="術前治療開始後の経過" tabindex="0"><table class="comp-table"><caption>術前治療開始後の経過</caption><thead><tr><th scope="col">治療段階</th><th scope="col">ペムブロリズマブ群（396例）</th><th scope="col">プラセボ群（399例）</th></tr></thead><tbody>
+<tr><th scope="row">試験内手術</th><td>325例（82.1%）</td><td>317例（79.4%）</td></tr>
+<tr><th scope="row">術後投与を開始</th><td>290例（73%）</td><td>267例（67%）</td></tr>
+<tr><th scope="row">術後13回を完了</th><td>191例（48%）</td><td>174例（44%）</td></tr></tbody></table></div>
+    <p>術後の試験薬は再発後の後治療とは別に集計されている。以下の後治療は無作為化した患者全体が対象となる。</p>
+
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="術後補助療法と後治療" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:240px">後治療（ITT集団）</th>
@@ -1027,7 +953,7 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">進行/再発例での後治療</td><td>80%（99/124）</td><td>86%（178/208）</td><td>Lancet 2024<sup class="ref">[2]</sup></td></tr>
             <tr><td class="td-key">進行/再発例でのPD-1/L1</td><td>21%（26例）</td><td>50%（104例）</td><td>Lancet 2024<sup class="ref">[2]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           対照群では再発後にPD-1/PD-L1阻害薬を受けた患者が多く（進行/再発例の50%）、これは対照群の一部が「救済免疫療法」を受けたことを意味する。OSの解釈では、対照群の後治療（クロスオーバー的ICI使用を含む）の影響を考慮する必要がある。原著は、対照群の後治療は局所再発・遠隔転移に対する世界標準を反映したものと記載。周術期ICI戦略（KN671）・術前のみICI戦略（CM816）・術後のみICI戦略（IMpower010・PEARLS/KN091）の直接比較データは存在しないため、戦略間の優劣は断定しない。
         </div>
@@ -1038,13 +964,13 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 安全性 -->
-    <h2 class="sec-h2" id="safety">Safety：安全性まとめ</h2>
+    <h2 class="sec-h2" id="safety"><span>11</span>安全性</h2>
     <p class="body-text">
-      ペムブロリズマブ追加によりGrade 3–5治療関連AEは数値上やや増加した（44.9% vs 37.3%、第1回中間解析）。免疫関連AEはペムブロリズマブ群で明らかに高頻度（全grade 25.3% vs 10.5%、Grade≥3 5.8% vs 1.5%）。最も多いirAEは甲状腺機能低下・亢進・肺臓炎であった。健康関連QOLは周術期を通じて対照群と差がなく、新たな安全性シグナルは報告されていない。
+      ペムブロリズマブ追加によりGrade 3–5治療関連AEは数値上やや増加した（44.9% vs 37.3%、第1回中間解析）。免疫関連AEの割合はペムブロリズマブ群で高かった（全grade 25.3% vs 10.5%、Grade≥3 5.8% vs 1.5%）。最も多いirAEは甲状腺機能低下・亢進・肺臓炎であった。健康関連QOLは周術期を通じて対照群と差がなく、新たな安全性シグナルは報告されていない。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="安全性" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:260px">安全性項目（as-treated）</th>
@@ -1062,7 +988,7 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">免疫関連AE/輸注反応（any grade）</td><td class="td-pembro">25.3%</td><td class="td-chemo">10.5%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
             <tr><td class="td-key">Grade ≥3 免疫関連AE</td><td class="td-pembro">5.8%</td><td class="td-chemo">1.5%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="caution-box" style="margin-top:10px">
           <strong>治療関連死亡の死因：</strong>ペムブロ群4例＝免疫関連肺疾患・肺炎・心臓突然死（術前/手術相 各1例）、心房細動（術後相1例）。プラセボ群3例＝急性冠症候群・肺炎・肺出血（いずれも術前/手術相）。免疫関連死亡はペムブロ群の肺臓炎1例。
         </div>
@@ -1073,10 +999,10 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- AE Details -->
-    <h2 class="sec-h2" id="ae-details">AE Details：治療関連AE（≥10%・第1回中間解析）</h2>
+    <h2 class="sec-h2" id="ae-details"><span>12</span>有害事象の内訳</h2>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="有害事象の内訳" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:200px">治療関連AE</th>
@@ -1095,21 +1021,21 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">皮疹</td><td class="td-pembro">11.4% / 0.8%</td><td class="td-chemo">6.5% / 0%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
             <tr><td class="td-key">ALT上昇</td><td class="td-pembro">12.9% / 1.8%</td><td class="td-chemo">7.8% / 1.0%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
-          最頻の治療関連AEは悪心・好中球減少・貧血で、いずれも化学療法に伴う既知のもの。Grade 3/4の血液毒性は両群で同等。皮疹・ALT上昇はペムブロリズマブ群でやや高く、免疫関連の関与が示唆される。術前治療では好中球減少・発熱性好中球減少・感染症・腎機能障害が手術予定日に影響しうる。手術関連AE（any grade）は術前ペムブロリズマブで増加せず（71.1% vs 71.3%、最頻は手技関連疼痛）。
+          手術を受けた患者で、手術期に有害事象を認めた割合はペムブロリズマブ群71.1%、プラセボ群71.3%だった。<sup class="ref">[1]</sup>
         </div>
       </div>
     </div>
 
     <!-- サブグループ解析 -->
-    <h2 class="sec-h2" id="subgroup">Subgroup Analysis：どの患者で効果が大きそうか</h2>
+    <h2 class="sec-h2" id="subgroup"><span>13</span>サブグループ解析</h2>
     <div class="info-box">
       以下のサブグループ解析はいずれも探索的であり、本試験は各サブグループでの治療効果差を検出する検出力を持たない。多重比較の調整も行われていない。原著は「すべてのEFS・OSサブグループで95%CIが全体集団のそれと重なった」と明記しており、HRは点推定値として参考にとどめる。30例未満のサブグループ（ALK転座陽性21例）はフォレストプロットから除外。EGFR陽性（計33例）も少数で確定的解釈は不可。
     </div>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="サブグループ解析" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:180px">サブグループ</th>
@@ -1130,12 +1056,12 @@ fetch('/lungatlas/nav.html')
             </tr>
             <tr>
               <td class="td-key">扁平上皮 / 非扁平上皮</td>
-              <td>EFS HR 0.57（扁平）/ 0.58（非扁平）。組織型によらず同等の便益（注目される所見）</td>
+              <td>EFS HR 0.57（扁平）/ 0.58（非扁平）。組織型別のサブグループ解析。</td>
               <td>NEJM<sup class="ref">[1]</sup></td>
             </tr>
             <tr>
               <td class="td-key">N status（N0/N1/N2）</td>
-              <td>EFS HR 0.58（N0）/ 0.56（N1）/ 0.63（N2）。結節状態によらず便益</td>
+              <td>リンパ節転移別の探索的解析で、EFSのHRはN0で0.58、N1で0.56、N2で0.63だった。</td>
               <td>Lancet<sup class="ref">[2]</sup></td>
             </tr>
             <tr>
@@ -1154,18 +1080,18 @@ fetch('/lungatlas/nav.html')
               <td>NEJM<sup class="ref">[1]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </div>
 
     <!-- PD-L1別 HR -->
-    <h2 class="sec-h2" id="pdl1-detail">PD-L1 TPS別 ハザード比（原著フォレストプロット）</h2>
+    <h2 class="sec-h2" id="pdl1-detail"><span>14</span>PD-L1発現別の解析</h2>
     <p class="body-text">
       PD-L1発現が高いほど相対的便益が大きい傾向が、EFS・OSいずれでも一貫して観察された。ただし全カテゴリーでHRはペムブロリズマブ群を支持し、95%CIは互いに重なる。原著は「PD-L1低発現でも便益方向だが、確実性は相対的に限定的」と慎重に解釈している。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="PD-L1発現別の解析" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:160px">PD-L1 TPS</th>
@@ -1206,7 +1132,7 @@ fetch('/lungatlas/nav.html')
               <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="info-box" style="margin-top:10px">
           <strong>解釈上の注意：</strong>PD-L1低発現（TPS &lt;1%）ではEFS HR 0.77・OS HR 0.91と便益の確実性が相対的に低下する。ただし95%CIは全体集団と重なり、原著は「すべての場合でHRはペムブロリズマブ群を支持し、CIは互いに重なる」と記載。PD-L1別HRは治療適応を決める確定的閾値ではない。CheckMate 816でもPD-L1陰性例で便益が限定的との探索的所見があり、複数の周術期ICI試験で「PD-L1高発現でより大きな便益」の傾向は一貫している。事前規定外サブグループ（TPS 1–49%・≥1%・&lt;1%）も含まれる点に注意。
         </div>
@@ -1214,7 +1140,7 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- pCRサロゲート論 -->
-    <h2 class="sec-h2" id="pcr-surrogate">pCR・病理学的奏効はEFS/OSの代替指標になるのか</h2>
+    <h2 class="sec-h2" id="pcr-surrogate"><span>15</span>病理学的完全奏効と生存期間</h2>
     <div class="trial-card">
       <div class="tc-body">
         <p class="body-text">
@@ -1238,13 +1164,13 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- QoL -->
-    <h2 class="sec-h2" id="qol">Health-Related Quality of Life：健康関連QOL</h2>
+    <h2 class="sec-h2" id="qol"><span>16</span>健康関連QOL</h2>
     <p class="body-text">
       Lancet 2024では、EORTC QLQ-C30/LC13による患者報告アウトカム（PRO）が報告された。周術期ペムブロリズマブは、術前相・術後相のいずれでも全般的健康状態/QOL（GHS/QoL）を悪化させなかった。
     </p>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="健康関連QOL" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:240px">GHS/QoL（ベースラインからの変化）</th>
@@ -1258,7 +1184,7 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">術後相 week10（LSM変化）</td><td>−1.5点</td><td>−3.7点</td><td>Lancet<sup class="ref">[2]</sup></td></tr>
             <tr><td class="td-key">改善または安定の割合</td><td class="td-pembro">59%（54–64）</td><td class="td-chemo">52%（47–57）</td><td>Lancet<sup class="ref">[2]</sup></td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
           両群とも術前相でQOLが低下（化学療法・腫瘍症状の影響）し、術後相でほぼベースラインに回復。10点閾値での群間差はなく、術後ペムブロリズマブ単剤（対照群は無治療）でもQOLは悪化しなかった。原著は「irAEは術後相で対照群より多いが、QOLには悪影響を及ぼさない」と結論。なおQLQ-LC13は切除不能例向けに開発された指標であり、切除可能集団での使用には限界がある（原著が言及）。
         </div>
@@ -1266,13 +1192,13 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- CM816との比較 -->
-    <h2 class="sec-h2" id="vs-cm816">CheckMate 816との比較（間接比較・注意）</h2>
+    <h2 class="sec-h2" id="vs-cm816"><span>17</span>CheckMate 816との試験設計の違い</h2>
     <div class="caution-box">
       <strong>直接比較は存在しない：</strong>CheckMate 816とKEYNOTE-671を直接比較したランダム化試験は存在しない。以下は両試験のデザイン・報告値を並置したもので、数値を横並びに比較して優劣を結論することはできない。適格基準（病期範囲・AJCC版）、治療相（術前のみ vs 周術期）、サイクル数、化学療法レジメン、薬剤（nivolumab vs pembrolizumab）、解析時点・成熟度がいずれも異なる。
     </div>
     <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
+      <div class="tc-body">
+        <div class="table-scroll" role="region" aria-label="CheckMate 816との試験設計の違い" tabindex="0"><table class="data-table">
           <thead>
             <tr>
               <th style="min-width:160px">項目</th>
@@ -1289,13 +1215,13 @@ fetch('/lungatlas/nav.html')
             <tr><td class="td-key">共同主要評価項目</td><td>pCR・EFS</td><td>EFS・OS</td></tr>
             <tr><td class="td-key">EGFR/ALK陽性</td><td>適格基準で除外</td><td>必須除外なし（少数登録・解析対象外）</td></tr>
             <tr><td class="td-key">pCR率</td><td>24.0% vs 2.2%</td><td>18.1% vs 4.0%</td></tr>
-            <tr><td class="td-key">OS HR（検定時点）</td><td>0.72（5年最終・p=0.0479）</td><td>0.72（第2回中間解析・p=0.0052）</td></tr>
+            <tr><td class="td-key">OS HR（検定時点）</td><td>0.72（最終解析・p=0.048）</td><td>0.72（第2回中間解析・片側p=0.0052）</td></tr>
             <tr><td class="td-key">pCR非達成例 EFS HR</td><td>0.84（0.61–1.17）</td><td>0.69（0.55–0.85）</td></tr>
             <tr><td class="td-key">白金製剤</td><td>シスプラチンまたはカルボプラチン</td><td>シスプラチンベース（カルボにも一般化可）</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <div class="note-box" style="margin-top:10px">
-          両試験ともOS HRは0.72と数値上同一だが、解析時点（CM816は5年最終／KN671は第2回中間解析）・対象病期・AJCC版・治療相が異なり、効果量が同等であることを意味しない。原著（NEJM 2023）が言及する通り、pCR非達成例のEFS HRはKN671（0.69）の方がCM816（0.84）より良好だが、これは異なるデザイン・化学療法レジメンを跨いだクロススタディ比較であり、術後相の寄与を確証するものではない。「術前のみ」と「周術期」のどちらが優れるかは直接比較データがなく結論できない。実臨床では術後治療の上乗せ負担（最大1年の追加投与・irAEリスク・通院負担）と便益のバランス、患者背景、施設方針を踏まえて選択する。
+両試験で死亡のHRは0.72だった。CheckMate 816は最終解析、KEYNOTE-671は第2回中間解析の値で、対象病期や治療期間も異なる。両レジメンの効果が同等とは判断できない。
         </div>
         <div class="tip-box" style="margin-top:8px">
           周術期NSCLCのICI試験は、KN671・AEGEAN（デュルバルマブ）・CheckMate 77T（ニボルマブ）・Neotorch（トリパリマブ）・RATIONALE-315（チスレリズマブ）など複数が陽性結果を報告。KEYNOTE-671はこのうち最初に統計学的に有意なOS改善を示した試験である（原著が記載）。これらの相互比較も間接比較に留まる。
@@ -1303,8 +1229,8 @@ fetch('/lungatlas/nav.html')
       </div>
     </div>
 
-    <!-- 実臨床チェックリスト -->
-    <h2 class="sec-h2" id="checklist">Clinical Checklist：実臨床で確認したいポイント</h2>
+    <!-- 治療前後の確認事項 -->
+    <h2 class="sec-h2" id="checklist"><span>18</span>治療前後の確認事項</h2>
     <div class="checklist-grid">
       <div class="checklist-card">
         <div class="checklist-title">Before Treatment：治療開始前</div>
@@ -1328,7 +1254,7 @@ fetch('/lungatlas/nav.html')
           <li>ステロイド使用歴・免疫抑制薬使用歴を確認する</li>
           <li>肺門・縦隔リンパ節周囲の炎症・線維化を想定する</li>
           <li>静脈血栓塞栓症リスクを確認する（術前相で3.3%報告）</li>
-          <li>肺全摘では術後90日死亡率が高い点（8.1%）を踏まえ、術式と周術期リスクを説明する</li>
+          <li>予定術式に応じて周術期のリスクを説明する</li>
         </ul>
       </div>
       <div class="checklist-card">
@@ -1346,7 +1272,7 @@ fetch('/lungatlas/nav.html')
     </div>
 
     <!-- 総合評価 -->
-    <h2 class="sec-h2" id="neutral-review">この試験をどう読むか——第三者的視点からの整理</h2>
+    <h2 class="sec-h2" id="neutral-review"><span>19</span>結果の解釈と限界</h2>
     <div class="review-card">
       <div class="review-half">
         <div class="review-col">
@@ -1357,7 +1283,7 @@ fetch('/lungatlas/nav.html')
             <li>PD-L1発現を問わず登録し、幅広い切除可能NSCLC（Stage II–IIIB N2）を対象</li>
             <li>大規模（n=797）・189施設・二重盲検・プラセボ対照の堅牢なデザイン</li>
             <li>R0切除率・リンパ節ダウンステージがペムブロリズマブ群で高い（92% vs 84%）</li>
-            <li>扁平/非扁平で同等の便益。健康関連QOLを悪化させない</li>
+            <li>組織型別のEFSと健康関連QOLを評価</li>
             <li>術前ペムブロリズマブは手術選択・時期・入院期間に悪影響を与えない</li>
           </ul>
         </div>
@@ -1369,20 +1295,18 @@ fetch('/lungatlas/nav.html')
             <li>Grade ≥3 irAEがペムブロリズマブ群で増加（5.8% vs 1.5%）</li>
             <li>術後最大1年の追加投与に伴う通院・毒性・コスト負担</li>
             <li>PD-L1 &lt;1%（OS HR 0.91）・高齢・非喫煙・東アジアでOSの確実性が低下（OS未成熟）</li>
-            <li>ドライバー変異陽性例は少数登録・解析対象外で適用非推奨</li>
-            <li>肺全摘の術後90日死亡率が高い（8.1% vs 2.6%）</li>
+            <li>EGFR変異・ALK融合陽性例は少数で、各集団での効果の推定には限界がある</li>
+            <li>肺全摘例が少なく、術式別の死亡リスクの推定には限界がある</li>
             <li>対照群の後治療（進行例の50%がICI）がOS解釈に影響しうる</li>
             <li>追跡期間は早期病期試験としてまだ短い（原著が限界として記載）</li>
           </ul>
         </div>
       </div>
-      <div class="note-box">
-        <strong>総括：</strong>KEYNOTE-671は、切除可能Stage II–IIIB(N2) NSCLC、特にドライバー変異陰性例に対する周術期化学免疫療法を支持する主要エビデンスの一つであり、周術期ICI試験として最初にEFS・OS双方で有意差を示した。R0切除率・ダウンステージの改善、QOL非悪化も臨床的に重要である。一方で、術後ペムブロリズマブの上乗せ効果の定量、術前のみ戦略（CM816）との使い分け、pCR/ctDNAに基づく術後治療の個別化（省略・追加）、肺全摘を含む周術期リスク評価は未解決であり、今後の研究結果が待たれる。レジメン選択は患者背景・施設方針・患者意向を踏まえた個別判断が求められる。
-      </div>
+
     </div>
 
     <!-- 参考文献 -->
-    <h2 class="sec-h2" id="references">参考文献</h2>
+    <h2 class="sec-h2" id="references"><span>20</span>参考文献</h2>
     <div class="trial-card">
       <div class="tc-body">
         <ol class="ref-list">
@@ -1401,7 +1325,7 @@ fetch('/lungatlas/nav.html')
     <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
       <div style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px">関連ページ</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/lungatlas/perioperative.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
+        <a href="perioperative.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
           ← 周術期薬物療法 概要（CM816・KN671・AEGEAN）
         </a>
         <a href="cm816.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
