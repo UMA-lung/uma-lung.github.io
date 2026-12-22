@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HERTHENA-Lung01｜EGFR-TKI・プラチナ製剤後｜非小細胞肺癌 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
+.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
+.mech b,.arm b{display:block;color:var(--green-dark)}
+.mech svg{width:100%;grid-column:1/-1;max-height:180px}
+.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
+.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
+.arm>div+div{border-color:#906437;background:var(--surface2)}
+.arm small{display:block;font-size:13px}
+.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
+.design{border-bottom:1px solid var(--border);padding-bottom:12px}
+.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+.forest summary{padding:11px 2px;font-weight:600}
+.forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.forest tbody th{font-weight:500}.forest tbody tr:hover{background:var(--green-pale)}
+.forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
+.mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
+.mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
+.main .forest .table-scroll{margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
+.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
+@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
+@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
+ .tools[hidden]{display:none}</style><style>
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .arm>div:only-child{grid-column:1/-1}
+.main .arm>div{background:transparent;border-left:0;border-block:1px solid var(--border);padding:11px 5px}
+.main .arm b{color:var(--green-dark)}
+.main .series-links{align-items:center;gap:.55em 1.1em}
+.main .series-links select,.pick button{background:var(--bg);border:1px solid #879c8f;color:var(--green-dark);border-radius:4px;font:inherit;padding:7px;max-width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 14px;font-size:14px}
+.pick button{cursor:pointer;min-width:65px}.pick button[aria-pressed=true]{background:var(--green-dark);color:white}
+.pick[hidden],tr[hidden]{display:none}
+.main .comp-table tbody th{white-space:normal;min-width:105px}
+.main .comp-table a{display:inline-block;text-underline-offset:3px}
+.main .forest .mark{background:repeating-linear-gradient(90deg,#e2e2d9 0px,#e2e2d9 1px,transparent 1px,transparent 25%);border-right:1px solid var(--border)}
+.main .forest .hr .mark:after{content:"";position:absolute;left:66.667%;width:1px;background:#645943;top:0;bottom:0;z-index:0}
+.mark b,.mark i{z-index:1}.forest thead th:nth-child(3){width:31%}
+.main .forest .hr .mark{background:transparent}
+.main .forest table{min-width:555px}.main .forest td:last-child{white-space:nowrap}
+.main .adcfig{max-width:690px;margin:18px auto}.adcfig svg{width:100%;display:block}
+.main .jump{font-size:14px}.main .jump a{margin-right:1em}
+.main .short{min-width:0}.main .short :is(td,th){overflow-wrap:anywhere}
+.main .fine{color:#465e51}
+.main .arrow{padding:9px 0;text-align:center;color:var(--green-dark)}
+.main .studylist tbody th{white-space:nowrap}
+@media(max-width:650px){.main .art-h1{overflow-wrap:anywhere}.main .arm{grid-template-columns:1fr}.main .arm>div+div{border-top:0}.main .series-links select{width:100%}.main .adcfig{margin-inline:0}.main .studylist{min-width:585px}}
+@media print{.pick,.series-links,.jump{display:none!important}.main .comp-table,.main .forest table{min-width:0}.main .comp-table :is(td,th){font-size:10px!important;padding:4px}.main .table-scroll{break-inside:auto;overflow:visible}.main .comp-table tr{break-inside:avoid}.main .studylist tbody th{white-space:normal}}
+</style><style>
+.main .ad-summary{margin:1.25rem 0;scroll-margin-top:84px}
+.main .ad-summary table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}
+.main .ad-summary caption,.main .ad-head{color:#10583a;text-align:left;font-size:1.06rem;font-weight:700;line-height:1.55;padding:.4em 0;margin:0}
+.main .ad-head{margin-top:1.3em;scroll-margin-top:82px}
+.main .ad-summary :is(td,th){white-space:normal;overflow-wrap:anywhere;text-align:center;vertical-align:middle;padding:9px 7px;border-bottom:1px solid #d5e2d9}
+.main .ad-summary th:first-child{width:32%;text-align:left}
+.main .ad-summary thead th{background:#dfeee5;color:#104a33}
+.main .ad-summary tbody th{font-weight:600;color:#234936;background:#edf4ee}
+.main .ad-summary tr:nth-child(even) td{background:#f5f7f3}
+.main .ad-summary .ad-text td{text-align:left}
+.main .ad-summary .ad-wide th:first-child{width:25%}
+.main .ad-summary small{display:block;font-size:.88em;line-height:1.45;color:#465f53}
+.main .ad-summary a,.main .ad-links a{color:#10583a;text-decoration:underline;text-underline-offset:3px}
+.main .ad-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:.94rem}
+.main .ad-links a{padding:.55em 0}
+.main .ad-summary+.fine{margin-top:-.55rem}
+@media(max-width:640px){
+.main .table-scroll:not(.ad-summary) :is(thead,tbody) tr>th:first-child{position:sticky;left:0;z-index:3;max-width:34vw;white-space:normal;overflow-wrap:anywhere;background:#eef4ee!important;color:#134831!important;box-shadow:1px 0 #d2ded5}
+.main .table-scroll:not(.ad-summary) caption{font-size:14px}
+.main .ad-summary table{font-size:clamp(13px,3.6vw,15px)}
+.main .ad-summary :is(td,th){padding:8px 4px;letter-spacing:0}
+.main .ad-summary small{font-size:12px}
+.main .ad-summary caption{font-size:16px}
+.main .ad-summary .ad-wide :is(td,th){padding:7px 2px}
+.main .ad-summary .ad-wide th:first-child{width:32%}
+.main .ad-summary .ad-wide th:last-child{width:17%}
+}
+@media print{.main .ad-summary table{font-size:10pt}.ad-summary tr{break-inside:avoid}.ad-head,caption{break-after:avoid}.ad-links{display:none!important}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　対象と試験デザイン</a><a class="sb-item" href="#efficacy">02　有効性</a><a class="sb-item" href="#forest">03　サブグループ解析</a><a class="sb-item" href="#cns">04　脳転移と頭蓋内評価</a><a class="sb-item" href="#safety">05　ILDとその他の有害事象</a><a class="sb-item" href="#discussion">06　著者の考察と研究の限界</a><a class="sb-item" href="#references">07　参考文献・試験登録</a></aside><main class="main"><div class="crumb"><a href="nsclc-overview.html">非小細胞肺癌</a>　/　薬物療法　/　<a href="adc.html">ADC総覧</a></div><h1 class="art-h1">HERTHENA-Lung01｜EGFR-TKI・プラチナ製剤後</h1><div class="opening"><p>EGFRエクソン19欠失（Ex19del）またはL858R変異を有する進行NSCLCで、EGFR-TKIとプラチナ製剤による治療後にHER3-DXdを投与した。EGFRは患者選択に用いた遺伝子であり、抗体の標的はHER3である。</p><p>固定用量群225例の全身奏効率は29.8%。頭蓋内病変については脳照射歴のない30例を別に解析した。 <a href="#efficacy">主要成績</a>・<a href="#lung02">第III相</a>・<a href="#cns">脳転移</a>・<a href="#safety">肺障害と有害事象</a></p></div><div class="ad-summary table-scroll" id="outcomes"><table class=""><caption>有効性と安全性</caption><thead><tr><th scope="col">評価項目</th><th scope="col">HER3-DXd</th></tr></thead><tbody><tr><th scope="row">有効性解析</th><td>225例</td></tr><tr><th scope="row">安全性解析</th><td>225例</td></tr><tr><th scope="row">確認ORR</th><td>29.8%</td></tr><tr><th scope="row">PFS中央値</th><td>5.5</td></tr><tr><th scope="row">OS中央値</th><td>11.9</td></tr><tr><th scope="row">DoR中央値</th><td>6.4</td></tr><tr><th scope="row">Grade 3以上<small>治療関連</small></th><td>45.3%</td></tr><tr><th scope="row">ILD・肺臓炎<small>独立判定</small></th><td>12例</td></tr><tr><th scope="row">治療関連死亡</th><td>4例</td></tr><tr><th scope="row">投与中止<small>全因果</small></th><td>7.1%</td></tr></tbody></table></div>
+<p class="fine">PFS・OS・DoRは月単位。固定用量群。Grade 3以上の有害事象は全因果で64.9%、治療関連に限ると45.3%。</p><nav class="series-links" aria-label="ADCの試験"><a href="adc.html#trials">← ADC総覧</a><label for="trial">試験を選ぶ</label><select id="trial"><option value="">HERTHENA-Lung01</option><option value="adc-destiny-lung01.html">DESTINY-Lung01 ／ T-DXd</option><option value="adc-destiny-lung02.html">DESTINY-Lung02 ／ T-DXd</option><option value="adc-luminosity.html">LUMINOSITY ／ Teliso-V</option><option value="adc-tropion-lung01.html">TROPION-Lung01 ／ Dato-DXd</option><option value="adc-tropion-lung05.html">TROPION-Lung05 ／ Dato-DXd</option><option value="adc-evoke-01.html">EVOKE-01 ／ SG</option><option value="adc-optitrop-lung04.html">OptiTROP-Lung04 ／ Sac-TMT</option><option value="adc-optitrop-lung05.html">OptiTROP-Lung05 ／ Sac-TMT</option></select></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と試験デザイン</a><a class="sb-item" href="#efficacy">02　有効性</a><a class="sb-item" href="#forest">03　サブグループ解析</a><a class="sb-item" href="#cns">04　脳転移と頭蓋内評価</a><a class="sb-item" href="#safety">05　ILDとその他の有害事象</a><a class="sb-item" href="#discussion">06　著者の考察と研究の限界</a><a class="sb-item" href="#references">07　参考文献・試験登録</a></details><h2 class="sec-h2" id="design"><span aria-hidden="true">01</span> 対象と試験デザイン</h2>
+<p>Patritumab deruxtecan（HER3-DXd）の標的はHER3。<a href="adc.html#mechanism">ADCの構造と作用機序</a></p><figure class="design"><div class="flow">第II相｜固定用量群の解析</div><div class="arm"><div><b>HER3-DXd　225例</b><small>5.6 mg/kg・3週ごと</small></div></div><figcaption>盲検独立中央判定による確認奏効率</figcaption></figure><p>EGFR-TKIとプラチナ製剤の投与順序は問わず、登録開始後の改訂でオシメルチニブの投与歴が必須になった。増量群への登録は先行第I相の評価に基づき早期に終了した。ここでは固定用量群の2023年5月18日時点の解析を示す。ILDの既往または現症のある患者は除外した。<a href="#r1">[1]</a></p>
+<p>固定用量群のアジア人は105/225例（46.7%）。Ex19delとL858Rを併せ持つ1例は、それぞれ単独の変異別集計に含まれない。</p><p class="fine">2026年12月確認。HER3-DXdは国内で非小細胞肺癌に対して未承認。<a href="adc.html#jp">国内適応と出典</a></p>
+<h2 class="sec-h2" id="efficacy"><span aria-hidden="true">02</span> 有効性</h2>
+<p>事前に設定された帰無仮説のORRは26.4%。観察値29.8%の95% CI（23.9–36.2%）にはこの値が含まれ、基準を統計学的に上回ったとはいえない。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="主要成績と副次評価項目"><table class="comp-table "><caption>主要成績と副次評価項目</caption><thead><tr><th scope="col">指標</th><th scope="col">推定値</th><th scope="col">95% CI</th></tr></thead><tbody><tr><th scope="row">ORR</th><td>29.8%</td><td>23.9–36.2</td></tr><tr><th scope="row">DOR中央値</th><td>6.4か月</td><td>4.9–7.8</td></tr><tr><th scope="row">PFS中央値</th><td>5.5か月</td><td>5.1–5.9</td></tr><tr><th scope="row">OS中央値</th><td>11.9か月</td><td>11.2–13.1</td></tr></tbody></table></div><p>全身のCRは1例、PRは66例。Ex19delとL858Rの両方を持つ1例は下の変異別集計から外れている。</p><p class="fine">ORR＝奏効率、DOR＝奏効期間、PFS＝無増悪生存期間、OS＝全生存期間、CI＝信頼区間。</p>
+<h2 class="sec-h2" id="forest"><span aria-hidden="true">03</span> サブグループ解析</h2>
+<p>横軸は奏効率（%）。分数は奏効例数と解析対象の人数を示す。点は推定値、横線は95% CI。主な集団を抜粋した。サブグループ間の点推定値の差だけで、治療効果の違いは判断できない。</p><details class="forest" open><summary>全身ORR</summary><div class="table-scroll" tabindex="0" role="region" aria-label="全身ORR"><table class="orr"><thead><tr><th scope="col">対象</th><th scope="col">奏効 / 評価例</th><th scope="col"><span class="axis"><span style="left:0.000%">0</span><span style="left:25.000%">25</span><span style="left:50.000%">50</span><span style="left:75.000%">75</span><span style="left:100.000%">100</span></span></th><th scope="col">ORR %（95% CI）</th></tr></thead><tbody><tr><th scope="row">全体</th><td>67/225</td><td><span class="mark" aria-hidden="true"><b style="left:23.900%;width:12.300%"></b><i style="left:29.800%"></i></span></td><td>29.8（23.9–36.2）</td></tr><tr><th scope="row">EGFR・Ex19del</th><td>38/142</td><td><span class="mark" aria-hidden="true"><b style="left:19.700%;width:15.100%"></b><i style="left:26.800%"></i></span></td><td>26.8（19.7–34.8）</td></tr><tr><th scope="row">EGFR・L858R</th><td>29/82</td><td><span class="mark" aria-hidden="true"><b style="left:25.100%;width:21.600%"></b><i style="left:35.400%"></i></span></td><td>35.4（25.1–46.7）</td></tr><tr><th scope="row">脳転移歴あり</th><td>33/115</td><td><span class="mark" aria-hidden="true"><b style="left:20.600%;width:17.300%"></b><i style="left:28.700%"></i></span></td><td>28.7（20.6–37.9）</td></tr><tr><th scope="row">脳転移歴なし</th><td>34/110</td><td><span class="mark" aria-hidden="true"><b style="left:22.400%;width:18.000%"></b><i style="left:30.900%"></i></span></td><td>30.9（22.4–40.4）</td></tr><tr><th scope="row">画像上の脳転移あり</th><td>20/72</td><td><span class="mark" aria-hidden="true"><b style="left:17.900%;width:21.700%"></b><i style="left:27.800%"></i></span></td><td>27.8（17.9–39.6）</td></tr><tr><th scope="row">画像上の脳転移なし</th><td>47/153</td><td><span class="mark" aria-hidden="true"><b style="left:23.500%;width:15.200%"></b><i style="left:30.700%"></i></span></td><td>30.7（23.5–38.7）</td></tr><tr><th scope="row">免疫療法歴あり</th><td>30/90</td><td><span class="mark" aria-hidden="true"><b style="left:23.700%;width:20.400%"></b><i style="left:33.300%"></i></span></td><td>33.3（23.7–44.1）</td></tr><tr><th scope="row">免疫療法歴なし</th><td>37/135</td><td><span class="mark" aria-hidden="true"><b style="left:20.100%;width:15.600%"></b><i style="left:27.400%"></i></span></td><td>27.4（20.1–35.7）</td></tr></tbody></table></div></details>
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">04</span> 脳転移と頭蓋内評価</h2>
+<p>無症候でステロイドや抗けいれん薬を必要としない非活動性または治療済み脳転移は登録可能だった。頭蓋内効果の中央判定はプロトコル外の探索的解析で、盲検解除前に計画された。</p><div class="table-scroll" tabindex="0" role="region" aria-label="脳転移の条件と評価"><table class="comp-table "><caption>脳転移の条件と評価</caption><thead><tr><th scope="col">患者の選び方</th><th scope="col">評価対象</th><th scope="col">奏効</th></tr></thead><tbody><tr><th scope="row">脳転移の既往</th><td>全身</td><td>33/115（28.7%）</td></tr><tr><th scope="row">登録時の画像で脳転移あり</th><td>全身</td><td>20/72（27.8%）</td></tr><tr><th scope="row">CNS中央判定で脳転移あり・脳照射歴なし</th><td>頭蓋内</td><td>10/30（33.3%、95% CI 17.3–52.8）</td></tr></tbody></table></div><p>30例中、頭蓋内の標的病変を有したのは7例。頭蓋内CR 9例のうち8例は非標的病変のみで、PRは1例だった。奏効10例中6例はCTのみで判定した。頭蓋内の標的病変は最大5個。造影される脳実質内病変について、MRIで長径10 mm以上かつスライス厚の2倍以上を要した。</p>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">05</span> ILDとその他の有害事象</h2>
+<h3 class="sec-h3">間質性肺疾患（ILD）・肺臓炎</h3><div class="table-scroll" tabindex="0" role="region" aria-label="重症度別の患者数"><table class="comp-table "><caption>重症度別の患者数</caption><thead><tr><th scope="col">判定対象</th><th scope="col">全Grade</th><th scope="col">G1</th><th scope="col">G2</th><th scope="col">G3</th><th scope="col">G4</th><th scope="col">G5</th></tr></thead><tbody><tr><th scope="row">薬剤関連ILD・独立判定</th><td>12/225（5.3%）</td><td>1</td><td>8</td><td>2</td><td>0</td><td>1</td></tr></tbody></table></div><p class="fine">GはGrade。G5は当該事象による死亡の判定を示す。</p><p>疑い例19例を委員会が評価し、12例を薬剤関連ILDと判定した。発現までの中央値は53日（9–230日）。免疫療法歴別の発症率は治療順序の影響を検証したものではない。</p><div class="table-scroll" tabindex="0" role="region" aria-label="有害事象と安全性解析集団"><table class="comp-table "><caption>有害事象と安全性解析集団</caption><thead><tr><th scope="col">事象</th><th scope="col">人数または頻度</th><th scope="col">補足</th></tr></thead><tbody><tr><th scope="row">ILD・免疫療法歴なし</th><td>5/135（3.7%）</td><td>Grade 5が1例</td></tr><tr><th scope="row">ILD・直前以外に免疫療法</th><td>3/38（7.9%）</td><td>全例Grade 2</td></tr><tr><th scope="row">ILD・直前に免疫療法</th><td>4/52（7.7%）</td><td>Grade 3が1例</td></tr><tr><th scope="row">Grade 3以上のTEAE</th><td>64.9%</td><td>固定用量群</td></tr><tr><th scope="row">Grade 3以上の血小板減少</th><td>20.9%</td><td>初回発現中央値8日</td></tr><tr><th scope="row">Grade 3以上の好中球減少</th><td>19.1%</td><td>初回発現中央値21日</td></tr></tbody></table></div><p class="fine">TEAEは治療中に発現・悪化した有害事象。治療関連事象は因果関係を考慮した集計である。<a href="#r1">[1]</a></p>
+<p>担当医判定で治療関連の死亡は肺臓炎、肺炎、消化管穿孔、呼吸不全が各1例。独立判定ILDの死亡例数と加算しない。</p>
+<h2 class="sec-h2" id="discussion"><span aria-hidden="true">06</span> 著者の考察と研究の限界</h2>
+<p>著者らは異なるEGFR-TKI耐性機序の患者に奏効を認めた一方、ORRの95% CIに事前の帰無仮説の値（26.4%）が含まれる点に言及した。頭蓋内評価では、CTで小病変を判定する難しさも挙げている。<a href="#r1">[1]</a></p>
+<h3 class="ad-head" id="lung02">HERTHENA-Lung02｜第III相試験</h3><p class="fine">Passaroらの第III相報告（<a href="https://pubmed.ncbi.nlm.nih.gov/43211985/">PMID 43211985</a>）。以下はLung01とは別の患者集団。</p><p>第3世代EGFR-TKI後のEx19delまたはL858R陽性例を対象に、HER3-DXdと白金製剤＋ペメトレキセドを比較した。Lung01は白金製剤治療後、Lung02では白金製剤を含む化学療法が対照で、治療段階が異なる。第3世代EGFR-TKIの種類と使用ライン、地域、安定脳転移の有無で層別化した。</p><div class="ad-summary table-scroll"><table class=""><caption>無作為化586例｜各群293例</caption><thead><tr><th scope="col">評価項目</th><th scope="col">HER3-DXd</th><th scope="col">化学療法</th></tr></thead><tbody><tr><th scope="row">中央判定PFS中央値</th><td>5.8か月</td><td>5.4か月</td></tr><tr><th scope="row">中間OS中央値</th><td>16.0か月</td><td>15.9か月</td></tr><tr><th scope="row">投与例</th><td>290例</td><td>280例</td></tr></tbody></table></div>
+<p>主要評価項目のPFSはHR 0.77（95% CI 0.63–0.94、p＝0.011）。中間OSはHR 0.98（0.79–1.22）で、有意差を認めなかった。HER3-DXd投与例で独立判定の薬剤関連ILDが16/290例（5.5%）に発現し、3例がGrade 5だった。</p><p>中央判定で脳病変がある200例には非標的病変のみの患者も含まれる。CNS RECISTによる頭蓋内PFS中央値は5.4対4.2か月、HR 0.75（95% CI 0.53–1.06）。信頼区間は1を含む。Lung01の脳照射歴のない30例における奏効率とは対象も評価項目も異なる。</p>
+<nav class="ad-links" aria-label="関連する解説"><a href="lung-guide.html#egfr-resistance.html">EGFR-TKI耐性後治療</a><a href="adc.html#stages">ADCの治療歴別比較</a></nav>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献・試験登録</h2>
+<p class="fine">記載は各報告の解析時点に基づく。国内での位置づけは<a href="adc.html#jp">ADC総覧</a>を参照。</p><ol class="refs"><li id="r1">Yu HA, Goto Y, Hayashi H, et al. HERTHENA-Lung01, a Phase II Trial of Patritumab Deruxtecan (HER3-DXd) in Epidermal Growth Factor Receptor-Mutated Non-Small-Cell Lung Cancer After Epidermal Growth Factor Receptor Tyrosine Kinase Inhibitor Therapy and Platinum-Based Chemotherapy. <i>J Clin Oncol. 2023;41:5363–5375.</i><br><a href="https://doi.org/10.1200/JCO.23.01476">DOI 10.1200/JCO.23.01476</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37689979/">PMID 37689979</a>　<a href="https://clinicaltrials.gov/study/NCT04619004">NCT04619004</a></li><li>Passaro A, Yu HA, Lim SM, et al. Patritumab deruxtecan (HER3-DXd) versus platinum-based chemotherapy in EGFR-mutated non-small cell lung cancer previously treated with EGFR tyrosine kinase inhibitor therapy: a randomized phase 3 trial (HERTHENA-Lung02). Ann Oncol. オンライン先行版． <a href="https://pubmed.ncbi.nlm.nih.gov/43211985/">PMID 43211985</a>　<a href="https://doi.org/10.1016/j.annonc.2026.12.005">DOI 10.1016/j.annonc.2026.12.005</a></li></ol><p class="fine">2026年12月21日　初版。2026年12月22日　更新。解析集団と安全性の要約を追加。</p><p class="jump"><a href="adc.html#trials">ADC総覧に戻る</a><a href="adc-optitrop-lung04.html">関連試験　OptiTROP-Lung04 →</a></p>
+</main></div>
+<script>
+const picker=document.getElementById('trial');
+if(picker)picker.addEventListener('change',()=>{if(picker.value)location.assign(picker.value)});
+addEventListener('pageshow',()=>{if(picker)picker.selectedIndex=0});
+const filter=document.querySelector('.pick');
+if(filter){
+ filter.hidden=false;
+ filter.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ filter.querySelectorAll('button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
+ let count=0;
+ document.querySelectorAll('[data-antigen]').forEach(r=>{r.hidden=b.value!=='all'&&b.value!==r.dataset.antigen;if(!r.hidden)count++});
+ document.querySelector('#count').textContent=count+'試験';
+ });
+}
+let prev=[];
+addEventListener('beforeprint',()=>{prev=[...document.querySelectorAll('.forest, tr[data-antigen]')].map(e=>[e,e.hidden,e.open]);prev.forEach(([e])=>{e.hidden=false;if(e.tagName==='DETAILS')e.open=true})});
+addEventListener('afterprint',()=>prev.forEach(([e,h,o])=>{e.hidden=h;if(e.tagName==='DETAILS')e.open=o}));
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

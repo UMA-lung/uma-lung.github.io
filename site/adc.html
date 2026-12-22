@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>肺癌のADC｜抗体薬物複合体｜非小細胞肺癌 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
+.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
+.mech b,.arm b{display:block;color:var(--green-dark)}
+.mech svg{width:100%;grid-column:1/-1;max-height:180px}
+.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
+.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
+.arm>div+div{border-color:#906437;background:var(--surface2)}
+.arm small{display:block;font-size:13px}
+.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
+.design{border-bottom:1px solid var(--border);padding-bottom:12px}
+.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+.forest summary{padding:11px 2px;font-weight:600}
+.forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.forest tbody th{font-weight:500}.forest tbody tr:hover{background:var(--green-pale)}
+.forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
+.mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
+.mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
+.main .forest .table-scroll{margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
+.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
+@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
+@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
+ .tools[hidden]{display:none}</style><style>
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .arm>div:only-child{grid-column:1/-1}
+.main .arm>div{background:transparent;border-left:0;border-block:1px solid var(--border);padding:11px 5px}
+.main .arm b{color:var(--green-dark)}
+.main .series-links{align-items:center;gap:.55em 1.1em}
+.main .series-links select,.pick button{background:var(--bg);border:1px solid #879c8f;color:var(--green-dark);border-radius:4px;font:inherit;padding:7px;max-width:100%}
+.pick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 14px;font-size:14px}
+.pick button{cursor:pointer;min-width:65px}.pick button[aria-pressed=true]{background:var(--green-dark);color:white}
+.pick[hidden],tr[hidden]{display:none}
+.main .comp-table tbody th{white-space:normal;min-width:105px}
+.main .comp-table a{display:inline-block;text-underline-offset:3px}
+.main .forest .mark{background:repeating-linear-gradient(90deg,#e2e2d9 0px,#e2e2d9 1px,transparent 1px,transparent 25%);border-right:1px solid var(--border)}
+.main .forest .hr .mark:after{content:"";position:absolute;left:66.667%;width:1px;background:#645943;top:0;bottom:0;z-index:0}
+.mark b,.mark i{z-index:1}.forest thead th:nth-child(3){width:31%}
+.main .forest .hr .mark{background:transparent}
+.main .forest table{min-width:555px}.main .forest td:last-child{white-space:nowrap}
+.main .adcfig{max-width:690px;margin:18px auto}.adcfig svg{width:100%;display:block}
+.main .jump{font-size:14px}.main .jump a{margin-right:1em}
+.main .short{min-width:0}.main .short :is(td,th){overflow-wrap:anywhere}
+.main .fine{color:#465e51}
+.main .arrow{padding:9px 0;text-align:center;color:var(--green-dark)}
+.main .studylist tbody th{white-space:nowrap}
+@media(max-width:650px){.main .art-h1{overflow-wrap:anywhere}.main .arm{grid-template-columns:1fr}.main .arm>div+div{border-top:0}.main .series-links select{width:100%}.main .adcfig{margin-inline:0}.main .studylist{min-width:585px}}
+@media print{.pick,.series-links,.jump{display:none!important}.main .comp-table,.main .forest table{min-width:0}.main .comp-table :is(td,th){font-size:10px!important;padding:4px}.main .table-scroll{break-inside:auto;overflow:visible}.main .comp-table tr{break-inside:avoid}.main .studylist tbody th{white-space:normal}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+</style><style>
+.main .ad-summary{margin:1.25rem 0;scroll-margin-top:84px}
+.main .ad-summary table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}
+.main .ad-summary caption,.main .ad-head{color:#10583a;text-align:left;font-size:1.06rem;font-weight:700;line-height:1.55;padding:.4em 0;margin:0}
+.main .ad-head{margin-top:1.3em;scroll-margin-top:82px}
+.main .ad-summary :is(td,th){white-space:normal;overflow-wrap:anywhere;text-align:center;vertical-align:middle;padding:9px 7px;border-bottom:1px solid #d5e2d9}
+.main .ad-summary th:first-child{width:32%;text-align:left}
+.main .ad-summary thead th{background:#dfeee5;color:#104a33}
+.main .ad-summary tbody th{font-weight:600;color:#234936;background:#edf4ee}
+.main .ad-summary tr:nth-child(even) td{background:#f5f7f3}
+.main .ad-summary .ad-text td{text-align:left}
+.main .ad-summary .ad-wide th:first-child{width:25%}
+.main .ad-summary small{display:block;font-size:.88em;line-height:1.45;color:#465f53}
+.main .ad-summary a,.main .ad-links a{color:#10583a;text-decoration:underline;text-underline-offset:3px}
+.main .ad-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:.94rem}
+.main .ad-links a{padding:.55em 0}
+.main .ad-summary+.fine{margin-top:-.55rem}
+@media(max-width:640px){
+.main .table-scroll:not(.ad-summary) :is(thead,tbody) tr>th:first-child{position:sticky;left:0;z-index:3;max-width:34vw;white-space:normal;overflow-wrap:anywhere;background:#eef4ee!important;color:#134831!important;box-shadow:1px 0 #d2ded5}
+.main .table-scroll:not(.ad-summary) caption{font-size:14px}
+.main .ad-summary table{font-size:clamp(13px,3.6vw,15px)}
+.main .ad-summary :is(td,th){padding:8px 4px;letter-spacing:0}
+.main .ad-summary small{font-size:12px}
+.main .ad-summary caption{font-size:16px}
+.main .ad-summary .ad-wide :is(td,th){padding:7px 2px}
+.main .ad-summary .ad-wide th:first-child{width:32%}
+.main .ad-summary .ad-wide th:last-child{width:17%}
+}
+@media print{.main .ad-summary table{font-size:10pt}.ad-summary tr{break-inside:avoid}.ad-head,caption{break-after:avoid}.ad-links{display:none!important}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div><a class="sb-item" href="#mechanism">01　ADCの構造と作用機序</a><a class="sb-item" href="#trials">02　国内適応と治療歴別の成績</a><a class="sb-item" href="#selection">03　HER2・HER3・c-Met</a><a class="sb-item" href="#trop2">04　TROP2を標的とする3剤</a><a class="sb-item" href="#cns">05　脳転移例と頭蓋内評価</a><a class="sb-item" href="#safety">06　ILDとその他の有害事象</a><a class="sb-item" href="#references">07　参考文献・試験登録</a></aside><main class="main"><div class="crumb"><a href="nsclc-overview.html">非小細胞肺癌</a>　/　薬物療法　/　抗体薬物複合体</div><h1 class="art-h1">肺癌のADC｜抗体薬物複合体</h1><div class="opening"><p>抗体薬物複合体（antibody–drug conjugate、ADC）は、細胞表面の目印を認識する抗体に、細胞を傷害する薬を結合させたもの。<a href="#mechanism">抗体・リンカー・ペイロード</a>の3つに分けると、薬剤ごとの違いが分かる。</p><p>非小細胞肺癌（NSCLC）の<a href="#trials">9試験</a>を、標的と治療歴から探せる。HER2変異陽性例の用量別評価、EGFR-TKI後の治療、免疫療法との併用では、登録条件も対照群も異なる。<a href="#cns">脳転移</a>と<a href="#safety">間質性肺疾患（ILD）</a>は評価方法も確認したい。</p></div><nav class="ad-links" aria-label="比較表への移動"><a href="#jp">国内適応</a><a href="#stages">治療歴別の成績</a><a href="#cns">頭蓋内評価</a><a href="#safety">毒性と中止率</a></nav><details class="lung-intro" id="quick" open>
+<summary><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><span><small>まずは30秒で</small>ADCって、要は抗がん剤？</span></summary>
+<div class="lung-answer">
+<p>うん、抗がん剤の一種だよ。特徴は薬の届け方。抗体ががん細胞の表面にある目印を見つけて、くっつくんだ。細胞の中に取り込まれると、抗体につないであった薬が離れて、がん細胞を攻撃するよ。</p>
+<p><strong>じゃあ、がん細胞だけに効くの？</strong>たとえば、TROP2という目印は一部の正常な細胞にもあるよ。副作用にも注意が必要で、薬によっては肺に炎症が起きることもあるよ。<a href="#safety">副作用について詳しく読む</a></p>
+</div></details><nav class="series-links" aria-label="ADCの試験"><a href="#trials">9試験の一覧</a><label for="trial">試験を選ぶ</label><select id="trial"><option value="">試験別の詳細へ</option><option value="adc-destiny-lung01.html">DESTINY-Lung01 ／ T-DXd</option><option value="adc-destiny-lung02.html">DESTINY-Lung02 ／ T-DXd</option><option value="adc-herthena-lung01.html">HERTHENA-Lung01 ／ HER3-DXd</option><option value="adc-luminosity.html">LUMINOSITY ／ Teliso-V</option><option value="adc-tropion-lung01.html">TROPION-Lung01 ／ Dato-DXd</option><option value="adc-tropion-lung05.html">TROPION-Lung05 ／ Dato-DXd</option><option value="adc-evoke-01.html">EVOKE-01 ／ SG</option><option value="adc-optitrop-lung04.html">OptiTROP-Lung04 ／ Sac-TMT</option><option value="adc-optitrop-lung05.html">OptiTROP-Lung05 ／ Sac-TMT</option></select></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#mechanism">01　ADCの構造と作用機序</a><a class="sb-item" href="#trials">02　国内適応と治療歴別の成績</a><a class="sb-item" href="#selection">03　HER2・HER3・c-Met</a><a class="sb-item" href="#trop2">04　TROP2を標的とする3剤</a><a class="sb-item" href="#cns">05　脳転移例と頭蓋内評価</a><a class="sb-item" href="#safety">06　ILDとその他の有害事象</a><a class="sb-item" href="#references">07　参考文献・試験登録</a></details>
+<h2 class="sec-h2" id="mechanism"><span aria-hidden="true">01</span> ADCの構造と作用機序</h2>
+<figure class="adcfig">
+<svg role="img" aria-labelledby="adc-diag" viewBox="0 0 410 204" xmlns="http://www.w3.org/2000/svg">
+<title id="adc-diag">細胞表面の抗原を認識するY字型の抗体。薬物がリンカーを介して抗体に結合している。</title>
+<path d="M0 177 Q92 133 208 171 T410 167 V204 H0" fill="#dfeade"/>
+<path d="M0 177 Q92 133 208 171 T410 167" fill="none" stroke="#54816b" stroke-width="2"/>
+<path d="M73 159v-20m0 0-8-9m8 9 8-9M212 173v-24m0 0-8-9m8 9 8-9" fill="none" stroke="#60927d" stroke-width="6" stroke-linecap="round"/>
+<g stroke-linejoin="round" fill="none" stroke-linecap="round">
+<path d="M135 21v47l-48 49M149 21v47l47 49M116 64l-41 41M168 64l41 41" stroke="#145139" stroke-width="10"/>
+<path d="M135 41h-24l-10 9M149 34h21l11-9M108 97v18l11 10M176 97v20l-9 9" stroke="#548299" stroke-width="3"/>
+</g>
+<g fill="#b35d23"><circle cx="99" cy="52" r="7"/><circle cx="184" cy="23" r="7"/><circle cx="121" cy="127" r="7"/><circle cx="165" cy="129" r="7"/></g>
+<path d="M195 23H251M166 38L200 58H251M203 92H251M224 139H251" stroke="#7b897d" fill="none"/>
+<g font-size="14" font-weight="600" fill="#193e32"><text x="260" y="28" fill="#96441a">ペイロード（薬物）</text><text x="260" y="63" fill="#375d78">リンカー</text><text x="260" y="97">抗体</text><text x="260" y="144">標的抗原</text><text x="95" y="187">腫瘍細胞</text></g></svg>
+<figcaption>抗体と薬物のつながりを示す模式図。薬物の個数や結合位置は製剤ごとに異なる。</figcaption></figure><p>例えばHER3-DXdでは、抗体が細胞表面のHER3に結合すると、複合体が細胞内に取り込まれる。リソソームの酵素が抗体と薬物をつなぐリンカーを切断し、遊離した薬物（ペイロード）が核内で作用する。 <a href="#r3">[3]</a></p><p>Dato-DXdのペイロードはトポイソメラーゼⅠを阻害してDNAに損傷を与える。細胞膜を通過できるため、周囲の細胞にも作用し得る。これをバイスタンダー効果と呼ぶ。Teliso-Vは異なる仕組みで、微小管を阻害するMMAEを運ぶ。 <a href="#r4">[4]</a> <a href="#r5">[5]</a></p><div class="table-scroll" tabindex="0" role="region" aria-label="抗体の標的と運ぶ薬物"><table class="comp-table "><caption>抗体の標的と運ぶ薬物</caption><thead><tr><th scope="col">標的</th><th scope="col">ADC</th><th scope="col">ペイロード</th></tr></thead><tbody><tr><th scope="row">HER2</th><td>Trastuzumab deruxtecan（T-DXd）[1, 2]</td><td>DXd・トポイソメラーゼⅠ阻害</td></tr><tr><th scope="row">HER3</th><td>Patritumab deruxtecan（HER3-DXd）[3]</td><td>DXd・トポイソメラーゼⅠ阻害</td></tr><tr><th scope="row">c-Met</th><td>Telisotuzumab vedotin（Teliso-V）[4]</td><td>MMAE・微小管阻害</td></tr><tr><th scope="row">TROP2</th><td>Datopotamab deruxtecan（Dato-DXd）[5, 6]</td><td>DXd・トポイソメラーゼⅠ阻害</td></tr><tr><th scope="row">TROP2</th><td>Sacituzumab govitecan（SG）[7]</td><td>SN-38・トポイソメラーゼⅠ阻害</td></tr><tr><th scope="row">TROP2</th><td>Sacituzumab tirumotecan（Sac-TMT）[8, 9]</td><td>ベロテカン誘導体・トポイソメラーゼⅠ阻害</td></tr></tbody></table></div>
+<h2 class="sec-h2" id="trials"><span aria-hidden="true">02</span> 国内適応と治療歴別の成績</h2>
+<h3 class="ad-head" id="jp">国内での位置づけ｜2026年12月確認</h3><p>本稿の6剤のうち、国内で非小細胞肺癌に適応があるのはトラスツズマブ デルクステカン（T-DXd）。HER2変異、遺伝子増幅、蛋白過剰発現では、治療の時期と根拠となる試験が異なる。</p><div class="ad-summary table-scroll"><table class="ad-text"><caption>HER2の検査結果と治療ライン</caption><thead><tr><th scope="col">検査所見</th><th scope="col">日本肺癌学会の位置づけ</th></tr></thead><tbody><tr><th scope="row">HER2遺伝子変異</th><td>二次治療以降にT-DXd単剤を強く推奨。国内適応はがん化学療法後に増悪した切除不能な進行・再発例。</td></tr><tr><th scope="row">遺伝子増幅・蛋白過剰発現</th><td>標準治療終了後以降に単剤を弱く推奨。臓器横断の適応は標準的な治療が困難なHER2陽性の進行・再発固形癌に限られる。</td></tr></tbody></table></div>
+<p class="fine">いずれもエビデンスの強さはC。増幅・過剰発現例では、検査結果だけで適応を判断せず、電子添文のHER2陽性の定義、検査法、前治療を確認する。一次治療でHER2-TKIを使用した場合の注意点は<a href="her2.html#jp">HER2総覧</a>を参照。</p><div class="ad-summary table-scroll"><table class=""><caption>6剤の投与法と国内の肺癌適応</caption><thead><tr><th scope="col">薬剤・標的</th><th scope="col">1回量と投与間隔</th><th scope="col">国内肺癌適応</th></tr></thead><tbody><tr><th scope="row">T-DXd<small>HER2</small></th><td>5.4 mg/kg<br>3週ごと</td><td>あり</td></tr><tr><th scope="row">HER3-DXd<small>HER3</small></th><td>5.6 mg/kg<br>3週ごと</td><td>未承認</td></tr><tr><th scope="row">Teliso-V<small>c-Met</small></th><td>1.9 mg/kg<br>2週ごと</td><td>未承認</td></tr><tr><th scope="row">Dato-DXd<small>TROP2</small></th><td>6 mg/kg<br>3週ごと</td><td>未承認</td></tr><tr><th scope="row">SG<small>TROP2</small></th><td>10 mg/kg<br>21日周期の第1・8日</td><td>未承認</td></tr><tr><th scope="row">Sac-TMT<small>TROP2</small></th><td>単剤 5 mg/kg<br>併用 4 mg/kg<br>いずれも2週ごと</td><td>未承認</td></tr></tbody></table></div>
+<p class="fine">T-DXdは国内の通常用量。他は本稿の試験用量で、国内の肺癌に対する処方用量ではない。Dato-DXdとSGには国内で乳癌の適応がある。承認状況はPMDAの承認品目一覧と電子添文で確認。</p>
+<p>試験名から詳細へ移動できる。例えばEGFR変異陽性例でも、HERTHENA-Lung01とOptiTROP-Lung04では、抗体の標的とプラチナ製剤の治療歴が異なる。</p><div class="pick" hidden role="group" aria-label="標的で絞り込み"><button type="button" value="all" aria-pressed="true">すべて</button><button type="button" value="HER2" aria-pressed="false">HER2</button><button type="button" value="HER3" aria-pressed="false">HER3</button><button type="button" value="c-Met" aria-pressed="false">c-Met</button><button type="button" value="TROP2" aria-pressed="false">TROP2</button><span id="count" aria-live="polite">9試験</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="標的別の試験一覧"><table class="comp-table studylist"><caption>標的別の試験一覧</caption><thead><tr><th scope="col">試験</th><th scope="col">標的・薬剤</th><th scope="col">対象</th><th scope="col">設計・対照</th></tr></thead><tbody><tr data-antigen="HER2"><th scope="row"><a href="adc-destiny-lung01.html">DESTINY-Lung01</a></th><td>HER2 ／ T-DXd</td><td>HER2活性化変異を有する既治療例</td><td>単群・6.4 mg/kg</td></tr><tr data-antigen="HER2"><th scope="row"><a href="adc-destiny-lung02.html">DESTINY-Lung02</a></th><td>HER2 ／ T-DXd</td><td>HER2活性化変異を有する例の用量別評価</td><td>5.4と6.4 mg/kg</td></tr><tr data-antigen="HER3"><th scope="row"><a href="adc-herthena-lung01.html">HERTHENA-Lung01</a></th><td>HER3 ／ HER3-DXd</td><td>EGFR Ex19delまたはL858R、EGFR-TKI・プラチナ製剤後</td><td>固定用量群</td></tr><tr data-antigen="c-Met"><th scope="row"><a href="adc-luminosity.html">LUMINOSITY</a></th><td>c-Met ／ Teliso-V</td><td>c-Met蛋白過剰発現例</td><td>発現別コホート</td></tr><tr data-antigen="TROP2"><th scope="row"><a href="adc-tropion-lung01.html">TROPION-Lung01</a></th><td>TROP2 ／ Dato-DXd</td><td>既治療例でのドセタキセル比較</td><td>ドセタキセル</td></tr><tr data-antigen="TROP2"><th scope="row"><a href="adc-tropion-lung05.html">TROPION-Lung05</a></th><td>TROP2 ／ Dato-DXd</td><td>標的治療とプラチナ製剤後</td><td>単群</td></tr><tr data-antigen="TROP2"><th scope="row"><a href="adc-evoke-01.html">EVOKE-01</a></th><td>TROP2 ／ SG</td><td>免疫療法・プラチナ製剤後（標的となる遺伝子異常が判明した例は対応するTKIの治療歴も必要）</td><td>ドセタキセル</td></tr><tr data-antigen="TROP2"><th scope="row"><a href="adc-optitrop-lung04.html">OptiTROP-Lung04</a></th><td>TROP2 ／ Sac-TMT</td><td>EGFR-TKI耐性後の非扁平上皮癌</td><td>プラチナ製剤＋ペメトレキセド</td></tr><tr data-antigen="TROP2"><th scope="row"><a href="adc-optitrop-lung05.html">OptiTROP-Lung05</a></th><td>TROP2 ／ Sac-TMT</td><td>PD-L1陽性例の一次治療</td><td>併用対ペムブロリズマブ単剤</td></tr></tbody></table></div><p>ORRは腫瘍が一定以上縮小した患者の割合、PFSは増悪または死亡まで、OSは死亡までの期間を表す。単群試験の奏効率と比較試験のハザード比（HR）では、答えられる問いが異なる。</p>
+<h3 class="ad-head" id="stages">治療歴別の有効性</h3><p>以下は異なる試験の記述的な一覧で、ADC同士の直接比較ではない。比較試験は試験群の値を示す。試験名から各論の対象・対照群と評価方法を確認できる。</p><p class="fine">PFS・OS・DoRは中央値（か月）。各試験名の下に薬剤名または用量を示す。OptiTROPのOSは中間解析で、Lung05のOSは検定前。</p><div class="ad-summary table-scroll"><table class="ad-wide"><caption>一次治療｜PD-L1 TPS 1%以上</caption><thead><tr><th scope="col">試験</th><th scope="col">ORR</th><th scope="col">PFS</th><th scope="col">OS</th><th scope="col">DoR</th></tr></thead><tbody><tr><th scope="row"><a href="adc-optitrop-lung05.html#outcomes">OptiTROP-<wbr>Lung05</a><small>Sac-TMT併用</small></th><td>70%</td><td>未到達</td><td>未到達</td><td>未到達</td></tr></tbody></table></div>
+<div class="ad-summary table-scroll"><table class="ad-wide"><caption>EGFR-TKI後｜進行期の白金製剤投与前</caption><thead><tr><th scope="col">試験</th><th scope="col">ORR</th><th scope="col">PFS</th><th scope="col">OS</th><th scope="col">DoR</th></tr></thead><tbody><tr><th scope="row"><a href="adc-optitrop-lung04.html#outcomes">OptiTROP-<wbr>Lung04</a><small>Sac-TMT</small></th><td>60.6%</td><td>8.3</td><td>推定不能</td><td>8.3</td></tr></tbody></table></div>
+<div class="ad-summary table-scroll"><table class="ad-wide"><caption>標的治療と白金製剤の治療後</caption><thead><tr><th scope="col">試験</th><th scope="col">ORR</th><th scope="col">PFS</th><th scope="col">OS</th><th scope="col">DoR</th></tr></thead><tbody><tr><th scope="row"><a href="adc-herthena-lung01.html#outcomes">HERTHENA-<wbr>Lung01</a><small>HER3-DXd</small></th><td>29.8%</td><td>5.5</td><td>11.9</td><td>6.4</td></tr><tr><th scope="row"><a href="adc-tropion-lung05.html#outcomes">TROPION-<wbr>Lung05</a><small>Dato-DXd</small></th><td>35.8%</td><td>5.4</td><td>13.6</td><td>7.0</td></tr></tbody></table></div>
+<div class="ad-summary table-scroll"><table class="ad-wide"><caption>HER2変異｜既治療</caption><thead><tr><th scope="col">試験</th><th scope="col">ORR</th><th scope="col">PFS</th><th scope="col">OS</th><th scope="col">DoR</th></tr></thead><tbody><tr><th scope="row"><a href="adc-destiny-lung01.html#outcomes">DESTINY-<wbr>Lung01</a><small>T-DXd 6.4 mg/kg</small></th><td>54.9%</td><td>8.2</td><td>17.8</td><td>9.3</td></tr><tr><th scope="row"><a href="adc-destiny-lung02.html#outcomes">DESTINY-<wbr>Lung02</a><small>5.4 mg/kg</small></th><td>50.0%</td><td>10.0</td><td>19.0</td><td>12.6</td></tr><tr><th scope="row"><a href="adc-destiny-lung02.html#outcomes">DESTINY-<wbr>Lung02</a><small>6.4 mg/kg</small></th><td>56.0%</td><td>12.9</td><td>17.3</td><td>12.2</td></tr></tbody></table></div>
+<div class="ad-summary table-scroll"><table class="ad-wide"><caption>その他の既治療集団｜各試験の対象は異なる</caption><thead><tr><th scope="col">試験</th><th scope="col">ORR</th><th scope="col">PFS</th><th scope="col">OS</th><th scope="col">DoR</th></tr></thead><tbody><tr><th scope="row"><a href="adc-luminosity.html#outcomes">LUMINOSITY</a><small>Teliso-V</small></th><td>28.6%</td><td>5.7</td><td>14.5</td><td>8.3</td></tr><tr><th scope="row"><a href="adc-tropion-lung01.html#outcomes">TROPION-<wbr>Lung01</a><small>Dato-DXd</small></th><td>26.4%</td><td>4.4</td><td>12.9</td><td>7.1</td></tr><tr><th scope="row"><a href="adc-evoke-01.html#outcomes">EVOKE-<wbr>01</a><small>SG</small></th><td>13.7%</td><td>4.1</td><td>11.1</td><td>6.7</td></tr></tbody></table></div>
+<p class="fine">DESTINY-Lung02は最終解析。LUMINOSITYは非扁平上皮癌・EGFR野生型でc-Met蛋白過剰発現の患者が対象。TROPION-Lung01の全体成績には扁平上皮癌も含む。</p><nav class="ad-links" aria-label="関連する解説"><a href="adc-herthena-lung01.html#lung02">HERTHENA-Lung02｜白金製剤との比較</a><a href="adc-tropion-lung05.html#pooled">Dato-DXd｜EGFR変異例の統合解析</a><a href="lung-guide.html#egfr-resistance.html">EGFR-TKI耐性後治療</a></nav>
+<h2 class="sec-h2" id="selection"><span aria-hidden="true">03</span> HER2・HER3・c-Met</h2>
+<p>HER2活性化変異を有する患者では、DESTINY-Lung01の6.4 mg/kg単群に続き、DESTINY-Lung02が2用量を評価した。後者の5.4 mg/kg群の確認ORRは主解析49.0%、<a href="#final-ref">最終解析</a>50.0%。6.4 mg/kg群は両時点とも56.0%。用量間の優劣を検定する設計ではない。 <a href="#r1">[1]</a> <a href="#r2">[2]</a></p><p class="jump"><a href="adc-destiny-lung01.html#efficacy">DESTINY-Lung01</a><a href="adc-destiny-lung02.html#efficacy">DESTINY-Lung02</a></p><p>HERTHENA-Lung01ではEGFR-TKIとプラチナ製剤の治療後にHER3を標的とし、固定用量群のORRは29.8%だった。LUMINOSITYではc-Met蛋白の染色強度と陽性細胞の割合で患者を選択した。非扁平上皮癌・EGFR野生型のORRは28.6%だった。 <a href="#r3">[3]</a> <a href="#r4">[4]</a></p><p class="jump"><a href="adc-herthena-lung01.html#forest">HERTHENA-Lung01</a><a href="adc-luminosity.html#forest">LUMINOSITY</a></p>
+<h2 class="sec-h2" id="trop2"><span aria-hidden="true">04</span> TROP2を標的とする3剤</h2>
+<p>既治療例でドセタキセルと比較したTROPION-Lung01では、Dato-DXdがPFSを延長したが、OSに有意差はなかった。EVOKE-01でもSGは主要評価項目のOSで有意差を示さなかった。TROPION-Lung05は標的治療後の単群試験である。 <a href="#r5">[5]</a> <a href="#r6">[6]</a> <a href="#r7">[7]</a></p><p class="jump"><a href="adc-tropion-lung01.html#efficacy">TROPION-Lung01</a><a href="adc-tropion-lung05.html#efficacy">TROPION-Lung05</a><a href="adc-evoke-01.html#efficacy">EVOKE-01</a></p><p>Sac-TMTの2試験では治療の段階が異なる。OptiTROP-Lung04はEGFR-TKI後の単剤治療でPFSと中間OSが延長した。OptiTROP-Lung05はPD-L1陽性例の一次治療で、ペムブロリズマブへの追加によりPFSが延長した。OSは中間報告時点で未成熟だった。 <a href="#r8">[8]</a> <a href="#r9">[9]</a></p><p class="jump"><a href="adc-optitrop-lung04.html#efficacy">OptiTROP-Lung04</a><a href="adc-optitrop-lung05.html#efficacy">OptiTROP-Lung05</a></p>
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">05</span> 脳転移例と頭蓋内評価</h2>
+<div class="ad-summary table-scroll"><table class="ad-text"><caption>脳転移の登録条件と頭蓋内評価</caption><thead><tr><th scope="col">試験</th><th scope="col">主な条件</th><th scope="col">頭蓋内の成績・評価範囲</th></tr></thead><tbody><tr><th scope="row"><a href="adc-destiny-lung01.html#cns">DESTINY-<wbr>Lung01</a>・<a href="adc-destiny-lung02.html#cns">DESTINY-<wbr>Lung02</a></th><td>無症候・安定例。別報では測定可能病変を評価</td><td>統合解析のORRは5.4 mg/kgで7/14、6.4 mg/kgで9/30</td></tr><tr><th scope="row"><a href="adc-herthena-lung01.html#cns">HERTHENA-<wbr>Lung01</a></th><td>非活動性または治療済みで無症候</td><td>脳照射歴なしのORR 10/30。標的病変ありは7例</td></tr><tr><th scope="row"><a href="adc-luminosity.html#cns">LUMINOSITY</a></th><td>局所治療後2週以上の非増悪</td><td>背景因子としての脳転移</td></tr><tr><th scope="row"><a href="adc-tropion-lung01.html#cns">TROPION-<wbr>Lung01</a>・<a href="adc-tropion-lung05.html#cns">TROPION-<wbr>Lung05</a></th><td>非活動性、または治療後無症候</td><td>Lung01は背景と部分集団の分母に差。Lung05は既往を集計</td></tr><tr><th scope="row"><a href="adc-evoke-01.html#cns">EVOKE-<wbr>01</a></th><td>治療後4週以上安定</td><td>登録時の背景を集計</td></tr><tr><th scope="row"><a href="adc-optitrop-lung04.html#cns">OptiTROP-<wbr>Lung04</a>・<a href="adc-optitrop-lung05.html#cns">OptiTROP-<wbr>Lung05</a></th><td>局所治療後4週以上安定</td><td>Lung04は脳転移別の全身PFS・OS。Lung05は脳転移13例</td></tr></tbody></table></div>
+<p class="fine">T-DXdはRECIST v1.1による事後解析。HER3-DXdとは評価法・対象が異なる。<a href="her2-destiny.html#brain">T-DXdの統合解析</a>も参照。</p>
+<p>脳転移のある患者で全身の腫瘍が縮小しても、脳病変そのものが縮小したとは限らない。HERTHENA-Lung01では登録時に画像で脳転移を認めた72例の全身ORRは27.8%。脳照射歴のない30例を別に評価した頭蓋内ORRは33.3%だった。分母と評価する病変がともに異なる。 <a href="#r3">[3]</a></p><p class="jump"><a href="adc-destiny-lung01.html#cns">DESTINY-Lung01</a><a href="adc-destiny-lung02.html#cns">DESTINY-Lung02</a><a href="adc-herthena-lung01.html#cns">HERTHENA-Lung01</a><a href="adc-luminosity.html#cns">LUMINOSITY</a><a href="adc-tropion-lung01.html#cns">TROPION-Lung01</a><a href="adc-tropion-lung05.html#cns">TROPION-Lung05</a><a href="adc-evoke-01.html#cns">EVOKE-01</a><a href="adc-optitrop-lung04.html#cns">OptiTROP-Lung04</a><a href="adc-optitrop-lung05.html#cns">OptiTROP-Lung05</a></p>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">06</span> ILDとその他の有害事象</h2>
+<p>間質性肺疾患（ILD）と肺臓炎の報告には、独立委員会が薬剤との因果関係まで判定した値、ILDの診断を判定した値、複数の事象名をまとめた値がある。選択基準や追跡期間も異なるため、表の頻度だけで薬剤間の安全性は比較できない。</p><div class="table-scroll" tabindex="0" role="region" aria-label="ILD・肺臓炎の集計と各試験へのリンク"><table class="comp-table "><caption>ILD・肺臓炎の集計と各試験へのリンク</caption><thead><tr><th scope="col">試験</th><th scope="col">報告値（対照群がある場合は右側）</th><th scope="col">判定・集計</th></tr></thead><tbody><tr><th scope="row"><a href="adc-destiny-lung01.html#safety">DESTINY-Lung01</a></th><td>24/91（26.4%）</td><td>薬剤関連・独立判定</td></tr><tr><th scope="row"><a href="adc-destiny-lung02.html#safety">DESTINY-Lung02</a></th><td>最終解析で5.4 mg/kg 15/101、6.4 mg/kg 16/50</td><td>薬剤関連・独立判定</td></tr><tr><th scope="row"><a href="adc-herthena-lung01.html#safety">HERTHENA-Lung01</a></th><td>12/225（5.3%）</td><td>薬剤関連・独立判定</td></tr><tr><th scope="row"><a href="adc-luminosity.html#safety">LUMINOSITY</a></th><td>17/172（9.9%）</td><td>後ろ向きの独立判定</td></tr><tr><th scope="row"><a href="adc-tropion-lung01.html#safety">TROPION-Lung01</a></th><td>26/297 対 12/290</td><td>薬剤関連・独立判定</td></tr><tr><th scope="row"><a href="adc-tropion-lung05.html#safety">TROPION-Lung05</a></th><td>5/137（3.6%）</td><td>薬剤関連・独立判定</td></tr><tr><th scope="row"><a href="adc-evoke-01.html#safety">EVOKE-01</a></th><td>全GradeのILD頻度は未算出</td><td>治療関連死亡の内訳を参照</td></tr><tr><th scope="row"><a href="adc-optitrop-lung04.html#safety">OptiTROP-Lung04</a></th><td>0/188 対 1/182</td><td>薬剤関連の注目事象</td></tr><tr><th scope="row"><a href="adc-optitrop-lung05.html#safety">OptiTROP-Lung05</a></th><td>26/208 対 15/204</td><td>ペムブロリズマブの注目事象</td></tr></tbody></table></div><p>試験ごとに肺障害以外の事象にも違いがある。例えばTeliso-Vでは末梢性感覚ニューロパチー、Dato-DXdでは口内炎と眼表面障害、SGでは下痢と好中球減少が報告された。 <a href="#r4">[4]</a> <a href="#r5">[5]</a> <a href="#r6">[6]</a> <a href="#r7">[7]</a></p>
+<div class="ad-summary table-scroll"><table class="ad-text"><caption>各試験のADC群｜主な毒性と投与中止</caption><thead><tr><th scope="col">試験</th><th scope="col">主な有害事象</th><th scope="col">中止率</th></tr></thead><tbody><tr><th scope="row"><a href="adc-destiny-lung01.html#safety">DESTINY-<wbr>Lung01</a><small>T-DXd 6.4 mg/kg</small></th><td>悪心 75.8%<small>全因果</small></td><td>25.3%<small>治療関連</small></td></tr><tr><th scope="row"><a href="adc-destiny-lung02.html#safety">DESTINY-<wbr>Lung02</a><small>5.4 mg/kg</small></th><td>悪心 67.3%<small>全因果</small></td><td>14.9%<small>治療関連</small></td></tr><tr><th scope="row"><a href="adc-herthena-lung01.html#safety">HERTHENA-<wbr>Lung01</a><small>HER3-DXd</small></th><td>血小板減少 G3以上 20.9%<small>全因果</small></td><td>7.1%<small>全因果</small></td></tr><tr><th scope="row"><a href="adc-luminosity.html#safety">LUMINOSITY</a><small>Teliso-V</small></th><td>末梢性感覚ニューロパチー 30.2%<small>治療関連</small></td><td>21.5%<small>治療関連</small></td></tr><tr><th scope="row"><a href="adc-tropion-lung01.html#safety">TROPION-<wbr>Lung01</a><small>Dato-DXd</small></th><td>口内炎 47.5%、眼表面障害 18.2%<small>治療関連</small></td><td>8.1%<small>治療関連</small></td></tr><tr><th scope="row"><a href="adc-tropion-lung05.html#safety">TROPION-<wbr>Lung05</a><small>Dato-DXd</small></th><td>口内炎 56.2%<small>治療関連</small></td><td>5.1%<small>治療関連</small></td></tr><tr><th scope="row"><a href="adc-evoke-01.html#safety">EVOKE-<wbr>01</a><small>SG</small></th><td>下痢 52.7%、好中球減少 G3以上 24.7%<small>全因果</small></td><td>6.8%<small>治療関連</small></td></tr><tr><th scope="row"><a href="adc-optitrop-lung04.html#safety">OptiTROP-<wbr>Lung04</a><small>Sac-TMT</small></th><td>口内炎（集約）64.4%<small>治療関連</small></td><td>0%<small>治療関連</small></td></tr><tr><th scope="row"><a href="adc-optitrop-lung05.html#safety">OptiTROP-<wbr>Lung05</a><small>Sac-TMT併用</small></th><td>口内炎（個別名）40%<small>全因果</small></td><td>4%・5%<small>全因果</small></td></tr></tbody></table></div>
+<p class="fine">Grade指定のない頻度は全Grade。DESTINY-Lung02は最終解析の5.4 mg/kg群。OptiTROP-Lung05は併用群で、左からSac-TMT、ペムブロリズマブの中止率。治療関連と全因果では集計範囲が異なる。</p>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献・試験登録</h2>
+<p class="fine">記載は各報告の解析時点に基づく。国内適応と試験内の用量は区別して示した。</p><ol class="refs"><li id="r1">Li BT, Smit EF, Goto Y, et al. Trastuzumab Deruxtecan in HER2-Mutant Non-Small-Cell Lung Cancer. <i>N Engl J Med. 2022;386:241–251.</i><br><a href="https://doi.org/10.1056/NEJMoa2112431">DOI 10.1056/NEJMoa2112431</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/34534430/">PMID 34534430</a>　<a href="https://clinicaltrials.gov/study/NCT03505710">NCT03505710</a></li><li id="r2">Goto K, Goto Y, Kubo T, et al. Trastuzumab Deruxtecan in Patients With HER2-Mutant Metastatic Non-Small-Cell Lung Cancer: Primary Results From the Randomized, Phase II DESTINY-Lung02 Trial. <i>J Clin Oncol. 2023;41:4852–4863.</i><br><a href="https://doi.org/10.1200/JCO.23.01361">DOI 10.1200/JCO.23.01361</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37694347/">PMID 37694347</a>　<a href="https://clinicaltrials.gov/study/NCT04644237">NCT04644237</a><br>訂正記事　<a href="https://doi.org/10.1200/JCO.23.02574">J Clin Oncol. 2024;42:485.</a>　<a href="https://doi.org/10.1200/JCO-24-01883">同誌 42:3635.</a></li><li id="r3">Yu HA, Goto Y, Hayashi H, et al. HERTHENA-Lung01, a Phase II Trial of Patritumab Deruxtecan (HER3-DXd) in Epidermal Growth Factor Receptor-Mutated Non-Small-Cell Lung Cancer After Epidermal Growth Factor Receptor Tyrosine Kinase Inhibitor Therapy and Platinum-Based Chemotherapy. <i>J Clin Oncol. 2023;41:5363–5375.</i><br><a href="https://doi.org/10.1200/JCO.23.01476">DOI 10.1200/JCO.23.01476</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37689979/">PMID 37689979</a>　<a href="https://clinicaltrials.gov/study/NCT04619004">NCT04619004</a></li><li id="r4">Camidge DR, Bar J, Horinouchi H, et al. Telisotuzumab Vedotin Monotherapy in Patients With Previously Treated c-Met Protein-Overexpressing Advanced Nonsquamous EGFR-Wildtype Non-Small Cell Lung Cancer in the Phase II LUMINOSITY Trial. <i>J Clin Oncol. 2024;42:3000–3011.</i><br><a href="https://doi.org/10.1200/JCO.24.00720">DOI 10.1200/JCO.24.00720</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/38843488/">PMID 38843488</a>　<a href="https://clinicaltrials.gov/study/NCT03539536">NCT03539536</a></li><li id="r5">Ahn MJ, Tanaka K, Paz-Ares L, et al. Datopotamab Deruxtecan Versus Docetaxel for Previously Treated Advanced or Metastatic Non-Small Cell Lung Cancer: The Randomized, Open-Label Phase III TROPION-Lung01 Study. <i>J Clin Oncol. 2025;43:260–272.</i><br><a href="https://doi.org/10.1200/JCO-24-01544">DOI 10.1200/JCO-24-01544</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/39250535/">PMID 39250535</a>　<a href="https://clinicaltrials.gov/study/NCT04656652">NCT04656652</a></li><li id="r6">Sands J, Ahn MJ, Cho BC, et al. Datopotamab Deruxtecan in Advanced or Metastatic Non-Small Cell Lung Cancer With Actionable Genomic Alterations: Results From the Phase II TROPION-Lung05 Study. <i>J Clin Oncol. 2025;43:1254–1265.</i><br><a href="https://doi.org/10.1200/JCO-24-01349">DOI 10.1200/JCO-24-01349</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/39761483/">PMID 39761483</a>　<a href="https://clinicaltrials.gov/study/NCT04484142">NCT04484142</a></li><li id="r7">Paz-Ares LG, Juan-Vidal O, Mountzios GS, et al. Sacituzumab Govitecan Versus Docetaxel for Previously Treated Advanced or Metastatic Non-Small Cell Lung Cancer: The Randomized, Open-Label Phase III EVOKE-01 Study. <i>J Clin Oncol. 2024;42:2860–2872.</i><br><a href="https://doi.org/10.1200/JCO.24.00733">DOI 10.1200/JCO.24.00733</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/38843511/">PMID 38843511</a>　<a href="https://clinicaltrials.gov/study/NCT05089734">NCT05089734</a></li><li id="r8">Fang W, Wu L, Meng X, et al. Sacituzumab Tirumotecan in EGFR-TKI-Resistant, EGFR-Mutated Advanced NSCLC. <i>N Engl J Med. 2026;394:13–26.</i><br><a href="https://doi.org/10.1056/NEJMoa2512071">DOI 10.1056/NEJMoa2512071</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/41124220/">PMID 41124220</a>　<a href="https://clinicaltrials.gov/study/NCT05870319">NCT05870319</a></li><li id="r9">Xiong A, Yao W, Zheng W, et al. Sacituzumab tirumotecan plus pembrolizumab versus pembrolizumab in PD-L1-positive advanced non-small-cell lung cancer (OptiTROP-Lung05): interim analysis of a randomised, open-label, phase 3 trial. <i>Lancet. 2026;407:2607–2619.</i><br><a href="https://doi.org/10.1016/S0140-6736(26)00968-2">DOI 10.1016/S0140-6736(26)00968-2</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/42214392/">PMID 42214392</a>　<a href="https://clinicaltrials.gov/study/NCT06448312">NCT06448312</a></li><li>日本肺癌学会編．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html">肺癌診療ガイドライン2026年版・Ⅳ期非小細胞肺癌（CQ62・71）</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_4291452D1029_1_13">エンハーツ点滴静注用100mg（2026年9月、第14版）</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_4291474D1025_1_03">ダトロウェイ点滴静注用100mg（2026年9月、第4版）</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/230867_4291472D1026_1_04">トロデルビ点滴静注用200mg（2026年12月、第4版）</a></li><li>PMDA　<a href="https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0010.html">新医薬品の承認品目一覧（2024～2026年度、2026年12月4日承認分まで）</a></li><li id="final-ref">Jänne PA, Goto Y, Kubo T, et al. DESTINY-Lung02 最終解析・患者報告アウトカム．J Thorac Oncol. 2025;20:1814–1828. <a href="https://pubmed.ncbi.nlm.nih.gov/40749900/">PMID 40749900</a>　<a href="https://doi.org/10.1016/j.jtho.2025.07.129">DOI 10.1016/j.jtho.2025.07.129</a></li><li>Jänne PA, Planchard D, Goto K, et al. Trastuzumab Deruxtecan for ERBB2-Mutant Metastatic Non–Small Cell Lung Cancer With or Without Brain Metastases. JAMA Netw Open. 2025;8:e2543107. <a href="https://pubmed.ncbi.nlm.nih.gov/41222935/">PMID 41222935</a>　<a href="https://doi.org/10.1001/jamanetworkopen.2025.43107">DOI 10.1001/jamanetworkopen.2025.43107</a></li><li>Passaro A, Yu HA, Lim SM, et al. Patritumab deruxtecan (HER3-DXd) versus platinum-based chemotherapy in EGFR-mutated non-small cell lung cancer previously treated with EGFR tyrosine kinase inhibitor therapy: a randomized phase 3 trial (HERTHENA-Lung02). Ann Oncol. オンライン先行版． <a href="https://pubmed.ncbi.nlm.nih.gov/43211985/">PMID 43211985</a>　<a href="https://doi.org/10.1016/j.annonc.2026.12.005">DOI 10.1016/j.annonc.2026.12.005</a></li><li>Ahn MJ, Lisberg A, Goto Y, et al. A Pooled Analysis of Datopotamab Deruxtecan in Patients With EGFR-Mutated NSCLC. J Thorac Oncol. 2025;20:1669–1682. <a href="https://pubmed.ncbi.nlm.nih.gov/40516821/">PMID 40516821</a>　<a href="https://doi.org/10.1016/j.jtho.2025.06.002">DOI 10.1016/j.jtho.2025.06.002</a></li></ol><p class="fine">2026年12月21日　初版。2026年12月22日　更新。国内適応、治療歴別の成績と安全性を追加。</p>
+</main></div>
+<script>
+const picker=document.getElementById('trial');
+if(picker)picker.addEventListener('change',()=>{if(picker.value)location.assign(picker.value)});
+addEventListener('pageshow',()=>{if(picker)picker.selectedIndex=0});
+const filter=document.querySelector('.pick');
+if(filter){
+ filter.hidden=false;
+ filter.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ filter.querySelectorAll('button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
+ let count=0;
+ document.querySelectorAll('[data-antigen]').forEach(r=>{r.hidden=b.value!=='all'&&b.value!==r.dataset.antigen;if(!r.hidden)count++});
+ document.querySelector('#count').textContent=count+'試験';
+ });
+}
+let prev=[];
+addEventListener('beforeprint',()=>{prev=[...document.querySelectorAll('.forest, tr[data-antigen]')].map(e=>[e,e.hidden,e.open]);prev.forEach(([e])=>{e.hidden=false;if(e.tagName==='DETAILS')e.open=true})});
+addEventListener('afterprint',()=>prev.forEach(([e,h,o])=>{e.hidden=h;if(e.tagName==='DETAILS')e.open=o}));
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
