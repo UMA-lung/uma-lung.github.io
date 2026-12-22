@@ -177,7 +177,9 @@ a.map-card:hover .map-title { color: var(--green-dark); text-decoration: underli
 }
 </style>
   <link rel="stylesheet" href="/lungatlas/mobile.css">
+  <style>#perioperative a{color:inherit;text-underline-offset:4px}</style>
 <style>
+.therapy-links{display:flex;flex-wrap:wrap;gap:0 22px}
 .moa-title{display:inline-block;margin-bottom:16px;color:#0d5c3a;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
@@ -265,7 +267,10 @@ a.map-card:hover .map-title { color: var(--green-dark); text-decoration: underli
     <section id="chemo" class="home-section">
       <h2 class="home-section-head">薬物療法</h2>
       <div class="chapter-entries">
-        <a href="mechanisms/index.html" class="moa-title">作用機序（かんたん） →</a>
+        <div class="therapy-links">
+          <a href="pharmacotherapy.html" class="moa-title">薬物療法ポータル →</a>
+          <a href="mechanisms/index.html" class="moa-title">作用機序（かんたん） →</a>
+        </div>
         <h3 class="therapy-head">NSCLC　非小細胞肺癌</h3>
         <div class="card-grid">
           <a class="map-card" href="nsclc-overview.html">
@@ -276,22 +281,16 @@ a.map-card:hover .map-title { color: var(--green-dark); text-decoration: underli
           </a>
           <a class="map-card" href="driver-negative.html">
             <div class="mc-body">
-              <div class="map-title">変異陰性（免疫療法戦略）</div>
+              <div class="map-title">ドライバー陰性（免疫療法戦略）</div>
               <div class="map-note cat-only"><span class="mc-cat">1次治療</span></div>
             </div>
           </a>
           <a class="map-card" href="driver-positive.html">
             <div class="mc-body">
-              <div class="map-title">変異陽性（ドライバー別）</div>
-              <div class="map-note cat-only"><span class="mc-cat">1次治療</span></div>
+              <div class="map-title">ドライバー陽性</div>
+              <div class="map-note cat-only"><span class="mc-cat">遺伝子別・治療歴別</span></div>
             </div>
           </a>
-          <div class="map-card soon">
-            <div class="mc-body">
-              <div class="map-title">耐性後の戦略</div>
-              <div class="map-note"><span class="mc-cat">2次治療以降</span>T790M・MET増幅・C797S — 準備中</div>
-            </div>
-          </div>
         </div>
         <h3 class="therapy-head">SCLC　小細胞肺癌</h3>
         <div class="card-grid">
@@ -314,21 +313,7 @@ a.map-card:hover .map-title { color: var(--green-dark); text-decoration: underli
             </div>
           </a>
         </div>
-        <h3 class="therapy-head">周術期薬物療法</h3>
-        <div class="card-grid">
-          <a class="map-card" href="perioperative.html">
-            <div class="mc-body">
-              <div class="map-title">周術期薬物療法</div>
-              <div class="map-note"><span class="mc-cat">術前・術後薬物療法</span>CM816・KN671・AEGEAN</div>
-            </div>
-          </a>
-          <a class="map-card" href="adjuvant.html">
-            <div class="mc-body">
-              <div class="map-title">術後補助療法</div>
-              <div class="map-note"><span class="mc-cat">術後補助療法</span>ADAURA（EGFR）・ALINA（ALK）・IMpower010</div>
-            </div>
-          </a>
-        </div>
+        <h3 class="therapy-head" id="perioperative"><a href="perioperative.html">周術期薬物療法</a></h3>
       </div>
     </section>
 

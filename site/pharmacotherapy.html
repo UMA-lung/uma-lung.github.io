@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>薬物療法ポータル — LungAtlas</title>
+<meta name="description" content="肺癌の薬物療法を疾患、遺伝子、薬剤、臨床試験名から探せるLungAtlasの目次。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="pharmacotherapy.css">
+<script defer src="pharmacotherapy.js"></script>
+</head>
+<body>
+<div id="nav-placeholder" data-nav="nav.html"></div>
+<main id="top">
+  <header>
+    <div>
+      <a class="home-link" href="index.html#chemo">LungAtlas</a>　/　薬物療法
+      <h1>薬物療法<span>PHARMACOTHERAPY</span></h1>
+    </div>
+    <div class="guide"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg>
+      <p>治療の全体像は<strong>疾患別</strong>から。<br>論文を探すときは、<strong>試験名</strong>で検索してね。</p>
+    </div>
+  </header>
+  <div class="tools">
+    <div role="search" hidden>
+      <input type="search" aria-label="薬剤名・遺伝子名・試験名で検索" placeholder="薬剤名・遺伝子名・試験名で検索" autocomplete="off">
+      <button hidden type="button">クリア</button>
+    </div>
+    <nav aria-label="薬物療法の目次">
+      <a href="#disease">疾患別</a><a href="#genes">遺伝子別</a><a href="#mechanisms">作用機序別</a><a href="#trials">試験名</a>
+    </nav>
+  </div>
+  <div id="results" hidden>
+    <p role="status"></p>
+    <div class="entries"></div>
+  </div>
+  <div id="directory">
+    <section class="chapter" id="disease">
+      <h2><span>01</span>非小細胞肺癌</h2>
+      <div class="entries">
+        <a href="nsclc-overview.html" data-key="非小細胞肺癌">NSCLC 総論</a>
+        <a href="driver-negative.html" data-key="NSCLC PD-L1 免疫療法 一次治療">ドライバー陰性</a>
+      </div>
+    </section>
+    <section class="chapter" id="genes">
+      <h2><span>02</span>ドライバー陽性</h2>
+      <div class="entries">
+        <a href="driver-positive.html" data-key="NSCLC レジメン">ドライバー陽性総論</a>
+        <details class="subindex">
+          <summary>EGFR</summary>
+          <strong>Major mutation</strong>
+          <a href="egfr-firstline.html" data-key="EGFR major mutation FLAURA MARIPOSA L858R exon 19 欠失">EGFR一次治療</a>
+          <a href="egfr-resistance.html" data-overview data-key="EGFR 再生検 MET 脳転移">EGFR-TKI耐性後治療</a>
+          <strong>Uncommon mutation（まれな変異）</strong>
+          <a href="driver-positive.html#egfr-uncommon" data-key="EGFR uncommon minor mutation">EGFRのまれな変異の一次治療</a>
+          <strong>T790M</strong>
+          <a href="driver-positive.html#egfr-t790m" data-key="EGFR">T790M陽性（EGFR-TKI未治療）</a>
+          <strong>Exon 20 insertion</strong>
+          <a href="driver-positive.html#egfr-exon20" data-key="PAPILLON">EGFR exon 20 挿入変異</a>
+          <strong>関連する解説</strong>
+          <a href="driver-positive.html#p-egfr" data-key="ゲフィチニブ エルロチニブ アファチニブ ダコミチニブ オシメルチニブ ラムシルマブ ベバシズマブ">EGFR変異別レジメン</a>
+          <a href="egfr-resistance-biopsy.html" data-key="EGFR">耐性機序と再生検</a>
+          <a href="egfr-resistance-cns.html" data-key="EGFR CNS">限局進行・脳転移・髄膜転移</a>
+          <a href="egfr-resistance-chemo-io.html" data-key="ATTLAS ORIENT-31">EGFR-TKI後の化学免疫療法</a>
+        </details>
+        <a href="driver-positive.html#p-alk" data-key="CROWN アレクチニブ ブリグチニブ ロルラチニブ クリゾチニブ セリチニブ">ALK</a>
+        <a href="driver-positive.html#ros1-trials" data-key="クリゾチニブ エヌトレクチニブ レポトレクチニブ タレトレクチニブ">ROS1</a>
+        <a href="her2.html" data-overview data-key="ERBB2 ゾンゲルチニブ セバベルチニブ トラスツズマブ デルクステカン">HER2変異陽性肺癌</a>
+        <a href="driver-positive.html#p-kras" data-key="ソトラシブ">KRAS G12C</a>
+        <a href="driver-positive.html#met-trials" data-key="テポチニブ カプマチニブ グマロンチニブ">MET exon 14 スキッピング</a>
+        <a href="driver-positive.html#p-ret" data-key="セルペルカチニブ LIBRETTO-431">RET</a>
+        <a href="driver-positive.html#p-braf" data-key="ダブラフェニブ トラメチニブ">BRAF V600E</a>
+        <a href="driver-positive.html#p-ntrk" data-key="エヌトレクチニブ ラロトレクチニブ レポトレクチニブ">NTRK</a>
+      </div>
+    </section>
+    <section class="chapter" id="sclc">
+      <h2><span>03</span>小細胞肺癌</h2>
+      <div class="entries">
+        <a href="sclc-overview.html" data-key="小細胞肺癌 SCLC">SCLC 総論（作成中）</a>
+        <a href="sclc-ld.html" data-key="SCLC 小細胞肺癌">限局型 SCLC</a>
+        <a href="sclc-ed.html" data-key="SCLC 小細胞肺癌 IMpower133 CASPIAN">進展型 SCLC</a>
+        <a href="sclc-ed.html#second-line" data-key="SCLC 小細胞肺癌">進展型 SCLC・二次治療以降</a>
+        <a href="dll3.html" data-overview data-key="SCLC 小細胞肺癌 tarlatamab DeLLphi BiTE タルラタマブ">DLL3標的治療</a>
+      </div>
+    </section>
+    <section class="chapter" id="local">
+      <h2><span>04</span>周術期・局所進行</h2>
+      <div class="entries">
+        <a href="perioperative.html">周術期薬物療法</a>
+        <a href="adjuvant.html">術後補助療法</a>
+        <a href="adaura.html" data-key="オシメルチニブ EGFR">ADAURA</a>
+        <a href="chemoradiation.html">Ⅲ期 NSCLC・化学放射線療法</a>
+      </div>
+    </section>
+    <section class="chapter" id="mechanisms">
+      <h2><span>05</span>薬剤・作用機序</h2>
+      <div class="entries">
+        <a href="mechanisms/index.html">作用機序の基礎</a>
+        <a href="mechanisms/egfr-tki.html">EGFR-TKIの作用機序</a>
+        <a href="adc.html" data-overview data-key="TROP2 HER2 HER3 c-Met">ADC（抗体薬物複合体）</a>
+        <a href="dll3.html">DLL3・タルラタマブ</a>
+        <a href="harmoni.html" data-overview data-key="ivonescimab AK112">HARMONi・PD-1／VEGF二重特異性抗体</a>
+      </div>
+    </section>
+    <section class="chapter" id="safety">
+      <h2><span>06</span>副作用・合併症</h2>
+      <div class="entries">
+        <a href="ae-management.html" data-key="AE 有害事象">レジメン別の副作用管理</a>
+        <a href="irae.html" data-key="副作用">免疫関連有害事象（irAE）</a>
+      </div>
+    </section>
+    <section class="chapter" id="trials">
+      <h2><span>07</span>臨床試験索引</h2>
+      <div class="entries">
+        <a href="adaura.html">ADAURA</a>
+        <a href="egfr-resistance-aura3.html" data-key="EGFR オシメルチニブ osimertinib T790M">AURA3</a>
+        <a href="her2-beamion-firstline.html" data-key="HER2 ゾンゲルチニブ zongertinib 脳転移">Beamion LUNG-1（未治療）</a>
+        <a href="her2-beamion-treated.html" data-key="HER2 ゾンゲルチニブ zongertinib">Beamion LUNG-1（既治療）</a>
+        <a href="cm816.html" data-key="周術期 ニボルマブ nivolumab">CheckMate 816</a>
+        <a href="egfr-resistance-compel.html" data-key="EGFR オシメルチニブ osimertinib">COMPEL</a>
+        <a href="dll3-300.html" data-key="DLL3 タルラタマブ tarlatamab SCLC 脳転移">DeLLphi-300</a>
+        <a href="dll3-301.html" data-key="DLL3 タルラタマブ tarlatamab SCLC">DeLLphi-301</a>
+        <a href="dll3-304.html" data-key="DLL3 タルラタマブ tarlatamab SCLC">DeLLphi-304</a>
+        <a href="adc-destiny-lung01.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung01</a>
+        <a href="adc-destiny-lung02.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung02（用量別）</a>
+        <a href="her2-destiny.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung02（最終解析・脳転移）</a>
+        <a href="adc-evoke-01.html" data-key="ADC TROP2 SG sacituzumab govitecan">EVOKE-01</a>
+        <a href="flaura.html" data-key="EGFR オシメルチニブ osimertinib">FLAURA</a>
+        <a href="harmoni-global.html" data-key="ivonescimab PD-1 VEGF EGFR">HARMONi（国際試験）</a>
+        <a href="harmoni-a.html" data-key="ivonescimab PD-1 VEGF EGFR">HARMONi-A</a>
+        <a href="harmoni-2.html" data-key="ivonescimab PD-1 VEGF">HARMONi-2</a>
+        <a href="harmoni-6.html" data-key="ivonescimab PD-1 VEGF">HARMONi-6</a>
+        <a href="adc-herthena-lung01.html" data-key="ADC HER3-DXd EGFR patritumab deruxtecan">HERTHENA-Lung01</a>
+        <a href="egfr-resistance-impress.html" data-key="EGFR ゲフィチニブ gefitinib">IMPRESS</a>
+        <a href="egfr-resistance-insight-2.html" data-key="EGFR MET テポチニブ tepotinib オシメルチニブ">INSIGHT 2</a>
+        <a href="kn671.html" data-key="周術期 ペムブロリズマブ pembrolizumab">KEYNOTE-671</a>
+        <a href="adc-luminosity.html" data-key="ADC c-Met telisotuzumab vedotin">LUMINOSITY</a>
+        <a href="mariposa.html" data-key="EGFR アミバンタマブ ラゼルチニブ amivantamab lazertinib">MARIPOSA</a>
+        <a href="egfr-resistance-mariposa-2.html" data-key="EGFR アミバンタマブ amivantamab">MARIPOSA-2</a>
+        <a href="adc-optitrop-lung04.html" data-key="ADC TROP2 Sac-TMT EGFR sacituzumab tirumotecan">OptiTROP-Lung04</a>
+        <a href="adc-optitrop-lung05.html" data-key="ADC TROP2 Sac-TMT sacituzumab tirumotecan ペムブロリズマブ">OptiTROP-Lung05</a>
+        <a href="egfr-resistance-sachi.html" data-key="EGFR MET サボリチニブ savolitinib オシメルチニブ">SACHI</a>
+        <a href="egfr-resistance-savannah.html" data-key="EGFR MET サボリチニブ savolitinib オシメルチニブ">SAVANNAH</a>
+        <a href="her2-soho-01.html" data-key="HER2 セバベルチニブ sevabertinib">SOHO-01</a>
+        <a href="adc-tropion-lung01.html" data-key="ADC TROP2 Dato-DXd datopotamab deruxtecan ダトポタマブ デルクステカン">TROPION-Lung01</a>
+        <a href="adc-tropion-lung05.html" data-key="ADC TROP2 Dato-DXd datopotamab deruxtecan ダトポタマブ デルクステカン">TROPION-Lung05</a>
+      </div>
+    </section>
+    <section class="chapter" id="scraps">
+      <h2><span>08</span>Scraps<small>正誤確認前のAI草稿</small></h2>
+      <div class="entries">
+        <a href="scraps/crown.html" data-key="ALK">CROWN</a>
+        <a href="scraps/flaura2.html" data-article="egfr-firstline.html#summary" data-title="EGFR一次治療｜FLAURA2を含む3試験" data-key="EGFR">FLAURA2</a>
+        <a href="scraps/laura.html" data-article="chemoradiation.html#laura" data-title="LAURA｜EGFR変異陽性例の化学放射線療法後" data-key="EGFR">LAURA</a>
+        <a href="scraps/papillon.html" data-key="EGFR exon 20">PAPILLON</a>
+        <a href="scraps/index.html">Scraps 一覧</a>
+      </div>
+    </section>
+  </div>
+  <footer><a href="#top">薬物療法の目次へ ↑</a><time datetime="2026-12-22">最終更新 2026年12月22日</time></footer>
+</main>
+<div id="notice"></div>
+</body>
+</html>

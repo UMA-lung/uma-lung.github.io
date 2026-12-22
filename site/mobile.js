@@ -20,7 +20,8 @@
       chapter = document.getElementById('nav-anatomy');
     } else if (file === 'ppo-calculator.html') {
       chapter = document.getElementById('nav-surgery');
-    } else if (/^(cm816|kn671|adaura-trial|flaura|mariposa|chemoradiation|driver-positive-en)\.html$/.test(file)) {
+    } else if (/^(?:adc|her2|dll3|harmoni|egfr-resistance)(?:-[a-z0-9-]+)?\.html$/.test(file) ||
+               /^(perioperative|adjuvant|adaura|adaura-trial|cm816|kn671|adaura-trial|flaura|mariposa|chemoradiation|driver-positive-en)\.html$/.test(file)) {
       chapter = document.getElementById('nav-chemo');
     }
     if (current) {
@@ -34,7 +35,7 @@
       btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
     document.addEventListener('click', function (e) {
-      if (!e.target.closest('#lungatlas-nav')) {
+      if (!e.target.closest('#lungatlas-nav') || e.target.closest('#lungatlas-nav a[href]')) {
         links.classList.remove('is-open');
         btn.classList.remove('is-open');
         btn.setAttribute('aria-expanded', 'false');

@@ -81,12 +81,17 @@ a.topic-return{display:inline-block;margin:0 0 12px;font-size:14px;color:#075e55
 <li><a href="https://www.nature.com/articles/s41698-021-00188-x">Shenら、npj Precision Oncology 2021</a>　図1、表1。RETのL730V/Iを調べた前臨床研究。</li>
 <li><a href="https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/213246s014lbl.pdf">FDA RETEVMO製品情報 2024年版</a>　12.1節。セルペルカチニブとRET融合タンパク質。</li>
 <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4264527/">Shawら、NEJM 2014</a>　表1、図1・3、分子解析の結果。Pfizerなどの支援を受けた研究です。</li></ol>
-<small>最終更新 2026年12月21日　生成AIによる自己点検。作用機序を学ぶための例で、日本での最新の適応、推奨薬、薬の使い分けは扱いません。</small></section>
+<small>最終更新 2026年12月22日　生成AIによる自己点検。作用機序を学ぶための例で、日本での最新の適応、推奨薬、薬の使い分けは扱いません。</small></section>
 <div class="booknav" role="navigation" aria-label="本編へ戻る"><a href="chapter3.html#related">第3章　TKIの関連記事へ</a></div><footer><a href="#">章の先頭 ↑</a></footer>
 <script>
 for(const id of ['binding','fusions']){
  const area=document.getElementById(id),bs=area.querySelectorAll('button'),ps=area.querySelectorAll('.panel')
  bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>{x.setAttribute('aria-pressed',String(i===j));ps[j].hidden=i!==j})})
+}
+const fusion = new URLSearchParams(location.search).get('fusion')
+if (fusion) {
+ const target = [...document.querySelectorAll('#fusions .controls button')].find(b => b.textContent.trim() === fusion)
+ if (target) target.click()
 }
 function openDiagram(){if(location.hash==='#extra14'){document.querySelector('#binding button:last-child').click();document.getElementById('extra14').scrollIntoView()}}
 openDiagram();addEventListener('hashchange',openDiagram)

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -153,9 +153,21 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
 </style>
   <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
+
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
 <style>.main a.moa-link{display:inline-block;margin:4px 0 14px;padding:5px 10px;border-left:2px solid #64977a;color:#0d5c3a;background:#eef5ee;font-size:14px;scroll-margin-top:85px}.moa-link:target{outline:2px solid #64977a}</style>
+<style>
+.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
+.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
+html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
+.main .routes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin:0 0 18px; }
+.main .routes a { display:block; padding:11px 0; border-bottom:1px dotted var(--border); color:var(--green-dark); line-height:1.6; text-underline-offset:4px; }
+.main .routes small { display:block; font-size:13px; color:var(--text2); }
+.main .route-head { margin:20px 0 4px; font-size:16px; font-weight:600; }
+.main [id] { scroll-margin-top:72px; }
+@media(max-width:640px){.main .routes{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -164,7 +176,18 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 fetch('/lungatlas/nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
-    document.getElementById('nav-placeholder').innerHTML = h;
+    const placeholder = document.getElementById('nav-placeholder');
+    placeholder.innerHTML = h;
+    const notice = placeholder.querySelector('.disclaimer-footer');
+    if (notice) {
+      const policy = document.createElement('details');
+      policy.className = 'guide-policy';
+      const label = document.createElement('summary');
+      label.textContent = '免責事項・AI使用方針';
+      policy.append(label);
+      notice.before(policy);
+      policy.append(notice);
+    }
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
@@ -177,57 +200,61 @@ fetch('/lungatlas/nav.html')
 <div class="layout">
   <aside class="sidebar">
     <div class="sb-head">このページの内容</div>
-    <a class="sb-item active" href="#epidemiology">疫学・組織型分布</a>
-    <a class="sb-item" href="#pathology">病理・診断</a>
-    <a class="sb-item" href="#biomarker">バイオマーカー検査</a>
-    <a class="sb-item" href="#staging">病期分類</a>
-    <a class="sb-item" href="#treatment-map">治療体系マップ</a>
+    <a class="sb-item" href="#treatment-map">病期別の治療</a>
+    <a class="sb-sub" href="#advanced">進行・転移</a>
+    <a class="sb-item" href="#drugs">薬剤と臨床試験</a>
+    <a class="sb-item" href="#epidemiology">疫学・組織型・病期分類</a>
     <div class="sb-head" style="margin-top:12px">関連ページ</div>
-    <a class="sb-sub" href="/lungatlas/driver-negative.html">変異陰性 NSCLC</a>
-    <a class="sb-sub" href="/lungatlas/driver-positive.html">変異陽性 NSCLC</a>
+    <a class="sb-sub" href="/lungatlas/driver-negative.html">ドライバー陰性 NSCLC</a>
+    <a class="sb-sub" href="/lungatlas/driver-positive.html">ドライバー陽性 NSCLC</a>
   </aside>
 
   <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › NSCLC › <span>総論</span></div>
-    <div class="updated">最終更新 2026年7月 — 骨格作成中（臨床データ未流し込み）</div>
+    <div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › NSCLC › <span>総論</span></div>
+    <div class="updated">本文 2026年7月（作成中）　目次更新 2026年12月22日</div>
     <h1 class="art-h1">非小細胞肺癌（NSCLC）<br>総論</h1>
-    <p class="lead">非小細胞肺癌の疫学・組織型・病理診断・バイオマーカー検査・病期分類の概要と、病期別治療（手術・周術期薬物療法・化学放射線療法・IV期薬物療法）への導入をまとめる。</p>
+    <p class="lead opening">病期別に手術・周術期薬物療法・化学放射線療法・IV期薬物療法の解説を案内する。進行・転移例は<a href="driver-positive.html">ドライバー陽性</a>と<a href="driver-negative.html">ドライバー陰性</a>から、個別の試験は<a href="pharmacotherapy.html#trials">臨床試験索引</a>から探せる。</p>
+    <details class="mobile-toc toc"><summary>このページの内容</summary>
+    <a class="sb-item" href="#treatment-map">病期別の治療</a>
+    <a class="sb-sub" href="#advanced">進行・転移</a>
+    <a class="sb-item" href="#drugs">薬剤と臨床試験</a>
+    <a class="sb-item" href="#epidemiology">疫学・組織型・病期分類</a>
+    </details>
 
-    <h2 class="sec-h2" id="epidemiology">疫学・組織型分布</h2>
-    <!-- 要確認：vaultから流し込み -->
-
-    <h2 class="sec-h2" id="pathology">病理・診断</h2>
-    <!-- 要確認：vaultから流し込み -->
-
-    <h2 class="sec-h2" id="biomarker">バイオマーカー検査</h2>
+    <h2 class="sec-h2" id="treatment-map"><span>01</span>病期別の治療</h2>
+    <h3 class="route-head">早期（I–II期・一部IIIA）</h3>
+    <div class="routes">
+      <a href="lung-surgery.html">肺癌外科手術（総論）</a>
+      <a href="adjuvant.html">術後補助療法</a>
+    </div>
+    <h3 class="route-head">局所進行（III期）</h3>
+    <div class="routes">
+      <a href="perioperative.html">周術期薬物療法</a>
+      <a href="chemoradiation.html">化学放射線療法<small>根治的CRT・PACIFIC地固め等</small></a>
+    </div>
+    <h3 class="route-head" id="advanced">IV期（進行・転移）</h3>
+    <div class="routes">
+      <a href="driver-positive.html">ドライバー陽性 NSCLC<small>遺伝子別・治療歴別の解説</small></a>
+      <a href="driver-negative.html">ドライバー陰性 NSCLC<small>一次治療の解説</small></a>
+    </div>
+    <h2 class="sec-h2" id="drugs"><span>02</span>薬剤と臨床試験</h2>
+    <div class="routes">
+      <a href="adc.html">抗体薬物複合体（ADC）</a>
+      <a href="harmoni.html">PD-1・VEGF二重特異性抗体（HARMONi）</a>
+      <a href="pharmacotherapy.html#genes">遺伝子別の索引</a>
+      <a href="pharmacotherapy.html#trials">臨床試験索引</a>
+    </div>
+    <h2 class="sec-h2" id="epidemiology"><span>03</span>疫学・組織型・病期分類</h2>
+    <div class="routes">
+      <a href="epidemiology.html">肺癌の疫学</a>
+      <a id="pathology" href="epidemiology.html#histology">組織型分布</a>
+    </div>
+    <h3 class="route-head" id="biomarker">バイオマーカー検査の関連教材</h3>
       <a class="moa-link" id="read-90-1" href="mechanisms/chapter3.html?from=read-90-1#topic-105">作用機序（かんたん）｜TKIが結合する場所 →</a>
-    <!-- 要確認：vaultから流し込み -->
-
-    <h2 class="sec-h2" id="staging">病期分類</h2>
+    <h3 class="route-head" id="staging">病期分類</h3>
     <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:12px">
       肺癌のTNM病期分類（第9版）の詳細は <a href="/lungatlas/tnm-staging.html" style="color:var(--green-dark);font-weight:500">TNM分類 第9版ページ</a> を参照。
     </p>
-    <!-- 要確認：vaultから流し込み -->
-
-    <h2 class="sec-h2" id="treatment-map">治療体系マップ</h2>
-
-    <p style="font-size:12.5px;font-weight:600;color:var(--text);margin:14px 0 8px">早期（I–II期・一部IIIA）</p>
-    <div class="next-row" style="margin-top:0">
-      <a href="/lungatlas/lung-surgery.html" class="next-btn">肺癌外科手術（総論）→</a>
-      <a href="/lungatlas/adjuvant.html" class="next-btn">術後補助療法 →</a>
-    </div>
-
-    <p style="font-size:12.5px;font-weight:600;color:var(--text);margin:18px 0 8px">局所進行（III期）</p>
-    <div class="next-row" style="margin-top:0">
-      <a href="/lungatlas/perioperative.html" class="next-btn">周術期薬物療法 →</a>
-      <a href="/lungatlas/chemoradiation.html" class="next-btn">化学放射線療法（根治的CRT・PACIFIC地固め等）→</a>
-    </div>
-
-    <p style="font-size:12.5px;font-weight:600;color:var(--text);margin:18px 0 8px">IV期（進行・転移）</p>
-    <div class="next-row" style="margin-top:0">
-      <a href="/lungatlas/driver-negative.html" class="next-btn">変異陰性 NSCLC →</a>
-      <a href="/lungatlas/driver-positive.html" class="next-btn">変異陽性 NSCLC →</a>
-    </div>
 
   </main>
 </div>
