@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMPEL｜EGFR-TKI耐性後 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
+.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
+.mech b,.arm b{display:block;color:var(--green-dark)}
+.mech svg{width:100%;grid-column:1/-1;max-height:180px}
+.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
+.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
+.arm>div+div{border-color:#906437;background:var(--surface2)}
+.arm small{display:block;font-size:13px}
+.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
+.design{border-bottom:1px solid var(--border);padding-bottom:12px}
+.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+.forest summary{padding:11px 2px;font-weight:600}
+.forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.forest tbody th{font-weight:500}.forest tbody tr:hover{background:var(--green-pale)}
+.forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
+.mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
+.mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
+.main .forest .table-scroll{margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
+.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
+@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
+@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
+ .tools[hidden]{display:none}</style><style>
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+</style><style>
+
+.main .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;border-bottom:1px solid var(--border);margin:15px 0}
+.main .routes a{position:relative;text-decoration:none;padding:13px 22px 13px 2px;border-top:1px solid var(--border);line-height:1.6}
+.main .routes a::after{content:'↓';position:absolute;right:5px;top:14px;color:var(--green-mid)}
+.main .routes span{display:block;font-size:13px;color:#465d52}
+.main .routes a:hover strong{text-decoration:underline}
+.main .routes a:hover{background:#eff6ef}
+.main .art-h1{overflow-wrap:anywhere}
+.main .comp-table{min-width:520px}
+.main .table-scroll{margin:15px 0;overflow-x:auto}
+.main .refs{word-break:normal}
+@media(max-width:680px){.main .routes{grid-template-columns:1fr}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.main .comp-table{min-width:0}.main .routes a::after{display:none}}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll:has(.comp-table){overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;grid-template-columns:42% minmax(0,1fr);gap:6px;text-align:right}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
+}
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+</style><style>.main .eglinks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.main .eglinks a{border:1px solid #acc6b5;padding:9px 13px;border-radius:7px;background:#f3f8f3;color:#155436;text-decoration:none}.main .eglinks a:hover{background:#dfefe3}.main .axis{display:block;position:relative;height:22px;background:linear-gradient(90deg,#eff6f1 74.8%,#698476 74.8% 75.2%,#f7f3ec 75.2%)}.axis b,.axis i{position:absolute;background:#116043;height:3px;top:10px}.axis i{width:11px;height:11px;top:6px;transform:translateX(-50%)}.main .fine,.main .refs{overflow-wrap:anywhere}</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#sec1">01　登録条件と治療</a><a class="sb-item" href="#sec2">02　有効性と検出力</a><a class="sb-item" href="#sec3">03　CNSの評価</a><a class="sb-item" href="#sec4">04　安全性</a><a class="sb-item" href="#sec5">05　原著・関連資料</a></aside><main class="main"><div class="crumb"><a href="egfr-resistance.html">EGFR-TKI耐性後の治療</a>　/　各論 05</div><h1 class="art-h1">COMPEL</h1><div class="opening"><p>一次オシメルチニブで病勢を制御できた後、脳などの中枢神経系（CNS）以外で増悪した患者に、化学療法開始後も同薬を続ける意義を問う試験。</p></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　登録条件と治療</a><a class="sb-item" href="#sec2">02　有効性と検出力</a><a class="sb-item" href="#sec3">03　CNSの評価</a><a class="sb-item" href="#sec4">04　安全性</a><a class="sb-item" href="#sec5">05　原著・関連資料</a></details><h2 class="sec-h2" id="sec1"><span aria-hidden="true">01</span> 登録条件と治療</h2><p>一次オシメルチニブで完全奏効、部分奏効または安定が6か月以上続き、画像上CNS以外で進行した患者が対象。介在治療はなく、安定したCNS転移は許容。CNS転移の有無で層別化した二重盲検第III相試験。</p><p>オシメルチニブ80 mgまたはプラセボを連日投与。シスプラチン75 mg/m²またはカルボプラチンAUC 5とペメトレキセド500 mg/m²を3週ごと4コース併用し、以後も割付薬とペメトレキセドを継続した。</p><h2 class="sec-h2" id="sec2"><span aria-hidden="true">02</span> 有効性と検出力</h2><div class="table-scroll" tabindex="0" role="region" aria-label="有効性｜期間は中央値（月）"><table class="comp-table d-stack"><caption>有効性｜期間は中央値（月）</caption><thead><tr><th scope="col">評価項目</th><th scope="col">継続 49例</th><th scope="col">プラセボ 49例</th></tr></thead><tbody><tr><th scope="row">担当医判定PFS</th><td data-col="継続 49例">8.4</td><td data-col="プラセボ 49例">4.4</td></tr><tr><th scope="row">OS</th><td data-col="継続 49例">15.9</td><td data-col="プラセボ 49例">9.8</td></tr><tr><th scope="row">CNS外奏効率</th><td data-col="継続 49例">35%</td><td data-col="プラセボ 49例">29%</td></tr><tr><th scope="row">CNS外奏効期間</th><td data-col="継続 49例">8.2</td><td data-col="プラセボ 49例">4.2</td></tr></tbody></table></div><div class="d-note"><strong>ハザード比と95%信頼区間</strong><div>PFS　0.43（0.27–0.70）<span aria-hidden="true" class="axis"><b style="left:27.7757828097186%;width:34.35988786953744%"></b><i style="left:44.56021412318434%"></i></span></div><div>OS　0.71（0.42–1.23）<span aria-hidden="true" class="axis"><b style="left:43.71153082510089%;width:38.75492706401199%"></b><i style="left:62.64727324324893%"></i></span></div><div style="display:flex;justify-content:space-between"><small>0.125</small><small>0.25</small><small>0.5</small><small>1</small><small>2</small></div><small>対数目盛。縦線はHR 1。左側ほど試験群でイベントのハザードが低い。</small></div><p>治療環境の変化で登録規模を縮小し、解析は記述的となった。主要評価項目のPFSに差がみられたが、OSの信頼区間は1をまたぐ。旧世代薬の継続を調べたIMPRESSとは薬剤も対象も異なる。<div class="eglinks"><a href="egfr-resistance-impress.html">IMPRESS →</a></div></p><h2 class="sec-h2" id="sec3"><span aria-hidden="true">03</span> CNSの評価</h2><p>開始時にCNS転移のない75例でCNS-PFSのHRは0.56（95% CI 0.27–1.13）。全体で新たな脳病変は継続群5例、対照群13例。少数のイベントから予防効果は確定できない。</p><h2 class="sec-h2" id="sec4"><span aria-hidden="true">04</span> 安全性</h2><div class="table-scroll" tabindex="0" role="region" aria-label="各群48例に投与"><table class="comp-table d-stack"><caption>各群48例に投与</caption><thead><tr><th scope="col">有害事象</th><th scope="col">継続</th><th scope="col">プラセボ</th></tr></thead><tbody><tr><th scope="row">Grade 3以上</th><td data-col="継続">30例</td><td data-col="プラセボ">22例</td></tr><tr><th scope="row">重篤な有害事象</th><td data-col="継続">18例</td><td data-col="プラセボ">15例</td></tr><tr><th scope="row">間質性肺疾患</th><td data-col="継続">0例</td><td data-col="プラセボ">1例（Grade 2）</td></tr></tbody></table></div><h2 class="sec-h2" id="sec5"><span aria-hidden="true">05</span> 原著・関連資料</h2><ol class="refs"><li>Peled N, et al. COMPEL: osimertinib plus platinum-based chemotherapy in patients with EGFR-mutated advanced NSCLC and progression on first-line osimertinib. ESMO Open. 2025. <a href="https://doi.org/10.1016/j.esmoop.2025.105807">DOI 10.1016/j.esmoop.2025.105807</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41139117/">PMID 41139117</a></li><li>Soria JC, et al. IMPRESS. Lancet Oncol. 2015. <a href="https://doi.org/10.1016/S1470-2045(15)00121-7">DOI 10.1016/S1470-2045(15)00121-7</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/26159065/">PMID 26159065</a></li><li>Mok TS, et al. IMPRESS overall survival and biomarker analyses. J Clin Oncol. 2017. <a href="https://doi.org/10.1200/JCO.2017.73.9250">DOI 10.1200/JCO.2017.73.9250</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/28968167/">PMID 28968167</a></li></ol><p class="fine">最終更新　2026年12月22日</p><div class="eglinks"><a href="egfr-resistance.html">総覧 →</a><a href="egfr-resistance-mariposa-2.html">MARIPOSA-2 →</a><a href="egfr-resistance-impress.html">IMPRESS →</a></div></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
