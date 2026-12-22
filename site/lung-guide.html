@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>肺くんのページ案内｜LungAtlas</title>
+<link rel="stylesheet" href="/lungatlas/mobile.css">
+<style>
+body{margin:0;background:#faf9f4;color:#213d34;font:16px/1.8 Inter,system-ui,sans-serif}
+main{max-width:36rem;margin:auto;text-align:center;padding:clamp(28px,8vh,90px) 20px 44px}
+main svg{display:block;margin:auto;transform:rotate(-6deg)}
+main svg+span{display:block;font-size:.9rem;font-weight:700;color:#426f5d;margin:12px auto 4px}
+h1{font-size:clamp(1.38rem,4vw,1.84rem);line-height:1.45;color:#0d5c3a;margin:.4em 0;text-wrap:balance}
+main p{margin:.6em auto;text-wrap:pretty}
+#status{font-size:.94rem;color:#415b51;min-height:2em}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px auto}
+.actions>*{font:inherit;font-weight:600;text-decoration:none;padding:9px 18px;background:white;border:1px solid #397158;border-radius:10px;cursor:pointer;min-height:44px;color:#0d5c3a;box-sizing:border-box}
+.actions a{background:#0d5c3a;color:white}
+.actions a:hover{background:#06492c}
+.actions button:hover{background:#edf6ef}
+main :focus-visible{outline:3px solid #186fa0;outline-offset:4px}
+#back{color:#0d5c3a;padding:12px 18px;display:inline-block}
+#back[hidden]{display:none}
+footer{color:#51695e;font-size:.8rem;text-align:center;padding:1rem}
+</style>
+</head>
+<body>
+<div id="nav-placeholder"></div>
+<main>
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg>
+<span>肺くんのページ案内</span>
+<h1 id="title">ページが見つかりません</h1>
+<p id="message">ごめんね。ページが移動したか、まだ公開されていないみたい。</p>
+<div class="actions">
+<a href="/lungatlas/index.html">トップページへ</a>
+<button type="button" id="retry" hidden>もう一度探す</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<a hidden id="back" href="/lungatlas/index.html">← 前のページへ戻る</a>
+</main>
+<footer>更新日　2026年12月22日</footer>
+<script>
+(() => {
+  const root = new URL('/lungatlas/', location.origin);
+  const get = id => document.getElementById(id);
+  fetch('/lungatlas/nav.html').then(r => r.ok ? r.text() : '').then(html => {
+    get('nav-placeholder').innerHTML = html;
+    const notice = get('nav-placeholder').querySelector('.disclaimer-footer');
+    if (notice) document.body.append(notice);
+  }).catch(() => {}).finally(() => {
+    const script = document.createElement('script');
+    script.src = '/lungatlas/mobile.js';
+    document.body.append(script);
+  });
+  if (document.referrer.startsWith(root.href) && history.length > 1) {
+    get('back').hidden = false;
+    get('back').href = document.referrer;
+    get('back').onclick = event => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        history.back();
+      }
+    };
+  }
+  const planned = location.pathname === root.pathname + 'lung-guide.html';
+  const path = location.hash.slice(1).replace('%23', '#');
+  if (planned && !/^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.html(?:#[a-zA-Z0-9_-]+)?$/.test(path)) return;
+  const target = planned ? new URL(path, root) : new URL(location.href);
+  if (target.pathname === root.pathname + 'lung-guide.html' || !target.href.startsWith(root.href)) return;
+  const status = get('status');
+  const retry = get('retry');
+  if (planned) {
+    get('title').textContent = '公開状況を確認しています';
+    get('message').textContent = '肺くんが記事を探しているよ。';
+  }
+  retry.hidden = false;
+  let checking = false;
+  async function check() {
+    if (checking) return;
+    checking = true;
+    retry.setAttribute('aria-busy','true');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const result = await fetch(target, {method:'HEAD', cache:'no-store', mode:'same-origin', signal:controller.signal});
+      if (result.ok && result.headers.get('content-type')?.includes('text/html')) {
+        if (planned) location.replace(target.href);
+        else location.reload();
+        return;
+      }
+      if (result.status !== 404) throw new Error();
+      if (planned) {
+        get('title').textContent = 'この記事は準備中です';
+        get('message').textContent = '公開されたら、同じリンクから記事に進めるよ。';
+      }
+      status.textContent = 'ページを開いたままにすると、公開後に自動で移動します。';
+    } catch {
+      get('title').textContent = 'ページを確認できませんでした';
+      get('message').textContent = '通信環境を確認して、もう一度試してね。';
+      status.textContent = '';
+    } finally {
+      clearTimeout(timeout);
+      checking = false;
+      retry.removeAttribute('aria-busy');
+    }
+  }
+  retry.onclick = check;
+  if (planned) check();
+  else status.textContent = 'ページが公開されると自動で移動します。';
+  const checkVisible = () => { if (!document.hidden) check(); };
+  setInterval(checkVisible, 60000);
+  document.addEventListener('visibilitychange', checkVisible);
+  window.addEventListener('online', check);
+  window.addEventListener('pageshow', e => { if (e.persisted) check(); });
+  if (planned) window.addEventListener('hashchange', () => location.reload());
+})();
+</script>
+</body>
+</html>
