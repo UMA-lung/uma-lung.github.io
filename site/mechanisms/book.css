@@ -4,6 +4,8 @@ html.alt body{margin:0;padding:0;max-width:none;background:#fbf9f2}
 #lungatlas-nav .nav-hamburger{box-shadow:none;min-width:0;min-height:0;background:transparent}
 .moa-book{background:transparent;padding-top:12px;font-family:Inter,"Hiragino Sans",sans-serif}
 .moa-book :is(h1,h2){color:#0d5c3a}
+.moa-book article > h1{color:#fff}
+.moa-book article:has(> h1) a:not(:target){color:#94e9cd;text-decoration:underline;text-underline-offset:3px}
 .moa-book [id]{scroll-margin-top:78px}
 .moa-book .topic-return,.moa-crumb,.moa-crumb a{font-size:14px;color:#0d5c3a}
 .moa-book .topic-return{display:inline-block;margin-bottom:12px;text-decoration:underline}
