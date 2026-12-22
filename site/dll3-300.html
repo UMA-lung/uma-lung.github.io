@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeLLphi-300｜用量探索と脳転移｜小細胞肺癌 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+.main{min-width:0}.main .sec-h2{scroll-margin-top:84px}.main .fine{color:#505f56!important}.main .comp-table td{white-space:normal}.main .comp-table{min-width:510px}.main .comp-table th{white-space:normal}.main .comp-table td,.main .comp-table th{font-variant-numeric:tabular-nums}.main .comp-table caption{text-align:left;color:var(--green-dark);font-weight:600;padding:8px 0}.main .table-scroll{overflow-x:auto;max-width:100%}.main .extra summary{color:var(--green-dark);cursor:pointer;font-weight:600}.main figure svg{width:100%;height:auto;display:block}.main .series-links{row-gap:7px}.main .refs{overflow-wrap:anywhere}.main .refs a{max-width:100%}
+@media print{.main .comp-table{min-width:0;font-size:10pt}.main details>*{display:block}}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+.main .d-plot{margin:20px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.d-plot figcaption{font-weight:600;color:var(--green-dark)}
+.d-line{display:grid;grid-template-columns: minmax(9em,1fr) 1.4fr 10.6em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #d6dfd6}
+.d-bar{height:22px;position:relative;margin:0 8px}
+.d-bar:before{content:"";position:absolute;left:75%;top:-7px;bottom:-7px;border-left:1px dashed #62746b}
+.d-bar i{position:absolute;top:10px;height:2px;background:#14603c}
+.d-bar b{position:absolute;top:6px;transform:translateX(-50%);width:10px;height:10px;background:#0d5c3a}
+.d-bar span{position:absolute;transform:translateX(-50%);font-size:12px}
+.d-val{text-align:right}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll{overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;grid-template-columns:44% 1fr;gap:6px;text-align:right}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
+.d-line{grid-template-columns:1fr auto;gap:2px;font-size:13px}
+.d-bar{grid-row:2;grid-column:1/-1;margin:0 12px}
+.d-bar:before{top:0;bottom:0}
+}
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-sclc-ed')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　用量探索と拡大コホート</a><a class="sb-item" href="#update">02　追跡報告の解析集団</a><a class="sb-item" href="#cns">03　脳照射後の頭蓋内病変</a><a class="sb-item" href="#monitor">04　外来と入院での観察</a><a class="sb-item" href="#references">05　原著と追加解析</a></aside><main class="main"><div class="crumb"><a href="sclc-overview.html">小細胞肺癌</a>　/　<a href="sclc-ed.html">進展型</a>　/　<a href="dll3.html">DLL3</a></div><h1 class="art-h1">DeLLphi-300｜用量探索と脳転移</h1><div class="opening"><p>再発・難治性小細胞肺癌でタルラタマブの安全性を調べた第Ⅰ相試験。初報の107例では、試験担当医が25例に奏効を認めた。</p><p>追跡報告では、脳照射後に残る病変の変化を独立中央判定で評価した。頭蓋内解析の対象は16例に限られる。</p></div><nav class="series-links" aria-label="DeLLphiシリーズ"><a href="dll3.html">総覧</a><span aria-current="page">DeLLphi-300</span><a href="dll3-301.html">DeLLphi-301</a><a href="dll3-304.html">DeLLphi-304</a></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　用量探索と拡大コホート</a><a class="sb-item" href="#update">02　追跡報告の解析集団</a><a class="sb-item" href="#cns">03　脳照射後の頭蓋内病変</a><a class="sb-item" href="#monitor">04　外来と入院での観察</a><a class="sb-item" href="#references">05　原著と追加解析</a></details><h2 class="sec-h2" id="design"><span aria-hidden="true">01</span> 用量探索と拡大コホート</h2>
+<p>対象はプラチナ製剤を含む治療を1レジメン以上受けて進行・再発した成人。ECOG PS 0～2で、修正RECIST 1.1による測定可能病変が2つ以上必要だった。PS 2は107例中1例に限られた。未治療の脳転移、先行免疫療法での重度または反復性の免疫関連有害事象や投与時反応は主な除外条件だった。</p><p>初報のデータカットは2022年7月19日。用量探索では73例に0.003～100 mgを投与し、拡大コホートでは34例に100 mgを投与した。前治療は中央値2ライン（範囲1～6）。最大耐用量には到達しなかった。</p><div class="table-scroll" tabindex="0" role="region" aria-label="初報｜複数用量を含む107例"><table class="comp-table"><caption>初報｜複数用量を含む107例</caption><thead><tr><th scope="col">評価項目</th><th scope="col">推定値</th><th scope="col">95% CI</th></tr></thead><tbody><tr><th scope="row">奏効率（ORR）</th><td>23.4%</td><td>15.7–32.5%</td></tr><tr><th scope="row">病勢制御率</th><td>51.4%</td><td>41.5–61.2%</td></tr><tr><th scope="row">奏効期間中央値（奏効25例）</th><td>12.3か月</td><td>6.6–14.9</td></tr><tr><th scope="row">無増悪生存期間中央値</th><td>3.7か月</td><td>2.1–5.4</td></tr><tr><th scope="row">全生存期間中央値</th><td>13.2か月</td><td>10.5–未到達</td></tr></tbody></table></div><p>治療関連有害事象は97/107例（90.7%）、Grade 3以上は33/107例（30.8%）。修正RECIST 1.1による奏効率は23.4%（95% CI 15.7–32.5）で、完全奏効2例、部分奏効23例だった。</p>
+<p>CRSは56例（52%）。Grade 5の肺臓炎が1例報告された。0.3 mgの2回目の投与から3日後に発症し、胸部照射歴や同時期の病勢進行があり、薬剤の寄与だけを切り分けるのは難しい。</p><h2 class="sec-h2" id="update"><span aria-hidden="true">02</span> 追跡報告の解析集団</h2>
+<p>追跡報告では10 mg以上の複数の投与スケジュールを含む登録完了コホート152例を集計した。追跡期間中央値12.1か月で、奏効率25.0%、奏効期間中央値11.2か月（95% CI 6.6–22.3）。初報と対象が異なり、10 mg隔週投与だけの成績でもない。</p>
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">03</span> 脳照射後の頭蓋内病変</h2>
+<p>登録対象は、脳転移がある場合には治療済みで無症状かつ安定した患者に限られた。無症候性脳転移を見つけるための脳画像検査は全例に必須ではなく、解析対象には選択の偏りがあり得る。</p><p>頭蓋内評価が可能な28例のうち、ベースラインに10 mm以上の中枢神経系病変があり、脳画像を2回以上評価できた16例を対象に、修正RANO-BM基準を用いた盲検下独立中央判定で評価した。</p><div class="table-scroll" tabindex="0" role="region" aria-label="頭蓋内病変の径和が30%以上縮小した患者"><table class="comp-table"><caption>頭蓋内病変の径和がベースラインから30%以上縮小した患者</caption><thead><tr><th scope="col">対象</th><th scope="col">縮小例</th><th scope="col">割合</th></tr></thead><tbody><tr><th scope="row">評価対象全体（全例に脳照射歴）</th><td>10/16例</td><td>62.5%</td></tr><tr><th scope="row">うち投与開始の50日以上前に照射を終えた患者</th><td>3/8例</td><td>37.5%</td></tr></tbody></table></div><p>照射歴があるため、中枢神経系病変は非標的病変として扱われた。照射から間隔が空いた患者でも縮小を認めたが、放射線治療の寄与を分離できない。径和の縮小を確定頭蓋内奏効率と読み替えることもできない。<a href="dll3-304.html#sub">304の脳転移別OS</a>は別の評価項目である。</p>
+<h2 class="sec-h2" id="monitor"><span aria-hidden="true">04</span> 外来と入院での観察</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="第1サイクル中の非無作為化比較（10 mg隔週）"><table class="comp-table"><caption>第1サイクル中の非無作為化比較（10 mg隔週）</caption><thead><tr><th scope="col">評価項目</th><th scope="col">外来6～8時間（30例）</th><th scope="col">入院48時間（58例）</th></tr></thead><tbody><tr><th scope="row">CRS 全Grade</th><td>60%</td><td>62%</td></tr><tr><th scope="row">重篤なCRS</th><td>17%</td><td>22%</td></tr><tr><th scope="row">有害事象による入院・救急外来受診</th><td>27%</td><td>34%</td></tr><tr><th scope="row">CRS消失までの中央値</th><td>3日</td><td>3日</td></tr></tbody></table></div><p class="d-note"><strong>国内の投与管理</strong>　試験の外来観察時間をそのまま国内の投与に適用できない。国内の適正使用ガイドでは、第1サイクルの1日目と8日目はそれぞれ投与開始から24時間の入院管理が必要とされる。<a href="dll3.html#monitor">国内の観察と付き添い</a></p><p>外来群では、自宅でのバイタルサインの測定と症状の確認方法を説明し、緊急連絡先や受診の目安を記したカードを渡した。第1サイクルの各投与後72時間は、試験施設または提携する入院施設に1時間以内で到着できる場所に滞在する必要があった。</p><p>最初の2サイクルでは各投与後72時間は家族や介護者が常に付き添えることが条件だった。初回投与後10～18時間には電話での確認もあった。少数例の非無作為化比較であり、観察時間を短縮しても同等に安全と結論づけることはできない。</p>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">05</span> 原著と追加解析</h2>
+<ol class="refs"><li>Paz-Ares L, et al. Tarlatamab, a First-in-Class DLL3-Targeted Bispecific T-Cell Engager, in Recurrent Small-Cell Lung Cancer: An Open-Label, Phase I Study. <i>J Clin Oncol. 2023</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/36689692/">PMID 36689692</a><a href="https://doi.org/10.1200/JCO.22.02823">DOI 10.1200/JCO.22.02823</a></li>
+<li>Dowlati A, et al. Sustained Clinical Benefit and Intracranial Activity of Tarlatamab in Previously Treated Small Cell Lung Cancer: DeLLphi-300 Trial Update. <i>J Clin Oncol. 2024</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/39208379/">PMID 39208379</a><a href="https://doi.org/10.1200/JCO.24.00553">DOI 10.1200/JCO.24.00553</a></li>
+<li>Chiang AC, et al. Safety of tarlatamab with 6-8-h outpatient versus 48-h inpatient monitoring during cycle 1: DeLLphi-300 phase 1 substudy. <i>ESMO Open. 2025</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/40187110/">PMID 40187110</a><a href="https://doi.org/10.1016/j.esmoop.2025.104538">DOI 10.1016/j.esmoop.2025.104538</a></li>
+<li>Rudin CM, et al. Extended follow-up of tarlatamab in patients with small-cell lung cancer after platinum-based chemotherapy in the randomized phase III DeLLphi-304 study. <i>Ann Oncol. 2026</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/42933636/">PMID 42933636</a><a href="https://doi.org/10.1016/j.annonc.2026.10.095">DOI 10.1016/j.annonc.2026.10.095</a></li><li><a href="https://www.pmda.go.jp/RMP/www/112292/f08f1ac3-7067-4024-9aaf-d4432db7fddd/112292_42914G2D1026_01_004RMPm.pdf">イムデトラ点滴静注用　適正使用ガイド</a>．「投与にあたって」．PMDA掲載資料．</li></ol><p class="fine">最終更新　2026年12月22日　適格基準、生存期間と肺臓炎を追記し、頭蓋内病変の表記を修正。</p><p class="fine">2026年12月21日　初版。同日、脳画像評価の限界と外来観察の条件を追記。試験の結果と対象集団を要約した。実際の投与・観察手順は最新の電子添文等を参照。</p></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
