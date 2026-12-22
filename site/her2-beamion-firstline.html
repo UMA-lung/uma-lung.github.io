@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beamion LUNG-1｜未治療例と活動性脳転移 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+.main{min-width:0}.main .sec-h2{scroll-margin-top:84px}.main .fine{color:#505f56!important}.main .comp-table td{white-space:normal}.main .comp-table{min-width:510px}.main .comp-table th{white-space:normal}.main .comp-table td,.main .comp-table th{font-variant-numeric:tabular-nums}.main .comp-table caption{text-align:left;color:var(--green-dark);font-weight:600;padding:8px 0}.main .table-scroll{overflow-x:auto;max-width:100%}.main .extra summary{color:var(--green-dark);cursor:pointer;font-weight:600}.main figure svg{width:100%;height:auto;display:block}.main .series-links{row-gap:7px}.main .refs{overflow-wrap:anywhere}.main .refs a{max-width:100%}
+@media print{.main .comp-table{min-width:0;font-size:10pt}.main details>*{display:block}}
+</style><style>
+.her-nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;border-block:1px solid #bfd0c4;padding:.75rem 0;margin:1.25rem 0;font-size:.88rem}.her-nav [aria-current]{font-weight:700;color:#243e31;text-decoration:none}.main .refs{overflow-wrap:anywhere}.main .her-fig svg{width:100%;height:auto;max-width:600px;display:block;margin:auto}.main .table-scroll:focus-visible{outline:2px solid #186142}.main th[scope=row]{text-align:left;background:#edf4ee;color:#174b36;font-weight:600}.main .comp-table td,.main .comp-table th{line-height:1.55;vertical-align:top}.main .table-scroll{overflow-x:auto}.her-fig{margin:1.5em 0}.main .her-fig figcaption{font-size:.88em;color:#435749}
+@media print{.her-nav{display:none}.main .comp-table{min-width:0;width:100%}}
+</style><style>
+.main .outcome{margin:1.2rem 0 .55rem}
+.main .outcome table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums;line-height:1.45;color:#203b30}
+.main .outcome caption{text-align:left;font-size:14px;padding:0 0 8px;font-weight:650;color:#14583d}
+.main .outcome :is(th,td){text-align:center;font-size:15px;vertical-align:middle;padding:9px 5px;border-bottom:1px solid #d2ddd4;overflow-wrap:anywhere}
+.main .outcome thead th{background:#155639;color:white;font-weight:600}
+.main .outcome th:first-child{width:29%;text-align:left;padding-left:12px}
+.main .outcome tbody th{background:#eef3ed;color:#184631;font-weight:600}
+.main .outcome tbody tr:last-child{border-bottom:2px solid #819e8c}
+.main .outcome small{display:block;font-size:12px;line-height:1.4;color:#4c6258;font-weight:400}
+.main .outcome b{font-size:18px;font-weight:650}
+.main .outcome+.fine{margin-top:6px}
+.main .trial-jumps{display:flex;flex-wrap:wrap;gap:7px 20px;padding:8px 0;font-size:14px}
+.main .trial-jumps a{text-underline-offset:4px}
+.main .table-scroll .comp-table th[scope=row]{position:sticky;left:0;z-index:1;background:#edf4ee}
+@media(max-width:600px){.main .outcome :is(th,td){font-size:13px;padding:8px 2px}.main .outcome th:first-child{padding-left:4px;width:27%}.main .outcome b{font-size:16px}.main .outcome small{font-size:11px}.main .trial-jumps{gap:6px 15px}.main .table-scroll .comp-table th[scope=row]{max-width:34vw}}
+@media print{.main .outcome{break-inside:avoid}.main .outcome thead th{color:#18362a;border-top:1px solid}.trial-jumps{display:none!important}.main .table-scroll .comp-table th[scope=row]{position:static}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-driver-pos')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　二つのコホートの設計</a><a class="sb-item" href="#response">02　奏効率・PFS・奏効期間の更新</a><a class="sb-item" href="#cns">03　脳転移と頭蓋内PFS</a><a class="sb-item" href="#safety">04　有害事象と減量・中止</a><a class="sb-item" href="#limits">05　解析の限界</a><a class="sb-item" href="#refs">06　参考文献</a></aside><main class="main"><div class="crumb"><a href="driver-positive.html#her2-trials">変異陽性NSCLC</a>　/　<a href="her2.html">HER2</a>　/　Beamion 未治療・脳転移</div><h1 class="art-h1">Beamion LUNG-1｜未治療例と活動性脳転移</h1><div class="opening"><p>HER2のTKD変異をもつ未治療の進行非扁平上皮非小細胞肺癌に対し、ゾンゲルチニブ120 mgを1日1回投与した。コホート2の74例で、確認奏効率は主解析の70%から追跡時の76%に更新された。</p><p>活動性脳転移を対象にした探索的コホート4では、30例中14例に頭蓋内奏効を認めた。この30例のうち、一次治療として投与されたのは8例である。<a href="her2-beamion-treated.html">既治療例と用量選択</a>は別の解析で扱う。</p></div><div class="trial-jumps"><a href="#response">有効性</a><a href="#safety">有害事象</a><a href="#cns">脳転移</a></div><div class="outcome"><table><caption>全身の有効性と安全性　2025年8月21日</caption><thead><tr><th scope="col">評価項目</th><th scope="col">コホート2　一次治療（74例）</th></tr></thead><tbody><tr><th scope="row">PFS<small>無増悪生存期間</small></th><td><b>14.4</b><small>11.1–NE</small></td></tr><tr><th scope="row">OS<small>全生存期間</small></th><td><b>未報告</b></td></tr><tr><th scope="row">ORR<small>奏効率</small></th><td><b>76%</b><small>65–84%</small></td></tr><tr><th scope="row">DoR<small>奏効期間</small></th><td><b>15.2</b><small>9.8–NE</small></td></tr><tr><th scope="row">薬剤関連<br>有害事象<small>Grade 3以上</small></th><td><b>19%</b><small>14/74例</small></td></tr></tbody></table></div><p class="fine">期間は中央値（月）。数値の下段は95%信頼区間。NEは推定不能。未報告は論文に中央値の記載がないことを示し、中央値未到達とは区別する。有害事象の下段は例数。OS中央値は本報告に記載なし。活動性脳転移のコホート4は<a href="#cns">頭蓋内評価</a>を参照。</p><nav class="her-nav" aria-label="HER2の試験"><a href="her2.html">HER2総覧</a><span aria-current="page">Beamion 未治療・脳転移</span><a href="her2-beamion-treated.html">Beamion 既治療</a><a href="her2-soho-01.html">SOHO-01</a><a href="her2-destiny.html">T-DXd 最終・脳転移解析</a></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　二つのコホートの設計</a><a class="sb-item" href="#response">02　奏効率・PFS・奏効期間の更新</a><a class="sb-item" href="#cns">03　脳転移と頭蓋内PFS</a><a class="sb-item" href="#safety">04　有害事象と減量・中止</a><a class="sb-item" href="#limits">05　解析の限界</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+
+<h2 class="sec-h2" id="design"><span aria-hidden="true">01</span> 二つのコホートの設計</h2>
+<p>第Ia相で選んだ用量を第Ib相で検討した多コホートの非盲検試験。ここで扱う120 mg群には他剤を用いた対照群がない。コホート2は未治療例を対象としたが、解析対象74例には前治療歴のあるプロトコル逸脱例2例も含む。18歳以上、ECOG PS 0–1で、RECIST v1.1による測定可能な中枢神経系（CNS）外病変を要した。既知の髄膜病変は除外された。活動性または既存の非感染性間質性肺疾患（ILD）・肺臓炎がある患者と、その既往がある患者は除外された。</p><div class="table-scroll" tabindex="0" role="region" aria-label="適格基準と主要評価項目"><table class="comp-table"><thead><tr><th scope="col">項目</th><th scope="col">コホート2</th><th scope="col">コホート4</th></tr></thead><tbody><tr><th scope="row">治療歴</th><td>進行期に未治療</td><td>未治療・既治療を含む</td></tr><tr><th scope="row">脳病変</th><td>治療の有無を問わず安定した無症候性病変は可</td><td>即時局所治療を要しない測定可能な活動性病変が必須</td></tr><tr><th scope="row">主要評価</th><td>全身の確認奏効率、RECIST v1.1</td><td>頭蓋内確認奏効率、RANO-BM</td></tr></tbody></table></div><p>両評価とも盲検下独立中央判定（BICR）。腫瘍評価は原則6週ごと。スクリーニング時の脳MRIと、その後の臨床的必要性による撮像は区別する。副次評価には奏効期間（DoR）と無増悪生存期間（PFS）が含まれる。</p>
+
+<h2 class="sec-h2" id="response"><span aria-hidden="true">02</span> 奏効率・PFS・奏効期間の更新</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="奏効判定の更新"><table class="comp-table"><thead><tr><th scope="col">データカットオフ</th><th scope="col">確認奏効率</th><th scope="col">信頼区間</th></tr></thead><tbody><tr><th scope="row">2024年11月29日</th><td>52/74（70%）</td><td>96.98% CI 58–80%</td></tr><tr><th scope="row">2025年8月21日</th><td>56/74（76%）</td><td>95% CI 65–84%</td></tr></tbody></table></div><p>主解析は奏効率40%を基準とした検定でP&lt;0.001。追跡時の95%信頼区間は主解析の検定用の区間と水準が異なる。電子添文の70.3%は主解析の52/74例に対応する。74例のうちアジア人は34例、国内電子添文記載の日本人は12例で、奏効率は全体集団の値である。</p><p>追跡解析でDoR中央値は15.2か月（95% CI 9.8–上限推定不能）、PFS中央値は14.4か月（11.1–上限推定不能）。DoRは奏効例で最初に奏効が記録された時点から、PFSは全例で治療開始から測る。対象と起点が異なるため、DoR中央値がPFS中央値より長くなることがある。</p><p>変異型別の全身奏効率はA775_G776insYVMAの50例で84%（95% CI 72–92）、その他の変異24例で58%（39–76）。探索的な内訳で、個々の変異型の感受性の差を検証したものではない。</p>
+
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">03</span> 脳転移と頭蓋内PFS</h2>
+<div class="outcome"><table><caption>活動性脳転移のコホート4｜30例</caption><thead><tr><th scope="col">判定基準</th><th scope="col">頭蓋内奏効率</th><th scope="col">頭蓋内PFS中央値</th><th scope="col">頭蓋内DoR中央値</th></tr></thead><tbody><tr><th scope="row">RANO-BM</th><td>47%<small>30–64%</small></td><td>8.2か月<small>4.1–11.3</small></td><td>6.9か月<small>2.9–NE</small></td></tr></tbody></table></div><div class="table-scroll" tabindex="0" role="region" aria-label="2025年8月21日の頭蓋内評価"><table class="comp-table"><thead><tr><th scope="col">評価対象</th><th scope="col">判定基準</th><th scope="col">奏効率（95% CI）</th></tr></thead><tbody><tr><th scope="row">2　安定例の評価可能21例</th><td>RANO-BM</td><td>4/21　19%（8–40）</td></tr><tr><th scope="row">同じ21例</th><td>RECIST v1.1</td><td>6/21　29%（14–50）</td></tr><tr><th scope="row">4　活動性30例</th><td>RANO-BM</td><td>14/30　47%（30–64）</td></tr><tr><th scope="row">4のうち一次治療8例</th><td>RANO-BM</td><td>4/8　50%（22–79）</td></tr></tbody></table></div><p>コホート2の脳転移あり22例で、全身奏効率は77%（95% CI 57–90）。このうち頭蓋内評価が可能だったのは21例で、同じ患者群でも全身と脳内の判定は一致するとは限らない。測定可能な活動性脳病変を必須としたコホート4では完全奏効2例、部分奏効12例、評価不能4例を含めた30例が分母で、頭蓋内DoR中央値は6.9か月（95% CI 2.9–上限推定不能）。脳病変の測定条件が異なるため、活動性病変の方が効きやすいとは結論できない。</p>
+
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">04</span> 有害事象と減量・中止</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="コホート2の安全性、74例"><table class="comp-table"><thead><tr><th scope="col">事象</th><th scope="col">全Grade</th><th scope="col">Grade 3以上</th></tr></thead><tbody><tr><th scope="row">因果関係を問わない有害事象</th><td>73（99%）</td><td>33（45%）</td></tr><tr><th scope="row">治療関連有害事象</th><td>67（91%）</td><td>14（19%）</td></tr><tr><th scope="row">治療関連の下痢</th><td>41（55%）</td><td>2（3%）</td></tr><tr><th scope="row">治療関連の発疹</th><td>18（24%）</td><td>0</td></tr><tr><th scope="row">治療関連のALT上昇</th><td>13（18%）</td><td>3（4%）</td></tr><tr><th scope="row">重篤な治療関連有害事象</th><td>8（11%）</td><td>6（8%）</td></tr></tbody></table></div><p>投与期間中央値は14.0か月。因果関係を問わず減量に至ったのは12例（16%）。治療関連のILDまたは肺臓炎は2例ともGrade 2で、1例が減量、1例が中止に至った。国内電子添文では間質性肺疾患が重大な副作用に挙げられている。試験で除外された患者のリスクは、この試験結果からは推定できない。</p><p>コホート4のGrade 3以上の治療関連有害事象は5/30例（17%）。</p><div class="outcome"><table><caption>投与変更・肺障害・心機能｜コホート2（74例）</caption><thead><tr><th scope="col">評価項目</th><th scope="col">例数</th><th scope="col">割合</th></tr></thead><tbody><tr><th scope="row">減量（全因果）</th><td>12</td><td>16%</td></tr><tr><th scope="row">中止（全因果）</th><td>7</td><td>9%</td></tr><tr><th scope="row">治療関連ILD・肺臓炎</th><td>2</td><td>ともにGrade 2</td></tr><tr><th scope="row">治療関連の左室駆出率低下（Grade 3）</th><td>3</td><td>4%</td></tr></tbody></table></div>
+
+<h2 class="sec-h2" id="limits"><span aria-hidden="true">05</span> 解析の限界</h2>
+<p>時間経過を追うことで奏効の持続性を評価できる一方、化学療法との生存期間の差はこの試験からは推定できない。コホート4は検証的な仮説検定を行っておらず、緊急の局所治療が必要な脳転移への外挿にも限界がある。</p>
+
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span> 参考文献</h2>
+<ol class="refs"><li>Heymach JV, Yamamoto N, Girard N, et al. First-Line Zongertinib in Advanced HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2026;394:1675–84. <a href="https://pubmed.ncbi.nlm.nih.gov/41985129/">PMID 41985129</a> <a href="https://doi.org/10.1056/NEJMoa2516969">DOI 10.1056/NEJMoa2516969</a></li><li>Heymach JV, et al. HER2-Selective Tyrosine Kinase Inhibitor, Zongertinib (BI 1810631), in Patients With Advanced/Metastatic Solid Tumors With HER2 Alterations: A Phase Ia Dose-Escalation Study. J Clin Oncol. 2025;43:1337–48. <a href="https://pubmed.ncbi.nlm.nih.gov/40030100/">PMID 40030100</a> <a href="https://doi.org/10.1200/JCO-24-01727">DOI 10.1200/JCO-24-01727</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291096F1020_1">ヘルネクシオス錠60mg　2026年12月改訂（第4版）</a></li></ol><p class="fine">2026年12月22日　初版。同日、有効性と安全性の一覧を追加。投与にあたっては最新の電子添文を参照。</p>
+<nav class="her-nav" aria-label="HER2の試験"><a href="her2.html">HER2総覧</a><span aria-current="page">Beamion 未治療・脳転移</span><a href="her2-beamion-treated.html">Beamion 既治療</a><a href="her2-soho-01.html">SOHO-01</a><a href="her2-destiny.html">T-DXd 最終・脳転移解析</a></nav></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

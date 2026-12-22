@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HER2変異陽性の非小細胞肺癌 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+.main{min-width:0}.main .sec-h2{scroll-margin-top:84px}.main .fine{color:#505f56!important}.main .comp-table td{white-space:normal}.main .comp-table{min-width:510px}.main .comp-table th{white-space:normal}.main .comp-table td,.main .comp-table th{font-variant-numeric:tabular-nums}.main .comp-table caption{text-align:left;color:var(--green-dark);font-weight:600;padding:8px 0}.main .table-scroll{overflow-x:auto;max-width:100%}.main .extra summary{color:var(--green-dark);cursor:pointer;font-weight:600}.main figure svg{width:100%;height:auto;display:block}.main .series-links{row-gap:7px}.main .refs{overflow-wrap:anywhere}.main .refs a{max-width:100%}
+@media print{.main .comp-table{min-width:0;font-size:10pt}.main details>*{display:block}}
+</style><style>
+.her-nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;border-block:1px solid #bfd0c4;padding:.75rem 0;margin:1.25rem 0;font-size:.88rem}.her-nav [aria-current]{font-weight:700;color:#243e31;text-decoration:none}.main .refs{overflow-wrap:anywhere}.main .her-fig svg{width:100%;height:auto;max-width:600px;display:block;margin:auto}.main .table-scroll:focus-visible{outline:2px solid #186142}.main th[scope=row]{text-align:left;background:#edf4ee;color:#174b36;font-weight:600}.main .comp-table td,.main .comp-table th{line-height:1.55;vertical-align:top}.main .table-scroll{overflow-x:auto}.her-fig{margin:1.5em 0}.main .her-fig figcaption{font-size:.88em;color:#435749}
+@media print{.her-nav{display:none}.main .comp-table{min-width:0;width:100%}}
+</style><style>.main table.treatment-lines{min-width:0;width:100%;table-layout:fixed}.main table.treatment-lines th:first-child{width:32%}.main table.treatment-lines :is(th,td){white-space:normal;overflow-wrap:anywhere;text-align:left}@media(max-width:600px){.main table.treatment-lines :is(th,td){padding:9px 7px;font-size:14px}}</style><style>
+.main .hcompare{margin:1.15rem 0 1.55rem;scroll-margin-top:90px}
+.main .hcompare table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;line-height:1.55;font-variant-numeric:tabular-nums}
+.main .hcompare caption{text-align:left;color:#12583c;font-size:1.02rem;font-weight:700;padding:0 0 .55rem}
+.main .hcompare :is(td,th){padding:10px 6px;text-align:center;white-space:normal;overflow-wrap:anywhere;vertical-align:middle;border-bottom:1px solid #d3dfd6}
+.main .hcompare thead th{background:#e1eee5;color:#164e36}
+.main .hcompare th:first-child{width:24%;text-align:left}
+.main .hcompare tbody th{color:#244e39;background:#eef4ee;font-weight:600}
+.main .hcompare tr:nth-child(even) td{background:#f4f7f2}
+.main .hcompare small{display:block;font-size:.85em;line-height:1.45;color:#475e50}
+.main .hcompare a{color:#11583c;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#92b4a1}
+.main .hcompare td a{display:block;padding:3px 0}
+.main .hcompare .drug{display:inline-block}
+.main .hcompare .metric{font-weight:650}
+@media(max-width:620px){.main .hcompare table{font-size:clamp(12px,3.5vw,14px)}.main .hcompare :is(td,th){padding:8px 2px;letter-spacing:0}.main .hcompare small{font-size:.91em}.main .hcompare th:first-child{width:23%}.main .hcompare .drug{display:block}.main .hcompare caption{font-size:15px}}
+@media print{.hcompare{break-inside:avoid}.main .hcompare table{font-size:10pt}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-driver-pos')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#jp">01　日本での治療ラインと薬剤</a><a class="sb-item" href="#target">02　HER2変異と3剤の特徴</a><a class="sb-item" href="#history">03　治療歴別の有効性</a><a class="sb-item" href="#brain">04　脳転移のある患者</a><a class="sb-item" href="#safety">05　治療歴別の安全性</a><a class="sb-item" href="#refs">06　参考文献</a></aside><main class="main"><div class="crumb"><a href="driver-positive.html#her2-trials">変異陽性NSCLC</a>　/　HER2総覧</div><h1 class="art-h1">HER2変異陽性の非小細胞肺癌</h1><div class="opening"><p>HER2（ERBB2）遺伝子変異陽性の切除不能な進行・再発非小細胞肺癌では、日本で一次治療から使えるHER2チロシンキナーゼ阻害薬（TKI）は、ゾンゲルチニブとセバベルチニブの2剤である。日本肺癌学会の肺癌診療ガイドライン2026年版は、いずれかの単剤療法を強く推奨している。</p>
+<p>二次治療以降は、一次治療でHER2-TKIを使ったかどうかを確認する。抗体薬物複合体（ADC）のトラスツズマブ デルクステカン（T-DXd）は、国内ではがん化学療法後に増悪した場合に使用できる。</p></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#jp">01　日本での治療ラインと薬剤</a><a class="sb-item" href="#target">02　HER2変異と3剤の特徴</a><a class="sb-item" href="#history">03　治療歴別の有効性</a><a class="sb-item" href="#brain">04　脳転移のある患者</a><a class="sb-item" href="#safety">05　治療歴別の安全性</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<h2 class="sec-h2" id="jp"><span aria-hidden="true">01</span> 日本での治療ラインと薬剤</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="一次治療と二次治療以降の選択肢"><table class="comp-table treatment-lines"><thead><tr><th scope="col">治療ライン</th><th scope="col">国内での治療選択肢</th></tr></thead><tbody>
+<tr><th scope="row">一次治療</th><td><a href="her2-beamion-firstline.html">ゾンゲルチニブ</a> または <a href="her2-soho-01.html">セバベルチニブ</a>。いずれも経口薬の単剤療法。ゾンゲルチニブの化学療法未治療例への使用は条件付承認の対象。</td></tr>
+<tr><th scope="row">二次治療以降<br>HER2-TKI未使用</th><td><a href="her2-beamion-treated.html">ゾンゲルチニブ</a> または <a href="her2-soho-01.html">セバベルチニブ</a>。がん化学療法後に増悪した場合は <a href="her2-destiny.html">T-DXd</a> も選択肢となる。いずれも単剤で用いる。</td></tr>
+<tr><th scope="row">二次治療以降<br>一次治療でHER2-TKIを使用</th><td>細胞傷害性抗癌薬、免疫チェックポイント阻害薬を含む治療、または <a href="her2-destiny.html">T-DXd</a> 単剤。</td></tr>
+</tbody></table></div>
+<p>ガイドラインの樹形図では、一次治療でHER2-TKIを使わない場合は、ドライバー遺伝子変異・転座陰性例の初回治療に準じる。この経路では、二次治療以降のHER2-TKI単剤とT-DXd単剤はいずれも強く推奨されている（エビデンスの強さはともにC）。</p>
+<p>一次治療でHER2-TKIを使った場合、樹形図には上表の3つの選択肢が示されている。別のHER2-TKIへの切り替えに、未使用例と同じ推奨は適用できない。T-DXdの主要試験は白金製剤を含む治療後の患者を対象とした。HER2-TKI単剤の直後にT-DXdを使う順序が確立したわけではない。</p>
+<p class="fine">ガイドラインにあるゾンゲルチニブ一次治療の未承認との注記は2026年8月時点のもの。同年11月にがん化学療法未治療例への適応が条件付で承認された。条件付承認の対象は未治療例に限られる。承認条件には、第III相Beamion LUNG-2の結果を速やかに提出し、医療現場へ情報提供することが含まれる（電子添文第4項・第21項）。<a href="#refs">ガイドラインと国内電子添文</a></p>
+<details class="lung-intro" open><summary><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><span><small>肺くんのひとこと</small>同じHER2を狙うのに、薬の働き方は違うの？</span></summary><div class="lung-answer"><p>HER2には、細胞の外に出ている部分と、内側で増殖の合図を送る部分があるよ。飲み薬のTKIは内側で合図を止める。ADCは外側のHER2を目印にして、がん細胞に薬を運ぶんだ。</p></div></details>
+<h2 class="sec-h2" id="target"><span aria-hidden="true">02</span> HER2変異と3剤の特徴</h2>
+<p>HER2は細胞膜を貫く受容体で、細胞内にチロシンキナーゼドメイン（TKD）をもつ。遺伝子の配列が変わる「変異」、コピー数が増える「増幅」、蛋白量が多い「過剰発現」はそれぞれ別の所見である。ここで扱う試験の対象を、蛋白発現の強さだけから判断することはできない。</p><p>TKD内に生じる変異の一つがエクソン20挿入変異である。TKDは変異の位置を、挿入は配列の変化の種類を表す。論文中のA775_G776insYVMAとY772_A775dupYVMAは同じ変異を指す。ほかのTKD変異や、細胞外領域などの非TKD変異もあり、試験ごとに対象範囲を確かめる必要がある。</p><figure class="her-fig"><svg viewBox="0 0 470 275" role="img" aria-labelledby="diagram" xmlns="http://www.w3.org/2000/svg"><title id="diagram">HER2の細胞内キナーゼを阻害するTKIと、細胞外で結合し細胞内に薬物を届けるADC</title>
+<defs><g id="receptor"><path d="M0 65V162" stroke="#207555" stroke-width="8"/><path d="M-16 62Q0 50 16 62V94Q0 115 -16 94Z" fill="#68aa87"/><rect x="-24" y="148" width="48" height="33" rx="10" fill="#155841"/></g><marker id="arr" orient="auto" refX="6" refY="3" markerWidth="7" markerHeight="6"><path d="M0 0L6 3L0 6" fill="#53635c"/></marker></defs>
+<rect y="119" width="470" height="154" fill="#eef5ee"/><path stroke="#b2ccba" stroke-width="8" d="M0 119H470"/><path stroke="#b2ccba" stroke-dasharray="3 4" d="M235 0V275"/><use href="#receptor" x="112"/><use href="#receptor" x="318"/>
+<g font-size="16" text-anchor="middle" fill="#193d31"><g font-weight="bold"><text x="112" y="20">HER2-TKI</text><text x="352" y="20">抗体薬物複合体</text></g><text x="55" y="82">HER2</text><text x="34" y="143">細胞内</text><text x="188" y="170">TKI</text><text x="112" y="255">増殖シグナルを阻害</text><text x="350" y="255">細胞内で薬物を放出</text><text x="421" y="68">抗体</text><text x="315" y="220">薬物</text></g>
+<path d="M112 184v45M368 88q48 18 35 73" stroke="#53635c" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#arr)"/><path d="M94 201h36" stroke="#b34939" stroke-width="5"/><path d="M333 72l26 -14 20 14m-20 -14V34" fill="none" stroke="#43649b" stroke-linecap="round" stroke-width="8"/><g fill="#c16436"><rect x="126" y="156" width="32" height="16" rx="8"/><circle cx="368" cy="38" r="6"/><circle cx="350" cy="44" r="6"/><circle cx="392" cy="185" r="6"/><circle cx="371" cy="201" r="6"/><circle cx="404" cy="212" r="6"/></g></svg><figcaption>HER2を介した二つの薬物作用。受容体と抗体の形、結合位置、薬物数は模式的に示した。</figcaption></figure><p>ゾンゲルチニブは不可逆的に、セバベルチニブは可逆的にキナーゼ活性を阻害する。T-DXdはHER2に結合した後に細胞内へ取り込まれ、トポイソメラーゼI阻害薬を放出する。</p>
+<div class="hcompare" id="drugs"><table><caption>3剤の作用と国内での使い分け</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-firstline.html#design"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#design"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-destiny.html#design"><span class="drug">T-DXd</span></a></th></tr></thead><tbody><tr><th scope="row">薬剤の種類</th><td>不可逆的<small>HER2-TKI</small></td><td>可逆的<small>HER2-TKI</small></td><td>ADC<small>トポイソメラーゼI阻害薬を送達</small></td></tr><tr><th scope="row">通常の1回量</th><td>120 mg<small>1日1回</small></td><td>20 mg<small>1日2回・食後</small></td><td>5.4 mg／kg<small>3週ごと</small></td></tr><tr><th scope="row">投与経路</th><td>経口</td><td>経口</td><td>点滴静注</td></tr><tr><th scope="row">一次治療</th><td>条件付承認</td><td>使用可</td><td>適応外</td></tr><tr><th scope="row">二次以降</th><td>使用可</td><td>使用可</td><td>化学療法後の増悪時</td></tr><tr><th scope="row">注意する毒性</th><td>下痢・肝障害・左室駆出率低下</td><td>下痢・発疹・肝障害</td><td>悪心・骨髄抑制・間質性肺疾患</td></tr></tbody></table></div>
+<p class="fine">用量は国内での通常の1回量。二次以降のTKIは、一次治療でTKIを使用していない場合を示す。毒性は主な例で、両TKIの電子添文でも間質性肺疾患（ILD）への注意が必要とされている。</p>
+<h2 class="sec-h2" id="history"><span aria-hidden="true">03</span> 治療歴別の有効性</h2>
+<p>ゾンゲルチニブはBeamion LUNG-1、セバベルチニブはSOHO-01、T-DXdはDESTINY-Lung02の成績を示す。<strong>3剤の直接比較ではない。</strong>変異型、前治療、追跡期間が異なるため、数値の大小から薬剤の優劣は判断できない。</p>
+<p class="fine">ORRは確認奏効率。PFS（無増悪生存期間）、OS（全生存期間）、DoR（奏効期間）は中央値、単位はか月。未報告は原著に中央値の記載がない場合を指す。薬剤名や数値から各論に移動できる。集計日はBeamion LUNG-1のコホート2・4が2025年8月21日、1・5が2024年11月29日、SOHO-01が2026年3月16日、DESTINY-Lung02が2023年8月25日。</p><div class="hcompare" id="eff0"><table><caption>一次治療</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-firstline.html#response"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#update"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th></tr></thead><tbody><tr><th scope="row">対象</th><td><a href="her2-beamion-firstline.html#response">コホート2<small>74例</small></a></td><td><a href="her2-soho-01.html#update">F<small>73例</small></a></td></tr><tr><th scope="row">ORR</th><td><a href="her2-beamion-firstline.html#response">76%</a></td><td><a href="her2-soho-01.html#update">75%</a></td></tr><tr><th scope="row">PFS</th><td><a href="her2-beamion-firstline.html#response">14.4</a></td><td><a href="her2-soho-01.html#update">13.5</a></td></tr><tr><th scope="row">OS</th><td>未報告</td><td>未報告</td></tr><tr><th scope="row">DoR</th><td><a href="her2-beamion-firstline.html#response">15.2</a></td><td><a href="her2-soho-01.html#update">15.1</a></td></tr></tbody></table></div>
+<p class="fine">一次治療のT-DXdは国内適応に含まれない。コホート2の74例には前治療歴のある逸脱例2例を含む。</p><div class="hcompare" id="eff1"><table><caption>既治療｜コホート1・DとDESTINY-Lung02</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-treated.html#efficacy"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#update"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-destiny.html#final"><span class="drug">T-DXd</span></a></th></tr></thead><tbody><tr><th scope="row">対象</th><td><a href="her2-beamion-treated.html#efficacy">コホート1<small>75例</small></a></td><td><a href="her2-soho-01.html#update">D<small>81例</small></a></td><td><a href="her2-destiny.html#final">5.4 mg／kg<small>102例</small></a></td></tr><tr><th scope="row">ORR</th><td><a href="her2-beamion-treated.html#efficacy">71%</a></td><td><a href="her2-soho-01.html#update">67%</a></td><td><a href="her2-destiny.html#final">50.0%</a></td></tr><tr><th scope="row">PFS</th><td><a href="her2-beamion-treated.html#efficacy">12.4</a></td><td><a href="her2-soho-01.html#update">8.3</a></td><td><a href="her2-destiny.html#final">10.0</a></td></tr><tr><th scope="row">OS</th><td>未報告</td><td>未報告</td><td><a href="her2-destiny.html#final">19.0</a></td></tr><tr><th scope="row">DoR</th><td><a href="her2-beamion-treated.html#efficacy">14.1</a></td><td><a href="her2-soho-01.html#update">9.5</a></td><td><a href="her2-destiny.html#final">12.6</a></td></tr></tbody></table></div>
+<p class="fine">コホート1では登録開始後に除外条件が追加され、7例にHER2標的治療歴があった。Dで原則除外されたのはHER2エクソン20挿入変異に対する標的治療歴。T-DXdは白金製剤を含む治療後の集団である。</p><div class="hcompare" id="eff2"><table><caption>HER2標的ADC後｜TKIの成績</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-treated.html#efficacy"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#update"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th></tr></thead><tbody><tr><th scope="row">対象</th><td><a href="her2-beamion-treated.html#efficacy">コホート5<small>31例</small></a></td><td><a href="her2-soho-01.html#update">E<small>55例</small></a></td></tr><tr><th scope="row">ORR</th><td><a href="her2-beamion-treated.html#efficacy">48%</a></td><td><a href="her2-soho-01.html#update">38%</a></td></tr><tr><th scope="row">PFS</th><td><a href="her2-beamion-treated.html#efficacy">6.8</a></td><td><a href="her2-soho-01.html#update">5.5</a></td></tr><tr><th scope="row">OS</th><td>未報告</td><td>未報告</td></tr><tr><th scope="row">DoR</th><td><a href="her2-beamion-treated.html#efficacy">5.3</a></td><td><a href="her2-soho-01.html#update">8.5</a></td></tr></tbody></table></div>
+<p>HER2標的ADCを使った後のTKIの成績は、<a href="her2-beamion-treated.html">Beamion LUNG-1のコホート5</a>と<a href="her2-soho-01.html">SOHO-01のコホートE</a>で確認できる。いずれもADC後にTKIを投与した集団の成績であり、逆の順序での有効性や、どちらを先に使うべきかは判断できない。</p>
+<p>T-DXdの脳転移解析にはDESTINY-Lung01とDESTINY-Lung02の主解析のデータが用いられた。間質性肺疾患の頻度と重症度は<a href="her2-destiny.html#ild">最終解析の安全性</a>にまとめた。</p>
+<h2 class="sec-h2" id="brain"><span aria-hidden="true">04</span> 脳転移のある患者</h2>
+<div class="hcompare" id="ic"><table><caption>頭蓋内奏効率と評価対象</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-firstline.html#cns"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#brain"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-destiny.html#brain"><span class="drug">T-DXd</span></a></th></tr></thead><tbody><tr><th scope="row">解析</th><td><a href="her2-beamion-firstline.html#cns">コホート4</a></td><td><a href="her2-soho-01.html#brain">G</a></td><td><a href="her2-destiny.html#brain">統合解析<small>5.4 mg／kg</small></a></td></tr><tr><th scope="row">脳転移</th><td><a href="her2-beamion-firstline.html#cns">活動性</a></td><td><a href="her2-soho-01.html#brain">活動性</a></td><td><a href="her2-destiny.html#brain">安定</a></td></tr><tr><th scope="row">測定可能な脳病変</th><td><a href="her2-beamion-firstline.html#cns">必須</a></td><td><a href="her2-soho-01.html#brain">必須でない</a></td><td><a href="her2-destiny.html#brain">ある例を解析</a></td></tr><tr><th scope="row">判定基準</th><td><a href="her2-beamion-firstline.html#cns">RANO-BM</a></td><td><a href="her2-soho-01.html#brain">RANO-BM</a></td><td><a href="her2-destiny.html#brain">RECIST<small>v1.1</small></a></td></tr><tr><th scope="row">頭蓋内ORR</th><td><a href="her2-beamion-firstline.html#cns">47%<small>14／30例</small></a></td><td><a href="her2-soho-01.html#brain">26%<small>8／31例</small></a></td><td><a href="her2-destiny.html#brain">50%<small>7／14例</small></a></td></tr><tr><th scope="row">95% CI</th><td><a href="her2-beamion-firstline.html#cns">30–64%</a></td><td><a href="her2-soho-01.html#brain">12–45%</a></td><td><a href="her2-destiny.html#brain">23–77%</a></td></tr></tbody></table></div>
+<p>活動性脳転移は<a href="her2-beamion-firstline.html#cns">Beamion LUNG-1のコホート4</a>と<a href="her2-soho-01.html#brain">SOHO-01のコホートG</a>、安定した脳転移は<a href="her2-destiny.html#brain">T-DXdの統合解析</a>で扱う。Beamionのコホート4は測定可能な脳病変が必須で、SOHO-01のGは測定不能病変のみの患者も含む。両者の頭蓋内評価はRANO-BM、T-DXdの統合解析はRECIST v1.1に基づく。Gの31例のうち測定可能例は16例。T-DXdは脳転移のある32例中14例が頭蓋内評価の対象であり、活動性脳転移への効果を示す数値ではない。</p>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">05</span> 治療歴別の安全性</h2><p>全因果は治療との関連を問わず、治療関連は薬剤との関連があると判定された事象を集計した。下痢・発疹は全Grade。SOHO-01のGrade 3以上は最大Grade別の人数を合算した。観察期間と対象が異なり、毒性の強弱を直接比較できない。</p><div class="hcompare" id="ae0"><table><caption>一次治療</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-firstline.html#safety"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#safety"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th></tr></thead><tbody><tr><th scope="row">対象</th><td><a href="her2-beamion-firstline.html#safety">コホート2<small>74例</small></a></td><td><a href="her2-soho-01.html#safety">F<small>73例</small></a></td></tr><tr><th scope="row">Grade 3以上<small>治療関連</small></th><td><a href="her2-beamion-firstline.html#safety">19%<small>14例</small></a></td><td><a href="her2-soho-01.html#safety">30.1%<small>22例</small></a></td></tr><tr><th scope="row">下痢<small>治療関連</small></th><td><a href="her2-beamion-firstline.html#safety">55%</a></td><td><a href="her2-soho-01.html#safety">85%</a></td></tr><tr><th scope="row">発疹<small>治療関連</small></th><td><a href="her2-beamion-firstline.html#safety">24%</a></td><td><a href="her2-soho-01.html#safety">58%</a></td></tr><tr><th scope="row">減量<small>全因果</small></th><td><a href="her2-beamion-firstline.html#safety">16%</a></td><td><a href="her2-soho-01.html#safety">34%</a></td></tr><tr><th scope="row">中止<small>全因果</small></th><td><a href="her2-beamion-firstline.html#safety">9%</a></td><td><a href="her2-soho-01.html#safety">3%</a></td></tr><tr><th scope="row">死亡<small>治療関連</small></th><td><a href="her2-beamion-firstline.html#safety">0例</a></td><td><a href="her2-soho-01.html#safety">1例</a></td></tr></tbody></table></div>
+<p class="fine">ゾンゲルチニブでは治療関連のALT上昇が18%、Grade 3の左室駆出率低下が4%。治療関連のILD・肺臓炎は2例で、いずれもGrade 2だった。セバベルチニブの治療関連死亡は、治験担当医が関連の可能性ありとした心肺停止1例。</p><div class="hcompare" id="ae1"><table><caption>既治療｜コホート1・DとDESTINY-Lung02</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-treated.html#safety"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#safety"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-destiny.html#ild"><span class="drug">T-DXd</span></a></th></tr></thead><tbody><tr><th scope="row">対象</th><td><a href="her2-beamion-treated.html#safety">コホート1<small>75例</small></a></td><td><a href="her2-soho-01.html#safety">D<small>81例</small></a></td><td><a href="her2-destiny.html#ild">5.4 mg／kg<small>101例</small></a></td></tr><tr><th scope="row">Grade 3以上<small>治療関連</small></th><td><a href="her2-beamion-treated.html#safety">17%<small>13例</small></a></td><td><a href="her2-soho-01.html#safety">40.7%<small>33例</small></a></td><td><a href="her2-destiny.html#ild">39.6%<small>40例</small></a></td></tr><tr><th scope="row">下痢<small>全因果</small></th><td><a href="her2-beamion-treated.html#safety">59%</a></td><td><a href="her2-soho-01.html#safety">86%</a></td><td><a href="her2-destiny.html#ild">23.8%</a></td></tr><tr><th scope="row">減量<small>全因果</small></th><td><a href="her2-beamion-treated.html#safety">7%</a></td><td><a href="her2-soho-01.html#safety">26%</a></td><td><a href="her2-destiny.html#ild">19.8%</a></td></tr><tr><th scope="row">中止<small>全因果</small></th><td><a href="her2-beamion-treated.html#safety">3%</a></td><td><a href="her2-soho-01.html#safety">5%</a></td><td><a href="her2-destiny.html#ild">16.8%</a></td></tr><tr><th scope="row">死亡<small>治療関連</small></th><td><a href="her2-beamion-treated.html#safety">0例</a></td><td><a href="her2-soho-01.html#safety">0例</a></td><td><a href="her2-destiny.html#ild">1例</a></td></tr></tbody></table></div>
+<p class="fine">ここでは下痢を全因果で示す。治療関連の発疹はコホート1で33%、Dで52%。T-DXdは安全性解析101例のうち、悪心67.3%、好中球減少43.6%（ともに全因果）。独立判定の薬剤関連ILDは15例（14.9%）で、Grade 5が1例含まれる。</p><div class="hcompare" id="ae2"><table><caption>HER2標的ADC後｜TKIの成績</caption><thead><tr><th scope="col">項目</th><th scope="col"><a href="her2-beamion-treated.html#safety"><span class="drug">ゾンゲル</span><span class="drug">チニブ</span></a></th><th scope="col"><a href="her2-soho-01.html#safety"><span class="drug">セバベル</span><span class="drug">チニブ</span></a></th></tr></thead><tbody><tr><th scope="row">対象</th><td><a href="her2-beamion-treated.html#safety">コホート5<small>31例</small></a></td><td><a href="her2-soho-01.html#safety">E<small>55例</small></a></td></tr><tr><th scope="row">Grade 3以上<small>治療関連</small></th><td><a href="her2-beamion-treated.html#safety">3%<small>1例</small></a></td><td><a href="her2-soho-01.html#safety">32.7%<small>18例</small></a></td></tr><tr><th scope="row">下痢<small>治療関連</small></th><td><a href="her2-beamion-treated.html#safety">32%</a></td><td><a href="her2-soho-01.html#safety">91%</a></td></tr><tr><th scope="row">発疹<small>治療関連</small></th><td><a href="her2-beamion-treated.html#safety">19%</a></td><td><a href="her2-soho-01.html#safety">47%</a></td></tr><tr><th scope="row">減量<small>全因果</small></th><td><a href="her2-beamion-treated.html#safety">6%</a></td><td><a href="her2-soho-01.html#safety">36%</a></td></tr><tr><th scope="row">中止<small>全因果</small></th><td><a href="her2-beamion-treated.html#safety">6%</a></td><td><a href="her2-soho-01.html#safety">4%</a></td></tr><tr><th scope="row">死亡<small>治療関連</small></th><td>—</td><td><a href="her2-soho-01.html#safety">0例</a></td></tr></tbody></table></div>
+<p class="fine">「—」は治療関連死亡の独立した集計を確認できなかった項目。コホート5の減量と中止は各2例。Beamionの既治療3群では薬剤関連ILD、SOHO-01のD・E・F・GではILDの報告はなかった。いずれも肺障害に関する除外基準があり、既存のILDがある患者への安全性は判断できない。</p>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span> 参考文献</h2>
+<ol class="refs"><li>日本肺癌学会編．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#7-1-9">肺癌診療ガイドライン2026年版　Ⅳ期非小細胞肺癌・HER2遺伝子変異陽性</a>（<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#j_7-1-9">治療樹形図</a>）．</li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_4291452D1029_1_13">エンハーツ点滴静注用100mg　2026年9月改訂（第14版）</a></li><li>Heymach JV, Yamamoto N, Girard N, et al. First-Line Zongertinib in Advanced HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2026;394:1675–84. <a href="https://pubmed.ncbi.nlm.nih.gov/41985129/">PMID 41985129</a> <a href="https://doi.org/10.1056/NEJMoa2516969">DOI 10.1056/NEJMoa2516969</a></li><li>Heymach JV, Ruiter G, Ahn MJ, et al. Zongertinib in Previously Treated HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2025;392:2321–33. <a href="https://pubmed.ncbi.nlm.nih.gov/40293180/">PMID 40293180</a> <a href="https://doi.org/10.1056/NEJMoa2503704">DOI 10.1056/NEJMoa2503704</a></li><li>Le X, Kim TM, Loong HH, et al. Sevabertinib in Advanced HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2025;393:1819–32. <a href="https://pubmed.ncbi.nlm.nih.gov/41104928/">PMID 41104928</a> <a href="https://doi.org/10.1056/NEJMoa2511065">DOI 10.1056/NEJMoa2511065</a></li><li>Le X, Wu L, Daniele G, et al. Sevabertinib and Acquired Resistance in HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2026;395:2424–35. <a href="https://pubmed.ncbi.nlm.nih.gov/43198042/">PMID 43198042</a> <a href="https://doi.org/10.1056/NEJMoa2612603">DOI 10.1056/NEJMoa2612603</a></li><li>Jänne PA, Goto Y, Kubo T, et al. Final Analysis Results and Patient-Reported Outcomes From DESTINY-Lung02—A Dose-Blinded, Randomized, Phase 2 Study of Trastuzumab Deruxtecan in Patients With HER2-Mutant Metastatic NSCLC. J Thorac Oncol. 2025;20:1814–28. <a href="https://pubmed.ncbi.nlm.nih.gov/40749900/">PMID 40749900</a> <a href="https://doi.org/10.1016/j.jtho.2025.07.129">DOI 10.1016/j.jtho.2025.07.129</a></li><li>Jänne PA, Planchard D, Goto K, et al. Trastuzumab Deruxtecan for ERBB2-Mutant Metastatic Non–Small Cell Lung Cancer With or Without Brain Metastases. JAMA Netw Open. 2025;8:e2543107. <a href="https://pubmed.ncbi.nlm.nih.gov/41222935/">PMID 41222935</a> <a href="https://doi.org/10.1001/jamanetworkopen.2025.43107">DOI 10.1001/jamanetworkopen.2025.43107</a></li><li>Wilding B, et al. Zongertinib (BI 1810631), an Irreversible HER2 TKI, Spares EGFR Signaling and Improves Therapeutic Response in Preclinical Models and Patients with HER2-Driven Cancers. Cancer Discov. 2025;15:119–38. <a href="https://pubmed.ncbi.nlm.nih.gov/39248702/">PMID 39248702</a> <a href="https://doi.org/10.1158/2159-8290.CD-24-0306">DOI 10.1158/2159-8290.CD-24-0306</a></li><li>Siegel F, et al. Sevabertinib, a Reversible HER2 Inhibitor with Activity in Lung Cancer. Cancer Discov. 2026;16:81–94. <a href="https://pubmed.ncbi.nlm.nih.gov/41090369/">PMID 41090369</a> <a href="https://doi.org/10.1158/2159-8290.CD-25-0605">DOI 10.1158/2159-8290.CD-25-0605</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/650168_4291096F1020_1_04">ヘルネクシオス錠60mg　2026年12月改訂（第4版）</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291103F1021_1">ヒアニュオ錠10mg　2026年9月改訂（第2版）</a></li></ol><p class="fine">2026年12月22日　初版・同日更新。国内の治療ラインと条件付承認の範囲を明記し、3剤の特徴・有効性・頭蓋内評価・安全性の比較表を追加。投与にあたっては最新の電子添文を参照。</p><nav class="her-nav" aria-label="HER2の試験"><span aria-current="page">HER2総覧</span><a href="her2-beamion-firstline.html">Beamion 未治療・脳転移</a><a href="her2-beamion-treated.html">Beamion 既治療</a><a href="her2-soho-01.html">SOHO-01</a><a href="her2-destiny.html">T-DXd 最終・脳転移解析</a></nav></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
