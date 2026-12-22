@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TASUKI-52｜ドライバー陰性NSCLCの一次治療 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+.main .results{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 20px}.results caption{text-align:left;color:var(--green-dark);padding-block:8px;font-weight:600}.results :is(td,th){text-align:right;padding:10px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.results th:first-child{text-align:left;width:40%;font-weight:500}.results thead{background:var(--surface2)}.series{margin:16px 0;color:var(--green-dark);font-size:14px}.series div{display:grid;grid-template-columns:4em 1fr 4em;align-items:center;gap:6px;margin-top:5px}.series b{text-align:right;font-variant-numeric:tabular-nums}.track{background:var(--surface2)}.track i{display:block;height:12px;background:#15674b;print-color-adjust:exact}.series div+div i{background:#997043}.main .route{border-block:1px solid var(--border);display:flex;gap:8px 20px;flex-wrap:wrap;padding:15px 0}.main figure{margin:18px 0}.main .refs a{overflow-wrap:anywhere}.main .refs{overflow-wrap:anywhere}.main .arm{border-left:3px solid var(--green-mid);padding-left:14px;margin:16px 0}.main .arm strong{color:var(--green-dark)}@media(max-width:540px){.main .results{font-size:13px}.main .results :is(th,td){padding:8px 3px}.main .results th:first-child{width:36%}}@media print{figure,tr,.arm{break-inside:avoid}}
+</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-driver-neg')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">TASUKI-52</div><a class="sb-item" href="#sec1">01　対象と投与方法</a>
+<a class="sb-item" href="#sec2">02　初報の有効性</a>
+<a class="sb-item" href="#sec3">03　4年追跡と後治療</a>
+<a class="sb-item" href="#sec4">04　脳転移と集団別の成績</a>
+<a class="sb-item" href="#sec5">05　安全性と治療中止</a>
+<a class="sb-item" href="#sec6">06　原著・関連資料</a></aside><main class="main">
+<div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="driver-negative.html#tasuki">ドライバー陰性NSCLC</a> › 非扁平上皮癌</div>
+<h1 class="art-h1">TASUKI-52</h1><div class="opening"><p>日本・韓国・台湾で、カルボプラチン、パクリタキセル、ベバシズマブの3剤にニボルマブを加える意義を検討した。両群にベバシズマブを投与しているため、この試験からベバシズマブそのものの上乗せ効果は分からない。</p><p>初報では独立中央判定の無増悪生存期間（PFS）が延長した。4年全生存率（OS率）はニボルマブ群34.7%、対照群22.1%。4年解析のPFSは担当医判定に変わっている。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　対象と投与方法</a>
+<a class="sb-item" href="#sec2">02　初報の有効性</a>
+<a class="sb-item" href="#sec3">03　4年追跡と後治療</a>
+<a class="sb-item" href="#sec4">04　脳転移と集団別の成績</a>
+<a class="sb-item" href="#sec5">05　安全性と治療中止</a>
+<a class="sb-item" href="#sec6">06　原著・関連資料</a></details>
+<h2 class="sec-h2" id="sec1"><span>01</span>対象と投与方法</h2>
+<p>国際共同二重盲検第Ⅲ相試験。根治的放射線療法の対象にならないⅢB・Ⅳ期または再発の非扁平上皮非小細胞肺癌550例。20歳以上、ECOG PS 0–1、測定可能病変があり、転移病変に対する全身療法歴がない患者を1対1に割り付けた。EGFR感受性変異、ALK・ROS1融合陽性例、化学療法の各薬剤やベバシズマブに禁忌のある患者などを除外した。</p>
+<p>日本371例、韓国125例、台湾54例。以下は3地域を合わせた成績で、日本人だけの推定値とは区別する。</p>
+<p>層別因子は性別、ECOG PS（0／1）、PD-L1発現（1%未満または判定不能／1～49%／50%以上）。測定には28-8を使用。</p>
+<div class="arm"><p><strong>導入｜3週ごとに最大6コース</strong><br>カルボプラチンAUC 6＋パクリタキセル200 mg/m²＋ベバシズマブ15 mg/kg。両群共通のこの治療に、ニボルマブ360 mgまたはプラセボを加えた。</p><p><strong>維持</strong><br>ベバシズマブと割付薬を継続。病勢進行、許容できない毒性、同意撤回などで終了した。</p></div>
+<p>以下は併用群（ニボルマブ追加）、対照群（プラセボ追加）の順に示す。各群の割付数は275例／275例。</p>
+<h2 class="sec-h2" id="sec2"><span>02</span>初報の有効性</h2>
+
+<p>2020年2月10日データカットオフ。主要評価項目は独立画像判定委員会（IRRC）によるPFS。事前規定の中間解析ではO’Brien–Fleming型のα消費関数を用い、両側αを0.0363とした。PFSのHRは0.56（96.37% CI 0.43–0.71、P＜0.0001）。</p>
+<table class="results"><caption>初報｜無作為化集団</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">対照群</th></tr></thead><tbody>
+<tr><th scope="row">PFS中央値</th><td>12.1か月</td><td>8.1か月</td></tr>
+<tr><th scope="row">1年PFS率</th><td>50.1%</td><td>30.2%</td></tr>
+<tr><th scope="row">奏効率（ORR）</th><td>61.5%</td><td>50.5%</td></tr>
+<tr><th scope="row">奏効期間（DoR）中央値</th><td>11.0か月</td><td>7.0か月</td></tr></tbody></table>
+<p>OSは副次評価項目。2021年2月10日までの更新ではOS中央値30.8対24.7か月、HR 0.74（95% CI 0.58–0.94）。この更新はOSのみで、PFSと安全性は再集計していない。</p>
+<h2 class="sec-h2" id="sec3"><span>03</span>4年追跡と後治療</h2>
+<p>データカットオフは2023年12月4日。最短追跡期間53.1か月。4年解析は事前の統計解析計画にない事後解析。独立中央判定は3年解析で終了し、4年時点は担当医が評価した。初報と4年報告のPFS中央値の差には評価者の違いも含まれる。</p>
+<figure><div class="series"><strong>4年OS率</strong><div><span>併用群</span><span class="track"><i style="width:69.4%"></i></span><b>34.7%</b></div><div><span>対照群</span><span class="track"><i style="width:44.2%"></i></span><b>22.1%</b></div></div><div class="series"><strong>4年PFS率</strong><div><span>併用群</span><span class="track"><i style="width:27.4%"></i></span><b>13.7%</b></div><div><span>対照群</span><span class="track"><i style="width:6.6%"></i></span><b>3.3%</b></div></div><figcaption class="fine">無作為化からの推定生存率。横軸は共通で0～50%。原著の時点別推定値から作成。</figcaption></figure>
+<p>追跡期間全体のHR（95% CI）はOS 0.71（0.58–0.88）、担当医判定PFS 0.61（0.50–0.74）。</p>
+<table class="results"><caption>4年解析｜担当医判定</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">対照群</th></tr></thead><tbody>
+<tr><th scope="row">PFS中央値</th><td>9.9か月</td><td>8.2か月</td></tr>
+<tr><th scope="row">ORR</th><td>67.3%</td><td>55.6%</td></tr>
+<tr><th scope="row">DoR中央値</th><td>11.8か月</td><td>7.2か月</td></tr></tbody></table>
+<p>4年報告に再掲された3年OS率は44.2%対32.3%、3年PFS率は20.2%対4.9%。</p>
+<h3 class="sec-h3">後治療とOSの解釈</h3>
+<p>初報で試験薬の中止後にICIを投与された患者は17例（6.2%）対106例（38.5%）。4年解析で後治療として免疫療法を受けた割合は14.9%対51.3%だった。各群275例が分母で、集計時点を区別する。対照群でも後に免疫療法を受けた人がいるため、OSは後治療を含む経過を反映する。</p>
+<p>4年生存者を抽出した解析は、治療後の転帰で選んだ集団の特徴を記述している。治療開始時に長期生存する人を選別できるわけではない。</p>
+<h2 class="sec-h2" id="sec4"><span>04</span>脳転移と集団別の成績</h2>
+<p>未治療の脳転移・髄膜転移は除外。放射線療法や手術で十分に治療し、割付の14日以上前に神経学的状態がベースラインに回復し、CT／MRIで進行がない場合は参加できた。中枢神経病変の治療による残存症状は例外とされた。</p>
+
+<p>全身のPFSやOSから、頭蓋内病変に限った奏効率は判断できない。</p>
+<table class="results"><caption>PD-L1別の4年OS率｜探索的解析</caption><thead><tr><th scope="col">発現率</th><th scope="col">併用群</th><th scope="col">対照群</th></tr></thead><tbody>
+<tr><th scope="row">1%未満・判定不能</th><td>30.5%</td><td>21.1%</td></tr>
+<tr><th scope="row">1～49%</th><td>34.2%</td><td>18.9%</td></tr>
+<tr><th scope="row">50%以上</th><td>42.5%</td><td>27.6%</td></tr></tbody></table><p>OSのHR（95% CI）は上から順に0.78（0.58–1.06）、0.63（0.43–0.91）、0.73（0.48–1.10）。各層での信頼区間の違いだけを根拠に、特定の発現域で効果が大きいとはいえない。</p>
+<h2 class="sec-h2" id="sec5"><span>05</span>安全性と治療中止</h2>
+<p>安全性解析は少なくとも1回投与された273例／275例。以下は治療との関連があると判定された事象。重篤性とGradeは別の分類。</p>
+<table class="results"><caption>4年報告｜治療関連有害事象</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">対照群</th></tr></thead><tbody>
+<tr><th scope="row">Grade 3–4</th><td>76.2%</td><td>74.9%</td></tr>
+<tr><th scope="row">重篤な副作用</th><td>45.4%</td><td>27.3%</td></tr>
+<tr><th scope="row">好中球数減少｜Grade 3–4</th><td>31.9%</td><td>35.6%</td></tr>
+<tr><th scope="row">割付薬の投与延期</th><td>53.1%</td><td>47.3%</td></tr>
+<tr><th scope="row">割付薬の中止</th><td>18.3%</td><td>5.1%</td></tr>
+<tr><th scope="row">治療関連死亡</th><td>6例（2.2%）</td><td>4例（1.5%）</td></tr></tbody></table>
+<p>割付薬はニボルマブまたはプラセボ。初報の治療関連死亡は5例対4例。4年報告の累積6例対4例と集計時点が異なる。</p>
+<p>4年報告の補足表S2によると、ニボルマブ群の治療関連死亡は肺臓炎2例、間質性肺疾患、敗血症、胆管炎、発熱性好中球減少症が各1例。最終投与から100日後までの有害事象を評価した。</p>
+<h2 class="sec-h2" id="sec6"><span>06</span>原著・関連資料</h2>
+<ol class="refs"><li>S Sugawara, J-S Lee, J-H Kang, et al. Nivolumab with carboplatin, paclitaxel, and bevacizumab for first-line treatment of advanced nonsquamous non-small-cell lung cancer. Ann Oncol. 2021 Sep;32(9):1137-1147. <a href="https://pubmed.ncbi.nlm.nih.gov/34139272/">PMID 34139272</a> <a href="https://doi.org/10.1016/j.annonc.2021.06.004">DOI 10.1016/j.annonc.2021.06.004</a></li>
+<li>Hye Ryun Kim, Shunichi Sugawara, Jong-Seok Lee, et al. First-line nivolumab, paclitaxel, carboplatin, and bevacizumab for advanced non-squamous non-small cell lung cancer: Updated survival analysis of the ONO-4538-52/TASUKI-52 randomized controlled trial. Cancer medicine. 2023 Aug;12(16):17061-17067. <a href="https://pubmed.ncbi.nlm.nih.gov/37641544/">PMID 37641544</a> <a href="https://doi.org/10.1002/cam4.6348">DOI 10.1002/cam4.6348</a></li>
+<li>Ki Hyeong Lee, Jong-Seok Lee, Shunichi Sugawara, et al. First-line nivolumab plus platinum chemotherapy and bevacizumab for advanced nonsquamous non-small cell lung cancer: A 3-year follow-up of the phase 3 randomized TASUKI-52 trial. Lung Cancer. 2025 Mar;201:108109. <a href="https://pubmed.ncbi.nlm.nih.gov/39893774/">PMID 39893774</a> <a href="https://doi.org/10.1016/j.lungcan.2025.108109">DOI 10.1016/j.lungcan.2025.108109</a></li>
+<li>Jong-Seok Lee, Shunichi Sugawara, Jin-Hyoung Kang, et al. Four-Year Outcomes for Nivolumab With Chemotherapy and Bevacizumab in Patients With Nonsquamous NSCLC in the TASUKI-52. Cancer science. 2026 Apr;117(4):1124-1135. <a href="https://pubmed.ncbi.nlm.nih.gov/41611341/">PMID 41611341</a> <a href="https://doi.org/10.1111/cas.70330">DOI 10.1111/cas.70330</a></li><li>ClinicalTrials.gov　<a href="https://clinicaltrials.gov/study/NCT03117049">TASUKI-52 試験登録・Protocol・統計解析計画書</a></li></ol>
+<p class="fine">最終更新 2026年12月22日　初報と追跡解析を統合して作成。</p>
+<nav class="route" aria-label="関連する解説"><a href="driver-negative.html#tasuki">一次治療の総論へ</a><a href="keynote-189.html">KEYNOTE-189 →</a><a href="keynote-407.html">KEYNOTE-407 →</a></nav></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

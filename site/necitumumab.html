@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ポートラーザ（ネシツムマブ） — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+.main .results{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 20px}.results caption{text-align:left;color:var(--green-dark);padding-block:8px;font-weight:600}.results :is(td,th){text-align:right;padding:10px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.results th:first-child{text-align:left;width:40%;font-weight:500}.results thead{background:var(--surface2)}.series{margin:16px 0;color:var(--green-dark);font-size:14px}.series div{display:grid;grid-template-columns:4em 1fr 4em;align-items:center;gap:6px;margin-top:5px}.series b{text-align:right;font-variant-numeric:tabular-nums}.track{background:var(--surface2)}.track i{display:block;height:12px;background:#15674b;print-color-adjust:exact}.series div+div i{background:#997043}.main .route{border-block:1px solid var(--border);display:flex;gap:8px 20px;flex-wrap:wrap;padding:15px 0}.main figure{margin:18px 0}.main .refs a{overflow-wrap:anywhere}.main .refs{overflow-wrap:anywhere}.main .arm{border-left:3px solid var(--green-mid);padding-left:14px;margin:16px 0}.main .arm strong{color:var(--green-dark)}@media(max-width:540px){.main .results{font-size:13px}.main .results :is(th,td){padding:8px 3px}.main .results th:first-child{width:36%}}@media print{figure,tr,.arm{break-inside:avoid}}
+.lung-note{display:flex;align-items:center;gap:12px}.lung-note svg{width:76px;height:auto;flex:none}.main .lung-note p{margin:0}.main .sec-h2{scroll-margin-top:95px}.main h3{font-size:18px;color:var(--green-dark);margin:24px 0 8px}.mechanism{display:block;max-width:490px;width:100%;margin:auto}@media(max-width:480px){.lung-note svg{width:52px}.lung-note{align-items:flex-start}}
+</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-driver-neg')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">ポートラーザ</div><a class="sb-item" href="#sec1">01　作用機序と投与方法</a>
+<a class="sb-item" href="#sec2">02　一次治療｜SQUIRE・JFCM</a>
+<a class="sb-item" href="#sec3">03　ICI治療後｜国内の研究</a>
+<a class="sb-item" href="#sec4">04　安全性と発現時期</a>
+<a class="sb-item" href="#sec5">05　休薬・減量・中止</a>
+<a class="sb-item" href="#sec6">06　原著・関連資料</a></aside><main class="main">
+<div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="driver-negative.html#p-sq">扁平上皮癌</a> › 抗EGFR抗体</div>
+<h1 class="art-h1">ポートラーザ<wbr><span style="display:inline-block;font-size:.82em">（ネシツムマブ）</span></h1>
+<div class="opening"><div class="lung-note"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><p><strong>肺くんのざっくり解説</strong><br>扁平上皮癌で使う抗体薬だよ。がん細胞の表面にあるEGFRに結合して、増殖の合図が伝わるのを妨げる。ゲムシタビンとシスプラチンに加えて使うよ。</p></div>
+<p>未治療例のSQUIREでは、化学療法への追加で全生存期間が延長した。免疫チェックポイント阻害薬（ICI）と白金製剤の治療後に検討したWJOG14120Lでは、主要評価項目の奏効率が事前の基準に届かなかった。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　作用機序と投与方法</a>
+<a class="sb-item" href="#sec2">02　一次治療｜SQUIRE・JFCM</a>
+<a class="sb-item" href="#sec3">03　ICI治療後｜国内の研究</a>
+<a class="sb-item" href="#sec4">04　安全性と発現時期</a>
+<a class="sb-item" href="#sec5">05　休薬・減量・中止</a>
+<a class="sb-item" href="#sec6">06　原著・関連資料</a></details>
+<h2 class="sec-h2" id="sec1"><span>01</span>作用機序と投与方法</h2>
+<p><strong>国内適応</strong>は切除不能な進行・再発の扁平上皮非小細胞肺癌。EGFR遺伝子変異の陽性を条件としない。術後補助療法での有効性・安全性は確立していない。</p>
+<p><a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#bq10">日本肺癌学会『肺癌診療ガイドライン2026年版』BQ10</a>では、PS 0–1の扁平上皮癌で、シスプラチン＋ゲムシタビン（GC）にネシツムマブ（N）を加える治療に有効性の根拠があると評価している（エビデンスの強さB）。ICI併用療法と直接比較した成績はSQUIREからは得られない。</p>
+<figure><svg class="mechanism" viewBox="0 0 340 161" role="img" aria-label="細胞膜の外でネシツムマブがEGFRに結合し、リガンドの結合を阻害する模式図">
+<rect y="96" width="340" height="65" rx="6" fill="#e7f3ee"/><path d="M0 96H340M0 101H340" stroke="#7ba595" stroke-width="2"/>
+<g fill="none" stroke-width="9" stroke-linecap="round"><path d="M72 61Q72 84 89 84T106 61M89 84V121M242 61Q242 84 259 84T276 61M259 84V121" stroke="#18644f"/><path d="M256 23V45L232 62M256 45L278 63" stroke="#ac6938"/></g>
+<g fill="#b17b34"><circle cx="89" cy="60" r="10"/><circle cx="195" cy="41" r="10"/></g>
+<path d="M207 45L222 51M216 43L223 58M226 45L214 56" stroke="#a4332f" stroke-width="2"/>
+<g text-anchor="middle" font-size="12" fill="#164c40"><text x="89" y="35">リガンド</text><text x="255" y="13">ネシツムマブ</text><text x="38" y="84">EGFR</text><text x="169" y="89">細胞膜</text><text x="89" y="146">増殖シグナル</text><text x="259" y="146">シグナルを抑制</text></g></svg>
+<figcaption class="fine">抗体は細胞外のEGFRに結合する。細胞内のキナーゼを標的とする<a href="mechanisms/egfr-tki.html">EGFR-TKI</a>とは作用部位が異なる。</figcaption></figure>
+<div class="arm"><p><strong>1コース21日｜SQUIRE・JFCMの併用群</strong><br>1日目　ネシツムマブ800 mg、ゲムシタビン1,250 mg/m²、シスプラチン75 mg/m²<br>8日目　ネシツムマブ800 mg、ゲムシタビン1,250 mg/m²<br>3週目　休薬</p></div>
+<p>国内電子添文ではネシツムマブを約60分かけて点滴静注する。同ガイドラインのレジメン表では4コース後に増悪がなければネシツムマブ単剤を継続する。試験でのGCはSQUIREで最大6コース、JFCMで最大4コース。併用群ではGC終了後、病勢進行や忍容できない毒性などがなければネシツムマブ単剤を継続した。単剤で治療を開始する試験ではない。</p>
+<h2 class="sec-h2" id="sec2"><span>02</span>一次治療｜SQUIRE・JFCM</h2>
+<h3>SQUIRE｜海外第Ⅲ相</h3>
+<p>化学療法未治療のⅣ期扁平上皮非小細胞肺癌1,093例を対象とする非盲検無作為化試験。ECOG PS（0–1／2）と地域で層別化した。症状のある脳転移や、ステロイドまたは抗けいれん薬の継続を要する脳転移は除外。全身の奏効率から頭蓋内の効果は判断できない。</p>
+<table class="results"><caption>SQUIRE｜無作為化集団</caption><thead><tr><th scope="col">評価項目</th><th scope="col">GC＋N</th><th scope="col">GC</th></tr></thead><tbody>
+<tr><th scope="row">割付例数</th><td>545例</td><td>548例</td></tr>
+<tr><th scope="row">全生存期間（OS）中央値</th><td>11.5カ月</td><td>9.9カ月</td></tr>
+<tr><th scope="row">無増悪生存期間（PFS）中央値</th><td>5.7カ月</td><td>5.5カ月</td></tr>
+<tr><th scope="row">奏効率（ORR）</th><td>31%</td><td>29%</td></tr></tbody></table>
+<p>主要評価項目のOSは層別HR 0.842（95% CI 0.736–0.962、両側p＝0.0120、国内電子添文）。画像評価は6週ごと、担当医判定、RECIST 1.0。OSの有意差確認後、副次評価項目のPFSとORRにはHochberg法を適用した。PFSは延長し、ORRに有意差はなかった。</p>
+<p>腫瘍のEGFR蛋白発現別では、Hスコア0の47例でOSのHR 1.86（95% CI 0.94–3.65）、0超の935例で0.81（95% CI 0.70–0.93）。発現なしの集団は小さく、部分集団解析にとどまる。ここでの検査は遺伝子変異検査とは異なる。</p>
+<h3>JFCM｜国内第Ⅰb／Ⅱ相</h3>
+<p>国内39施設。第Ⅰb相の9例で用量制限毒性はなかった。第Ⅱ相では未治療のⅣ期、ECOG PS 0–1を対象に、PSと性別で層別化して無作為に割り付けた。症候性脳転移などは除外。定位照射後で無症状かつ割付前14日以上ステロイドや抗けいれん薬を必要としない患者は登録可能だった。</p>
+<table class="results"><caption>JFCM｜第Ⅱ相・2017年6月28日データカットオフ</caption><thead><tr><th scope="col">評価項目</th><th scope="col">GC＋N</th><th scope="col">GC</th></tr></thead><tbody>
+<tr><th scope="row">無作為化</th><td>91例</td><td>92例</td></tr>
+<tr><th scope="row">投与・有効性解析</th><td>90例</td><td>91例</td></tr>
+<tr><th scope="row">OS中央値</th><td>14.9カ月</td><td>10.8カ月</td></tr>
+<tr><th scope="row">PFS中央値</th><td>4.2カ月</td><td>4.0カ月</td></tr>
+<tr><th scope="row">6カ月PFS率</th><td>23.3%</td><td>6.4%</td></tr>
+<tr><th scope="row">ORR</th><td>51.1%</td><td>20.9%</td></tr>
+<tr><th scope="row">病勢制御率</th><td>93.3%</td><td>80.2%</td></tr></tbody></table>
+<p>両群各1例が未投与となり、有効性解析は1回以上投与した181例が対象。画像評価はRECIST 1.1で6週ごとに実施した。GCの投与回数中央値は両群4コース、ネシツムマブは6コースだった。</p>
+<p>死亡137件に基づく主要評価項目のOSは層別HR 0.656（95% CI 0.465–0.926）。統計解析計画書の症例数設計は片側α＝0.20、検出力68%。電子添文の両側p＝0.0161は参考値である。SQUIREとの中央値の違いから日本人で上乗せ効果が大きいとは判断できない。</p>
+<p>副次評価項目のPFSは層別HR 0.56（95% CI 0.41–0.78）。中央値の差は0.2カ月だが、6カ月時点の無増悪割合には差がみられた。奏効は両群ともすべて部分奏効で、46例対19例だった。</p>
+<p>患者自身が回答した肺癌症状尺度（LCSS）では、ベースラインから15 mm以上の悪化までの時間を評価した。症状6項目の平均スコアではHR 0.47（95% CI 0.25–0.91）、全9項目の総合スコアではHR 0.27（0.14–0.52）だった。</p>
+<p>後治療を受けたのは79/90例（88%）対71/91例（78%）。全後治療を通じてニボルマブを使用したのは40例（44%）対26例（29%）で、OSの解釈には後治療の違いも考慮する。</p>
+<p>EGFR蛋白発現の探索的解析では、腫瘍細胞の1%を超えて細胞膜に染色があれば陽性とした。OSのHRは陽性で0.62（95% CI 0.43–0.90）、陰性で0.76（0.31–1.87）。OSに関する交互作用のp値は0.677。陰性例は29例と少なく、多重性の調整もない。SQUIREのHスコアによる分類と区別する。</p>
+<h2 class="sec-h2" id="sec3"><span>03</span>ICI治療後｜国内の研究</h2>
+<h3>WJOG14120L（NESSIE）｜単群第Ⅱ相</h3>
+<p>国内33施設。ICIと白金製剤による治療後（化学放射線療法後のICIを含む）のPS 0–1が対象。47例を登録し、規定に適合した46例で主要評価項目のORRを解析した。</p>
+<div class="arm"><p><strong>ORR 26.1%（12/46例）｜主要評価項目は未達</strong><br>期待値40%、閾値23%、片側α＝0.10。80% CIは17.7–36.2%で、下限が閾値を超えなかった。PFS中央値4.4カ月、OS中央値12.2カ月。</p></div>
+<p>安全性解析47例でGrade 3–4の好中球減少46.8%、血小板減少34.0%、発熱性好中球減少14.3%、ざ瘡様皮疹10.6%。治療関連死亡はなかった。</p>
+<h3>NINJA｜多施設後ろ向き研究</h3>
+<p>国内でICI後の二次～四次治療としてGC＋Nを受けた93例。生存解析92例でPFS中央値4.4カ月、OS中央値13.3カ月。標的病変のある88例でORR 27.3%（24例）。治療を受けた患者を後ろ向きに集めており、他の後治療に対する優越性は評価できない。</p>
+<h2 class="sec-h2" id="sec4"><span>04</span>安全性と発現時期</h2>
+<div class="series">SQUIRE｜Grade 3以上の有害事象
+<div>GC＋N<span class="track"><i style="width:72%"></i></span><b>72%</b></div><div>GC<span class="track"><i style="width:62%"></i></span><b>62%</b></div></div>
+<table class="results"><caption>SQUIRE｜安全性解析集団・原著</caption><thead><tr><th scope="col">評価項目</th><th scope="col">GC＋N</th><th scope="col">GC</th></tr></thead><tbody>
+<tr><th scope="row">投与例数</th><td>538例</td><td>541例</td></tr>
+<tr><th scope="row">重篤な有害事象</th><td>48%</td><td>38%</td></tr>
+<tr><th scope="row">Grade 3–4の低Mg血症</th><td>9%</td><td>1%</td></tr>
+<tr><th scope="row">試験薬に関連すると判定された死亡</th><td>15例</td><td>10例</td></tr></tbody></table>
+<p>電子添文15.1.2では、原因不明の心肺停止がGC＋N群2.8%、GC群0.6%と報告された。併用群の死亡15例中12例がネシツムマブ最終投与後30日以内だった。上表の治療関連死亡とは集計の定義が異なる。</p>
+<h3>JFCM｜国内第Ⅱ相の安全性</h3>
+<table class="results"><caption>全治療期間の有害事象｜全Grade（Grade 3以上）</caption><thead><tr><th scope="col">項目</th><th scope="col">GC＋N<br>90例</th><th scope="col">GC<br>91例</th></tr></thead><tbody>
+<tr><th scope="row">有害事象全体</th><td>100%（82%）</td><td>100%（81%）</td></tr>
+<tr><th scope="row">皮膚障害</th><td>98%（10%）</td><td>44%（2%）</td></tr>
+<tr><th scope="row">低Mg血症</th><td>39%（4%）</td><td>9%（0%）</td></tr>
+<tr><th scope="row">結膜炎</th><td>11%（1%）</td><td>2%（0%）</td></tr>
+<tr><th scope="row">動脈血栓塞栓症</th><td>7%（1%）</td><td>2%（0%）</td></tr>
+<tr><th scope="row">静脈血栓塞栓症</th><td>6%（2%）</td><td>2%（1%）</td></tr></tbody></table>
+<p><a href="https://pubmed.ncbi.nlm.nih.gov/31014853/">訂正記事</a>に従い、皮膚障害と結膜炎は注目すべき有害事象の集計値を示した。例えば併用群の結膜炎は関連する事象をまとめると10例、個別の用語「結膜炎」では7例で、両者を合算しない。上表は因果関係を問わず治療中に発現・悪化した事象を扱い、電子添文の副作用頻度とは集計が異なる。</p>
+<p>有害事象による治療中止は12%対7%。併用群では間質性肺疾患2例（Grade 1、3が各1例）でネシツムマブを中止した。両群とも治療中または治療中止後30日以内の有害事象による死亡は報告されなかった。</p>
+<h3>皮膚障害と低マグネシウム血症</h3>
+<p>PMDA審査報告書による併用群の発現時期の中央値は、皮膚障害がSQUIREで15日、JFCMで11日、低Mg血症がそれぞれ49.5日、35日。国内第Ⅱ相の併用群で皮膚障害の副作用は86/90例（95.6%）。ざ瘡様皮膚炎78.9%、皮膚乾燥52.2%、爪囲炎48.9%だった。</p>
+<p>両試験の統合解析では、最初の2コースの皮膚障害がGrade 2以上、1、0の順に併用群のOS中央値は15.0、12.7、9.4カ月だった。治療開始後の所見による探索的な関連であり、皮膚障害を強くすることや休薬を遅らせることの根拠にはならない。</p>
+<h2 class="sec-h2" id="sec5"><span>05</span>休薬・減量・中止</h2>
+<p>国内<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291448A1026_1_05">電子添文（2026年11月、第3版）</a>の7、8、11項に基づくネシツムマブの対応。GradeはCTCAE v3.0。本剤成分に対する重篤な過敏症の既往は禁忌。緊急時に対応できる施設で投与する。</p>
+<div class="arm"><p><strong>動脈・静脈血栓塞栓症</strong><br>電子添文の副作用頻度は動脈2.5%、静脈5.4%。脳血管障害、心筋梗塞、肺塞栓症、深部静脈血栓症などに注意し、異常時は投与を中止して適切に処置する。</p></div>
+<p><strong>低Mg血症</strong>　投与開始前、投与中、終了後にMg・Ca・K・リンを測定する。必要に応じてMgを補充し、Grade 3–4ではGrade 2以下まで休薬する。</p>
+<p><strong>皮膚障害</strong>　Grade 3の硬結・線維化またはGrade 4は直ちに中止し、再投与しない。その他のGrade 3は休薬し、6週以内にGrade 2以下に回復すれば400 mgで再開する。各用量で1コースずつGrade 3以上の再発がなければ600 mg、800 mgと増量できる。6週以内に回復しない場合、400 mgでGrade 3以上が再発した場合、または忍容性に問題がある場合は中止し、再投与しない。</p>
+<p><strong>Infusion reaction</strong>　2回目以降も観察する。Grade 1は投与速度を半分にする。Grade 2は中断し、Grade 1以下に回復後に再開する場合は速度を半分にする。以降も減速が望ましく、投与時間は2時間を超えない。Grade 3–4では直ちに中止し、再投与しない。</p>
+<p><strong>その他の副作用</strong>　間質性肺疾患、出血などにも注意する。電子添文7項の「上記以外の副作用」でGrade 3–4なら休薬し、6週以内にGrade 2以下へ回復すれば600 mgで再開する。600 mgでのGrade 3–4再発時は400 mgへ減量。400 mgでのGrade 3–4再発時や6週以内に回復しない場合は中止し、再投与しない。</p>
+<h2 class="sec-h2" id="sec6"><span>06</span>原著・関連資料</h2>
+<ol class="refs"><li>日本肺癌学会編．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#bq10">肺癌診療ガイドライン2026年版 BQ10</a></li>
+<li>PMDA．ポートラーザ点滴静注液800 mg　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291448A1026_1_05">電子添文</a> <a href="https://www.pmda.go.jp/drugs/2019/P20190702001/530471000_30100AMX00019_A100_1.pdf">審査報告書</a></li>
+<li>ClinicalTrials.gov．<a href="https://clinicaltrials.gov/study/NCT01763788">JFCM 試験計画書・統計解析計画書</a>。国内試験の成績は原著、補足資料、訂正記事、電子添文および審査報告書に基づく。</li>
+<li>Nick Thatcher, Fred R Hirsch, Alexander V Luft, et al. Necitumumab plus gemcitabine and cisplatin versus gemcitabine and cisplatin alone as first-line therapy in patients with stage IV squamous non-small-cell lung cancer (SQUIRE): an open-label, randomised, controlled phase 3 trial. The Lancet. Oncology. 2015 Jul;16(7):763-74. <a href="https://pubmed.ncbi.nlm.nih.gov/26045340/">PMID 26045340</a> <a href="https://doi.org/10.1016/S1470-2045(15)00021-2">DOI 10.1016/S1470-2045(15)00021-2</a></li>
+<li>Satoshi Watanabe, Hiroshige Yoshioka, Hiroshi Sakai, et al. Necitumumab plus gemcitabine and cisplatin versus gemcitabine and cisplatin alone as first-line treatment for stage IV squamous non-small cell lung cancer: A phase 1b and randomized, open-label, multicenter, phase 2 trial in Japan. Lung cancer (Amsterdam, Netherlands). 2019 Mar;129:55-62. <a href="https://pubmed.ncbi.nlm.nih.gov/30797492/">PMID 30797492</a> <a href="https://doi.org/10.1016/j.lungcan.2019.01.005">DOI 10.1016/j.lungcan.2019.01.005</a></li>
+<li>Satoshi Watanabe, Hiroshige Yoshioka, Hiroshi Sakai, et al. Corrigendum to "Necitumumab plus gemcitabine and cisplatin versus gemcitabine and cisplatin alone as first-line treatment for stage IV squamous non-small cell lung cancer: A phase 1b and randomized, open-label, multicenter, phase 2 trial in Japan" [Lung Cancer, 129 (March) (2019) 55-62]. Lung cancer (Amsterdam, Netherlands). 2019 Jun;132:157-158. <a href="https://pubmed.ncbi.nlm.nih.gov/31014853/">PMID 31014853</a> <a href="https://doi.org/10.1016/j.lungcan.2019.04.010">DOI 10.1016/j.lungcan.2019.04.010</a></li>
+<li>Yasunori Murata, Shigeru Tanzawa, Toshihiro Misumi, et al. Multicenter, Retrospective Study to Evaluate Necitumumab Plus Cisplatin and Gemcitabine After Immune Checkpoint Inhibitors in Advanced Squamous Cell Lung Cancer in Japan: The NINJA Study. JTO clinical and research reports. 2023 Dec;4(12):100593. <a href="https://pubmed.ncbi.nlm.nih.gov/38046378/">PMID 38046378</a> <a href="https://doi.org/10.1016/j.jtocrr.2023.100593">DOI 10.1016/j.jtocrr.2023.100593</a></li>
+<li>S Watanabe, H Yoshioka, H Sakai, et al. Association between skin toxicity and efficacy of necitumumab in squamous non-small-cell lung cancer: a pooled analysis of two randomized clinical trials-SQUIRE and JFCM. ESMO open. 2024 Apr;9(4):102975. <a href="https://pubmed.ncbi.nlm.nih.gov/38520847/">PMID 38520847</a> <a href="https://doi.org/10.1016/j.esmoop.2024.102975">DOI 10.1016/j.esmoop.2024.102975</a></li>
+<li>Hiroshige Yoshioka, Keita Mori, Nobuhisa Ishikawa, et al. Phase II Study of Cisplatin/Gemcitabine Plus Necitumumab for Squamous NSCLC After ICI-Platinum Therapy (WJOG14120L). Cancer science. 2026 Sep 30:10.1111/cas.70553. <a href="https://pubmed.ncbi.nlm.nih.gov/42816458/">PMID 42816458</a> <a href="https://doi.org/10.1111/cas.70553">DOI 10.1111/cas.70553</a></li></ol>
+<p class="fine">最終更新 2026年12月22日　一次治療、ICI治療後の研究、安全性を掲載。JFCMの割付数と解析集団を区別し、訂正後の有害事象と後治療を追記。</p>
+<nav class="route" aria-label="関連する解説"><a href="driver-negative.html#p-chemo">ICIを使わない治療</a><a href="keynote-407.html">KEYNOTE-407 →</a></nav></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
+

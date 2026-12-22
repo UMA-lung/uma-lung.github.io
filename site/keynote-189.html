@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEYNOTE-189｜ドライバー陰性NSCLCの一次治療 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+.main .results{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 20px}.results caption{text-align:left;color:var(--green-dark);padding-block:8px;font-weight:600}.results :is(td,th){text-align:right;padding:10px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.results th:first-child{text-align:left;width:40%;font-weight:500}.results thead{background:var(--surface2)}.series{margin:16px 0;color:var(--green-dark);font-size:14px}.series div{display:grid;grid-template-columns:4em 1fr 4em;align-items:center;gap:6px;margin-top:5px}.series b{text-align:right;font-variant-numeric:tabular-nums}.track{background:var(--surface2)}.track i{display:block;height:12px;background:#15674b;print-color-adjust:exact}.series div+div i{background:#997043}.main .route{border-block:1px solid var(--border);display:flex;gap:8px 20px;flex-wrap:wrap;padding:15px 0}.main figure{margin:18px 0}.main .refs a{overflow-wrap:anywhere}.main .refs{overflow-wrap:anywhere}.main .arm{border-left:3px solid var(--green-mid);padding-left:14px;margin:16px 0}.main .arm strong{color:var(--green-dark)}@media(max-width:540px){.main .results{font-size:13px}.main .results :is(th,td){padding:8px 3px}.main .results th:first-child{width:36%}}@media print{figure,tr,.arm{break-inside:avoid}}
+</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-driver-neg')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">KEYNOTE-189</div><a class="sb-item" href="#sec1">01　対象と投与方法</a>
+<a class="sb-item" href="#sec2">02　初報の有効性</a>
+<a class="sb-item" href="#sec3">03　5年追跡と後治療</a>
+<a class="sb-item" href="#sec4">04　脳転移と集団別の成績</a>
+<a class="sb-item" href="#sec5">05　安全性と治療中止</a>
+<a class="sb-item" href="#sec6">06　原著・関連資料</a></aside><main class="main">
+<div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="driver-negative.html#keynote-189">ドライバー陰性NSCLC</a> › 非扁平上皮癌</div>
+<h1 class="art-h1">KEYNOTE-189</h1><div class="opening"><p>転移性非扁平上皮癌で、白金製剤とペメトレキセドにペムブロリズマブを加える意義を検討した。両群とも導入後にペメトレキセドを維持した。</p><p>初回解析では全生存期間（OS）と無増悪生存期間（PFS）が延長した。5年時点の生存率は併用群19.4%、対照群11.3%。対照群の半数以上は後に免疫療法を受けた。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　対象と投与方法</a>
+<a class="sb-item" href="#sec2">02　初報の有効性</a>
+<a class="sb-item" href="#sec3">03　5年追跡と後治療</a>
+<a class="sb-item" href="#sec4">04　脳転移と集団別の成績</a>
+<a class="sb-item" href="#sec5">05　安全性と治療中止</a>
+<a class="sb-item" href="#sec6">06　原著・関連資料</a></details>
+<h2 class="sec-h2" id="sec1"><span>01</span>対象と投与方法</h2>
+<p>国際共同二重盲検第Ⅲ相試験。転移性非扁平上皮非小細胞肺癌616例。転移病変への全身療法歴がなく、EGFR感受性変異やALK転座のない患者を対象に、2対1に割り付けた。</p>
+<p>ECOG PS 0–1でPD-L1発現を問わず登録。22C3で腫瘍細胞のPD-L1陽性率（TPS）を評価した。活動性自己免疫疾患、全身性の免疫抑制療法中の患者などは除外された。</p>
+<p>層別因子はPD-L1 TPS（1%以上／1%未満）、白金製剤の種類、喫煙歴（なし／現在または過去）。</p>
+<div class="arm"><p><strong>導入｜3週ごとに4コース</strong><br>ペメトレキセド500 mg/m²＋シスプラチン75 mg/m²またはカルボプラチンAUC 5。両群共通のこの治療に、ペムブロリズマブ200 mgまたはプラセボを加えた。</p><p><strong>維持</strong><br>ペメトレキセドと割付薬を継続。ペメトレキセドの投与期間はペムブロリズマブの35コース上限とは別に扱う。割付薬は導入から数えて3週ごと、最大35コース。</p></div>
+<p>以下は併用群（ペムブロリズマブ追加）、対照群（プラセボ追加）の順に示す。各群の割付数は410例／206例。</p>
+<h2 class="sec-h2" id="sec2"><span>02</span>初報の有効性</h2>
+<p>主要評価項目はOSと、RECIST 1.1に基づく盲検独立中央判定のPFS。奏効率・奏効期間・安全性は副次評価項目。</p>
+<p>初回中間解析、追跡期間中央値10.5か月。多重性を調整した片側有意水準はOS 0.00128、PFS 0.00559。両項目ともP＜0.001で境界を超えた。</p>
+<table class="results"><caption>初報｜無作為化集団</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">対照群</th></tr></thead><tbody>
+<tr><th scope="row">1年OS率</th><td>69.2%</td><td>49.4%</td></tr>
+<tr><th scope="row">PFS中央値</th><td>8.8か月</td><td>4.9か月</td></tr></tbody></table>
+<p>初報のハザード比（HR、95% CI）はOS 0.49（0.38–0.64）、PFS 0.52（0.43–0.64）。</p>
+<h2 class="sec-h2" id="sec3"><span>03</span>5年追跡と後治療</h2>
+<p>データカットオフは2022年3月8日。無作為化からデータカットオフまでの期間中央値64.6か月。この5年解析には検定のαが配分されていない。長期成績は記述的に解釈する。</p>
+<figure><div class="series"><strong>5年OS率</strong><div><span>併用群</span><span class="track"><i style="width:38.8%"></i></span><b>19.4%</b></div><div><span>対照群</span><span class="track"><i style="width:22.6%"></i></span><b>11.3%</b></div></div><div class="series"><strong>5年PFS率</strong><div><span>併用群</span><span class="track"><i style="width:15%"></i></span><b>7.5%</b></div><div><span>対照群</span><span class="track"><i style="width:1.2%"></i></span><b>0.6%</b></div></div><figcaption class="fine">無作為化からの推定生存率。横軸は共通で0～50%。原著の時点別推定値から作成。</figcaption></figure>
+<p>追跡期間全体のHR（95% CI）はOS 0.60（0.50–0.72）、PFS 0.50（0.42–0.60）。</p>
+<table class="results"><caption>5年解析｜盲検独立中央判定</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">対照群</th></tr></thead><tbody>
+<tr><th scope="row">奏効率（ORR）</th><td>48.3%</td><td>19.9%</td></tr>
+<tr><th scope="row">奏効期間（DoR）中央値</th><td>12.7か月</td><td>7.1か月</td></tr></tbody></table>
+<p>奏効期間は奏効した患者に限って集計している。</p>
+<h3 class="sec-h3">後治療とOSの解釈</h3>
+<p>対照群206例のうち84例が試験内でペムブロリズマブに移行し、34例が試験外で抗PD-1／PD-L1療法を受けた。合わせて57.3%。対照群でも後に免疫療法を受けた人がいるため、OSは後治療を含む経過を反映する。</p>
+<p>探索的評価項目のPFS2は、無作為化から次治療での増悪または死亡までの期間。中央値17.0対9.1か月、HR 0.54（95% CI 0.45–0.65）。</p><h3 class="sec-h3">35コース完遂例をどう読むか</h3><p>完遂したのは57例。ORR 86.0%、完遂から3年後のOS率は71.9%。治療を継続できた集団に限り、完遂時を起点にしている。無作為化した全例の5年OS率と直接比較できない。</p>
+<h2 class="sec-h2" id="sec4"><span>04</span>脳転移と集団別の成績</h2>
+<p>活動性の中枢神経転移・癌性髄膜炎は除外。治療済みの脳転移は、少なくとも2週間の臨床的安定、新規・増大病変なし、投与前3日間のステロイド離脱が条件。未治療でも無症状でステロイド不要、周囲の浮腫がないか軽微で、すべての病変が1.5 cm以下なら、定期的な頭部画像評価を条件に参加できた。</p>
+<p>登録時の脳転移は73例／35例。初報の脳転移あり108例で、OSのHRは0.36（95% CI 0.20–0.62）、PFSは0.42（0.26–0.68）。サブグループ内の探索的な比較で、脳転移の有無による効果の差を検証した結果ではない。</p>
+<p>全身のPFSやOSから、頭蓋内病変に限った奏効率は判断できない。</p>
+<p>初報のTPS 1%未満ではOSのHR 0.59（95% CI 0.38–0.92）、PFSのHR 0.75（0.53–1.05）。同じ集団でも推定精度は評価項目ごとに異なる。</p>
+<h3 class="sec-h3">日本人解析｜国内追加登録を含む集団</h3>
+<p>国際試験の日本人10例と国内追加登録30例の計40例（併用群25例、対照群15例）。2019年5月20日データカットオフで、OS中央値は未到達対25.9か月、HR 0.29（95% CI 0.07–1.15）。PFS中央値は16.5対7.1か月、HR 0.62（0.27–1.42）。いずれのHRも信頼区間が1を含む。日本人だけで治療効果を確証する規模ではない。</p>
+<p>日本人集団のGrade 3–4の有害事象は72%対60%。両群ともGrade 5は報告されなかった。</p>
+<h2 class="sec-h2" id="sec5"><span>05</span>安全性と治療中止</h2>
+<p>安全性解析は少なくとも1回投与された405例／202例。初報の有害事象は、治療関連と明記した項目を除き因果関係を問わない。</p>
+<table class="results"><caption>初報｜有害事象と治療中止</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">対照群</th></tr></thead><tbody>
+<tr><th scope="row">Grade 3以上</th><td>67.2%</td><td>65.8%</td></tr>
+<tr><th scope="row">貧血｜Grade 3以上</th><td>16.3%</td><td>15.3%</td></tr>
+<tr><th scope="row">好中球減少｜Grade 3以上</th><td>15.8%</td><td>11.9%</td></tr>
+<tr><th scope="row">肺臓炎｜全Grade</th><td>4.4%</td><td>2.5%</td></tr>
+<tr><th scope="row">全試験薬の中止</th><td>13.8%</td><td>7.9%</td></tr>
+<tr><th scope="row">死亡に至った有害事象</th><td>27例（6.7%）</td><td>12例（5.9%）</td></tr></tbody></table>
+<p>初報で併用群の免疫関連有害事象による死亡は肺臓炎の3例。死亡に至った有害事象の全例を治療関連死亡と数えることはできない。</p>
+<p>5年解析の免疫介在性有害事象・注入時反応は27.9%対13.4%。新たな致死的有害事象は報告されなかった。</p>
+<h2 class="sec-h2" id="sec6"><span>06</span>原著・関連資料</h2>
+<ol class="refs"><li>Leena Gandhi, Delvys Rodríguez-Abreu, Shirish Gadgeel, et al. Pembrolizumab plus Chemotherapy in Metastatic Non-Small-Cell Lung Cancer. N Engl J Med. 2018 May 31;378(22):2078-2092. <a href="https://pubmed.ncbi.nlm.nih.gov/29658856/">PMID 29658856</a> <a href="https://doi.org/10.1056/NEJMoa1801005">DOI 10.1056/NEJMoa1801005</a></li>
+<li>Marina C Garassino, Shirish Gadgeel, Giovanna Speranza, et al. Pembrolizumab Plus Pemetrexed and Platinum in Nonsquamous Non-Small-Cell Lung Cancer: 5-Year Outcomes From the Phase 3 KEYNOTE-189 Study. J Clin Oncol. 2023 Apr 10;41(11):1992-1998. <a href="https://pubmed.ncbi.nlm.nih.gov/36809080/">PMID 36809080</a> <a href="https://doi.org/10.1200/JCO.22.01989">DOI 10.1200/JCO.22.01989</a></li><li>Hidehito Horinouchi, Naoyuki Nogami, Hideo Saka, et al. Pembrolizumab plus pemetrexed-platinum for metastatic nonsquamous non-small-cell lung cancer: KEYNOTE-189 Japan Study. Cancer Sci. 2021 Aug;112(8):3255-3265. <a href="https://pubmed.ncbi.nlm.nih.gov/34036692/">PMID 34036692</a> <a href="https://doi.org/10.1111/cas.14980">DOI 10.1111/cas.14980</a></li>
+<li>ClinicalTrials.gov　<a href="https://clinicaltrials.gov/study/NCT02578680">KEYNOTE-189 試験登録・Protocol・統計解析計画書</a></li></ol>
+<p class="fine">最終更新 2026年12月22日　初報と追跡解析を統合して作成。</p>
+<nav class="route" aria-label="関連する解説"><a href="driver-negative.html#keynote-189">一次治療の総論へ</a><a href="keynote-407.html">KEYNOTE-407 →</a><a href="tasuki-52.html">TASUKI-52 →</a></nav></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
