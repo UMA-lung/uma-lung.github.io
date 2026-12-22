@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARMONi-A｜EGFR-TKI後の中国試験｜非小細胞肺癌 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
+.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
+.mech b,.arm b{display:block;color:var(--green-dark)}
+.mech svg{width:100%;grid-column:1/-1;max-height:180px}
+.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
+.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
+.arm>div+div{border-color:#906437;background:var(--surface2)}
+.arm small{display:block;font-size:13px}
+.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
+.design{border-bottom:1px solid var(--border);padding-bottom:12px}
+.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+.forest summary{padding:11px 2px;font-weight:600}
+.forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.forest tbody th{font-weight:500}.forest tbody tr:hover{background:var(--green-pale)}
+.forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
+.mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
+.mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
+.main .forest .table-scroll{margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
+.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
+@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
+@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
+ .tools[hidden]{display:none}</style><style>
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll:has(.comp-table){overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;grid-template-columns:42% minmax(0,1fr);gap:6px;text-align:right}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
+}
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　試験デザイン</a><a class="sb-item" href="#efficacy">02　有効性</a><a class="sb-item" href="#forest">03　サブグループ解析</a><a class="sb-item" href="#cns">04　脳転移例の条件と成績</a><a class="sb-item" href="#safety">05　安全性と出血リスク</a><a class="sb-item" href="#discussion">06　著者の考察と研究の限界</a><a class="sb-item" href="#references">07　原著・試験登録</a></aside><main class="main">
+<div class="crumb"><a href="nsclc-overview.html">非小細胞肺癌</a>　/　薬物療法　/　<a href="harmoni.html">HARMONiシリーズ</a></div>
+<h1 class="art-h1">HARMONi-A｜EGFR-TKI後の中国試験</h1>
+<div class="opening"><p>中国でEGFR-TKI後に増悪した非扁平上皮癌を対象に、カルボプラチン＋ペメトレキセドにivonescimabを追加する効果を検討した。第1・2世代EGFR-TKI後に増悪したT790M陰性例も含む。</p><p>初報で無増悪生存期間（PFS）、<a href="#efficacy">最終解析で全生存期間（OS）</a>の延長を認めた。第3世代EGFR-TKIの治療歴があるのは276例。中国試験の適格例273例は<a href="harmoni-global.html">国際HARMONi</a>にも含まれる。</p></div><p class="fine">Ivonescimabは国内未承認（2026年12月確認）。<a href="harmoni.html#jp">日本での治療選択と試験の位置づけ</a></p><nav class="series-links" aria-label="HARMONiシリーズ"><a href="harmoni.html">総覧</a><a href="harmoni-global.html">HARMONi</a><span aria-current="page">HARMONi-A</span><a href="harmoni-2.html">HARMONi-2</a><a href="harmoni-6.html">HARMONi-6</a></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　試験デザイン</a><a class="sb-item" href="#efficacy">02　有効性</a><a class="sb-item" href="#forest">03　サブグループ解析</a><a class="sb-item" href="#cns">04　脳転移例の条件と成績</a><a class="sb-item" href="#safety">05　安全性と出血リスク</a><a class="sb-item" href="#discussion">06　著者の考察と研究の限界</a><a class="sb-item" href="#references">07　原著・試験登録</a></details><h2 class="sec-h2" id="design"><span aria-hidden="true">01</span> 試験デザイン</h2>
+<p>中国55施設で322例を各群161例に割り付けた。第3世代EGFR-TKI後の患者に加えて、第1・2世代EGFR-TKI後に増悪しT790M陰性の患者も対象とした。第3世代EGFR-TKIの治療歴と脳転移の有無で層別化し、導入・維持療法の薬剤構成は国際試験と共通であった。<a href="#r1">[1]</a></p><figure class="design"><div class="flow">322 例　→　1：1 無作為割付</div><div class="arm"><div><b>Ivonescimab　161例</b><small>20 mg/kg</small></div><div><b>プラセボ　161例</b><small>化学療法は両群共通</small></div></div><div class="flow">↓　両群にカルボプラチン＋ペメトレキセドを併用（4サイクル）</div><figcaption>維持期は割付薬＋ペメトレキセド。主要評価項目のPFSに続いてOSを検定。</figcaption></figure>
+<p class="fine">ECOG PS 0–1を対象とする二重盲検第III相試験。PFSは独立画像評価委員会が判定した。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="試験治療［1］｜両群とも3週ごと"><table class="comp-table"><caption>試験治療［1］｜両群とも3週ごと</caption><thead><tr><th scope="col">段階</th><th scope="col">投与内容</th></tr></thead><tbody><tr><th scope="row">導入・4サイクル</th><td>各サイクル1日目にivonescimab 20 mg/kgまたはプラセボ、ペメトレキセド500 mg/m²、カルボプラチンAUC 5を静注。</td></tr><tr><th scope="row">維持</th><td>割付薬とペメトレキセドを継続。増悪、忍容できない毒性、担当医判断、同意撤回、死亡のうち最も早い時点まで。</td></tr></tbody></table></div><p>第3世代TKI治療歴ありは139例対137例。<a href="harmoni-global.html#design">国際試験の中国集団</a>は136例対137例で、解析集団は一致しない。</p><h2 class="sec-h2" id="efficacy"><span aria-hidden="true">02</span> 有効性</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="HARMONi-A｜PFS中間解析とOS最終解析"><table class="comp-table d-stack"><caption>HARMONi-A｜PFS中間解析とOS最終解析</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Ivonescimab群</th><th scope="col">対照群</th><th scope="col">HR（95% CI）</th><th scope="col">p値</th></tr></thead><tbody><tr><th scope="row">PFS</th><td data-col="Ivonescimab群">7.1か月</td><td data-col="対照群">4.8か月</td><td data-col="HR（95% CI）">0.46（0.34–0.62）</td><td data-col="p値">&lt;0.001</td></tr><tr><th scope="row">OS</th><td data-col="Ivonescimab群">16.8か月</td><td data-col="対照群">14.1か月</td><td data-col="HR（95% CI）">0.74（0.58–0.95）</td><td data-col="p値">0.02</td></tr></tbody></table></div>
+<p>初報は2023年3月10日カットオフのPFS中間解析で、OSは未成熟だった。事前規定のサブグループ解析では、第3世代EGFR-TKI治療歴のある患者でPFSのHRは0.48（95% CI 0.35–0.66）、脳転移のある患者で0.40（0.22–0.73）だった。脳転移例で評価したのは全身のPFSであり、頭蓋内病変だけの評価とは異なる。</p>
+<p>主要評価項目のPFSに続き、重要な副次評価項目のOSを階層的に検定した。2025年4月12日時点で追跡期間中央値は32.5か月。30か月OS率は29.1%（95% CI 22.1–36.4）対18.4%（12.8–24.8）だった。増悪後に後治療を受けた割合は62.7%対72.0%であった。<a href="#r2">[2]</a></p>
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="独立判定の腫瘍縮小と持続期間［1］｜初報｜病勢制御率の分母は160例対161例"><table class="comp-table"><caption>独立判定の腫瘍縮小と持続期間［1］｜初報｜病勢制御率の分母は160例対161例</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Ivonescimab群</th><th scope="col">プラセボ群</th></tr></thead><tbody><tr><th scope="row">奏効率（ORR）</th><td>50.6%</td><td>35.4%</td></tr><tr><th scope="row">奏効期間中央値（DoR）</th><td>6.6か月</td><td>4.2か月</td></tr><tr><th scope="row">病勢制御率（DCR）</th><td>93.1%</td><td>83.2%</td></tr></tbody></table></div><p class="fine">奏効期間の解析対象は奏効例。病勢制御には安定例も含む。</p><h2 class="sec-h2" id="forest"><span aria-hidden="true">03</span> サブグループ解析</h2>
+<p>同じ試験の中で、背景因子ごとの推定値と不確実性を読む。四角はHR、横線は95% CI、縦線はHR 1を示す。横軸は対数目盛で、左側がivonescimab群に有利。PFSのイベントは増悪または死亡、OSは死亡である。</p>
+<p>ここでの脳転移は登録時の背景因子で、PFSは全身の評価である。主な集団を原著から抜粋した。ある層だけで95% CIが1をまたいでも、層間で効果が異なるとは判断できない。</p>
+<div class="tools" hidden><button type="button" data-mode="all" aria-pressed="false">全図を開く</button><button type="button" data-mode="brain" aria-pressed="false">全体と脳転移別だけを表示</button><button type="button" data-mode="fold" aria-pressed="false">全図を閉じる</button></div>
+<details class="forest" open><summary>HARMONi-A｜PFS［1］</summary><div class="table-scroll" tabindex="0" role="region" aria-label="HARMONi-A｜PFS［1］"><table><caption>イベント数 / 症例数　左がivonescimab群、右が対照群</caption><thead><tr><th scope="col">集団</th><th scope="col">両群の内訳</th><th scope="col"><span class="axis"><span style="left:20.00%">0.125</span><span style="left:40.00%">0.25</span><span style="left:60.00%">0.5</span><span style="left:80.00%">1</span></span></th><th scope="col">HR（95% CI）</th></tr></thead><tbody><tr class="all"><th scope="row">全体</th><td>71/161 対 108/161</td><td><span class="mark" aria-hidden="true"><b style="left:48.87%;width:17.33%"></b><i style="left:57.59%"></i></span></td><td>0.46（0.34–0.62）</td></tr><tr class="brain"><th scope="row">脳転移あり</th><td>19/35 対 28/37</td><td><span class="mark" aria-hidden="true"><b style="left:36.31%;width:34.61%"></b><i style="left:53.56%"></i></span></td><td>0.40（0.22–0.73）</td></tr><tr class="brain"><th scope="row">脳転移なし</th><td>52/126 対 80/124</td><td><span class="mark" aria-hidden="true"><b style="left:48.87%;width:20.42%"></b><i style="left:58.82%"></i></span></td><td>0.48（0.34–0.69）</td></tr><tr class="other"><th scope="row">肝転移あり</th><td>13/21 対 12/17</td><td><span class="mark" aria-hidden="true"><b style="left:44.28%;width:45.63%"></b><i style="left:67.12%"></i></span></td><td>0.64（0.29–1.41）</td></tr><tr class="other"><th scope="row">肝転移なし</th><td>58/140 対 96/144</td><td><span class="mark" aria-hidden="true"><b style="left:47.12%;width:18.61%"></b><i style="left:56.31%"></i></span></td><td>0.44（0.32–0.61）</td></tr><tr class="other"><th scope="row">EGFR・19del</th><td>39/92 対 53/78</td><td><span class="mark" aria-hidden="true"><b style="left:47.12%;width:23.80%"></b><i style="left:58.82%"></i></span></td><td>0.48（0.32–0.73）</td></tr><tr class="other"><th scope="row">EGFR・L858R</th><td>29/60 対 54/78</td><td><span class="mark" aria-hidden="true"><b style="left:42.22%;width:26.22%"></b><i style="left:55.65%"></i></span></td><td>0.43（0.27–0.67）</td></tr><tr class="other"><th scope="row">第3世代TKIあり</th><td>63/139 対 94/137</td><td><span class="mark" aria-hidden="true"><b style="left:49.71%;width:18.30%"></b><i style="left:58.82%"></i></span></td><td>0.48（0.35–0.66）</td></tr><tr class="other"><th scope="row">第3世代TKIなし</th><td>8/22 対 14/24</td><td><span class="mark" aria-hidden="true"><b style="left:28.87%;width:49.65%"></b><i style="left:53.56%"></i></span></td><td>0.40（0.17–0.95）</td></tr></tbody></table></div></details><details class="forest" open><summary>HARMONi-A｜OS 最終解析［2］</summary><div class="table-scroll" tabindex="0" role="region" aria-label="HARMONi-A｜OS 最終解析［2］"><table><caption>イベント数 / 症例数　左がivonescimab群、右が対照群</caption><thead><tr><th scope="col">集団</th><th scope="col">両群の内訳</th><th scope="col"><span class="axis"><span style="left:20.00%">0.125</span><span style="left:40.00%">0.25</span><span style="left:60.00%">0.5</span><span style="left:80.00%">1</span></span></th><th scope="col">HR（95% CI）</th></tr></thead><tbody><tr class="all"><th scope="row">全体</th><td>113/161 対 136/161</td><td><span class="mark" aria-hidden="true"><b style="left:64.28%;width:14.24%"></b><i style="left:71.31%"></i></span></td><td>0.74（0.58–0.95）</td></tr><tr class="brain"><th scope="row">脳転移あり</th><td>25/35 対 35/37</td><td><span class="mark" aria-hidden="true"><b style="left:51.31%;width:29.54%"></b><i style="left:65.74%"></i></span></td><td>0.61（0.37–1.03）</td></tr><tr class="brain"><th scope="row">脳転移なし</th><td>88/126 対 101/124</td><td><span class="mark" aria-hidden="true"><b style="left:64.28%;width:16.57%"></b><i style="left:72.46%"></i></span></td><td>0.77（0.58–1.03）</td></tr><tr class="other"><th scope="row">肝転移あり</th><td>17/21 対 15/17</td><td><span class="mark" aria-hidden="true"><b style="left:53.56%;width:40.54%"></b><i style="left:73.92%"></i></span></td><td>0.81（0.40–1.63）</td></tr><tr class="other"><th scope="row">肝転移なし</th><td>96/140 対 121/144</td><td><span class="mark" aria-hidden="true"><b style="left:62.75%;width:15.46%"></b><i style="left:70.52%"></i></span></td><td>0.72（0.55–0.94）</td></tr><tr class="other"><th scope="row">EGFR・19del</th><td>65/92 対 61/78</td><td><span class="mark" aria-hidden="true"><b style="left:64.28%;width:20.25%"></b><i style="left:74.62%"></i></span></td><td>0.83（0.58–1.17）</td></tr><tr class="other"><th scope="row">EGFR・L858R</th><td>41/60 対 72/78</td><td><span class="mark" aria-hidden="true"><b style="left:54.27%;width:22.36%"></b><i style="left:65.26%"></i></span></td><td>0.60（0.41–0.89）</td></tr><tr class="other"><th scope="row">第3世代TKIあり</th><td>100/139 対 117/137</td><td><span class="mark" aria-hidden="true"><b style="left:64.28%;width:15.13%"></b><i style="left:71.70%"></i></span></td><td>0.75（0.58–0.98）</td></tr><tr class="other"><th scope="row">第3世代TKIなし</th><td>13/22 対 19/24</td><td><span class="mark" aria-hidden="true"><b style="left:47.12%;width:40.45%"></b><i style="left:67.12%"></i></span></td><td>0.64（0.32–1.30）</td></tr></tbody></table></div></details>
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">04</span> 脳転移例の条件と成績</h2>
+<h3 class="sec-h3">どのような脳転移例が登録されたか</h3><div class="table-scroll" tabindex="0" role="region" aria-label="試験計画書に記載された主な中枢神経系の条件（抜粋）"><table class="comp-table d-stack"><caption>試験計画書に記載された主な中枢神経系の条件（抜粋）</caption><thead><tr><th scope="col">試験</th><th scope="col">登録を認めた主な条件</th><th scope="col">主な制約</th></tr></thead><tbody><tr><th scope="row">HARMONi-A［1］</th><td data-col="登録を認めた主な条件">無症候、または治療後の症状が安定して2週以上。長径1.5 cm以下。初回投与前のステロイド中止期間は2週超。</td><td data-col="主な制約">頭蓋内出血歴や明らかな病変周囲の浮腫がないこと。髄膜、中脳、橋、小脳、延髄などへの転移は除外。</td></tr></tbody></table></div>
+<p>脳転移あり群の全身PFSのHRは0.40（95% CI 0.22–0.73）、最終OSのHRは0.61（0.37–1.03）だった。OSの推定には幅があり、国際試験と患者も重なる。</p>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">05</span> 安全性と出血リスク</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="最終OS報告［2］｜各161例、単位は人"><table class="comp-table"><caption>最終OS報告［2］｜各161例、単位は人</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Ivonescimab群</th><th scope="col">プラセボ群</th></tr></thead><tbody><tr><th scope="row">重篤な治療関連有害事象</th><td>52</td><td>29</td></tr><tr><th scope="row">治療関連有害事象による中止</th><td>18</td><td>10</td></tr><tr><th scope="row">治療関連死亡（病勢進行を除く）</th><td>0</td><td>1</td></tr><tr><th scope="row">Grade 3以上の免疫関連有害事象</th><td>14</td><td>5</td></tr></tbody></table></div><p>初報［1］ではGrade 3以上の免疫関連事象として間質性肺疾患が1.2%対0.6%、肺の炎症（lung inflammation）が0.6%対0%と個別に報告された。最終OS報告の免疫関連死亡は両群とも0例だった。</p><p>Grade 3以上の治療関連有害事象（TRAE）を安全性解析集団で集計した。</p><div class="table-scroll" tabindex="0" role="region" aria-label="治療関連有害事象｜各報告の安全性解析対象"><table class="comp-table d-stack"><caption>治療関連有害事象｜各報告の安全性解析対象</caption><thead><tr><th scope="col">試験・時点</th><th scope="col">Ivonescimab群</th><th scope="col">対照群</th><th scope="col">対照薬</th></tr></thead><tbody><tr><th scope="row">HARMONi-A OS［2］</th><td data-col="Ivonescimab群">59.6%（161例中）</td><td data-col="対照群">44.7%（161例中）</td><td data-col="対照薬">プラセボ＋化学療法</td></tr></tbody></table></div>
+<h3 class="sec-h3">出血の集計範囲と重症度</h3>
+<p>抗VEGF作用との関連を検討した出血の集計には、喀血のほか鼻出血、血尿、尿潜血陽性などが含まれる。以下は左がivonescimab群、右が対照群。分母は安全性解析集団である。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="出血関連事象｜各報告の集約項目"><table class="comp-table d-stack"><caption>出血関連事象｜各報告の集約項目</caption><thead><tr><th scope="col">試験・時点</th><th scope="col">安全性解析の人数</th><th scope="col">全Grade</th><th scope="col">Grade 3以上</th></tr></thead><tbody><tr><th scope="row">HARMONi-A 最終OS［2］</th><td data-col="安全性解析の人数">161 対 161</td><td data-col="全Grade">13（8.1%）対 8（5.0%）</td><td data-col="Grade 3以上">1（0.6%）対 0</td></tr></tbody></table></div>
+<h3 class="sec-h3">蛋白尿・高血圧の比較</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Grade 3以上の患者数｜左がivonescimab群、右が対照群"><table class="comp-table"><caption>Grade 3以上の患者数｜左がivonescimab群、右が対照群</caption><thead><tr><th scope="col">試験・時点</th><th scope="col">蛋白尿</th><th scope="col">高血圧</th></tr></thead><tbody><tr><th scope="row">HARMONi-A 最終OS［2］</th><td>2/161 対 0/161</td><td>5/161 対 3/161</td></tr></tbody></table></div>
+<p>初回投与前4週間以内の臨床的に重要な出血は除外条件だった。喀血には小さじ1杯以上の血液や小血塊の喀出、痰を伴わず血液のみを喀出する場合が含まれ、血痰は許容された。初回投与前14日以内の継続的な抗血小板・抗凝固療法にも制限があり、静脈開存維持のための予防投与などは例外とされた［1］。</p><h2 class="sec-h2" id="discussion"><span aria-hidden="true">06</span> 著者の考察と研究の限界</h2>
+<p>著者らは、OS中央値の差に加え、長期の生存割合にみられた群間差に注目している。<a href="#r1">[1]</a><a href="#r2">[2]</a></p><h3 class="sec-h3">研究の限界</h3><p>中国でカルボプラチン＋ペメトレキセドを用いた試験であり、他の地域や治療環境でも同様の結果が得られるかは分からない。増悪後の治療は無作為に割り付けておらず、OSに影響した可能性がある。<a href="#r2">[2]</a></p><p>初報ではサブグループの症例数が少なく、PD-L1発現と効果の関係も検討課題とされた。<a href="#r1">[1]</a></p>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 原著・試験登録</h2>
+<p class="fine">各論文のDOIから原著と付録の掲載先へ、NCT番号から試験登録へ移動できます。投与方法は各試験の規定による。</p><ol class="refs">
+<li id="r1">HARMONi-A Study Investigators. Ivonescimab Plus Chemotherapy in Non–Small Cell Lung Cancer With EGFR Variant: A Randomized Clinical Trial. <i>JAMA. 2024;332:561–570.</i> 2026年1月15日訂正版<br><a href="https://doi.org/10.1001/jama.2024.10613">DOI 10.1001/jama.2024.10613</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38820549/">PMID 38820549</a> <a href="https://clinicaltrials.gov/study/NCT05184712">NCT05184712</a></li>
+<li id="r2">HARMONi-A Study Investigators. Bispecific Antibody Ivonescimab Added to Chemotherapy in EGFR-Variant Non–Small Cell Lung Cancer: The HARMONi-A Randomized Clinical Trial. <i>JAMA. 2026;336:306–314.</i> <br><a href="https://doi.org/10.1001/jama.2026.7745">DOI 10.1001/jama.2026.7745</a> <a href="https://pubmed.ncbi.nlm.nih.gov/42307937/">PMID 42307937</a> <a href="https://clinicaltrials.gov/study/NCT05184712">NCT05184712</a></li></ol><p class="fine">最終更新　2026年12月22日　解析集団、投与法、奏効と安全性を補足。</p><p class="fine">2026年12月21日　シリーズ総覧から試験別に分け、原著の考察と限界を要約した。</p><p><a href="harmoni.html#china">HARMONiシリーズの総覧に戻る</a></p>
+</main></div>
+<script>
+const tools=document.querySelector('.tools');
+tools.hidden=false;
+tools.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+ const mode=btn.dataset.mode;
+ tools.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+ document.querySelectorAll('.forest').forEach(fig=>{
+ fig.open=mode!=='fold';
+ fig.querySelectorAll('.other').forEach(row=>row.hidden=mode==='brain');
+ });
+}));
+let printState=[];
+addEventListener('beforeprint',()=>{printState=Array.from(document.querySelectorAll('.forest'),f=>[f,f.open]);printState.forEach(([f])=>f.open=true)});
+addEventListener('afterprint',()=>printState.forEach(([f,o])=>f.open=o));
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

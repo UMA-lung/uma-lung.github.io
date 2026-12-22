@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IvonescimabとHARMONiシリーズ｜非小細胞肺癌 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
+.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
+.mech b,.arm b{display:block;color:var(--green-dark)}
+.mech svg{width:100%;grid-column:1/-1;max-height:180px}
+.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
+.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
+.arm>div+div{border-color:#906437;background:var(--surface2)}
+.arm small{display:block;font-size:13px}
+.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
+.design{border-bottom:1px solid var(--border);padding-bottom:12px}
+.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+.forest summary{padding:11px 2px;font-weight:600}
+.forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.forest tbody th{font-weight:500}.forest tbody tr:hover{background:var(--green-pale)}
+.forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
+.mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
+.mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
+.main .forest .table-scroll{margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
+.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
+@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
+@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
+ .tools[hidden]{display:none}</style><style>
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+</style><style>
+#targets{scroll-margin-top:100px;break-inside:avoid}
+#targets .target-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;border-block:1px solid var(--border);margin:8px 0;text-align:center}
+#targets .target-row>div+div{border-left:1px solid var(--border)}
+#targets .target-row b,#targets .target-row small{display:block}
+#targets .target-row b{font-size:15px;color:var(--green-dark)}
+#targets .target-row small{font-size:13px;color:var(--text3)}
+#targets svg{display:block;width:100%;max-width:212px;height:auto;margin:6px auto}
+#targets .target-row span{font-size:14px}
+#targets figcaption{margin-top:8px}
+#sq-bleeding{margin:14px 0;border-top:1px solid var(--border)}
+#sq-bleeding summary{font-weight:600;line-height:1.65}
+@media(max-width:720px){
+#targets .target-row{display:block;padding:0;text-align:left}
+#targets .target-row>div{display:grid;grid-template-columns:40% 1fr;align-items:center;padding:10px 0;column-gap:8px}
+#targets .target-row>div+div{border-left:0;border-top:1px solid var(--border)}
+#targets svg{grid-column:1;grid-row:1/4;margin:0}
+#targets .target-row span{font-size:13px}
+}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll:has(.comp-table){overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;grid-template-columns:42% minmax(0,1fr);gap:6px;text-align:right}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
+}
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-head">このページの内容</div><a class="sb-item" href="#overview">01　4試験の対象と対照群</a><a class="sb-item" href="#mechanism">02　二重特異性抗体の作用機序</a><a class="sb-item" href="#china">03　HARMONi-A｜中国試験</a><a class="sb-item" href="#global">04　HARMONi｜国際試験</a><a class="sb-item" href="#mono">05　HARMONi-2｜単剤の比較</a><a class="sb-item" href="#sq">06　HARMONi-6｜扁平上皮癌</a><a class="sb-item" href="#forest">07　サブグループ解析</a><a class="sb-item" href="#cns">08　脳転移と頭蓋内評価</a><a class="sb-item" href="#safety">09　安全性と出血リスク</a><a class="sb-item" href="#references">10　原著・試験登録</a></aside><main class="main">
+<div class="crumb"><a href="nsclc-overview.html">非小細胞肺癌</a>　/　薬物療法　/　PD-1・VEGF二重特異性抗体</div>
+<h1 class="art-h1">IvonescimabとHARMONiシリーズ</h1>
+<div class="opening"><p>IvonescimabはPD-1とVEGFを標的とする二重特異性抗体である。EGFR-TKI後の<a href="#china">HARMONi-A</a>と<a href="#global">国際HARMONi</a>では、化学療法にこの抗体を追加する効果を調べた。両試験には同じ患者が含まれる。</p><p>一次治療では、<a href="#mono">HARMONi-2</a>がPD-L1陽性例で抗体同士を単剤で比較した。<a href="#sq">HARMONi-6</a>は扁平上皮癌を対象に、化学療法に併用する抗体を比較した。</p></div><details class="lung-intro" id="quick" open>
+<summary><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><span><small>まずは30秒で</small>なぜ免疫と血管の両方を狙うの？</span></summary>
+<div class="lung-answer">
+<p>血管を増やす合図のVEGFは、がんの周りで免疫の働きを弱めることにも関わるんだ。そこで、免疫のブレーキに関わるPD-1とVEGFを一緒に抑えようと考えたんだよ。</p>
+<p><strong>1つの抗体で両方を狙えるの？</strong>そう！ Ivonescimabは、PD-1とVEGFの両方にくっつく「二重特異性抗体」だよ。HARMONi-2では単独で、ほかの3試験では化学療法と一緒に使ったんだ。アバスチンはVEGFを、サイラムザはその受け取り口を狙うよ。<a href="#targets">3剤を図で比べる</a></p>
+</div></details><nav class="series-links" aria-label="HARMONiシリーズ"><span aria-current="page">総覧</span><a href="harmoni-global.html">HARMONi</a><a href="harmoni-a.html">HARMONi-A</a><a href="harmoni-2.html">HARMONi-2</a><a href="harmoni-6.html">HARMONi-6</a></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#overview">01　4試験の対象と対照群</a><a class="sb-item" href="#mechanism">02　二重特異性抗体の作用機序</a><a class="sb-item" href="#china">03　HARMONi-A｜中国試験</a><a class="sb-item" href="#global">04　HARMONi｜国際試験</a><a class="sb-item" href="#mono">05　HARMONi-2｜単剤の比較</a><a class="sb-item" href="#sq">06　HARMONi-6｜扁平上皮癌</a><a class="sb-item" href="#forest">07　サブグループ解析</a><a class="sb-item" href="#cns">08　脳転移と頭蓋内評価</a><a class="sb-item" href="#safety">09　安全性と出血リスク</a><a class="sb-item" href="#references">10　原著・試験登録</a></details><h2 class="sec-h2" id="overview"><span aria-hidden="true">01</span> 4試験の対象と対照群</h2><p class="d-note" id="jp"><strong>日本での位置づけ</strong>　Ivonescimabは国内未承認（2026年12月確認）。以下は<a href="#gl">日本肺癌学会2026年版</a>に基づく国内の治療例と、各試験で検証した治療場面の対応である。</p><div class="table-scroll" tabindex="0" role="region" aria-label="国内の治療例｜進行非小細胞肺癌"><table class="comp-table"><caption>国内の治療例｜進行非小細胞肺癌</caption><thead><tr><th scope="col">治療ライン・対象</th><th scope="col">国内での選択肢</th></tr></thead><tbody><tr><th scope="row">二次治療｜オシメルチニブ耐性・増悪後</th><td>カルボプラチン＋ペメトレキセド＋アミバンタマブ。HARMONi-Aと国際試験の対照にはアミバンタマブを含まない。</td></tr><tr><th scope="row">一次治療｜TPS 50%以上</th><td>免疫チェックポイント阻害薬（ICI）単剤や化学療法＋ICI。HARMONi-2は単剤同士を比較。</td></tr><tr><th scope="row">一次治療｜TPS 1～49%</th><td>プラチナ製剤併用療法＋ICI。HARMONi-2の対照はペムブロリズマブ単剤。</td></tr><tr><th scope="row">一次治療｜扁平上皮癌</th><td>プラチナ製剤併用療法＋ICIなど。HARMONi-6ではチスレリズマブ併用が対照。</td></tr></tbody></table></div><p class="fine">一次治療の国内例はドライバー遺伝子変異・転座陰性、PS 0～1を想定。扁平上皮癌とTPS別の対象は重なり得る。</p>
+<p>いずれも1対1に割り付けた二重盲検第III相試験で、対象はECOG PS 0–1の進行NSCLC。PFSは独立画像評価委員会が判定した。試験名から各試験の詳細を開ける。本文の数値はivonescimab群、対照群の順に示す。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="治療場面から試験を選ぶ"><table class="comp-table d-stack"><caption>治療場面から試験を選ぶ</caption><thead><tr><th scope="col">試験</th><th scope="col">対象</th><th scope="col">両群に共通の化学療法</th><th scope="col">対照群の薬剤</th></tr></thead><tbody><tr><th scope="row"><a href="harmoni-global.html">HARMONi</a></th><td data-col="対象">第3世代EGFR-TKI後・非扁平上皮癌</td><td data-col="両群に共通の化学療法">カルボプラチン＋ペメトレキセド</td><td data-col="対照群の薬剤">プラセボ</td></tr><tr><th scope="row"><a href="harmoni-a.html">HARMONi-A</a></th><td data-col="対象">EGFR-TKI後・非扁平上皮癌</td><td data-col="両群に共通の化学療法">カルボプラチン＋ペメトレキセド</td><td data-col="対照群の薬剤">プラセボ</td></tr><tr><th scope="row"><a href="harmoni-2.html">HARMONi-2</a></th><td data-col="対象">未治療・PD-L1 TPS 1%以上</td><td data-col="両群に共通の化学療法">なし</td><td data-col="対照群の薬剤">ペムブロリズマブ</td></tr><tr><th scope="row"><a href="harmoni-6.html">HARMONi-6</a></th><td data-col="対象">未治療・扁平上皮癌</td><td data-col="両群に共通の化学療法">カルボプラチン＋パクリタキセル</td><td data-col="対照群の薬剤">チスレリズマブ</td></tr></tbody></table></div>
+<p class="fine">TPS＝腫瘍細胞におけるPD-L1陽性率。HR＝ハザード比、CI＝信頼区間。異なる試験間で治療効果の大きさを直接比較することはできない。</p>
+
+<h3>治療場面別の生存期間</h3><p class="fine">単位は月。各欄はivonescimab群／対照群。PFSは無増悪生存期間、OSは全生存期間。試験名から解析時点と分母を確認できる。</p><div class="table-scroll" tabindex="0" role="region" aria-label="EGFR-TKI後｜化学療法への上乗せ"><table class="comp-table d-stack"><caption>EGFR-TKI後｜化学療法への上乗せ</caption><thead><tr><th scope="col">試験</th><th scope="col">PFS中央値</th><th scope="col">OS中央値</th><th scope="col">死亡HR（95% CI）</th></tr></thead><tbody><tr><th scope="row"><a href="harmoni-a.html#efficacy">HARMONi-A</a>（OS最終）</th><td data-col="PFS中央値">7.1／4.8</td><td data-col="OS中央値">16.8／14.1</td><td data-col="死亡HR（95% CI）">0.74（0.58–0.95）</td></tr><tr><th scope="row"><a href="harmoni-global.html#efficacy">国際HARMONi</a>（OS主解析）</th><td data-col="PFS中央値">6.8／4.4</td><td data-col="OS中央値">16.8／14.0</td><td data-col="死亡HR（95% CI）">0.79（0.62–1.01）有意差なし</td></tr></tbody></table></div><p class="d-note">中国試験322例のうち第3世代TKI治療歴ありは276例。国際試験の構成は中国の適格例273例＋欧米165例＝438例。中国の273例は両試験に含まれ、2試験を独立した集団として合算できない。</p><div class="table-scroll" tabindex="0" role="region" aria-label="一次治療｜OSはいずれも中間解析"><table class="comp-table d-stack"><caption>一次治療｜OSはいずれも中間解析</caption><thead><tr><th scope="col">試験</th><th scope="col">PFS中央値</th><th scope="col">OS中央値</th><th scope="col">死亡HR（95% CI）</th></tr></thead><tbody><tr><th scope="row"><a href="harmoni-2.html#efficacy">HARMONi-2</a>（OSは学会報告）</th><td data-col="PFS中央値">11.1／5.8</td><td data-col="OS中央値">30.8／22.6</td><td data-col="死亡HR（95% CI）">0.73（0.57–0.95）</td></tr><tr><th scope="row"><a href="harmoni-6.html#efficacy">HARMONi-6</a>（化学療法併用）</th><td data-col="PFS中央値">11.1／6.9</td><td data-col="OS中央値">27.9／23.7</td><td data-col="死亡HR（95% CI）">0.66（0.50–0.87）</td></tr></tbody></table></div><p class="fine">日本肺癌学会の<a href="#gl">肺癌診療ガイドライン2026年版</a>では、ドライバー遺伝子変異・転座陰性、PS 0～1、TPS 1～49%の一次治療でプラチナ製剤併用療法＋PD-1／PD-L1阻害薬を強く推奨し、ペムブロリズマブ単剤を推奨する根拠は明確でないとしている。 HARMONi-2のOSは<a href="#wclc">WCLC 2026の口演</a>による。</p><h2 class="sec-h2" id="mechanism"><span aria-hidden="true">02</span> 二重特異性抗体の作用機序</h2>
+<p>Ivonescimab（AK112）は、PD-1とVEGFに結合するヒト化四価二重特異性抗体である。前臨床試験では、VEGFの阻害によって腫瘍内へのT細胞の浸潤が増えることが示唆されている。<a href="#r5">[5]</a> Ivonescimabは前臨床試験でPD-1とPD-L1の結合、VEGFとVEGFR2の結合をともに阻害した。<a href="#r2">[2]</a> <a href="#r4">[4]</a></p>
+<figure><div class="mech">
+<svg viewBox="0 0 440 123" role="img" aria-label="一つの抗体がT細胞表面のPD-1と可溶性VEGFに結合する概念図。結合部位の配置は模式的。">
+<path d="M3 118Q110 69 204 118" fill="#dde9df" stroke="#32634b" stroke-width="3"/>
+<path d="M109 98V79" stroke="#32634b" stroke-width="7"/>
+<rect x="96" y="49" width="26" height="34" rx="12" fill="#32634b"/>
+<g fill="#9c652f"><ellipse cx="322" cy="68" rx="15" ry="18"/><ellipse cx="341" cy="68" rx="15" ry="18"/></g>
+<g stroke="#203e38" fill="none" stroke-width="10" stroke-linecap="round"><path d="M220 109V65L175 33L140 52M220 65L265 33L300 52"/><path d="M134 43L145 62M306 43L295 62" stroke-width="6"/></g>
+<g text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600"><text x="220" y="15" fill="#183e30">Ivonescimab</text><text x="60" y="70" fill="#32634b">PD-1</text><text x="392" y="72" fill="#865021">VEGF</text><text x="104" y="117" fill="#183e30">T細胞</text></g></svg>
+<div><b>免疫チェックポイント</b>PD-1とPD-L1の結合を阻害<br>↓<br>T細胞への抑制シグナルを遮断</div>
+<div><b>血管新生</b>VEGFとVEGFR2の結合を阻害<br>↓<br>VEGFによる血管新生を抑制</div></div>
+<figcaption>作用の概念図。抗体の立体構造や結合部位の数を表すものではない。両標的への協同的な結合が報告されているが、各作用が臨床効果にどの程度寄与したかをこれらの第III相試験から分離することはできない。<a href="#r5">[5]</a></figcaption></figure>
+
+<figure id="targets"><strong>血管新生をどこで抑えるか</strong>
+<div class="target-row"><div><b>ベバシズマブ</b><small>アバスチン（Bev）</small><svg aria-hidden="true" focusable="false" viewBox="0 0 192 100"><g transform="translate(125 34)"><g fill="#a56327"><ellipse cx="0" cy="0" rx="9" ry="12"/><ellipse cx="12" cy="0" rx="9" ry="12"/></g></g><path fill="none" stroke="#203e38" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" d="M90 90V59L64 39M90 59L112 38"/></svg><span>合図のVEGF-Aに結合</span></div><div><b>ラムシルマブ</b><small>サイラムザ（RAM）</small><svg aria-hidden="true" focusable="false" viewBox="0 0 192 100"><path d="M18 86Q96 78 174 86V98H18Z" fill="#dfeaf0"/><path d="M82 57V66Q82 71 96 71Q110 71 110 66V57M96 71V90" stroke="#376383" stroke-width="7" fill="none" stroke-linecap="round"/><path fill="none" stroke="#203e38" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" d="M61 11V32L39 50M61 32L79 49"/><g transform="translate(128 20)"><g fill="#a56327"><ellipse cx="0" cy="0" rx="9" ry="12"/><ellipse cx="12" cy="0" rx="9" ry="12"/></g></g></svg><span>受容体のVEGFR-2に結合</span></div><div><b>Ivonescimab</b><small>二重特異性抗体</small><svg aria-hidden="true" focusable="false" viewBox="0 0 192 100"><path d="M11 89Q38 70 68 89V98H11Z" fill="#dde9df"/><path d="M39 82V52" stroke="#32634b" stroke-width="7"/><rect x="30" y="29" width="18" height="31" rx="8" fill="#32634b"/><path fill="none" stroke="#203e38" stroke-linecap="round" stroke-linejoin="round" stroke-width="7" d="M96 88V55L68 30L54 41M96 55L124 30L138 41"/><g transform="translate(154 44)"><g fill="#a56327"><ellipse cx="0" cy="0" rx="9" ry="12"/><ellipse cx="12" cy="0" rx="9" ry="12"/></g></g></svg><span>VEGF-AとT細胞のPD-1に結合</span></div></div><figcaption>茶色はVEGF-A、青は血管内皮細胞のVEGFR-2、緑はT細胞のPD-1、黒い線は抗体を示す。ラムシルマブは受容体のVEGFR-2に結合し、VEGF-Aなどがその受容体に結合するのを防ぐ。結合する相手を示す模式図で、薬剤間の効果や出血リスクを比較したものではない。<a href="#r5">[5]</a> <a href="#r7">[7]</a> <a href="#r8">[8]</a></figcaption></figure>
+<h2 class="sec-h2" id="china"><span aria-hidden="true">03</span> HARMONi-A｜中国試験</h2>
+<p>中国の322例で、EGFR-TKI後の化学療法にivonescimabを加えると、無増悪生存期間（PFS）は7.1か月対4.8か月、最終解析の全生存期間（OS）は16.8か月対14.1か月と、いずれも延長した。このうち273例が国際HARMONiにも含まれる。<a href="#r2">[2]</a><a href="#r3">[3]</a></p><p class="jump"><a href="harmoni-a.html">HARMONi-Aの詳細 →</a><a href="harmoni-a.html#discussion">著者の考察と限界</a></p>
+<h2 class="sec-h2" id="global"><span aria-hidden="true">04</span> HARMONi｜国際試験</h2>
+<p>HARMONi-Aの適格例273例に欧米の165例を加えた。無増悪生存期間（PFS）の主解析は345例で、中央値は6.8か月対4.4か月。全438例の全生存期間（OS）は16.8か月対14.0か月で、主解析の有意水準には達しなかった。<a href="#r1">[1]</a></p><p class="jump"><a href="harmoni-global.html">HARMONiの詳細 →</a><a href="harmoni-global.html#discussion">著者の考察と限界</a></p>
+<h2 class="sec-h2" id="mono"><span aria-hidden="true">05</span> HARMONi-2｜単剤の比較</h2>
+<p>PD-L1 TPS 1%以上の398例で、ivonescimab単剤とペムブロリズマブ単剤を比較した。PFSは11.1か月対5.8か月と延長した。初報で未成熟だったOSは、<a href="#wclc">WCLC 2026の第2回中間解析</a>で延長が報告された。化学療法併用との優劣は評価していない。<a href="#r4">[4]</a></p><p class="jump"><a href="harmoni-2.html">HARMONi-2の詳細 →</a><a href="harmoni-2.html#discussion">著者の考察と限界</a></p>
+<h2 class="sec-h2" id="sq"><span aria-hidden="true">06</span> HARMONi-6｜扁平上皮癌</h2>
+<p>PD-L1発現を問わず532例を登録し、両群ともカルボプラチン＋パクリタキセルを併用した。チスレリズマブ群と比べて、ivonescimab群ではPFS（11.1か月対6.9か月）と中間解析のOS（27.9か月対23.7か月）が延長した。<a href="#r5">[5]</a><a href="#r6">[6]</a></p><p class="jump"><a href="harmoni-6.html">HARMONi-6の詳細 →</a><a href="harmoni-6.html#discussion">著者の考察と限界</a></p>
+<h2 class="sec-h2" id="forest"><span aria-hidden="true">07</span> サブグループ解析</h2>
+<p>各試験のフォレストプロットで、全体と脳転移の有無に絞って表示できる。背景因子ごとの推定値には幅があり、群による効果の違いを単独のHRから判断することはできない。</p><p class="jump"><a href="harmoni-a.html#forest">HARMONi-A</a><a href="harmoni-global.html#forest">HARMONi</a><a href="harmoni-2.html#forest">HARMONi-2</a><a href="harmoni-6.html#forest">HARMONi-6</a></p>
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">08</span> 脳転移と頭蓋内評価</h2>
+<p>脳転移がある患者の全身PFSと、頭蓋内での増悪は別の指標である。国際HARMONiでは、全438例について頭蓋内PFSと頭蓋内増悪の累積発生率も探索的に調べた。<a href="#r1">[1]</a></p><p class="jump"><a href="harmoni-a.html#cns">HARMONi-A</a><a href="harmoni-global.html#cns">HARMONi</a><a href="harmoni-2.html#cns">HARMONi-2</a><a href="harmoni-6.html#cns">HARMONi-6</a></p>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">09</span> 安全性と出血リスク</h2><p>各欄はivonescimab群／対照群の人数。試験により併用薬、観察期間、因果関係の判定が異なる。各試験のリンクから詳細を確認できる。</p><div class="table-scroll" tabindex="0" role="region" aria-label="治療関連有害事象（TRAE）｜安全性解析集団"><table class="comp-table d-stack"><caption>治療関連有害事象（TRAE）｜安全性解析集団</caption><thead><tr><th scope="col">試験・時点</th><th scope="col">投与例</th><th scope="col">Grade 3以上</th><th scope="col">死亡</th><th scope="col">中止</th></tr></thead><tbody><tr><th scope="row"><a href="harmoni-a.html#safety">HARMONi-A</a> OS最終</th><td data-col="投与例">161／161</td><td data-col="Grade 3以上">96／72</td><td data-col="死亡">0／1</td><td data-col="中止">18／10</td></tr><tr><th scope="row"><a href="harmoni-global.html#safety">国際HARMONi</a> 主報告</th><td data-col="投与例">218／218</td><td data-col="Grade 3以上">109／92</td><td data-col="死亡">4／5</td><td data-col="中止">27／17</td></tr><tr><th scope="row"><a href="harmoni-2.html#safety">HARMONi-2</a> 初報</th><td data-col="投与例">197／199</td><td data-col="Grade 3以上">58／31</td><td data-col="死亡">1／2</td><td data-col="中止">3／6</td></tr><tr><th scope="row"><a href="harmoni-2.html#os-update">HARMONi-2</a> WCLC 2026</th><td data-col="投与例">197／199</td><td data-col="Grade 3以上">82／43</td><td data-col="死亡">1／3</td><td data-col="中止">8／10</td></tr><tr><th scope="row"><a href="harmoni-6.html#safety">HARMONi-6</a> OS中間</th><td data-col="投与例">266／265</td><td data-col="Grade 3以上">184／156</td><td data-col="死亡">10／11</td><td data-col="中止">14／12</td></tr></tbody></table></div><p class="fine">Aの死亡は病勢進行を除外。国際試験とHARMONi-2初報は病勢進行による死亡を含む。中止は各報告の定義に従い、国際試験は試験薬のいずれか、6は抗体の中止。2の両時点は合算しない。</p><div class="table-scroll" tabindex="0" role="region" aria-label="Grade 3以上の注目すべき毒性｜人数（分母は上表）"><table class="comp-table d-stack"><caption>Grade 3以上の注目すべき毒性｜人数（分母は上表）</caption><thead><tr><th scope="col">試験・時点</th><th scope="col">肺障害</th><th scope="col">出血関連</th><th scope="col">蛋白尿</th><th scope="col">高血圧</th></tr></thead><tbody><tr><th scope="row"><a href="harmoni-a.html#safety">HARMONi-A</a> OS最終</th><td data-col="肺障害">初報を参照</td><td data-col="出血関連">1／0</td><td data-col="蛋白尿">2／0</td><td data-col="高血圧">5／3</td></tr><tr><th scope="row"><a href="harmoni-global.html#safety">国際HARMONi</a></th><td data-col="肺障害">用語別に各論で記載</td><td data-col="出血関連">2／0</td><td data-col="蛋白尿">2／0</td><td data-col="高血圧">8／2</td></tr><tr><th scope="row"><a href="harmoni-2.html#safety">HARMONi-2</a> 初報</th><td data-col="肺障害">2／3</td><td data-col="出血関連">2／1</td><td data-col="蛋白尿">6／0</td><td data-col="高血圧">10／1</td></tr><tr><th scope="row"><a href="harmoni-6.html#safety">HARMONi-6</a> OS中間</th><td data-col="肺障害">7／2</td><td data-col="出血関連">7／2</td><td data-col="蛋白尿">18／0</td><td data-col="高血圧">10／5</td></tr></tbody></table></div><p class="fine">肺障害は2・6の免疫性肺障害。出血は喀血以外も含む。6の重篤な喀血は全Gradeで10/266例対3/265例。重篤性とGradeは異なる分類である。</p><div class="table-scroll" tabindex="0" role="region" aria-label="出血に関する主な除外条件｜初回投与前"><table class="comp-table d-stack"><caption>出血に関する主な除外条件｜初回投与前</caption><thead><tr><th scope="col">試験</th><th scope="col">期間・症状</th><th scope="col">画像・併用薬など</th></tr></thead><tbody><tr><th scope="row">A・国際</th><td data-col="期間・症状">4週間以内の臨床的に重要な出血（喀血を含む）</td><td data-col="画像・併用薬など">14日以内の継続的な抗血小板・抗凝固療法は静脈開存維持目的などの例外を除き除外。</td></tr><tr><th scope="row">2</th><td data-col="期間・症状">1か月以内の臨床的に重要な喀血</td><td data-col="画像・併用薬など">重要血管を取り囲む腫瘍、明らかな壊死・空洞形成と出血リスクを評価。</td></tr><tr><th scope="row">6</th><td data-col="期間・症状">1か月以内の臨床的に重要な出血</td><td data-col="画像・併用薬など">主要血管浸潤や、壊死・空洞形成があり高リスクと判断した例を除外。</td></tr></tbody></table></div><p>いずれも血痰と臨床的に重要な喀血を区別した。各試験の登録基準は、実診療での安全域を示すものではない。</p>
+<p>HARMONi-6には喀血歴のある患者も参加した。ただし、初回投与前1か月以内に喀血などの臨床的に重要な出血があった患者は除外し、痰に血が筋状に混じる程度の血痰は許容した。主要血管への腫瘍浸潤がある場合も除外した。画像上明らかな腫瘍壊死または空洞形成がある場合は、担当医が出血リスクを高いと判断した患者を除外した。<a href="#r6">[6]</a></p><p>OS中間解析時のGrade 3以上の出血関連事象はivonescimab群で7/266例、チスレリズマブ群で2/265例だった。この集計には喀血以外の出血も含まれる。<a href="#r5">[5]</a><a href="#r6">[6]</a></p><details class="extra" id="sq-bleeding"><summary>ベバシズマブでは出血が問題になったのに、なぜ扁平上皮癌で試験できたのか？</summary>
+<p>ベバシズマブの初期試験では、扁平上皮癌の患者で生命を脅かす出血が報告された。<a href="#r6">[6]</a></p>
+<p>先行する第II相試験では、進行扁平上皮癌に対してivonescimabとプラチナ製剤を含む化学療法を併用した。HARMONi-6の試験計画書は、この第II相試験の途中までに得られた抗腫瘍活性と安全性のデータを、併用療法を検証する根拠の一つに挙げている。<a href="#r5">[5]</a></p>
+<p>扁平上皮癌を含むHARMONi-2はivonescimab単剤を評価した。HARMONi-6のスクリーニング開始は2023年8月で、HARMONi-2の初報のデータカットオフ（2024年1月）より早い。<a href="#r4">[4]</a> <a href="#r5">[5]</a></p>
+<p>HARMONi-6では、上記の出血歴や画像所見で患者を選び、両群に同じ化学療法を併用した。比較相手はチスレリズマブであり、ベバシズマブとの出血リスクの差や、二重特異性抗体にすることで出血が減るかは分からない。<a href="#r5">[5]</a> <a href="#r6">[6]</a></p></details>
+<p class="jump"><a href="harmoni-a.html#safety">HARMONi-A</a><a href="harmoni-global.html#safety">HARMONi</a><a href="harmoni-2.html#safety">HARMONi-2</a><a href="harmoni-6.html#safety">HARMONi-6</a></p>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">10</span> 原著・試験登録</h2>
+<p class="fine">各論文のDOIから原著と付録の掲載先へ、NCT番号から試験登録へ移動できます。投与方法は各試験の規定による。</p><ol class="refs">
+<li id="r1">Le X, Passaro A, Zhao Y, et al. Ivonescimab plus chemotherapy versus placebo plus chemotherapy in patients with advanced EGFR-mutated non-small-cell lung cancer after disease progression on EGFR tyrosine kinase inhibitor therapy (HARMONi): a multicentre, randomised, double-blind, phase 3 trial. <i>Lancet Oncol. 2026;27:1094–1109.</i> 2026年9月28日訂正版<br><a href="https://doi.org/10.1016/S1470-2045(26)00282-2">DOI 10.1016/S1470-2045(26)00282-2</a> <a href="https://pubmed.ncbi.nlm.nih.gov/42636833/">PMID 42636833</a> <a href="https://clinicaltrials.gov/study/NCT06396065">NCT06396065</a></li>
+<li id="r2">HARMONi-A Study Investigators. Ivonescimab Plus Chemotherapy in Non–Small Cell Lung Cancer With EGFR Variant: A Randomized Clinical Trial. <i>JAMA. 2024;332:561–570.</i> 2026年1月15日訂正版<br><a href="https://doi.org/10.1001/jama.2024.10613">DOI 10.1001/jama.2024.10613</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38820549/">PMID 38820549</a> <a href="https://clinicaltrials.gov/study/NCT05184712">NCT05184712</a></li>
+<li id="r3">HARMONi-A Study Investigators. Bispecific Antibody Ivonescimab Added to Chemotherapy in EGFR-Variant Non–Small Cell Lung Cancer: The HARMONi-A Randomized Clinical Trial. <i>JAMA. 2026;336:306–314.</i> <br><a href="https://doi.org/10.1001/jama.2026.7745">DOI 10.1001/jama.2026.7745</a> <a href="https://pubmed.ncbi.nlm.nih.gov/42307937/">PMID 42307937</a> <a href="https://clinicaltrials.gov/study/NCT05184712">NCT05184712</a></li>
+<li id="r4">Xiong A, Wang L, Chen J, et al. Ivonescimab versus pembrolizumab for PD-L1-positive non-small cell lung cancer (HARMONi-2): a randomised, double-blind, phase 3 study in China. <i>Lancet. 2025;405:839–849.</i> 2025年10月21日訂正版<br><a href="https://doi.org/10.1016/S0140-6736(24)02722-3">DOI 10.1016/S0140-6736(24)02722-3</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40057343/">PMID 40057343</a> <a href="https://clinicaltrials.gov/study/NCT05499390">NCT05499390</a></li>
+<li id="r5">Chen Z, Yang F, Jiang Z, et al. Ivonescimab plus chemotherapy versus tislelizumab plus chemotherapy as first-line treatment for advanced squamous non-small-cell lung cancer (HARMONi-6): a randomised, double-blind, phase 3 trial. <i>Lancet. 2025;406:2078–2088.</i> 2026年1月15日訂正版<br><a href="https://doi.org/10.1016/S0140-6736(25)01848-3">DOI 10.1016/S0140-6736(25)01848-3</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41125109/">PMID 41125109</a> <a href="https://clinicaltrials.gov/study/NCT05840016">NCT05840016</a></li>
+<li id="r6">Lu S, Liu B, Luo Y, et al. Ivonescimab plus chemotherapy versus tislelizumab plus chemotherapy in advanced squamous non-small-cell lung cancer (HARMONi-6): interim overall survival analysis of a randomised, double-blind, phase 3 trial in China. <i>Lancet. 2026;407:2620–2629.</i> <br><a href="https://doi.org/10.1016/S0140-6736(26)00966-9">DOI 10.1016/S0140-6736(26)00966-9</a> <a href="https://pubmed.ncbi.nlm.nih.gov/42218899/">PMID 42218899</a> <a href="https://clinicaltrials.gov/study/NCT05840016">NCT05840016</a></li>
+<li id="r7">Socinski MA, Jotte RM, Cappuzzo F, et al. Atezolizumab for First-Line Treatment of Metastatic Nonsquamous NSCLC. <i>N Engl J Med. 2018;378:2288–2301.</i><br><a href="https://doi.org/10.1056/NEJMoa1716948">DOI 10.1056/NEJMoa1716948</a> <a href="https://pubmed.ncbi.nlm.nih.gov/29863955/">PMID 29863955</a></li>
+<li id="r8">Garon EB, Ciuleanu TE, Arrieta O, et al. Ramucirumab plus docetaxel versus placebo plus docetaxel for second-line treatment of stage IV non-small-cell lung cancer after disease progression on platinum-based therapy (REVEL): a multicentre, double-blind, randomised phase 3 trial. <i>Lancet. 2014;384:665–673.</i><br><a href="https://doi.org/10.1016/S0140-6736(14)60845-X">DOI 10.1016/S0140-6736(14)60845-X</a> <a href="https://pubmed.ncbi.nlm.nih.gov/24933332/">PMID 24933332</a></li>
+<li id="gl">日本肺癌学会編．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html">肺癌診療ガイドライン2026年版　Ⅳ期非小細胞肺癌の薬物療法</a>（CQ51、63、64）．</li><li>厚生労働省．<a href="https://jrct.mhlw.go.jp/latest-detail/jRCT2031250093">jRCT2031250093（転移性非小細胞肺癌、治験薬の承認区分）</a>．<a href="https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0010.html">PMDA 新医薬品の承認品目一覧</a>．2026年12月確認．</li><li id="wclc">Zhou C, et al. Overall Survival Analysis From HARMONi-2: Ivonescimab vs Pembrolizumab as First-line Treatment for PD-L1-Positive NSCLC. WCLC 2026. 口演資料・<a href="https://www.iaslc.org/iaslc-news/press-release/late-breaking-harmoni-2-analysis-shows-ivonescimab-significantly-improves">IASLC公式発表</a>．</li></ol>
+<p class="fine">最終更新　2026年12月22日　国内の位置づけ、治療別比較、HARMONi-2の学会報告を追加。</p><p class="fine">2026年12月21日　初版。4試験の原著とHARMONi-A、HARMONi-6のOS更新を収載。作用機序、試験デザイン、サブグループ解析、頭蓋内評価、出血関連事象を追記。同日、総覧と4試験の詳細に分割。3剤の比較図にVEGF-AとVEGFR-2の違いを示し、扁平上皮癌での開発背景と試験の時系列を補足。</p>
+
+</main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
