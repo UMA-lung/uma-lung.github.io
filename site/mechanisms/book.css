@@ -1,0 +1,10 @@
+html.alt body{margin:0;padding:0;max-width:none;background:#fbf9f2}
+#nav-placeholder{position:sticky;top:0;z-index:1000;min-height:52px}
+#lungatlas-nav{margin:0;max-width:none;border-radius:0}
+#lungatlas-nav .nav-hamburger{box-shadow:none;min-width:0;min-height:0;background:transparent}
+.moa-book{background:transparent;padding-top:12px;font-family:Inter,"Hiragino Sans",sans-serif}
+.moa-book :is(h1,h2){color:#0d5c3a}
+.moa-book [id]{scroll-margin-top:78px}
+.moa-book .topic-return,.moa-crumb,.moa-crumb a{font-size:14px;color:#0d5c3a}
+.moa-book .topic-return{display:inline-block;margin-bottom:12px;text-decoration:underline}
+@media print{#nav-placeholder,.moa-crumb,.topic-return,.backread{display:none}}
