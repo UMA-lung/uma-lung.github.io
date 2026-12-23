@@ -1,1085 +1,342 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADAURA 詳細解説 — LungAtlas</title>
+<title>ADAURA｜術後補助療法 — LungAtlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface2: #f4f2ec;
-  --border: #e3e1da;
-  --border2: #d3d1c7;
-  --green-dark: #0d5c3a;
-  --green-mid: #1a7a4e;
-  --green-light: #e4f0e8;
-  --green-pale: #f0f7f2;
-  --blue-dark: #0c3d6e;
-  --blue-light: #e3edf8;
-  --purple-dark: #3b2d7a;
-  --purple-light: #eeebfb;
-  --amber-dark: #6b3d00;
-  --amber-light: #fdf0d8;
-  --red-dark: #6b1c1c;
-  --red-light: #fce8e8;
-  --text: #1a1a18;
-  --text2: #57564f;
-  --text3: #8a8880;
-  --font: 'Inter', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --radius: 10px;
-  --radius-lg: 14px;
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
   --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
   --serif:'Source Serif 4','Noto Serif JP',serif;
 }
 /* 見出しserif（第2段階） */
 .art-h1,.sec-h2{font-family:var(--serif)}
 
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
 
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.6;
-}
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+.main .results{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 20px}.results caption{text-align:left;color:var(--green-dark);padding-block:8px;font-weight:600}.results :is(td,th){text-align:right;padding:10px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.results th:first-child{text-align:left;width:40%;font-weight:500}.results thead{background:var(--surface2)}.series{margin:16px 0;color:var(--green-dark);font-size:14px}.series div{display:grid;grid-template-columns:4em 1fr 4em;align-items:center;gap:6px;margin-top:5px}.series b{text-align:right;font-variant-numeric:tabular-nums}.track{background:var(--surface2)}.track i{display:block;height:12px;background:#15674b;print-color-adjust:exact}.series div+div i{background:#997043}.main .route{border-block:1px solid var(--border);display:flex;gap:8px 20px;flex-wrap:wrap;padding:15px 0}.main figure{margin:18px 0}.main .refs a{overflow-wrap:anywhere}.main .refs{overflow-wrap:anywhere}@media(max-width:540px){.main .results{font-size:13px}.main .results :is(th,td){padding:8px 3px}.main .results th:first-child{width:36%}}@media print{figure,tr,.arm{break-inside:avoid}}
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:calc(50% - 8px);border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main .duration,.main .interval{white-space:nowrap;font-variant-numeric:tabular-nums}
+.main .methods{margin:16px 0;padding-block:10px;border-block:1px solid var(--border)}
+.main .methods summary{font-size:14px}
+.main .methods[open] summary{margin-bottom:10px}
+@media(max-width:540px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.lung-note .speech:before{top:20px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.lung-note .speech:before{display:none}.main .methods>summary{list-style:none}.main .methods>*{display:block}}
 
-.layout { display: flex; min-height: calc(100vh - 52px); }
 
-.sidebar {
-  width: 220px; flex-shrink: 0; background: var(--surface);
-  border-right: 1px solid var(--border); padding: 20px 0;
-  position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
-}
-.sb-section { margin-bottom: 4px; }
-.sb-head {
-  font-size: 10px; font-weight: 600; letter-spacing: .07em;
-  color: var(--text3); padding: 8px 18px 4px; text-transform: uppercase;
-}
-.sb-item {
-  display: block; padding: 8px 18px; font-size: 12.5px; color: var(--text2);
-  text-decoration: none; border-left: 2px solid transparent;
-  transition: all .15s; cursor: pointer; line-height: 1.4;
-}
-.sb-item:hover { background: var(--green-pale); color: var(--green-dark); }
-.sb-item.active {
-  background: var(--green-light); color: var(--green-dark);
-  font-weight: 500; border-left-color: var(--green-mid);
-}
-.sb-sub {
-  display: block; padding: 5px 18px 5px 30px; font-size: 11.5px;
-  color: var(--text3); text-decoration: none; cursor: pointer; transition: color .15s;
-}
-.sb-sub:hover { color: var(--green-dark); font-weight: 500; }
-.sb-sub.active { color: var(--green-dark); font-weight: 500; }
 
-.main { flex: 1; padding: 28px 36px 60px; max-width: 900px; }
+.main .dose,.main .study{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+.main :is(.dose,.study) :is(th,td){text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+.main :is(.dose,.study) th{font-weight:600;color:var(--green-dark)}
+.main .study th{width:26%;white-space:nowrap}
+.main .dose thead,.main .study th,.main .results .ratio{background:var(--surface2)}
+.main .dose td,.main .dose th[scope=row]{white-space:nowrap}
+.main .dose .group th{font-size:0.93em;background:#f4f0e6;color:#62491e}
+.main .dose caption{text-align:left;padding-bottom:7px;font-weight:600;color:var(--green-dark)}
+.main .carry{border-left:3px solid var(--green-mid);padding-left:14px;margin:15px 0}
+.main .carry strong{display:block;color:var(--green-dark)}
+.main .methods dl{display:grid;grid-template-columns:auto 1fr;gap:5px 15px;font-size:14px}
+.main .methods dt{font-weight:600}
+.main .methods dd{margin:0}
+.main .results .ratio :is(th,td){color:var(--green-dark);font-size:0.94em;padding-block:6px}
+.main .results .key :is(td,th){font-weight:600;background:#edf3ea}
+@media(max-width:540px){.main .dose,.main .study{font-size:14px}.main :is(.dose,.study) :is(th,td){padding:7px 4px}.main .study th{width:29%}}
+@media(max-width:355px){.main .dose{font-size:13px}}
 
-.crumb { font-size: 11.5px; color: var(--text3); margin-bottom: 10px; }
-.crumb span { color: var(--green-mid); }
-.crumb a { color: var(--text3); text-decoration: none; }
-.crumb a:hover { color: var(--green-mid); }
-
-.updated {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 500; color: var(--green-dark);
-  background: var(--green-light); padding: 4px 12px;
-  border-radius: 20px; margin-bottom: 14px;
-}
-.updated::before { content: '↻'; font-size: 12px; }
-
-.art-h1 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
-
-/* Hero banner */
-.hero-banner {
-  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
-  color: #fff; border-radius: var(--radius-lg); padding: 22px 26px;
-  margin-bottom: 20px;
-}
-.hero-message {
-  font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 10px;
-}
-.hero-sub {
-  font-size: 12.5px; color: rgba(255,255,255,0.85); line-height: 1.8;
-}
-
-.lead {
-  font-size: 13.5px; color: var(--text2); line-height: 1.75;
-  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
-}
-
-.sec-h2 {
-  font-size: 14px; font-weight: 600; color: var(--text);
-  margin: 28px 0 12px; display: flex; align-items: center; gap: 8px;
-}
-.sec-h2::before {
-  content: ''; display: block; width: 3px; height: 15px;
-  background: var(--green-mid); border-radius: 2px; flex-shrink: 0;
-}
-
-.sec-h3 {
-  font-size: 13px; font-weight: 600; color: var(--text2);
-  margin: 20px 0 10px; padding-left: 10px;
-  border-left: 2px solid var(--border2);
-}
-
-/* Note / Info boxes */
-.note-box {
-  background: var(--surface2); border: 1px solid var(--border2);
-  border-radius: var(--radius); padding: 12px 14px;
-  font-size: 12.5px; color: var(--text2); line-height: 1.7;
-}
-.info-box {
-  background: var(--amber-light); border-left: 3px solid #d97a00;
-  border-radius: 0 8px 8px 0; padding: 11px 14px;
-  font-size: 12.5px; color: var(--amber-dark); line-height: 1.75; margin: 14px 0;
-}
-.caution-box {
-  background: var(--red-light); border-left: 3px solid #c0392b;
-  border-radius: 0 8px 8px 0; padding: 11px 14px;
-  font-size: 12.5px; color: var(--red-dark); line-height: 1.75; margin: 14px 0;
-}
-.tip-box {
-  background: var(--blue-light); border-left: 3px solid #1a6fbd;
-  border-radius: 0 8px 8px 0; padding: 11px 14px;
-  font-size: 12.5px; color: var(--blue-dark); line-height: 1.75; margin: 14px 0;
-}
-.warn-box {
-  background: var(--red-light); border-left: 3px solid #c0392b;
-  border-radius: 0 8px 8px 0; padding: 11px 14px;
-  font-size: 12.5px; color: var(--red-dark); line-height: 1.75; margin: 14px 0;
-}
-
-/* Cards */
-.trial-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); margin-bottom: 16px; overflow: hidden;
-}
-.tc-top { padding: 18px 20px 16px; border-bottom: 1px solid var(--border); }
-.tc-body { padding: 16px 20px; }
-.tc-meta {
-  display: flex; align-items: center; gap: 8px;
-  flex-wrap: wrap; margin-bottom: 10px;
-}
-.trial-link {
-  font-size: 13.5px; font-weight: 600; color: var(--green-dark);
-  text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--mono); letter-spacing: .01em;
-}
-.trial-link:hover { opacity: .7; }
-.trial-link .ext { font-size: 11px; opacity: .7; }
-.jbadge {
-  font-size: 10.5px; font-weight: 500; padding: 2px 9px;
-  border-radius: 8px; white-space: nowrap;
-}
-.j-nejm  { background: var(--blue-light); color: var(--blue-dark); }
-.j-jco   { background: var(--purple-light); color: var(--purple-dark); }
-.j-annoncol { background: var(--amber-light); color: var(--amber-dark); }
-.ybadge {
-  font-size: 10.5px; color: var(--text3);
-  background: var(--surface2); padding: 2px 8px; border-radius: 8px;
-}
-.drug-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
-.drug-sub { font-size: 12.5px; color: var(--text2); margin-bottom: 12px; }
-
-/* Stat boxes */
-.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
-.stat { background: var(--green-pale); border-radius: 8px; padding: 10px 13px; }
-.stat-val { font-size: 17px; font-weight: 600; color: var(--green-dark); font-family: var(--mono); }
-.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
-.stat-vs { font-size: 11px; color: var(--text2); margin-top: 2px; }
-
-/* Tables */
-.data-table {
-  width: 100%; border-collapse: collapse; font-size: 12.5px;
-  margin-bottom: 12px; overflow-x: auto; display: block;
-}
-.data-table th {
-  padding: 9px 12px; text-align: left; font-weight: 600; color: var(--text);
-  background: var(--surface2); border-bottom: 2px solid var(--border2);
-  white-space: nowrap;
-}
-.data-table td {
-  padding: 8px 12px; border-bottom: 1px solid var(--border);
-  color: var(--text2); vertical-align: top; line-height: 1.6;
-}
-.data-table tr:nth-child(even) td { background: var(--green-pale); }
-.data-table tr:last-child td { border-bottom: none; }
-.td-key { font-weight: 500; color: var(--text); white-space: nowrap; }
-.td-osi { color: var(--green-dark); font-weight: 500; }
-.td-placebo { color: var(--text3); }
-
-sup.ref {
-  font-size: 9px; color: var(--green-dark); font-weight: 600;
-  vertical-align: super; font-family: var(--mono);
-}
-
-/* Reference list */
-.ref-list {
-  list-style: none; counter-reset: ref-counter;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.ref-list li {
-  counter-increment: ref-counter;
-  display: flex; gap: 8px; align-items: flex-start;
-  font-size: 11.5px; color: var(--text2); line-height: 1.65;
-}
-.ref-list li::before {
-  content: '[' counter(ref-counter) ']';
-  font-family: var(--mono); font-size: 10.5px; color: var(--green-dark);
-  font-weight: 600; flex-shrink: 0; padding-top: 1px;
-  min-width: 28px;
-}
-.ref-list a { color: var(--green-mid); text-decoration: none; }
-.ref-list a:hover { text-decoration: underline; }
-
-/* Trial meta row */
-.trial-meta-row {
-  display: flex; gap: 8px; flex-wrap: wrap;
-  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
-}
-.trial-meta-item { background: var(--surface2); border-radius: 6px; padding: 6px 10px; font-size: 11px; }
-.meta-label { font-weight: 600; color: var(--text3); margin-right: 4px; }
-.meta-val { color: var(--text2); }
-.meta-val a { color: var(--green-dark); text-decoration: none; }
-
-/* GL list */
-.gl-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
-.gl-item {
-  display: flex; align-items: flex-start; gap: 8px;
-  border-radius: 8px; padding: 9px 13px; font-size: 12px; line-height: 1.65;
-}
-.gl-jp { background: var(--green-light); color: var(--green-dark); }
-.gl-us { background: var(--blue-light); color: var(--blue-dark); }
-.gl-eu { background: var(--purple-light); color: var(--purple-dark); }
-.gl-flag { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
-
-/* Body text */
-.trial-desc { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
-.body-text { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
-
-/* Bullet lists */
-.point-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.point-list li {
-  display: flex; gap: 8px; align-items: flex-start;
-  font-size: 12.5px; color: var(--text2); line-height: 1.65;
-}
-.point-list li::before { content: '•'; color: var(--green-mid); flex-shrink: 0; font-weight: 600; }
-.point-list.pros li::before { color: var(--green-dark); }
-.point-list.cons li::before { content: '△'; color: #c0392b; font-size: 11px; }
-
-/* Review card */
-.review-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 16px;
-}
-.review-half {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
-}
-.review-col {
-  background: var(--surface2); border-radius: var(--radius);
-  padding: 14px 16px;
-}
-.review-col-title {
-  font-size: 11.5px; font-weight: 600; margin-bottom: 10px;
-  letter-spacing: .03em;
-}
-.rc-pros { color: var(--green-dark); }
-.rc-cons { color: var(--red-dark); }
-
-/* Comp table (design table) */
-.comp-table {
-  width: 100%; border-collapse: collapse; font-size: 12.5px;
-  margin-bottom: 12px;
-}
-.comp-table th {
-  padding: 9px 12px; text-align: left; font-weight: 600; color: var(--text);
-  background: var(--surface2); border-bottom: 2px solid var(--border2);
-}
-.comp-table td {
-  padding: 8px 12px; border-bottom: 1px solid var(--border);
-  color: var(--text2); vertical-align: top; line-height: 1.6;
-}
-.comp-table tr:last-child td { border-bottom: none; }
-.comp-table .ct-key { font-weight: 500; color: var(--text); width: 180px; }
-
-.footer {
-  background: var(--surface); border-top: 1px solid var(--border);
-  padding: 20px 36px; font-size: 12px; color: var(--text3);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.footer-logo { font-weight: 600; color: var(--text); }
-.footer-logo span { color: var(--green-mid); }
-
-@media (max-width: 768px) {
-  .sidebar { display: none; }
-  .main { padding: 20px 18px 40px; }
-  .stat-row { grid-template-columns: 1fr 1fr; }
-  .review-half { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-}
-</style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
-</head>
-<body>
-
-<div id="nav-placeholder"></div>
+.main .results .ratio td{text-align:center}
+.main .results th:first-child{width:33%}
+.main .study th{white-space:normal}
+.main .series div{grid-template-columns:6em 1fr 3.6em}
+.main .dose th[scope=row],.main .dose td{white-space:normal;overflow-wrap:anywhere}
+.main .dose .duration{white-space:nowrap}
+.main .dose th:first-child{width:34%}
+.main .dose abbr{white-space:nowrap}
+.main .sec-h3,.main [id]{scroll-margin-top:90px}
+.main .sec-h3{font-size:17px;margin:26px 0 10px;color:var(--green-dark)}
+.main .results td{font-variant-numeric:tabular-nums}
+.main .refs li{margin-bottom:12px}
+.main .study th{vertical-align:top}
+@media(max-width:540px){.main .series{font-size:13px}.main .results th:first-child{width:34%}.main .results thead th{word-break:normal}.main .sec-h3{font-size:16px}}
+@media print{.main .methods>*{display:block!important}.main .series,.main .dose{break-inside:avoid}}
+</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
 <script>
-fetch('/lungatlas/nav.html')
-  .then(function(r){ return r.text(); })
-  .then(function(h){
-    document.getElementById('nav-placeholder').innerHTML = h;
-    if (!document.getElementById('la-mobile')) {
-      var s = document.createElement('script');
-      s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
-      document.body.appendChild(s);
-    }
-  });
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
 </script>
-
 <div class="layout">
-  <aside class="sidebar">
-    <div class="sb-section">
-      <div class="sb-head">術後補助療法</div>
-      <a class="sb-item" href="/lungatlas/adjuvant.html">術後補助療法</a>
-      <a class="sb-sub active" href="/lungatlas/adaura.html">└ ADAURA 詳細</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-alina">└ ALINA（ALK）</a>
-      <a class="sb-sub" href="/lungatlas/adjuvant.html#p-impower">└ IMpower010</a>
-    </div>
-    <div class="sb-section">
-      <div class="sb-head">このページ</div>
-      <a class="sb-sub" href="#trial-overview">試験概要</a>
-      <a class="sb-sub" href="#background">試験背景</a>
-      <a class="sb-sub" href="#design">試験デザイン</a>
-      <a class="sb-sub" href="#eligibility">対象患者・適格基準</a>
-      <a class="sb-sub" href="#dfs-data">主要データ表（DFS）</a>
-      <a class="sb-sub" href="#os-data">OS最終解析</a>
-      <a class="sb-sub" href="#stage-subgroup">Stage別サブグループ</a>
-      <a class="sb-sub" href="#chemo-subgroup">術後化学療法有無別</a>
-      <a class="sb-sub" href="#subgroup">全サブグループ解析</a>
-      <a class="sb-sub" href="#cns-recurrence">CNS再発・再発パターン</a>
-      <a class="sb-sub" href="#surgical">外科的側面</a>
-      <a class="sb-sub" href="#safety">安全性</a>
-      <a class="sb-sub" href="#guidelines">位置づけ・GL</a>
-      <a class="sb-sub" href="#neutral-review">総合評価</a>
-      <a class="sb-sub" href="#references">参考文献</a>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › <a href="/lungatlas/adjuvant.html">術後補助療法</a> › <span>ADAURA</span></div>
-    <div class="updated">最終更新 2026年6月 — NEJM 2020（DFS初回）・JCO 2023（DFS最終）・NEJM 2023（OS最終解析）基準</div>
-    <h1 class="art-h1" id="trial-overview">ADAURA<br>詳細解説</h1>
-
-    <!-- Hero Banner -->
-    <div class="hero-banner">
-      <div class="hero-message">
-        完全切除EGFR変異陽性（exon19del/L858R）NSCLCに対する術後補助オシメルチニブ（最長3年）が、DFSに続きOS最終解析でも有意な延長を示したPhase III試験。EGFR陽性早期肺癌の術後補助療法の中心的エビデンス。
-      </div>
-      <div class="hero-sub">
-        ADAURAはStage IB–IIIA（AJCC第7版）の完全切除EGFR変異陽性NSCLCを対象に、術後補助オシメルチニブ80mg/日 vs プラセボを比較した国際共同・二重盲検・プラセボ対照Phase III試験。術後白金併用化学療法は施行・不施行を問わない。DFS（主要評価Stage II–IIIA）でHR 0.17、OS最終解析でHR 0.49と一貫したベネフィットを示した。プラセボ対照であり、術後化学療法を置換する設計ではない点に注意。長期追跡においてDFS・OSいずれもベネフィットが維持された（DFS最終解析 JCO 2023・OS最終解析 NEJM 2023）。
-      </div>
-    </div>
-
-    <!-- 試験概要カード -->
-    <div class="trial-card">
-      <div class="tc-top">
-        <div class="tc-meta">
-          <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2027071" target="_blank" rel="noopener">ADAURA（DFS）<span class="ext">↗</span></a>
-          <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2304594" target="_blank" rel="noopener" style="margin-left:4px">ADAURA（OS最終）<span class="ext">↗</span></a>
-          <span class="jbadge j-nejm">NEJM 2020（DFS）</span>
-          <span class="jbadge j-jco">JCO 2023（DFS最終）</span>
-          <span class="jbadge j-nejm">NEJM 2023（OS最終）</span>
-          <span class="ybadge">Phase III · n=682 · Stage IB–IIIA（AJCC第7版）</span>
-        </div>
-        <div class="drug-title">オシメルチニブ 80mg/日 経口 ×最長3年 → vs プラセボ</div>
-        <div class="drug-sub">完全切除NSCLC · EGFR exon19del/L858R · Stage IB–IIIA（AJCC第7版）· 術後白金併用化学療法は施行・不施行を問わない</div>
-        <div class="stat-row">
-          <div class="stat">
-            <div class="stat-val">HR 0.17</div>
-            <div class="stat-label">DFS（Stage II–IIIA, 主要評価）</div>
-            <div class="stat-vs">vs プラセボ（99.06%CI 0.11–0.26）NEJM 2020<sup class="ref">[1]</sup></div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">HR 0.49</div>
-            <div class="stat-label">OS（IB–IIIA, 最終解析）</div>
-            <div class="stat-vs">5年OS 88% vs 78%・NEJM 2023<sup class="ref">[3]</sup></div>
-          </div>
-          <div class="stat">
-            <div class="stat-val">HR 0.18</div>
-            <div class="stat-label">CNS DFS（IB–IIIA全体）</div>
-            <div class="stat-vs">0.10–0.33・中枢神経再発抑制<sup class="ref">[1]</sup></div>
-          </div>
-        </div>
-      </div>
-      <div class="tc-body">
-        <div class="trial-meta-row">
-          <div class="trial-meta-item"><span class="meta-label">PMID（DFS初回）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/32955177/" target="_blank" rel="noopener">32955177 ↗</a></span></div>
-          <div class="trial-meta-item"><span class="meta-label">PMID（OS最終）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/37272535/" target="_blank" rel="noopener">37272535 ↗</a></span></div>
-          <div class="trial-meta-item"><span class="meta-label">PMID（DFS最終・JCO）</span><span class="meta-val"><a href="https://pubmed.ncbi.nlm.nih.gov/36720083/" target="_blank" rel="noopener">36720083 ↗</a></span></div>
-          <div class="trial-meta-item"><span class="meta-label">Stage分類</span><span class="meta-val">AJCC第7版</span></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. 試験背景 -->
-    <h2 class="sec-h2" id="background">試験背景</h2>
-    <div class="note-box">
-      <p style="margin-bottom:8px">切除可能NSCLCは全体の約30%を占める。完全切除後も再発リスクは高く、Stage IBで約45%、Stage IIIで約76%が再発または死亡する（術後化学療法施行の有無を問わず；LACE meta-analysis等）。</p>
-      <p style="margin-bottom:8px">術後白金併用化学療法による上乗せは限定的で、再発・死亡リスクの相対的減少は約16%、5年死亡リスクの絶対的改善は約5%にとどまる（LACE meta-analysis）。</p>
-      <p style="margin-bottom:8px">第1世代EGFR-TKI（ゲフィチニブ・エルロチニブ）を術後補助に用いたADJUVANT/CTONG1104試験等はDFS改善を示したが、OS延長は示せず、CNS再発が多い傾向があった。</p>
-      <p>オシメルチニブは第3世代・不可逆的EGFR-TKIで、感受性変異（exon19del/L858R）とT790M耐性変異を阻害し、血液脳関門（BBB）透過性が高い。進行期の1次治療試験（FLAURA）でゲフィチニブ・エルロチニブに対しPFS・OS優越性を示した。これを背景に術後補助への応用が検証された。</p>
-    </div>
-
-    <!-- 3. 試験デザイン -->
-    <h2 class="sec-h2" id="design">試験デザイン</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th class="ct-key">項目</th>
-              <th>内容</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="ct-key">正式名称</td>
-              <td>ADAURA（NCT02511106）</td>
-            </tr>
-            <tr>
-              <td class="ct-key">試験相</td>
-              <td>第III相・国際共同・二重盲検・プラセボ対照・無作為化</td>
-            </tr>
-            <tr>
-              <td class="ct-key">無作為化比</td>
-              <td>1:1（osimertinib 339例 / placebo 343例）</td>
-            </tr>
-            <tr>
-              <td class="ct-key">盲検化</td>
-              <td>二重盲検（患者・治験担当医とも盲検）</td>
-            </tr>
-            <tr>
-              <td class="ct-key">層別化因子</td>
-              <td>病期（IB/II/IIIA）× EGFR変異型（Ex19del/L858R）× 人種（アジア/非アジア）</td>
-            </tr>
-            <tr>
-              <td class="ct-key">投与</td>
-              <td>オシメルチニブ80mg/日 または プラセボ、最長3年（再発・中止基準到達まで）</td>
-            </tr>
-            <tr>
-              <td class="ct-key">主要評価項目</td>
-              <td>Stage II–IIIA集団のDFS（治験担当医評価）</td>
-            </tr>
-            <tr>
-              <td class="ct-key">副次評価項目</td>
-              <td>Stage IB–IIIA全体のDFS、OS、安全性、QOL</td>
-            </tr>
-            <tr>
-              <td class="ct-key">探索的評価項目</td>
-              <td>再発部位（CNS含む）、CNS再発までの時間、後治療の種類・時間</td>
-            </tr>
-            <tr>
-              <td class="ct-key">スポンサー</td>
-              <td>AstraZeneca</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="info-box">
-      初回DFS解析は、独立データモニタリング委員会の勧告により予定より約2年早く非盲検化・報告された（2020年4月勧告、data cutoff 2020年1月17日）。OS解析は別途planned final analysisとして実施（data cutoff 2023年1月27日、約20%成熟度）。
-    </div>
-
-    <!-- 4. 対象患者・適格基準 -->
-    <h2 class="sec-h2" id="eligibility">対象患者・適格基準</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th class="ct-key">区分</th>
-              <th>内容</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="ct-key">組み入れ</td>
-              <td>18歳以上（日本・台湾は20歳以上）／WHO PS 0–1／原発非扁平上皮NSCLC（腺癌など）／病理病期 IB・II・IIIA（AJCC第7版）／中央検査でEGFR exon19delまたはL858R確認／完全切除（断端陰性必須）／適切なリンパ節郭清</td>
-            </tr>
-            <tr>
-              <td class="ct-key">主な除外</td>
-              <td>区域切除・楔状切除のみ（肺葉以上の切除が必須）／術前化学療法／術前・術後・予定放射線療法／既往のneo/adjuvant EGFR-TKI使用</td>
-            </tr>
-            <tr>
-              <td class="ct-key">日本での制限</td>
-              <td><strong>日本ではStage IB症例は除外</strong>（Supplementary Methodsに明記）</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="note-box">
-      術後白金併用化学療法は無作為化前に施行可（必須ではない）。化学療法施行の判断は無作為化登録前に医師・患者が決定した。手術から無作為化までの間隔は、化学療法施行例で最大26週、非施行例で最大10週。
-    </div>
-
-    <!-- 5. 主要データ表 — DFS -->
-    <h2 class="sec-h2" id="dfs-data">有効性 — DFS</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:220px">エンドポイント</th>
-              <th style="min-width:160px">オシメルチニブ</th>
-              <th style="min-width:120px">プラセボ</th>
-              <th style="min-width:220px">HR (CI) / 出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">DFS Stage II–IIIA（24ヶ月・主要評価）</td>
-              <td class="td-osi">90%</td>
-              <td class="td-placebo">44%</td>
-              <td>HR 0.17（99.06%CI 0.11–0.26）p&lt;0.001 · NEJM 2020<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">DFS IB–IIIA全体（24ヶ月）</td>
-              <td class="td-osi">89%</td>
-              <td class="td-placebo">52%</td>
-              <td>HR 0.20（99.12%CI 0.14–0.30）p&lt;0.001 · NEJM 2020<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">中央値DFS Stage II–IIIA</td>
-              <td class="td-osi">NR（38.8–NC）</td>
-              <td class="td-placebo">19.6ヶ月（16.6–24.5）</td>
-              <td>— · NEJM 2020<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">中央値DFS IB–IIIA全体</td>
-              <td class="td-osi">NR</td>
-              <td class="td-placebo">27.5ヶ月（22.0–35.0）</td>
-              <td>— · NEJM 2020<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">DFS Stage II–IIIA（最終・4年DFS率）</td>
-              <td class="td-osi">70%</td>
-              <td class="td-placebo">29%</td>
-              <td>HR 0.23（0.18–0.30）· JCO 2023<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">DFS IB–IIIA全体（最終・4年DFS率）</td>
-              <td class="td-osi">73%</td>
-              <td class="td-placebo">38%</td>
-              <td>HR 0.27（0.21–0.34）· JCO 2023<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">中央値DFS Stage II–IIIA（最終）</td>
-              <td class="td-osi">65.8ヶ月（54.4–NC）</td>
-              <td class="td-placebo">21.9ヶ月（16.6–27.5）</td>
-              <td>JCO 2023<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">中央値DFS IB–IIIA全体（最終）</td>
-              <td class="td-osi">65.8ヶ月（61.7–NC）</td>
-              <td class="td-placebo">28.1ヶ月（22.1–35.0）</td>
-              <td>JCO 2023<sup class="ref">[2]</sup></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="note-box">
-      JCO 2023のDFS最終解析（data cutoff 2022年4月11日）は探索的解析として報告（初回解析でαを消費済みのため正式な統計検定は予定されず）。DFSベネフィットは長期追跡でも維持された。
-    </div>
-
-    <!-- 6. OS最終解析 -->
-    <h2 class="sec-h2" id="os-data">有効性 — OS最終解析（NEJM 2023）</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:180px">解析集団</th>
-              <th style="min-width:150px">5年OS率 osi</th>
-              <th style="min-width:150px">5年OS率 placebo</th>
-              <th style="min-width:200px">HR (95.03%CI)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">Stage II–IIIA</td>
-              <td class="td-osi">85%</td>
-              <td class="td-placebo">73%</td>
-              <td>HR 0.49（0.33–0.73）p&lt;0.001<sup class="ref">[3]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">Stage IB–IIIA全体</td>
-              <td class="td-osi">88%</td>
-              <td class="td-placebo">78%</td>
-              <td>HR 0.49（0.34–0.70）p&lt;0.001<sup class="ref">[3]</sup></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="info-box">
-      OS最終解析（data cutoff 2023年1月27日）。Stage II–IIIAで100死亡（21%成熟度）、全体で124死亡（18%成熟度）。OSの統計学的有意水準は階層的検定・Haybittle-Peto法により最終解析で両側P&lt;0.0497に設定。Kaplan-Meier曲線は早期に分離し5年以降も維持。
-    </div>
-    <div class="warn-box">
-      <strong>後治療クロスオーバーの影響：</strong>プラセボ群は再発後にオシメルチニブへ移行可能（2020年7月プロトコル改訂以降）。後治療を受けた割合はオシメルチニブ群22% vs プラセボ群54%で、最多はEGFR-TKI（うちオシメルチニブ最多）。プラセボ群の後治療オシメルチニブがOSを延長方向に働かせた可能性があり、観察されたOS HR 0.49は真のベネフィットを過小評価している可能性がある（原著も後治療の寄与は評価不能と明記）。なお、プラセボ群の5年OS（IIIA 67%〜IB 88%）は歴史的データより高めで、診断・管理の進歩を反映している可能性がある。
-    </div>
-
-    <!-- 7. Stage別サブグループ -->
-    <h2 class="sec-h2" id="stage-subgroup">Stage別サブグループ（DFS・OS）</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:100px">病期</th>
-              <th style="min-width:60px">n</th>
-              <th style="min-width:180px">DFS HR（95%CI）</th>
-              <th style="min-width:180px">OS HR（95%CI）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">Stage IB</td>
-              <td>212</td>
-              <td class="td-osi">0.39（0.18–0.76）</td>
-              <td>0.44（0.17–1.02）</td>
-            </tr>
-            <tr>
-              <td class="td-key">Stage II</td>
-              <td>236</td>
-              <td class="td-osi">0.17（0.08–0.31）</td>
-              <td>0.63（0.34–1.12）</td>
-            </tr>
-            <tr>
-              <td class="td-key">Stage IIIA</td>
-              <td>234</td>
-              <td class="td-osi">0.12（0.07–0.20）</td>
-              <td>0.37（0.20–0.64）</td>
-            </tr>
-          </tbody>
-        </table>
-        <p style="font-size:10.5px;color:var(--text3);margin-top:6px">OS HR：NEJM 2023 OS論文 Table 2<sup class="ref">[3]</sup>（病期別OSは探索的解析・多重性未調整）</p>
-      </div>
-    </div>
-    <div class="stat-row">
-      <div class="stat">
-        <div class="stat-val">88% vs 71%</div>
-        <div class="stat-label">24ヶ月DFS率（Stage IB）</div>
-        <div class="stat-vs">NEJM 2020<sup class="ref">[1]</sup></div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">91% vs 56%</div>
-        <div class="stat-label">24ヶ月DFS率（Stage II）</div>
-        <div class="stat-vs">NEJM 2020<sup class="ref">[1]</sup></div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">88% vs 32%</div>
-        <div class="stat-label">24ヶ月DFS率（Stage IIIA）</div>
-        <div class="stat-vs">NEJM 2020<sup class="ref">[1]</sup></div>
-      </div>
-    </div>
-    <div class="note-box">
-      DFSベネフィットは全病期で一貫するが、プラセボ群の再発率が病期とともに上昇するため、絶対差（数）はStage IIIAで最大。OSは病期別では信頼区間が1をまたぐ集団があり（IB・II）、探索的解析として扱う。Stage IBの適応はGL間でニュアンスが異なる（後述）。
-    </div>
-
-    <!-- 8. 術後化学療法有無別 -->
-    <h2 class="sec-h2" id="chemo-subgroup">術後化学療法の有無別</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">集団</th>
-              <th style="min-width:180px">DFS HR（95%CI）</th>
-              <th style="min-width:180px">OS HR（95%CI）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">術後化学療法 施行</td>
-              <td class="td-osi">0.16（0.10–0.26）</td>
-              <td>0.49（0.30–0.79）</td>
-            </tr>
-            <tr>
-              <td class="td-key">術後化学療法 非施行</td>
-              <td class="td-osi">0.23（0.13–0.40）</td>
-              <td>0.47（0.25–0.83）</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="tip-box">
-      化学療法施行率（NEJM 2023 OS論文 補足資料 Table S2<sup class="ref">[3]</sup>／osi・pbo別）：Stage IB 25%・28%、Stage II 70%・73%、Stage IIIA 81%・78%。全体では60%。DFS・OSベネフィットは化学療法の有無を問わず一貫して認められた。本試験はオシメルチニブ単独 vs 術後化学療法を比較した試験ではなく、化学療法の適応判断は別途行う（化学療法施行可否はランダム化前の医師・患者判断であり群間に偏りがある点に注意）。
-    </div>
-
-    <!-- 9. 全サブグループ解析 -->
-    <h2 class="sec-h2" id="subgroup">サブグループ解析（DFS・全体集団）</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="comp-table">
-          <thead>
-            <tr>
-              <th class="ct-key">サブグループ</th>
-              <th>DFS HR（95%CI）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="ct-key">全体</td><td>0.20（0.15–0.27）</td></tr>
-            <tr><td class="ct-key">男性</td><td>0.19（0.10–0.33）</td></tr>
-            <tr><td class="ct-key">女性</td><td>0.18（0.11–0.28）</td></tr>
-            <tr><td class="ct-key">&lt;65歳</td><td>0.16（0.09–0.26）</td></tr>
-            <tr><td class="ct-key">≥65歳</td><td>0.22（0.13–0.36）</td></tr>
-            <tr><td class="ct-key">喫煙歴あり</td><td>0.10（0.04–0.22）</td></tr>
-            <tr><td class="ct-key">喫煙歴なし</td><td>0.23（0.15–0.34）</td></tr>
-            <tr><td class="ct-key">アジア人</td><td>0.21（0.13–0.31）</td></tr>
-            <tr><td class="ct-key">非アジア人</td><td>0.15（0.07–0.28）</td></tr>
-            <tr><td class="ct-key">Ex19del</td><td>0.12（0.07–0.20）</td></tr>
-            <tr><td class="ct-key">L858R</td><td>0.31（0.18–0.49）</td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:10.5px;color:var(--text3);margin-top:6px">出典：NEJM 2020 Fig2<sup class="ref">[1]</sup></p>
-      </div>
-    </div>
-    <h3 class="sec-h3">OSサブグループ（NEJM2023 OS論文 Fig.S3／IB–IIIA全体）</h3>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="comp-table">
-          <thead>
-            <tr><th class="ct-key">サブグループ</th><th>OS HR（95%CI）</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="ct-key">全体</td><td>0.49（0.34–0.70）</td></tr>
-            <tr><td class="ct-key">男性</td><td>0.62（0.33–1.13）</td></tr>
-            <tr><td class="ct-key">女性</td><td>0.41（0.25–0.66）</td></tr>
-            <tr><td class="ct-key">&lt;65歳</td><td>0.56（0.33–0.94）</td></tr>
-            <tr><td class="ct-key">≥65歳</td><td>0.42（0.24–0.69）</td></tr>
-            <tr><td class="ct-key">喫煙歴あり</td><td>0.45（0.22–0.89）</td></tr>
-            <tr><td class="ct-key">喫煙歴なし</td><td>0.49（0.31–0.76）</td></tr>
-            <tr><td class="ct-key">アジア人</td><td>0.61（0.38–0.97）</td></tr>
-            <tr><td class="ct-key">非アジア人</td><td>0.33（0.17–0.61）</td></tr>
-            <tr><td class="ct-key">Stage IB</td><td>0.44（0.17–1.02）</td></tr>
-            <tr><td class="ct-key">Stage II</td><td>0.63（0.34–1.12）</td></tr>
-            <tr><td class="ct-key">Stage IIIA</td><td>0.37（0.20–0.64）</td></tr>
-            <tr><td class="ct-key">Ex19del</td><td>0.35（0.20–0.59）</td></tr>
-            <tr><td class="ct-key">L858R</td><td>0.68（0.40–1.14）</td></tr>
-            <tr><td class="ct-key">化学療法あり</td><td>0.49（0.30–0.79）</td></tr>
-            <tr><td class="ct-key">化学療法なし</td><td>0.47（0.25–0.83）</td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:10.5px;color:var(--text3);margin-top:6px">出典：NEJM 2023 OS論文 Supplementary Fig.S3<sup class="ref">[3]</sup>（探索的・多重性未調整）</p>
-      </div>
-    </div>
-    <div class="note-box">
-      サブグループ解析は探索的。変異型ではEx19del 0.12 / L858R 0.31と数値差があるが信頼区間は重複。OS最終のサブグループ（NEJM 2023 Fig S3）でもEx19del 0.35 / L858R 0.68と同方向の数値差を認めるが、いずれも探索的で一部CIは1をまたぐ。
-    </div>
-
-    <!-- 10. CNS再発・再発パターン -->
-    <h2 class="sec-h2" id="cns-recurrence">CNS再発・再発パターン</h2>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">再発部位</th>
-              <th style="min-width:160px">オシメルチニブ（n=339）</th>
-              <th style="min-width:140px">プラセボ（n=343）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">総再発・死亡イベント</td>
-              <td class="td-osi">37（11%）</td>
-              <td class="td-placebo">159（46%）</td>
-            </tr>
-            <tr>
-              <td class="td-key">局所/領域のみ</td>
-              <td class="td-osi">23（7%）</td>
-              <td class="td-placebo">61（18%）</td>
-            </tr>
-            <tr>
-              <td class="td-key">遠隔のみ</td>
-              <td class="td-osi">10（3%）</td>
-              <td class="td-placebo">78（23%）</td>
-            </tr>
-            <tr>
-              <td class="td-key">局所/領域＋遠隔</td>
-              <td class="td-osi">4（1%）</td>
-              <td class="td-placebo">18（5%）</td>
-            </tr>
-            <tr>
-              <td class="td-key">CNS再発</td>
-              <td class="td-osi">4（1%）</td>
-              <td class="td-placebo">33（10%）</td>
-            </tr>
-          </tbody>
-        </table>
-        <p style="font-size:10.5px;color:var(--text3);margin-top:6px">出典：NEJM 2020 Table S3<sup class="ref">[1]</sup>（初回報告・24ヶ月時点）</p>
-      </div>
-    </div>
-    <h3 class="sec-h3">再発パターン（最終解析・JCO2023 Table2／IB–IIIA全体）</h3>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">項目</th>
-              <th style="min-width:160px">オシメルチニブ（n=339）</th>
-              <th style="min-width:140px">プラセボ（n=343）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">再発あり</td><td class="td-osi">93（27%）</td><td class="td-placebo">205（60%）</td></tr>
-            <tr><td class="td-key">局所/領域のみ</td><td class="td-osi">42（12%）</td><td class="td-placebo">78（23%）</td></tr>
-            <tr><td class="td-key">遠隔のみ</td><td class="td-osi">45（13%）</td><td class="td-placebo">107（31%）</td></tr>
-            <tr><td class="td-key">局所/領域＋遠隔</td><td class="td-osi">6（2%）</td><td class="td-placebo">20（6%）</td></tr>
-            <tr><td class="td-key">初発部位：肺</td><td class="td-osi">39（12%）</td><td class="td-placebo">90（26%）</td></tr>
-            <tr><td class="td-key">初発部位：CNS</td><td class="td-osi">22（6%）</td><td class="td-placebo">39（11%）</td></tr>
-            <tr><td class="td-key">初発部位：リンパ節</td><td class="td-osi">19（6%）</td><td class="td-placebo">59（17%）</td></tr>
-            <tr><td class="td-key">初発部位：骨</td><td class="td-osi">13（4%）</td><td class="td-placebo">32（9%）</td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:10.5px;color:var(--text3);margin-top:6px">出典：JCO 2023 Table2<sup class="ref">[2]</sup></p>
-      </div>
-    </div>
-    <div class="stat-row">
-      <div class="stat">
-        <div class="stat-val">HR 0.18</div>
-        <div class="stat-label">CNS DFS（IB–IIIA）</div>
-        <div class="stat-vs">98% vs 85%（24ヶ月）· 0.10–0.33<sup class="ref">[1]</sup></div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">1% vs 10%</div>
-        <div class="stat-label">CNS再発（全体集団）</div>
-        <div class="stat-vs">NEJM 2020 Table S3<sup class="ref">[1]</sup></div>
-      </div>
-      <div class="stat">
-        <div class="stat-val">HR 0.36</div>
-        <div class="stat-label">CNS DFS（IB–IIIA・最終）</div>
-        <div class="stat-vs">92% vs 81%（48ヶ月）· JCO 2023<sup class="ref">[2]</sup></div>
-      </div>
-    </div>
-    <div class="info-box">
-      <strong>CNS DFS HRの3値について：</strong>0.18／0.24／0.36は別集団・別時点であり矛盾しない。0.18＝IB–IIIA全体・24ヶ月（NEJM2020 初回）、0.24＝Stage II–IIIA・48ヶ月（JCO2023 最終）、0.36＝IB–IIIA全体・48ヶ月（JCO2023 最終）。最終解析の4年CNS DFS率はStage II–IIIAで90% vs 75%、IB–IIIA全体で92% vs 81%。
-    </div>
-    <div class="tip-box">
-      オシメルチニブはBBB透過性が高く、CNS再発を1% vs 10%に抑制。局所/領域再発・遠隔再発もいずれも減少。CNS再発・再発パターンは探索的評価項目であり、治療選択の単独根拠として過度に強調しない。
-    </div>
-
-    <!-- 11. 外科的側面 -->
-    <h2 class="sec-h2" id="surgical">外科的側面</h2>
-
-    <h3 class="sec-h3">切除様式・リンパ節（baseline, NEJM 2020 Table 1）</h3>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">項目</th>
-              <th style="min-width:160px">オシメルチニブ</th>
-              <th style="min-width:120px">プラセボ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">肺葉切除（lobectomy）</td>
-              <td class="td-osi">97%</td>
-              <td class="td-placebo">94%</td>
-            </tr>
-            <tr>
-              <td class="td-key">肺全摘（pneumonectomy）</td>
-              <td class="td-osi">1%</td>
-              <td class="td-placebo">3%</td>
-            </tr>
-            <tr>
-              <td class="td-key">二葉切除（bilobectomy）</td>
-              <td class="td-osi">2%</td>
-              <td class="td-placebo">2%</td>
-            </tr>
-            <tr>
-              <td class="td-key">気管支形成（sleeve）</td>
-              <td class="td-osi">&lt;1%</td>
-              <td class="td-placebo">1%</td>
-            </tr>
-            <tr>
-              <td class="td-key">N0</td>
-              <td class="td-osi">41%</td>
-              <td class="td-placebo">42%</td>
-            </tr>
-            <tr>
-              <td class="td-key">N1</td>
-              <td class="td-osi">29%</td>
-              <td class="td-placebo">28%</td>
-            </tr>
-            <tr>
-              <td class="td-key">N2</td>
-              <td class="td-osi">31%</td>
-              <td class="td-placebo">30%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="note-box">
-      ADAURAの完全切除は肺葉切除以上が必須で、区域切除・楔状切除のみの症例は除外された（適切なリンパ節郭清も必須）。対象の約9割が肺葉切除で、N1・N2を含むStage II–IIIAが主対象。日本ではStage IB症例は除外されている。手術から無作為化までの許容期間は化学療法施行例で最大26週、非施行例で最大10週であり、術後回復と化学療法のスケジュールを踏まえた登録設計となっている。
-    </div>
-    <div class="tip-box">
-      <strong>外科医向け要点：</strong>外科の視点では、(1) 完全切除（断端陰性・適切な郭清）が前提であること、(2) N因子・病期が高いほどプラセボ群の再発が多く絶対的ベネフィットが大きいこと、(3) CNS再発抑制が局所制御と並ぶ意義を持つこと、が臨床的に重要。区域・楔状切除単独例や不完全切除例へのデータは本試験には含まれない。
-    </div>
-
-    <!-- 12. 安全性 -->
-    <h2 class="sec-h2" id="safety">安全性</h2>
-    <div class="note-box">
-      以下は3年間（最長治療期間）到達後の安全性（最終DCO 2022年4月、safety set：osi 337／pbo 343）。オシメルチニブ群の総曝露中央値は35.8ヶ月、プラセボ群25.1ヶ月。
-    </div>
-    <div class="trial-card">
-      <div class="tc-body" style="overflow-x:auto">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">有害事象</th>
-              <th style="min-width:200px">オシメルチニブ（全Grade / Grade≥3）</th>
-              <th style="min-width:160px">プラセボ（全Grade / Grade≥3）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">下痢</td><td class="td-osi">47%（G3 3%）</td><td class="td-placebo">20%（G3 &lt;1%）</td></tr>
-            <tr><td class="td-key">爪囲炎</td><td class="td-osi">27%（G3 1%）</td><td class="td-placebo">1%</td></tr>
-            <tr><td class="td-key">皮膚乾燥</td><td class="td-osi">25%（G3 &lt;1%）</td><td class="td-placebo">7%</td></tr>
-            <tr><td class="td-key">そう痒</td><td class="td-osi">21%</td><td class="td-placebo">9%</td></tr>
-            <tr><td class="td-key">咳嗽</td><td class="td-osi">20%</td><td class="td-placebo">18%</td></tr>
-            <tr><td class="td-key">口内炎</td><td class="td-osi">18%（G3 2%）</td><td class="td-placebo">4%</td></tr>
-            <tr><td class="td-key">食欲低下</td><td class="td-osi">14%（G3 1%）</td><td class="td-placebo">4%</td></tr>
-            <tr><td class="td-key">ざ瘡様皮膚炎</td><td class="td-osi">12%</td><td class="td-placebo">5%</td></tr>
-            <tr><td class="td-key">口腔潰瘍</td><td class="td-osi">12%</td><td class="td-placebo">3%</td></tr>
-            <tr><td class="td-key">Grade≥3 AE（全体）</td><td class="td-osi">23%</td><td class="td-placebo">14%</td></tr>
-            <tr><td class="td-key">重篤AE（SAE）</td><td class="td-osi">20%</td><td class="td-placebo">14%</td></tr>
-            <tr><td class="td-key">AEによる投与中止</td><td class="td-osi">13%</td><td class="td-placebo">3%</td></tr>
-            <tr><td class="td-key">AEによる休薬</td><td class="td-osi">27%</td><td class="td-placebo">13%</td></tr>
-            <tr><td class="td-key">AEによる減量</td><td class="td-osi">12%</td><td class="td-placebo">1%</td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:10.5px;color:var(--text3);margin-top:6px">出典：John JTO 2023<sup class="ref">[5]</sup>・JCO 2023 Table3<sup class="ref">[2]</sup>（3年間・最終DCO 2022年4月）</p>
-      </div>
-    </div>
-    <div class="warn-box">
-      <strong>間質性肺疾患（ILD・日本向け重要）：</strong>ILD（grouped term）はオシメルチニブ群11例（3%、全Grade1–2）、プラセボ群0例。<strong>このうち6例が日本症例</strong>で、日本人で薬剤性肺障害の発現割合が高い傾向、ICI投与歴で発現率上昇の報告がある。本邦電子添文ではILD/肺臓炎は永続中止対象。投与中のモニタリングが推奨される。新規呼吸器症状出現時は速やかにCTを。
-    </div>
-    <div class="warn-box">
-      <strong>QTc延長・心機能：</strong>QTc延長 osi 30例 9%（G3 4例 1%）vs pbo 8例 2%。心機能（grouped term：EF低下等）osi 19例 6%（G3 4例 1%）vs pbo 9例 3%。LVEFの経時的な明らかな変化は両群で認めず。
-    </div>
-    <div class="note-box">
-      <strong>死亡の扱い（定義を分離）：</strong>治療関連死はオシメルチニブ・プラセボとも0例（治験薬関連と判定された致死的AEなし）。致死的AE（全因）はオシメルチニブ1例（COVID-19肺炎後の呼吸不全）、プラセボ2例（肺塞栓・原因不明）。周術期死亡は本試験の評価対象外（術後・完全切除例を登録する補助療法試験）。
-    </div>
-    <div class="tip-box">
-      <strong>HRQoL：</strong>SF-36のPCS/MCSはベースラインから週156まで維持。オシメルチニブ・プラセボ間でPCS・MCSの悪化までの時間（TTD）に差なし（PCS HR 1.00、MCS HR 0.88）。出典：Majem CCR 2022<sup class="ref">[4]</sup>。
-    </div>
-    <p style="font-size:11px;color:var(--text3);margin-top:6px">資金提供：AstraZeneca</p>
-
-    <!-- 13. 位置づけ・ガイドライン -->
-    <h2 class="sec-h2" id="guidelines">位置づけとガイドライン</h2>
-    <div class="info-box">
-      <strong>国内承認：</strong>日本では2022年8月24日に「EGFR遺伝子変異陽性の非小細胞肺癌における術後補助療法」として承認（最長3年投与）。国内承認済み・保険適用あり。
-    </div>
-    <div class="gl-list">
-      <div class="gl-item gl-jp">
-        <span class="gl-flag">🇯🇵</span>
-        <span><strong>日本肺癌学会GL（2025年版・Web版）：</strong>EGFR変異陽性の術後病理病期Ⅱ–ⅢB期（第9版）完全切除例に、従来の術後補助薬物療法後のオシメルチニブ追加を<strong>弱く推奨</strong>〔推奨の強さ2・エビデンスの強さB〕。なお2022年版では議論の末「推奨度決定不能」とされた経緯がある。</span>
-      </div>
-      <div class="gl-item gl-us">
-        <span class="gl-flag">🇺🇸</span>
-        <span><strong>NCCN（2026年6月版）：</strong>完全切除 stage IB–IIIA および select stage IIIB（T3,N2）のEGFR変異（Ex19del/L858R）に adjuvant osimertinib を <strong>Category 1</strong>。化学療法後、または白金併用不適格例で使用。なお現行NCCNはAJCC第9版staging基準（ADAURA本体は第7版）。</span>
-      </div>
-      <div class="gl-item gl-eu">
-        <span class="gl-flag">🇪🇺</span>
-        <span><strong>ESMO（early/locally advanced NSCLC CPG 2021, Remon et al.）：</strong>完全切除EGFR変異NSCLCに adjuvant osimertinib を推奨。</span>
-      </div>
-    </div>
-    <div class="caution-box">
-      ADAURAはプラセボ対照であり、術後白金併用化学療法を置換する設計ではない。化学療法適応例では化学療法との順序・併用しない理由を個別に検討する。対象病期はAJCC第7版で、第8版へ読み替える際は範囲が完全には一致しない点に注意。
-    </div>
-
-    <!-- 14. 総合評価 -->
-    <h2 class="sec-h2" id="neutral-review">総合評価</h2>
-    <div class="review-card">
-      <div class="review-half">
-        <div class="review-col">
-          <div class="review-col-title rc-pros">強み</div>
-          <ul class="point-list pros">
-            <li>DFS（HR 0.17/0.20）に加えOS最終解析で有意（HR 0.49）。EGFR陽性早期肺癌の術後補助として中心的エビデンス</li>
-            <li>Stage II–IIIAだけでなくIB–IIIA全体でも一貫したDFS・OSベネフィット</li>
-            <li>CNS再発抑制が明確（1% vs 10%）</li>
-            <li>術後化学療法の施行・不施行を問わずベネフィットが認められた</li>
-            <li>長期追跡（DFS最終・OS最終）でもベネフィットが維持</li>
-          </ul>
-        </div>
-        <div class="review-col">
-          <div class="review-col-title rc-cons">留保・限界</div>
-          <ul class="point-list cons">
-            <li>投与期間最長3年で治療終了後再発がある（DFS曲線は治療終了後に再び下降）</li>
-            <li>OSは副次評価かつ低成熟度（II–IIIAで21%・全体18%成熟度）での最終解析</li>
-            <li>OSはクロスオーバー（プラセボ群→オシメルチニブ後治療54%）の影響下の値で、真のベネフィットを過小評価している可能性</li>
-            <li>Stage IB単独・変異型別（L858R）・人種別は探索的でCIが1をまたぐ集団あり</li>
-            <li>長期服薬の毒性・アドヒアランス、術後化学療法との順序は今後の整理課題</li>
-            <li>再発後のEGFR-TKI再投与戦略は未確立</li>
-            <li>MRD（微小残存病変）に基づく投与期間最適化が研究中（ADAURA2等）</li>
-            <li>日本GLが推奨の強さ2（弱く推奨）にとどめた背景には委員間で推奨度が割れた経緯がある</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note-box">
-        <strong>総括：</strong>ADAURAはEGFR変異陽性完全切除NSCLCに対する術後補助オシメルチニブの代表的なエビデンスの一つである。DFS・OS双方で有意なベネフィットを示し、CNS再発抑制も明確。一方で、術後化学療法との最適な組み合わせ・順序、病期IB（特に日本での除外）・L858R変異型への適応、治療終了後の再発リスク管理、MRDに基づく個別化については引き続き検討が必要である。
-      </div>
-    </div>
-
-    <!-- 15. 参考文献 -->
-    <h2 class="sec-h2" id="references">参考文献</h2>
-    <div class="trial-card">
-      <div class="tc-body">
-        <ol class="ref-list">
-          <li>Wu YL, Tsuboi M, He J, et al. Osimertinib in Resected EGFR-Mutated Non–Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2020;383:1711-1723. <a href="https://pubmed.ncbi.nlm.nih.gov/32955177/" target="_blank" rel="noopener">PMID: 32955177</a>. doi:10.1056/NEJMoa2027071（DFS初回報告）</li>
-          <li>Herbst RS, Wu YL, John T, et al. Adjuvant Osimertinib for Resected EGFR-Mutated Stage IB-IIIA NSCLC: Updated Results From ADAURA. <em>J Clin Oncol.</em> 2023;41:1830-1840. <a href="https://pubmed.ncbi.nlm.nih.gov/36720083/" target="_blank" rel="noopener">PMID: 36720083</a>. doi:10.1200/JCO.22.02186（DFS最終解析）</li>
-          <li>Tsuboi M, Herbst RS, John T, et al. Overall Survival with Osimertinib in Resected EGFR-Mutated Non–Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2023;389:137-147. <a href="https://pubmed.ncbi.nlm.nih.gov/37272535/" target="_blank" rel="noopener">PMID: 37272535</a>. doi:10.1056/NEJMoa2304594（OS最終解析）</li>
-          <li>Majem M, Goldman JW, John T, et al. Health-Related Quality of Life Outcomes in Patients with Resected EGFR-Mutated NSCLC Who Received Adjuvant Osimertinib in the Phase III ADAURA Trial. <em>Clin Cancer Res.</em> 2022;28:2286-2296. <a href="https://pubmed.ncbi.nlm.nih.gov/35012927/" target="_blank" rel="noopener">PMID: 35012927</a>. doi:10.1158/1078-0432.CCR-21-3530（HRQoL）</li>
-          <li>John T, Grohé C, Goldman JW, et al. Three-Year Safety, Tolerability, and Health-Related Quality of Life Outcomes of Adjuvant Osimertinib in Resected Stage IB-IIIA EGFR-Mutated NSCLC: Updated Analysis From ADAURA. <em>J Thorac Oncol.</em> 2023;18:1209-1221. <a href="https://pubmed.ncbi.nlm.nih.gov/37236398/" target="_blank" rel="noopener">PMID: 37236398</a>. doi:10.1016/j.jtho.2023.05.015（3年安全性・QOL）</li>
-          <li>Wang J, Wu YL, Lu S, et al. Adjuvant Osimertinib in Stage IB-IIIA EGFR Mutation-Positive NSCLC: ADAURA China Subgroup Analysis. <em>JTO Clin Res Rep.</em> 2024;5:100621. <a href="https://pubmed.ncbi.nlm.nih.gov/38371194/" target="_blank" rel="noopener">PMID: 38371194</a>（中国サブグループ）</li>
-          <li>Wu YL, John T, Grohé C, et al. Postoperative Chemotherapy Use and Outcomes From ADAURA: Osimertinib as Adjuvant Therapy for Resected EGFR-Mutated NSCLC. <em>J Thorac Oncol.</em> 2022;17:423-433. <a href="https://pubmed.ncbi.nlm.nih.gov/34740861/" target="_blank" rel="noopener">PMID: 34740861</a>. doi:10.1016/j.jtho.2021.10.014（術後化学療法）</li>
-        </ol>
-      </div>
-    </div>
-
-    <!-- 関連ページ -->
-    <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
-      <div style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px">関連ページ</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="/lungatlas/adjuvant.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
-          ← 術後補助療法 概要
-        </a>
-      </div>
-    </div>
-
-  </main>
-</div>
-
-<footer class="footer">
-  <span class="footer-logo">Lung<span>Atlas</span></span>
-  <span>医療専門家向け学術情報サイト。本ページの情報は診療の代替となるものではありません。</span>
-</footer>
-
-</body>
-</html>
+<aside class="sidebar"><div class="sb-head">ADAURA</div><a class="sb-item" href="#design">01　レジメンと試験デザイン</a>
+<a class="sb-item" href="#eligibility">02　適格基準と切除術式</a>
+<a class="sb-item" href="#dfs-data">03　無病生存期間（DFS）</a>
+<a class="sb-item" href="#os-data">04　5年・8年OSと後治療</a>
+<a class="sb-item" href="#stage-subgroup">05　病期別・変異別の成績</a>
+<a class="sb-item" href="#chemo-subgroup">06　術後化学療法の有無</a>
+<a class="sb-item" href="#cns-recurrence">07　再発部位とCNS再発</a>
+<a class="sb-item" href="#safety">08　安全性・治療継続・QOL</a>
+<a class="sb-item" href="#guidelines">09　国内の対象病期と位置づけ</a>
+<a class="sb-item" href="#references">10　原著・関連資料</a></aside><main class="main" id="trial-overview">
+<div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="adjuvant.html">術後補助療法</a> › ADAURA</div>
+<h1 class="art-h1">ADAURA</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>EGFR変異陽性肺癌の完全切除後に、オシメルチニブを追加する意義を調べたよ。再発が減り、Ⅱ～ⅢA期では長期追跡でもオシメルチニブ群の8年生存率が高かったんだ。</p></div></aside>
+<p>EGFR exon 19欠失（Ex19del）またはL858R陽性で完全切除した病理病期ⅠB～ⅢA期（第7版）の非小細胞肺癌682例を対象に、<a href="#design">術後オシメルチニブとプラセボ</a>を比較した二重盲検ランダム化第III相試験。術後化学療法の有無は担当医と患者が選択した。</p>
+<p>主要評価集団のⅡ～ⅢA期では、<a href="#dfs-data">無病生存期間（DFS）</a>の更新解析でHR 0.23（95% CI <span class="interval">0.18–0.30</span>）。<a href="#os-data">5年全生存率（OS率）</a>は85% vs 73%（OSのHR 0.49、95.03% CI <span class="interval">0.33–0.73</span>）。事後探索的な長期追跡での<a href="#os-8y">8年OS率</a>は74% vs 58%だった。<a href="#guidelines">国内の対象病期</a>と試験の登録範囲には違いがある。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　レジメンと試験デザイン</a>
+<a class="sb-item" href="#eligibility">02　適格基準と切除術式</a>
+<a class="sb-item" href="#dfs-data">03　無病生存期間（DFS）</a>
+<a class="sb-item" href="#os-data">04　5年・8年OSと後治療</a>
+<a class="sb-item" href="#stage-subgroup">05　病期別・変異別の成績</a>
+<a class="sb-item" href="#chemo-subgroup">06　術後化学療法の有無</a>
+<a class="sb-item" href="#cns-recurrence">07　再発部位とCNS再発</a>
+<a class="sb-item" href="#safety">08　安全性・治療継続・QOL</a>
+<a class="sb-item" href="#guidelines">09　国内の対象病期と位置づけ</a>
+<a class="sb-item" href="#references">10　原著・関連資料</a></details>
+<h2 class="sec-h2" id="design"><span>01</span>レジメンと試験デザイン</h2>
+<p id="background">完全切除後、必要に応じて術後補助化学療法を行い、その後に無作為化した。試験薬はオシメルチニブ（Osi）またはプラセボ。</p>
+<table class="dose"><caption>術後補助療法｜最長3年間</caption><thead><tr><th scope="col">割付群</th><th scope="col">試験治療</th></tr></thead><tbody>
+<tr><th scope="row">Osi群 339例</th><td><span class="duration">80 mg</span> 1日1回、連日経口投与</td></tr>
+<tr><th scope="row">対照群 343例</th><td>プラセボを1日1回、連日経口投与</td></tr></tbody></table>
+<p class="carry"><strong>手術から無作為化まで</strong>術後化学療法ありなら26週以内、なしなら10週以内。再発、許容できない毒性などで終了する。進行・再発時の治療とは投与期間が異なる。</p>
+<details class="methods"><summary>薬剤の略語と一般名</summary><p>Osi＝オシメルチニブ。EGFRチロシンキナーゼ阻害薬（EGFR-TKI）。</p></details>
+<table class="study"><caption>試験デザイン</caption><tbody>
+<tr><th scope="row">試験相</th><td>国際共同・二重盲検第III相、1：1割付</td></tr>
+<tr><th scope="row">対象</th><td>完全切除後、病理病期ⅠB～ⅢA期（AJCC/UICC第7版）、WHO PS 0–1</td></tr>
+<tr><th scope="row">変異</th><td>Ex19delまたはL858Rを中央確認</td></tr>
+<tr><th scope="row">層別因子</th><td>病期、EGFR変異型、アジア人か否か</td></tr>
+<tr><th scope="row">主要評価</th><td>Ⅱ～ⅢA期470例の担当医判定DFS</td></tr>
+<tr><th scope="row">副次評価</th><td>全体682例のDFS、OS、安全性、健康関連QOLなど</td></tr></tbody></table>
+<p>DFSは無作為化から再発または全死因死亡まで。再発評価は12週、24週、その後5年までは24週ごと、以降は年1回。</p>
+<h2 class="sec-h2" id="eligibility"><span>02</span>適格基準と切除術式</h2>
+<p>切除断端陰性が条件。第7版ⅠB期の対象は腫瘍径3 cm超、5 cm以下のT2a。日本の参加施設ではⅡ～ⅢA期を対象とした。術前化学療法や放射線療法を受けた患者、区域切除・楔状切除のみの患者は対象外だった。</p>
+<h3 class="sec-h3" id="surgical">術式とリンパ節転移</h3>
+<table class="results"><caption>登録時の手術・病理所見｜全体集団</caption><thead><tr><th scope="col">項目</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">肺葉切除</th><td>97%</td><td>94%</td></tr>
+<tr><th scope="row">二葉切除</th><td>2%</td><td>2%</td></tr>
+<tr><th scope="row">肺全摘</th><td>1%</td><td>3%</td></tr>
+<tr><th scope="row">スリーブ切除</th><td>1%未満</td><td>1%</td></tr>
+<tr><th scope="row">N0</th><td>41%</td><td>42%</td></tr>
+<tr><th scope="row">N1</th><td>29%</td><td>28%</td></tr>
+<tr><th scope="row">N2</th><td>31%</td><td>30%</td></tr></tbody></table>
+<p>術式とリンパ節転移は患者背景。特定の術式の優劣を比較した試験ではなく、縮小切除後や術前治療後への適用には限界がある。</p>
+<h2 class="sec-h2" id="dfs-data"><span>03</span>無病生存期間（DFS）</h2>
+<table class="results"><caption>更新DFS｜2022年4月11日締切、担当医判定</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">Ⅱ～ⅢA期</th><td>233例</td><td>237例</td></tr>
+<tr><th scope="row">DFS中央値</th><td><span class="duration">65.8か月</span></td><td><span class="duration">21.9か月</span></td></tr>
+<tr class="ratio"><th scope="row">DFS HR</th><td colspan="2">0.23（95% CI <span class="interval">0.18–0.30</span>）</td></tr>
+<tr><th scope="row">全体</th><td>339例</td><td>343例</td></tr>
+<tr><th scope="row">DFS中央値</th><td><span class="duration">65.8か月</span></td><td><span class="duration">28.1か月</span></td></tr>
+<tr class="ratio"><th scope="row">DFS HR</th><td colspan="2">0.27（95% CI <span class="interval">0.21–0.34</span>）</td></tr></tbody></table>
+<figure><div class="series"><strong>Ⅱ～ⅢA期の4年DFS率</strong><div><span>Osi群</span><span class="track"><i style="width:70%"></i></span><b>70%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:29%"></i></span><b>29%</b></div></div><div class="series"><strong>ⅠB～ⅢA期全体の4年DFS率</strong><div><span>Osi群</span><span class="track"><i style="width:73%"></i></span><b>73%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:38%"></i></span><b>38%</b></div></div><figcaption class="fine">無作為化から4年時点で再発なく生存している推定割合。 横軸は0～100%。</figcaption></figure>
+<p>更新時のDFSイベント成熟度はⅡ～ⅢA期51%、全体45%。主要仮説はすでに2020年の解析で検証されており、更新値は長期経過を示す。</p>
+<details class="methods"><summary>早期の盲検解除と検定順序</summary><p>独立データモニタリング委員会の勧告を受け、予定より早く試験全体の結果を開示した。Ⅱ～ⅢA期のDFS（HR 0.17、99.06% CI <span class="interval">0.11–0.26</span>）、次いで全体のDFS（HR 0.20、99.12% CI <span class="interval">0.14–0.30</span>）を検定し、ともにP＜0.001。両側の境界は順に0.0094、0.0088だった。</p></details>
+<h2 class="sec-h2" id="os-data"><span>04</span>5年・8年OSと後治療</h2>
+<p>5年OS率は事前規定の最終解析（2023年1月27日締切）、8年OS率はその後の<a href="#ref-os-8y">事後探索的解析</a>（2026年5月4日締切）による。いずれも無作為化からの生存率を示す。</p>
+<figure><div class="series"><strong>Ⅱ～ⅢA期｜5年OS率</strong><div><span>Osi群</span><span class="track"><i style="width:85%"></i></span><b>85%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:73%"></i></span><b>73%</b></div></div><div class="series"><strong>Ⅱ～ⅢA期｜8年OS率</strong><div><span>Osi群</span><span class="track"><i style="width:74%"></i></span><b>74%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:58%"></i></span><b>58%</b></div></div><figcaption class="fine">横軸は0～100%。Ⅱ～ⅢA期の8年OS率の群間差は16ポイント。</figcaption></figure>
+<h3 class="sec-h3" id="os-8y">8年OS率と追跡の限界</h3>
+<table class="results"><caption>長期追跡｜8年OS率と95% CI</caption><thead><tr><th scope="col">対象</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">Ⅱ～ⅢA期</th><td>74%<br><span class="interval">67–80%</span></td><td>58%<br><span class="interval">50–65%</span></td></tr>
+<tr><th scope="row">ⅠB～ⅢA期<br>全体</th><td>79%<br><span class="interval">74–83%</span></td><td>64%<br><span class="interval">58–70%</span></td></tr>
+</tbody></table>
+<p>全682例を解析した。最終解析時の生存者558例のうち、追加の生存情報を得たのは431例（77%）。Osi群は237/297例（80%）、プラセボ群は194/261例（74%）だった。残る127例は前回の最終生存確認日で打ち切った。</p>
+<p>特にプラセボ群では、追加情報のある患者は、ない患者に比べて更新DFS解析時に無再発だった割合が高かった（56% vs 27%）。著者らは、8年OS率が過大に推定され、特にプラセボ群でその影響が大きければ、群間差が小さく見える可能性を指摘している。</p>
+<h3 class="sec-h3">解析時点別の死亡数とOSのHR</h3>
+<table class="results"><caption>Ⅱ～ⅢA期｜無作為化例を対象としたOS解析</caption><thead><tr><th scope="col">評価項目</th><th scope="col">最終解析<br>2023年</th><th scope="col">長期追跡<br>2026年</th></tr></thead><tbody>
+<tr><th scope="row">Osi群<br>死亡数</th><td>35/233例</td><td>57/233例</td></tr>
+<tr><th scope="row">プラセボ群<br>死亡数</th><td>65/237例</td><td>85/237例</td></tr>
+<tr><th scope="row">OS HR</th><td>0.49<br><span class="interval">0.33–0.73</span></td><td>0.53<br><span class="interval">0.38–0.75</span></td></tr>
+</tbody></table><p class="fine">信頼区間は最終解析で95.03%、長期追跡で95%。2026年解析の追跡期間中央値はOsi群92.0か月、プラセボ群68.5か月。</p>
+<table class="results"><caption>ⅠB～ⅢA期全体｜無作為化例を対象としたOS解析</caption><thead><tr><th scope="col">評価項目</th><th scope="col">最終解析<br>2023年</th><th scope="col">長期追跡<br>2026年</th></tr></thead><tbody>
+<tr><th scope="row">Osi群<br>死亡数</th><td>42/339例</td><td>68/339例</td></tr>
+<tr><th scope="row">プラセボ群<br>死亡数</th><td>82/343例</td><td>107/343例</td></tr>
+<tr><th scope="row">OS HR</th><td>0.49<br><span class="interval">0.34–0.70</span></td><td>0.52<br><span class="interval">0.39–0.71</span></td></tr>
+</tbody></table><p class="fine">信頼区間は最終解析で95.03%、長期追跡で95%。2026年解析の追跡期間中央値はOsi群93.3か月、プラセボ群79.6か月。</p>
+<p>ⅠB～ⅢA期全体の5年OS率は88% vs 78%、8年OS率は79% vs 64%。各HRはそれぞれの締切までの全期間に基づき、5年から8年までに限った比較ではない。</p>
+<p>事前規定の最終解析ではⅡ～ⅢA期、全体の順でOSを検定し、ともにP＜0.001（両側有意水準0.0497）。死亡イベントの成熟度はⅡ～ⅢA期21%、全体18%だった。長期追跡では検証的な再検定を行っていない。</p>
+<h3 class="sec-h3">再発後の治療</h3>
+<p>2023年の最終解析までに後治療を受けたのは76例（22%）vs 184例（54%）。再発後の治療にはOsiも含まれた。それ以降の後治療情報は収集されておらず、8年OS率への影響の大きさは分からない。</p>
+<h2 class="sec-h2" id="stage-subgroup"><span>05</span>病期別・変異別の成績</h2>
+<table class="results"><caption>第7版の病期別｜各欄はOsi群 vs プラセボ群</caption><thead><tr><th scope="col">病期</th><th scope="col">4年DFS率</th><th scope="col">5年OS率</th></tr></thead><tbody>
+<tr><th scope="row">ⅠB（212例）</th><td>80% vs 59%</td><td>94% vs 88%</td></tr>
+<tr><th scope="row">Ⅱ（236例）</th><td>74% vs 42%</td><td>85% vs 78%</td></tr>
+<tr><th scope="row">ⅢA（234例）</th><td>65% vs 14%</td><td>85% vs 67%</td></tr></tbody></table>
+<table class="results"><caption>探索的解析｜更新DFSとOS最終解析のHR（95% CI）</caption><thead><tr><th scope="col">病期</th><th scope="col">DFS</th><th scope="col">OS</th></tr></thead><tbody>
+<tr><th scope="row">ⅠB</th><td>0.41<br><span class="interval">0.23–0.69</span></td><td>0.44<br><span class="interval">0.17–1.02</span></td></tr>
+<tr><th scope="row">Ⅱ</th><td>0.34<br><span class="interval">0.23–0.52</span></td><td>0.63<br><span class="interval">0.34–1.12</span></td></tr>
+<tr><th scope="row">ⅢA</th><td>0.20<br><span class="interval">0.14–0.29</span></td><td>0.37<br><span class="interval">0.20–0.64</span></td></tr></tbody></table>
+<table class="results"><caption>第7版の病期別｜2026年の探索的解析</caption><thead><tr><th scope="col">病期</th><th scope="col">8年OS率<br>Osi vs プラセボ</th><th scope="col">OS HR<br>95% CI</th></tr></thead><tbody>
+<tr><th scope="row">ⅠB</th><td>91% vs 77%</td><td>0.50<br><span class="interval">0.23–1.01</span></td></tr>
+<tr><th scope="row">Ⅱ</th><td>78% vs 63%</td><td>0.60<br><span class="interval">0.36–0.97</span></td></tr>
+<tr><th scope="row">ⅢA</th><td>70% vs 52%</td><td>0.49<br><span class="interval">0.31–0.77</span></td></tr>
+</tbody></table>
+<h3 class="sec-h3" id="subgroup">変異型と人種別のDFS・OS</h3>
+<table class="results"><caption>全体集団の更新DFS｜探索的解析</caption><thead><tr><th scope="col">集団</th><th scope="col">例数</th><th scope="col">HR（95% CI）</th></tr></thead><tbody>
+<tr><th scope="row">Ex19del</th><td>378</td><td>0.24<br><span class="interval">0.17–0.33</span></td></tr>
+<tr><th scope="row">L858R</th><td>304</td><td>0.45<br><span class="interval">0.31–0.64</span></td></tr>
+<tr><th scope="row">アジア人</th><td>434</td><td>0.34<br><span class="interval">0.25–0.45</span></td></tr>
+<tr><th scope="row">非アジア人</th><td>248</td><td>0.28<br><span class="interval">0.18–0.43</span></td></tr></tbody></table>
+<p>長期追跡のOS HR（95% CI）は、Ex19delで0.45（0.29–0.68）、L858Rで0.72（0.46–1.11）。アジア人で0.64（0.43–0.93）、非アジア人で0.45（0.27–0.74）だった。</p>
+<p>部分集団の比較は多重性未調整。OSの信頼区間は、最終解析ではⅠB期とⅡ期、長期追跡ではⅠB期で1を含む。集団ごとに治療効果の有無を確定したり、HRの大小だけで適応を決めたりすることはできない。</p>
+<p>中国で登録された159例（77例／82例）の追加解析では、全病期のDFSのHRは0.29（95% CI <span class="interval">0.17–0.48</span>）。OSは死亡21件、HR 0.51（95% CI <span class="interval">0.21–1.20</span>）。日本人のみの成績とは区別する。</p>
+<h2 class="sec-h2" id="chemo-subgroup"><span>06</span>術後化学療法の有無</h2>
+<p>術後化学療法を受けたのは410例（60%）、中央値4コース。化学療法の選択は無作為化前に行われ、病期・年齢などの患者背景が異なる。</p>
+<table class="results"><caption>各集団内でOsiとプラセボを比較｜探索的解析</caption><thead><tr><th scope="col">指標</th><th scope="col">化療あり<br>410例</th><th scope="col">化療なし<br>272例</th></tr></thead><tbody>
+<tr><th scope="row">更新DFS HR<br>95% CI</th><td>0.29<br><span class="interval">0.21–0.39</span></td><td>0.36<br><span class="interval">0.24–0.55</span></td></tr>
+<tr><th scope="row">最終解析<br>OS HR<br>95% CI</th><td>0.49<br><span class="interval">0.30–0.79</span></td><td>0.47<br><span class="interval">0.25–0.83</span></td></tr>
+<tr><th scope="row">5年OS率<br>Osi群</th><td>87%</td><td>88%</td></tr>
+<tr><th scope="row">プラセボ群</th><td>77%</td><td>79%</td></tr></tbody></table>
+<p>長期追跡時のOS HR（95% CI）は術後化学療法ありで0.54（0.36–0.80）、なしで0.58（0.36–0.94）だった。</p>
+<p><strong>化学療法を省略できるかは判断できない。</strong>各列で比較したのはOsiとプラセボ。化学療法の有無を直接比べた結果ではない。</p>
+<h2 class="sec-h2" id="cns-recurrence"><span>07</span>再発部位とCNS再発</h2>
+<table class="results"><caption>更新DFS時点｜全登録例を分母とした再発部位</caption><thead><tr><th scope="col">再発部位</th><th scope="col">Osi群<br>339例</th><th scope="col">プラセボ群<br>343例</th></tr></thead><tbody>
+<tr><th scope="row">再発あり</th><td>93例（27%）</td><td>205例（60%）</td></tr>
+<tr><th scope="row">局所・領域のみ</th><td>42例（12%）</td><td>78例（23%）</td></tr>
+<tr><th scope="row">遠隔のみ</th><td>45例（13%）</td><td>107例（31%）</td></tr>
+<tr><th scope="row">両方</th><td>6例（2%）</td><td>20例（6%）</td></tr></tbody></table>
+<h3 class="sec-h3" id="cns">中枢神経系（CNS）再発または死亡までの期間</h3>
+<table class="results"><caption>CNS-DFS｜探索的評価</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">Ⅱ～ⅢA期<br>CNS再発</th><td>18例</td><td>32例</td></tr>
+<tr><th scope="row">4年CNS-DFS率</th><td>90%</td><td>75%</td></tr>
+<tr class="ratio"><th scope="row">HR</th><td colspan="2">0.24（95% CI <span class="interval">0.14–0.42</span>）</td></tr>
+<tr><th scope="row">全体<br>CNS再発</th><td>20例</td><td>38例</td></tr>
+<tr><th scope="row">4年CNS-DFS率</th><td>92%</td><td>81%</td></tr>
+<tr class="ratio"><th scope="row">HR</th><td colspan="2">0.36（95% CI <span class="interval">0.23–0.57</span>）</td></tr></tbody></table>
+<p>Ⅱ～ⅢA期のOsi群でCNS再発した18例中15例は、投与完了または中止後に再発した。この内訳だけでは3年を超える投与の効果は分からない。</p>
+<p>登録前に頭部CTまたはMRIを実施。追跡中の定期的な頭部画像検査は必須でなく、症状出現時や再発時に評価した。無症候性再発を見逃す可能性があり、CNS以外で再発した後の画像評価も必須ではなかった。</p>
+<h2 class="sec-h2" id="safety"><span>08</span>安全性・治療継続・QOL</h2>
+<p>投与期間中央値は<span class="duration">35.8か月</span> vs <span class="duration">25.1か月</span>。予定の3年間を完遂した割合は66% vs 41%。再発による終了もあるため、完遂率だけで忍容性を比較できない。</p>
+<table class="results"><caption>更新DFS時点｜1回以上投与した安全性解析集団</caption><thead><tr><th scope="col">項目</th><th scope="col">Osi群<br>337例</th><th scope="col">プラセボ群<br>343例</th></tr></thead><tbody>
+<tr class="key"><th scope="row">Grade 3以上</th><td>23%</td><td>14%</td></tr>
+<tr><th scope="row">重篤な事象</th><td>20%</td><td>14%</td></tr>
+<tr><th scope="row">下痢</th><td>47%</td><td>20%</td></tr>
+<tr><th scope="row">爪囲炎</th><td>27%</td><td>1%</td></tr>
+<tr><th scope="row">皮膚乾燥</th><td>25%</td><td>7%</td></tr>
+<tr><th scope="row">QT延長</th><td>9%</td><td>2%</td></tr>
+<tr><th scope="row">間質性肺疾患</th><td>11例（3%）</td><td>0例</td></tr>
+<tr><th scope="row">休薬</th><td>27%</td><td>13%</td></tr>
+<tr><th scope="row">減量</th><td>12%</td><td>1%</td></tr>
+<tr class="key"><th scope="row">投与中止</th><td>13%</td><td>3%</td></tr>
+<tr><th scope="row">死亡に至った事象</th><td>1例</td><td>2例</td></tr>
+<tr class="key"><th scope="row">治療関連死亡</th><td>0例</td><td>0例</td></tr></tbody></table>
+<p>治療関連死亡を除き因果関係を問わない。Osi群の間質性肺疾患（肺臓炎を含む）は全例Grade 1～2。初発までの中央値は84日（範囲56～1,002日）で、11例中9例が投与を中止した。</p>
+<h3 class="sec-h3" id="japan">日本人の安全性</h3>
+<p>国内電子添文の日本人Osi投与例46例では、間質性肺疾患の副作用が6例（13.0%）に報告された。2021年2月1日時点の集計で、上表とは時点・因果関係の扱いが異なる。</p>
+<h3 class="sec-h3" id="qol">健康関連QOL</h3>
+<p>SF-36による身体的・精神的健康のサマリースコアは96週まで維持され、群間に臨床的に意味のある差を認めなかった。3年間の安全性・QOL解析でも、患者報告と有害事象の頻度は別の指標として評価された。</p>
+<h2 class="sec-h2" id="guidelines"><span>09</span>国内の対象病期と位置づけ</h2>
+<p>試験は第7版のⅠB～ⅢA期を登録した。国内のタグリッソ電子添文では、第7版の病理病期ⅠB期に対する有効性・安全性は確立していない。白金製剤を含む術後補助療法の適応があれば、終了後に投与する。術後の投与期間は最長<span class="duration">36か月</span>。</p>
+<h3 class="sec-h3" id="neutral-review">国内ガイドラインを読む際の注意</h3>
+<p>肺癌診療ガイドライン2026年版では、第9版の病理病期Ⅱ～ⅢB期（N3を除く）完全切除例に、従来の術後補助薬物療法後のOsi追加を弱く推奨している。病期分類の版を確認し、試験のⅠB期という表記をそのまま現在の適応判断に使わない。</p>
+<h2 class="sec-h2" id="references"><span>10</span>原著・関連資料</h2>
+<ol class="refs"><li>Wu YL, Tsuboi M, He J, et al. Osimertinib in Resected EGFR-Mutated Non-Small-Cell Lung Cancer. <em>N Engl J Med. 2020;383:1711–1723.</em> <a href="https://doi.org/10.1056/NEJMoa2027071">DOI 10.1056/NEJMoa2027071</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/32955177/">PMID 32955177</a></li>
+<li>Herbst RS, Wu YL, John T, et al. Adjuvant Osimertinib for Resected EGFR-Mutated Stage IB-IIIA Non-Small-Cell Lung Cancer: Updated Results From the Phase III Randomized ADAURA Trial. <em>J Clin Oncol. 2023;41:1830–1840.</em> <a href="https://doi.org/10.1200/JCO.22.02186">DOI 10.1200/JCO.22.02186</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36720083/">PMID 36720083</a></li>
+<li>Tsuboi M, Herbst RS, John T, et al. Overall Survival with Osimertinib in Resected EGFR-Mutated NSCLC. <em>N Engl J Med. 2023;389:137–147.</em> <a href="https://doi.org/10.1056/NEJMoa2304594">DOI 10.1056/NEJMoa2304594</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37272535/">PMID 37272535</a></li>
+<li id="ref-os-8y">Wu YL, Majem M, John T, et al. Adjuvant Osimertinib in Resected EGFR-Mutated Stage IB–IIIA NSCLC: Exploratory 8-Year Overall Survival Landmark Update from the ADAURA Trial. <em>J Thorac Oncol. 2026;21(12):104179.</em> <a href="https://doi.org/10.1016/j.jtho.2026.104179">DOI 10.1016/j.jtho.2026.104179</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42732874/">PMID 42732874</a></li>
+<li>Wu YL, John T, Grohé C, et al. Postoperative Chemotherapy Use and Outcomes From ADAURA: Osimertinib as Adjuvant Therapy for Resected EGFR-Mutated NSCLC. <em>J Thorac Oncol. 2022;17:423–433.</em> <a href="https://doi.org/10.1016/j.jtho.2021.10.014">DOI 10.1016/j.jtho.2021.10.014</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34740861/">PMID 34740861</a></li>
+<li>Majem M, Goldman JW, John T, et al. Health-Related Quality of Life Outcomes in Patients with Resected Epidermal Growth Factor Receptor-Mutated Non-Small Cell Lung Cancer Who Received Adjuvant Osimertinib in the Phase III ADAURA Trial. <em>Clin Cancer Res. 2022;28:2286–2296.</em> <a href="https://doi.org/10.1158/1078-0432.CCR-21-3530">DOI 10.1158/1078-0432.CCR-21-3530</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35012927/">PMID 35012927</a></li>
+<li>John T, Grohé C, Goldman JW, et al. Three-Year Safety, Tolerability, and Health-Related Quality of Life Outcomes of Adjuvant Osimertinib in Patients With Resected Stage IB to IIIA EGFR-Mutated NSCLC: Updated Analysis From the Phase 3 ADAURA Trial. <em>J Thorac Oncol. 2023;18:1209–1221.</em> <a href="https://doi.org/10.1016/j.jtho.2023.05.015">DOI 10.1016/j.jtho.2023.05.015</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37236398/">PMID 37236398</a></li>
+<li>Wang J, Wu YL, Lu S, et al. Adjuvant Osimertinib in Patients With Stage IB to IIIA EGFR Mutation-Positive NSCLC After Complete Tumor Resection: ADAURA China Subgroup Analysis. <em>JTO Clin Res Rep. 2024;5:100621.</em> <a href="https://doi.org/10.1016/j.jtocrr.2023.100621">DOI 10.1016/j.jtocrr.2023.100621</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38371194/">PMID 38371194</a></li>
+<li>ClinicalTrials.gov　<a href="https://clinicaltrials.gov/study/NCT02511106">NCT02511106</a></li>
+<li>日本肺癌学会．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102040100.html">術後補助薬物療法</a></li>
+<li>PMDA．電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">タグリッソ錠（2026年12月改訂）</a></li></ol>
+<p class="fine">最終更新 2026年12月23日　レジメン、成績、安全性と出典を再照合し、誌面を改訂。8年OS率と病期・変異型・術後化学療法別の長期追跡結果を追加。<br>2026年6月　DFS主要解析・更新解析とOS最終解析を掲載。旧詳細版の内容と参照先を本ページに統合。</p>
+<nav class="route" aria-label="関連する解説"><a href="adjuvant.html">術後補助療法へ</a><a href="perioperative.html">周術期薬物療法</a></nav></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

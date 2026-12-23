@@ -308,6 +308,13 @@ body {
 .alt .main .op-guide{margin:14px 0}
 .alt .main .op-back{display:none}
 @media(max-width:850px){.alt .main :is(.review-half,.checklist-grid){display:block}.alt .main .data-table{min-width:590px}}
+#p-adaura .os-followup{min-width:0;width:100%;table-layout:fixed}
+#p-adaura .os-followup caption{text-align:left;font-weight:600;margin-bottom:8px}
+#p-adaura .os-followup th[scope=row]{background:transparent;text-align:left;font-weight:400;white-space:normal}
+#p-adaura .os-followup th[scope=rowgroup]{text-align:left}
+#p-adaura .os-followup td,#p-adaura .os-followup th[scope=col]{text-align:center}
+#p-adaura .os-followup th[scope=col]:first-child{width:39%;text-align:left}
+@media(max-width:540px){#p-adaura .os-followup :is(th,td){font-size:13px;padding:7px 3px;white-space:normal}}
 @media print{.alt .main .tc-body{overflow:visible}.alt .main .data-table{min-width:0}.alt .main .data-table :is(th,td){font-size:9pt;padding:3px;white-space:normal}}
 </style>
 <style>.main a.moa-link{display:inline-block;margin:4px 0 14px;padding:5px 10px;border-left:2px solid #64977a;color:#0d5c3a;background:#eef5ee;font-size:14px;scroll-margin-top:85px}.moa-link:target{outline:2px solid #64977a}</style>
@@ -355,7 +362,7 @@ fetch('nav.html')
 
   <main class="main">
     <div class="crumb"><a href="index.html#chemo">薬物療法</a> › <span>術後補助療法</span></div>
-    <div class="updated">最終更新 2026年12月21日（ADAURAの術後化学療法別解析・ALINAの解析対象・IMpower010のPD-L1別解析を更新）</div>
+    <div class="updated">最終更新 2026年12月23日（ADAURAの8年OSを追加）<br>2026年12月21日（ADAURAの術後化学療法別解析・ALINAの解析対象・IMpower010のPD-L1別解析を更新）</div>
     <h1 class="art-h1">完全切除後の非小細胞肺癌に対する補助療法</h1>
     <div class="opening"><p>術後に分子標的薬を使う試験でも、白金製剤による化学療法の位置づけは異なる。<a href="#p-adaura">ADAURA</a>では術後化学療法を行うかどうかを無作為化の前に決め、<a href="#p-alina">ALINA</a>では術後化学療法そのものを対照とした。</p>
     <p><a href="#p-impower">IMpower010</a>で比較したのは、シスプラチン併用化学療法を受けた後のアテゾリズマブと支持療法である。</p></div>
@@ -371,7 +378,8 @@ fetch('nav.html')
         <div class="tc-top">
           <div class="tc-meta">
             <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2027071" target="_blank" rel="noopener">ADAURA（DFS）<span class="ext">↗</span></a>
-            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2304594" target="_blank" rel="noopener" style="margin-left:4px">ADAURA（OS最終解析）<span class="ext">↗</span></a>
+            <a class="trial-link" href="https://doi.org/10.1056/NEJMoa2304594" target="_blank" rel="noopener" style="margin-left:4px">ADAURA（5年OS）<span class="ext">↗</span></a>
+            <a class="trial-link" href="https://doi.org/10.1016/j.jtho.2026.104179" target="_blank" rel="noopener">ADAURA（8年OS）<span class="ext">↗</span></a>
             <span class="jbadge j-nejm">NEJM 2020（DFS）</span>
             <span class="jbadge j-nejm">NEJM 2023（OS最終）</span>
             <span class="ybadge">Phase III · n=682</span>
@@ -396,11 +404,32 @@ fetch('nav.html')
                 <tr><td class="td-key">DFS Stage II–IIIA（24か月・主要評価）</td><td>90%</td><td>44%</td><td style="font-family:var(--mono)">0.17（99.06% CI 0.11–0.26）</td><td>NEJM 2020</td></tr>
                 <tr><td class="td-key">DFS IB–IIIA全体（24か月）</td><td>89%</td><td>52%</td><td style="font-family:var(--mono)">0.20（99.12% CI 0.14–0.30）</td><td>NEJM 2020</td></tr>
                 <tr><td class="td-key">DFS II–IIIA（4年DFS率）</td><td>70%</td><td>29%</td><td style="font-family:var(--mono)">0.23（0.18–0.30）</td><td>JCO 2023</td></tr>
-                <tr><td class="td-key">OS Stage II–IIIA（5年OS率）</td><td>85%</td><td>73%</td><td style="font-family:var(--mono)">0.49（0.33–0.73）</td><td>NEJM 2023</td></tr>
-                <tr><td class="td-key">OS IB–IIIA全体（5年OS率）</td><td>88%</td><td>78%</td><td style="font-family:var(--mono)">0.49（0.34–0.70）</td><td>NEJM 2023</td></tr>
+
+
               </tbody>
             </table>
           </div>
+
+<h3 class="sec-h3" id="adaura-os">5年・8年全生存率（OS率）</h3>
+          <p>Ⅱ～ⅢA期の8年OS率はオシメルチニブ群74%、プラセボ群58%で、群間差は16ポイントだった。</p>
+          <table class="data-table os-followup">
+            <caption>無作為化からのOS率と死亡のHR（信頼区間）</caption>
+            <thead><tr><th scope="col">対象・指標</th><th scope="col">5年OS<br>最終解析</th><th scope="col">8年OS<br>探索的解析</th></tr></thead>
+            <tbody>
+              <tr><th colspan="3" scope="rowgroup">Ⅱ～ⅢA期（470例）</th></tr>
+              <tr><th scope="row">オシメルチニブ</th><td>85%</td><td>74%</td></tr>
+              <tr><th scope="row">プラセボ</th><td>73%</td><td>58%</td></tr>
+              <tr><th scope="row">OS HR</th><td>0.49<br>0.33–0.73</td><td>0.53<br>0.38–0.75</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="3" scope="rowgroup">ⅠB～ⅢA期全体（682例）</th></tr>
+              <tr><th scope="row">オシメルチニブ</th><td>88%</td><td>79%</td></tr>
+              <tr><th scope="row">プラセボ</th><td>78%</td><td>64%</td></tr>
+              <tr><th scope="row">OS HR</th><td>0.49<br>0.34–0.70</td><td>0.52<br>0.39–0.71</td></tr>
+            </tbody>
+          </table>
+          <p>5年OS率は事前規定の最終解析（2023年1月27日締切、95.03% CI）、8年OS率は事後探索的解析（2026年5月4日締切、95% CI）による。信頼区間は各締切までの全期間のHRに対するもの。</p>
+          <p>長期追跡では、最終解析時の生存者558例のうち127例で追加の生存情報が得られず、前回の最終生存確認日で打ち切った。<a href="adaura.html#os-data">生存率のグラフと追跡の限界を読む</a></p>
 
 <h3 class="sec-h3">術後化学療法の有無と無病生存期間</h3>
           <p>ADAURAでは、完全切除後のⅠB～ⅢA期682例中410例（60%）が、オシメルチニブまたはプラセボへの割付前に術後化学療法を受けた。化学療法の有無で分けた初回解析の結果を示す。</p>
@@ -649,6 +678,7 @@ fetch('nav.html')
           <li data-n="10">Pignon JP, et al. Lung Adjuvant Cisplatin Evaluation (LACE) Meta-analysis. <em>J Clin Oncol</em> 2008;26:3552-3559. PMID 18506026. <a href="https://doi.org/10.1200/JCO.2007.13.9030" target="_blank" rel="noopener">DOI 10.1200/JCO.2007.13.9030 ↗</a></li>
           <li data-n="11">Chaft JE, et al. Randomized phase III study of nivolumab after surgery and adjuvant chemotherapy in NSCLC (ECOG-ACRIN EA5142, ALCHEMIST). <em>J Clin Oncol.</em> 2026;44(suppl):Abstr 8000.（DFS HR 0.97 ITT・0.86 PD-L1≥50%、いずれも有意差なし）</li>
           <li data-n="12"><a href="https://doi.org/10.1016/j.jtho.2021.10.014">Wu YL, John T, Grohe C, et al. Postoperative Chemotherapy Use and Outcomes From ADAURA: Osimertinib as Adjuvant Therapy for Resected EGFR-Mutated NSCLC. J Thorac Oncol. 2022;17:423–433.</a></li>
+          <li data-n="13">Wu YL, Majem M, John T, et al. Adjuvant Osimertinib in Resected EGFR-Mutated Stage IB–IIIA NSCLC: Exploratory 8-Year Overall Survival Landmark Update from the ADAURA Trial. <em>J Thorac Oncol.</em> 2026;21(12):104179. <a href="https://doi.org/10.1016/j.jtho.2026.104179">DOI 10.1016/j.jtho.2026.104179</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42732874/">PMID 42732874</a></li>
         </ol>
       </div>
     </div>
