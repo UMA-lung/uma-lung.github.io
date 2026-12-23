@@ -39,6 +39,17 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 /* MAIN */
 .main{flex:1;padding:28px 36px 60px;max-width:900px}
 .crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+
+.main .series .track i{background:#27674e}
+.main .series div{grid-template-columns:7em minmax(0,1fr) 3.6em}
+.main .series .track{height:12px}
+.main .study caption,.main .results caption{text-align:left;font-weight:600;padding:0 0 8px;color:var(--green-dark)}
+.main .results .ci{white-space:nowrap;font-size:.93em;color:#41544c}
+.main .results th,.main .results td{line-height:1.55}
+.main .route span{font-size:14px;color:var(--text2)}
+.main .study th{vertical-align:top}
+.main details[id]{scroll-margin-top:95px}
+@media(max-width:540px){.main .series div{grid-template-columns:6.9em minmax(0,1fr) 3.2em;gap:5px}.main .dose th:first-child{width:32%}.main .art-h1{overflow-wrap:normal}.main .results th,.main .results td{padding:8px 3px}}
 </style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
 <style>
 .alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
@@ -82,19 +93,55 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .sb-item.active{background:var(--green-light)}
 @media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
 @media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+.main .results{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 20px}.results caption{text-align:left;color:var(--green-dark);padding-block:8px;font-weight:600}.results :is(td,th){text-align:right;padding:10px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.results th:first-child{text-align:left;width:40%;font-weight:500}.results thead{background:var(--surface2)}.series{margin:16px 0;color:var(--green-dark);font-size:14px}.series div{display:grid;grid-template-columns:4em 1fr 4em;align-items:center;gap:6px;margin-top:5px}.series b{text-align:right;font-variant-numeric:tabular-nums}.track{background:var(--surface2)}.track i{display:block;height:12px;background:#15674b;print-color-adjust:exact}.series div+div i{background:#997043}.main .route{border-block:1px solid var(--border);display:flex;gap:8px 20px;flex-wrap:wrap;padding:15px 0}.main figure{margin:18px 0}.main .refs a{overflow-wrap:anywhere}.main .refs{overflow-wrap:anywhere}@media(max-width:540px){.main .results{font-size:13px}.main .results :is(th,td){padding:8px 3px}.main .results th:first-child{width:36%}}@media print{figure,tr,.arm{break-inside:avoid}}
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:calc(50% - 8px);border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main .duration,.main .interval{white-space:nowrap;font-variant-numeric:tabular-nums}
+.main .methods{margin:16px 0;padding-block:10px;border-block:1px solid var(--border)}
+.main .methods summary{font-size:14px}
+.main .methods[open] summary{margin-bottom:10px}
+@media(max-width:540px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.lung-note .speech:before{top:20px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.lung-note .speech:before{display:none}.main .methods>summary{list-style:none}.main .methods>*{display:block}}
 
-.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
-.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
-.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
-.mech b,.arm b{display:block;color:var(--green-dark)}
-.mech svg{width:100%;grid-column:1/-1;max-height:180px}
-.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
-.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
-.arm>div+div{border-color:#906437;background:var(--surface2)}
-.arm small{display:block;font-size:13px}
-.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
-.design{border-bottom:1px solid var(--border);padding-bottom:12px}
-.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+
+
+.main .dose,.main .study{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+.main :is(.dose,.study) :is(th,td){text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+.main :is(.dose,.study) th{font-weight:600;color:var(--green-dark)}
+.main .study th{width:26%;white-space:nowrap}
+.main .dose thead,.main .study th,.main .results .ratio{background:var(--surface2)}
+.main .dose td,.main .dose th[scope=row]{white-space:nowrap}
+.main .dose .group th{font-size:0.93em;background:#f4f0e6;color:#62491e}
+.main .dose caption{text-align:left;padding-bottom:7px;font-weight:600;color:var(--green-dark)}
+.main .carry{border-left:3px solid var(--green-mid);padding-left:14px;margin:15px 0}
+.main .carry strong{display:block;color:var(--green-dark)}
+.main .methods dl{display:grid;grid-template-columns:auto 1fr;gap:5px 15px;font-size:14px}
+.main .methods dt{font-weight:600}
+.main .methods dd{margin:0}
+.main .results .ratio :is(th,td){color:var(--green-dark);font-size:0.94em;padding-block:6px}
+.main .results .key :is(td,th){font-weight:600;background:#edf3ea}
+@media(max-width:540px){.main .dose,.main .study{font-size:14px}.main :is(.dose,.study) :is(th,td){padding:7px 4px}.main .study th{width:29%}}
+@media(max-width:355px){.main .dose{font-size:13px}}
+
+.main .results .ratio td{text-align:center}
+.main .results th:first-child{width:33%}
+.main .study th{white-space:normal}
+.main .series div{grid-template-columns:6em 1fr 3.6em}
+.main .dose th[scope=row],.main .dose td{white-space:normal;overflow-wrap:anywhere}
+.main .dose .duration{white-space:nowrap}
+.main .dose th:first-child{width:34%}
+.main .dose abbr{white-space:nowrap}
+.main .sec-h3,.main [id]{scroll-margin-top:90px}
+.main .sec-h3{font-size:17px;margin:26px 0 10px;color:var(--green-dark)}
+.main .results td{font-variant-numeric:tabular-nums}
+.main .refs li{margin-bottom:12px}
+.main .study th{vertical-align:top}
+@media(max-width:540px){.main .series{font-size:13px}.main .results th:first-child{width:34%}.main .results thead th{word-break:normal}.main .sec-h3{font-size:16px}}
+@media print{.main .methods>*{display:block!important}.main .series,.main .dose{break-inside:avoid}}
+</style><style>.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
 .forest summary{padding:11px 2px;font-weight:600}
 .forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
 .forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
@@ -102,15 +149,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
 .mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
 .mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
-.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{white-space:nowrap;position:absolute;transform:translateX(-50%)}
 .forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
 .main .forest .table-scroll{margin:0 0 10px}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
-.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
-.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
-@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
-@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
- .tools[hidden]{display:none}</style><style>
+
 .main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
 .series-links [aria-current]{font-weight:600;color:var(--green-dark)}
 .main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
@@ -118,59 +160,53 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main .jump a{margin-right:1.3em}
 .main .sec-h3{scroll-margin-top:85px}
 @media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
-</style><style>
-.main .arm>div:only-child{grid-column:1/-1}
-.main .arm>div{background:transparent;border-left:0;border-block:1px solid var(--border);padding:11px 5px}
-.main .arm b{color:var(--green-dark)}
 .main .series-links{align-items:center;gap:.55em 1.1em}
 .main .series-links select,.pick button{background:var(--bg);border:1px solid #879c8f;color:var(--green-dark);border-radius:4px;font:inherit;padding:7px;max-width:100%}
-.pick{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 14px;font-size:14px}
-.pick button{cursor:pointer;min-width:65px}.pick button[aria-pressed=true]{background:var(--green-dark);color:white}
-.pick[hidden],tr[hidden]{display:none}
-.main .comp-table tbody th{white-space:normal;min-width:105px}
-.main .comp-table a{display:inline-block;text-underline-offset:3px}
 .main .forest .mark{background:repeating-linear-gradient(90deg,#e2e2d9 0px,#e2e2d9 1px,transparent 1px,transparent 25%);border-right:1px solid var(--border)}
 .main .forest .hr .mark:after{content:"";position:absolute;left:66.667%;width:1px;background:#645943;top:0;bottom:0;z-index:0}
 .mark b,.mark i{z-index:1}.forest thead th:nth-child(3){width:31%}
 .main .forest .hr .mark{background:transparent}
-.main .forest table{min-width:555px}.main .forest td:last-child{white-space:nowrap}
-.main .adcfig{max-width:690px;margin:18px auto}.adcfig svg{width:100%;display:block}
-.main .jump{font-size:14px}.main .jump a{margin-right:1em}
-.main .short{min-width:0}.main .short :is(td,th){overflow-wrap:anywhere}
-.main .fine{color:#465e51}
-.main .arrow{padding:9px 0;text-align:center;color:var(--green-dark)}
-.main .studylist tbody th{white-space:nowrap}
-@media(max-width:650px){.main .art-h1{overflow-wrap:anywhere}.main .arm{grid-template-columns:1fr}.main .arm>div+div{border-top:0}.main .series-links select{width:100%}.main .adcfig{margin-inline:0}.main .studylist{min-width:585px}}
-@media print{.pick,.series-links,.jump{display:none!important}.main .comp-table,.main .forest table{min-width:0}.main .comp-table :is(td,th){font-size:10px!important;padding:4px}.main .table-scroll{break-inside:auto;overflow:visible}.main .comp-table tr{break-inside:avoid}.main .studylist tbody th{white-space:normal}}
-</style><style>
-.main .ad-summary{margin:1.25rem 0;scroll-margin-top:84px}
-.main .ad-summary table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;line-height:1.55}
-.main .ad-summary caption,.main .ad-head{color:#10583a;text-align:left;font-size:1.06rem;font-weight:700;line-height:1.55;padding:.4em 0;margin:0}
-.main .ad-head{margin-top:1.3em;scroll-margin-top:82px}
-.main .ad-summary :is(td,th){white-space:normal;overflow-wrap:anywhere;text-align:center;vertical-align:middle;padding:9px 7px;border-bottom:1px solid #d5e2d9}
-.main .ad-summary th:first-child{width:32%;text-align:left}
-.main .ad-summary thead th{background:#dfeee5;color:#104a33}
-.main .ad-summary tbody th{font-weight:600;color:#234936;background:#edf4ee}
-.main .ad-summary tr:nth-child(even) td{background:#f5f7f3}
-.main .ad-summary .ad-text td{text-align:left}
-.main .ad-summary .ad-wide th:first-child{width:25%}
-.main .ad-summary small{display:block;font-size:.88em;line-height:1.45;color:#465f53}
-.main .ad-summary a,.main .ad-links a{color:#10583a;text-decoration:underline;text-underline-offset:3px}
-.main .ad-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:.94rem}
-.main .ad-links a{padding:.55em 0}
-.main .ad-summary+.fine{margin-top:-.55rem}
-@media(max-width:640px){
-.main .table-scroll:not(.ad-summary) :is(thead,tbody) tr>th:first-child{position:sticky;left:0;z-index:3;max-width:34vw;white-space:normal;overflow-wrap:anywhere;background:#eef4ee!important;color:#134831!important;box-shadow:1px 0 #d2ded5}
-.main .table-scroll:not(.ad-summary) caption{font-size:14px}
-.main .ad-summary table{font-size:clamp(13px,3.6vw,15px)}
-.main .ad-summary :is(td,th){padding:8px 4px;letter-spacing:0}
-.main .ad-summary small{font-size:12px}
-.main .ad-summary caption{font-size:16px}
-.main .ad-summary .ad-wide :is(td,th){padding:7px 2px}
-.main .ad-summary .ad-wide th:first-child{width:32%}
-.main .ad-summary .ad-wide th:last-child{width:17%}
+
+.main .series-links{margin:18px 0;font-size:14px}
+.main .jump,.main .ad-links{display:flex;gap:8px 20px;flex-wrap:wrap;margin:22px 0;font-size:14px}
+.main .results small{display:block;font-size:.87em;font-weight:400;color:var(--text2)}
+.main .results td,.main .results th,.main .study td{overflow-wrap:anywhere;word-break:normal}
+.main .results .ci{white-space:nowrap;font-size:.89em}
+.main .results caption,.main .dose caption{line-height:1.55}
+.main .results td{line-height:1.55}
+.main .forest .table-scroll{border:0;overflow:visible}
+.main .forest thead th:nth-child(3),.main .forest td:nth-child(3){padding:0 12px}
+.main .forest summary{color:var(--green-dark)}
+.main .forest .axis{height:20px}
+.main .series div{grid-template-columns:7em minmax(0,1fr) 4em}
+.main .series .track i{background:#27674e}
+.main .study td a{display:inline-block}
+.main .dose th[scope=row] {overflow-wrap:normal}
+.main .dose .group th{width:auto}
+@media(max-width:680px){
+.main .series-links select{width:100%}
+.main .series-links label{font-size:13px}
+.main .forest table,.main .forest thead,.main .forest tbody{display:block;min-width:0;width:100%}
+.main .forest tr{display:grid;grid-template-columns:minmax(0,1fr) 4.7em minmax(0,1.45fr);align-items:center;border-bottom:1px solid var(--border);padding:6px 0}
+.main .forest :is(th,td){font-size:12px;padding:0 1px;line-height:1.45;border:none;width:auto;white-space:normal;overflow-wrap:anywhere}
+.main .forest tr>:nth-child(2){text-align:center}
+.main .forest tr>:last-child{text-align:right}
+.main .forest tr>:nth-child(3){grid-area:2 / 1 / 3 / 4;width:auto!important;padding:0 13px!important}
+.main .forest .axis{margin-top:6px;height:17px}
+.main .forest thead tr{background:var(--surface2)}
+.main .forest tbody th{font-weight:600}
+.main .forest .mark{height:26px}
+.main .forest .mark b{top:12px}
+.main .forest .mark i{top:9px}
+.main .results{font-size:13px;table-layout:fixed;width:100%}
+.main .results :is(th,td){padding:8px 3px;font-size:13px}
+.main .results .ratio th{font-size:12px}
+.main .results .duration{font-size:.96em}
+.main .series div{gap:5px;grid-template-columns:6.4em minmax(0,1fr) 3.9em}
+.main .series-links{gap:6px 15px}
+.main .art-h1{font-size:clamp(22px,6.9vw,29px);overflow-wrap:anywhere}
 }
-@media print{.main .ad-summary table{font-size:10pt}.ad-summary tr{break-inside:avoid}.ad-head,caption{break-after:avoid}.ad-links{display:none!important}}
+@media print{.main .series-links,.main .jump,.main .ad-links{display:none}.forest tr,.main tr{break-inside:avoid}.main .forest .table-scroll{overflow:visible}.forest .mark,.series .track{print-color-adjust:exact}}
 </style></head><body>
 <div id="nav-placeholder"></div>
 <script>
@@ -195,40 +231,69 @@ fetch('nav.html').then(response => {
 });
 </script>
 <div class="layout">
-  <aside class="sidebar">
-    <div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　対象と試験デザイン</a><a class="sb-item" href="#efficacy">02　有効性</a><a class="sb-item" href="#forest">03　サブグループ解析</a><a class="sb-item" href="#cns">04　脳転移例の扱い</a><a class="sb-item" href="#safety">05　ILDとその他の有害事象</a><a class="sb-item" href="#discussion">06　著者の考察と研究の限界</a><a class="sb-item" href="#references">07　参考文献・試験登録</a></aside><main class="main"><div class="crumb"><a href="nsclc-overview.html">非小細胞肺癌</a>　/　薬物療法　/　<a href="adc.html">ADC総覧</a></div><h1 class="art-h1">DESTINY-Lung01｜HER2変異陽性の既治療例</h1><div class="opening"><p>ここで扱うコホートでは、HER2活性化変異を有し、標準治療後に進行した転移性NSCLCを対象に、T-DXd単剤を評価した。</p><p>中央判定の奏効率は50/91例（54.9%）。独立判定で薬剤関連とされた間質性肺疾患（ILD）は24例で、うち2例が死亡した。 <a href="#efficacy">主要成績</a>・<a href="#cns">脳転移</a>・<a href="#safety">肺障害と有害事象</a></p></div><div class="ad-summary table-scroll" id="outcomes"><table class=""><caption>有効性と安全性</caption><thead><tr><th scope="col">評価項目</th><th scope="col">T-DXd 6.4 mg/kg</th></tr></thead><tbody><tr><th scope="row">有効性解析</th><td>91例</td></tr><tr><th scope="row">安全性解析</th><td>91例</td></tr><tr><th scope="row">確認ORR</th><td>54.9%</td></tr><tr><th scope="row">PFS中央値</th><td>8.2</td></tr><tr><th scope="row">OS中央値</th><td>17.8</td></tr><tr><th scope="row">DoR中央値</th><td>9.3</td></tr><tr><th scope="row">Grade 3以上<small>治療関連</small></th><td>46.2%</td></tr><tr><th scope="row">ILD・肺臓炎<small>独立判定</small></th><td>24例</td></tr><tr><th scope="row">治療関連死亡</th><td>2例</td></tr><tr><th scope="row">投与中止<small>治療関連</small></th><td>25.3%</td></tr></tbody></table></div>
-<p class="fine">PFS・OS・DoRは月単位。HER2変異コホートの試験用量は6.4 mg/kg。国内でのHER2変異陽性NSCLCの通常用量は5.4 mg/kgを3週ごとに投与する。</p><nav class="series-links" aria-label="ADCの試験"><a href="adc.html#trials">← ADC総覧</a><label for="trial">試験を選ぶ</label><select id="trial"><option value="">DESTINY-Lung01</option><option value="adc-destiny-lung02.html">DESTINY-Lung02 ／ T-DXd</option><option value="adc-herthena-lung01.html">HERTHENA-Lung01 ／ HER3-DXd</option><option value="adc-luminosity.html">LUMINOSITY ／ Teliso-V</option><option value="adc-tropion-lung01.html">TROPION-Lung01 ／ Dato-DXd</option><option value="adc-tropion-lung05.html">TROPION-Lung05 ／ Dato-DXd</option><option value="adc-evoke-01.html">EVOKE-01 ／ SG</option><option value="adc-optitrop-lung04.html">OptiTROP-Lung04 ／ Sac-TMT</option><option value="adc-optitrop-lung05.html">OptiTROP-Lung05 ／ Sac-TMT</option></select></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と試験デザイン</a><a class="sb-item" href="#efficacy">02　有効性</a><a class="sb-item" href="#forest">03　サブグループ解析</a><a class="sb-item" href="#cns">04　脳転移例の扱い</a><a class="sb-item" href="#safety">05　ILDとその他の有害事象</a><a class="sb-item" href="#discussion">06　著者の考察と研究の限界</a><a class="sb-item" href="#references">07　参考文献・試験登録</a></details><h2 class="sec-h2" id="design"><span aria-hidden="true">01</span> 対象と試験デザイン</h2>
-<p>Trastuzumab deruxtecan（T-DXd）の標的はHER2。<a href="adc.html#mechanism">ADCの構造と作用機序</a></p><figure class="design"><div class="flow">第II相・単群｜91例</div><div class="arm"><div><b>T-DXd　91例</b><small>6.4 mg/kg・3週ごと</small></div></div><figcaption>独立中央判定による確認奏効率（RECIST 1.1）</figcaption></figure><p>2021年5月3日時点。追跡期間中央値13.1か月。プラチナ製剤による治療歴は86例。HER2抗体またはADCによる前治療は認めなかった。<a href="#r1">[1]</a></p>
+  <aside class="sidebar"><div class="sb-head">DESTINY-Lung01</div><a class="sb-item" href="#design">01　対象とレジメン</a>
+<a class="sb-item" href="#efficacy">02　主要成績と副次評価項目</a>
+<a class="sb-item" href="#forest">03　サブグループ解析</a>
+<a class="sb-item" href="#cns">04　脳転移の適格基準と成績</a>
+<a class="sb-item" href="#safety">05　有害事象と投与変更</a>
+<a class="sb-item" href="#discussion">06　著者の考察と限界</a>
+<a class="sb-item" href="#references">07　原著・関連資料</a></aside>
+<main class="main" id="trial-overview"><div class="crumb"><a href="nsclc-overview.html">非小細胞肺癌</a> › 薬物療法 › <a href="adc.html">ADC総覧</a></div><h1 class="art-h1">DESTINY-Lung01</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>HER2変異を目印に、既存の治療で進行した肺がんに抗体薬物複合体を使った試験だよ。約半数に奏効した一方で、間質性肺疾患による死亡もあったんだ。</p></div></aside><p>HER2活性化変異があり、標準治療後に進行した転移性非小細胞肺癌（NSCLC）91例を対象とした単群第II相試験。変異陽性コホートではトラスツズマブ デルクステカン（T-DXd）<span class="duration">6.4 mg/kg</span>を評価した。</p><p>中央判定の<a href="#efficacy">確認奏効率（ORR）</a>は54.9%、無増悪生存期間（PFS）中央値は<span class="duration">8.2か月</span>。薬剤関連の<a href="#safety">間質性肺疾患（ILD）</a>は24例で、うち2例が死亡した。</p></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象とレジメン</a>
+<a class="sb-item" href="#efficacy">02　主要成績と副次評価項目</a>
+<a class="sb-item" href="#forest">03　サブグループ解析</a>
+<a class="sb-item" href="#cns">04　脳転移の適格基準と成績</a>
+<a class="sb-item" href="#safety">05　有害事象と投与変更</a>
+<a class="sb-item" href="#discussion">06　著者の考察と限界</a>
+<a class="sb-item" href="#references">07　原著・関連資料</a></details><nav class="series-links" aria-label="ADCの試験"><a href="adc.html#trials">← ADC総覧</a><label for="trial">試験を選ぶ</label><select id="trial"><option value="">DESTINY-Lung01</option><option value="adc-destiny-lung02.html">DESTINY-Lung02 ／ T-DXd</option><option value="adc-herthena-lung01.html">HERTHENA-Lung01 ／ HER3-DXd</option><option value="adc-luminosity.html">LUMINOSITY ／ Teliso-V</option><option value="adc-tropion-lung01.html">TROPION-Lung01 ／ Dato-DXd</option><option value="adc-tropion-lung05.html">TROPION-Lung05 ／ Dato-DXd</option><option value="adc-evoke-01.html">EVOKE-01 ／ SG</option><option value="adc-optitrop-lung04.html">OptiTROP-Lung04 ／ Sac-TMT</option><option value="adc-optitrop-lung05.html">OptiTROP-Lung05 ／ Sac-TMT</option></select></nav>
+<h2 class="sec-h2" id="design"><span>01</span>対象とレジメン</h2>
+<table class="dose"><caption>HER2変異コホート｜91例</caption><thead><tr><th scope="col">薬剤</th><th scope="col">用量・投与方法</th></tr></thead><tbody>
+<tr><th scope="row">T-DXd</th><td><span class="duration">6.4 mg/kg</span>を3週ごとに点滴静注</td></tr></tbody></table><p class="fine">試験用量は国内のHER2変異陽性NSCLCの通常用量（<span class="duration">5.4 mg/kg</span>、3週ごと）と異なる。</p><table class="study"><caption>試験デザイン</caption><tbody>
+<tr><th scope="row">試験相・割付</th><td>第II相・単群｜91例</td></tr>
+<tr><th scope="row">主要評価項目</th><td>独立中央判定による確認奏効率（RECIST 1.1）</td></tr>
+<tr><th scope="row">標的</th><td>Trastuzumab deruxtecan（T-DXd） → HER2　<a href="adc.html#mechanism">作用機序</a></td></tr></tbody></table><p>2021年5月3日時点。追跡期間中央値<span class="duration">13.1か月</span>。プラチナ製剤による治療歴は86例。HER2抗体またはADCによる前治療は認めなかった。<a href="#r1">[1]</a></p>
 <p>人種別ではアジア人31/91例（34%）、地域別ではアジアでの登録23/91例（25%）。両者は異なる分類である。</p>
-<h2 class="sec-h2" id="efficacy"><span aria-hidden="true">02</span> 有効性</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="主要成績と副次評価項目"><table class="comp-table "><caption>主要成績と副次評価項目</caption><thead><tr><th scope="col">指標</th><th scope="col">推定値</th><th scope="col">95% CI</th></tr></thead><tbody><tr><th scope="row">確認ORR</th><td>54.9%</td><td>44.2–65.4</td></tr><tr><th scope="row">DOR中央値</th><td>9.3か月</td><td>5.7–14.7</td></tr><tr><th scope="row">PFS中央値</th><td>8.2か月</td><td>6.0–11.9</td></tr><tr><th scope="row">OS中央値</th><td>17.8か月</td><td>13.8–22.1</td></tr></tbody></table></div><p>完全奏効（CR）1例、部分奏効（PR）49例。HER2蛋白の発現を検出できなかった患者でも奏効を認めた。</p><p class="fine">ORR＝奏効率、DOR＝奏効期間、PFS＝無増悪生存期間、OS＝全生存期間、CI＝信頼区間。</p>
-<h2 class="sec-h2" id="forest"><span aria-hidden="true">03</span> サブグループ解析</h2>
+
+<h2 class="sec-h2" id="efficacy"><span>02</span>主要成績と副次評価項目</h2>
+<div id="outcomes"><figure><div class="series"><strong>全身の奏効率（ORR）</strong><div><span>T-DXd</span><span class="track"><i style="width:54.9%"></i></span><b>54.9%</b></div></div><figcaption class="fine">中央判定、50/91例。 横軸は0～100%。</figcaption></figure></div>
+<table class="results"><caption>有効性の解析結果</caption><thead><tr><th scope="col">指標</th><th scope="col">推定値</th><th scope="col">95% CI</th></tr></thead><tbody><tr><th scope="row">確認ORR</th><td>54.9%</td><td>44.2–65.4</td></tr><tr><th scope="row">DoR中央値</th><td><span class="duration">9.3か月</span></td><td>5.7–14.7</td></tr><tr><th scope="row">PFS中央値</th><td><span class="duration">8.2か月</span></td><td>6.0–11.9</td></tr><tr><th scope="row">OS中央値</th><td><span class="duration">17.8か月</span></td><td>13.8–22.1</td></tr></tbody></table><p>完全奏効（CR）1例、部分奏効（PR）49例。HER2蛋白の発現を検出できなかった患者でも奏効を認めた。</p><p class="fine">ORR＝奏効率、DoR＝奏効期間、PFS＝無増悪生存期間、OS＝全生存期間、CI＝信頼区間。</p>
+
+<h2 class="sec-h2" id="forest"><span>03</span>サブグループ解析</h2>
+
 <p>横軸は奏効率（%）。分数は奏効例数と解析対象の人数を示す。点は推定値、横線は95% CI。主な集団を抜粋した。サブグループ間の点推定値の差だけで、治療効果の違いは判断できない。</p><details class="forest" open><summary>全身ORR</summary><div class="table-scroll" tabindex="0" role="region" aria-label="全身ORR"><table class="orr"><thead><tr><th scope="col">対象</th><th scope="col">奏効 / 評価例</th><th scope="col"><span class="axis"><span style="left:0.000%">0</span><span style="left:25.000%">25</span><span style="left:50.000%">50</span><span style="left:75.000%">75</span><span style="left:100.000%">100</span></span></th><th scope="col">ORR %（95% CI）</th></tr></thead><tbody><tr><th scope="row">全体</th><td>50/91</td><td><span class="mark" aria-hidden="true"><b style="left:44.200%;width:21.200%"></b><i style="left:54.900%"></i></span></td><td>54.9（44.2–65.4）</td></tr><tr><th scope="row">キナーゼ領域変異</th><td>49/85</td><td><span class="mark" aria-hidden="true"><b style="left:46.500%;width:21.800%"></b><i style="left:57.600%"></i></span></td><td>57.6（46.5–68.3）</td></tr><tr><th scope="row">プラチナ既治療</th><td>46/86</td><td><span class="mark" aria-hidden="true"><b style="left:42.400%;width:21.900%"></b><i style="left:53.500%"></i></span></td><td>53.5（42.4–64.3）</td></tr><tr><th scope="row">プラチナ・抗PD-(L)1既治療</th><td>37/57</td><td><span class="mark" aria-hidden="true"><b style="left:51.100%;width:26.000%"></b><i style="left:64.900%"></i></span></td><td>64.9（51.1–77.1）</td></tr><tr><th scope="row">CNS転移あり</th><td>18/33</td><td><span class="mark" aria-hidden="true"><b style="left:36.400%;width:35.500%"></b><i style="left:54.500%"></i></span></td><td>54.5（36.4–71.9）</td></tr><tr><th scope="row">CNS転移なし</th><td>32/58</td><td><span class="mark" aria-hidden="true"><b style="left:41.500%;width:26.800%"></b><i style="left:55.200%"></i></span></td><td>55.2（41.5–68.3）</td></tr></tbody></table></div></details>
-<h2 class="sec-h2" id="cns"><span aria-hidden="true">04</span> 脳転移例の扱い</h2>
-<p>無症候で、ステロイドや抗けいれん薬の継続投与を要しない脳転移例を登録できた。登録時にCNS転移があった33例のPFS中央値は7.1か月（95% CI 5.5–9.8）、OS中央値は13.8か月（9.8–20.9）。</p><div class="table-scroll" tabindex="0" role="region" aria-label="脳転移の条件と評価"><table class="comp-table "><caption>脳転移の条件と評価</caption><thead><tr><th scope="col">脳照射歴</th><th scope="col">全身PR</th><th scope="col">対象</th></tr></thead><tbody><tr><th scope="row">あり</th><td>8例</td><td>14例</td></tr><tr><th scope="row">なし</th><td>10例</td><td>19例</td></tr></tbody></table></div><p>この18例は全身の部分奏効例。頭蓋内を系統的に追跡していないため、脳病変に限った奏効率には読み替えられない。</p>
-<p>別報の事後統合解析では、安定した脳転移のうち測定可能病変を有する患者を対象に、RECIST v1.1による盲検独立中央判定で頭蓋内奏効を評価した。5.4 mg/kg群は7/14例（50%、95% CI 23–77）、6.4 mg/kg群は9/30例（30%、95% CI 15–49）。5.4 mg/kgはLung02のみ、6.4 mg/kgは両試験を含む。活動性脳転移や用量間の優劣には外挿できない。<a href="her2-destiny.html#brain">統合解析の詳細</a></p>
-<h2 class="sec-h2" id="safety"><span aria-hidden="true">05</span> ILDとその他の有害事象</h2>
-<h3 class="sec-h3">間質性肺疾患（ILD）・肺臓炎</h3><p>ステロイド治療歴のある非感染性ILDや、登録時にILDを否定できない患者は除外された。</p><div class="table-scroll" tabindex="0" role="region" aria-label="重症度別の患者数"><table class="comp-table "><caption>重症度別の患者数</caption><thead><tr><th scope="col">判定対象</th><th scope="col">全Grade</th><th scope="col">G1</th><th scope="col">G2</th><th scope="col">G3</th><th scope="col">G4</th><th scope="col">G5</th></tr></thead><tbody><tr><th scope="row">薬剤関連ILD・独立判定</th><td>24/91（26.4%）</td><td>3</td><td>15</td><td>4</td><td>0</td><td>2</td></tr></tbody></table></div><p class="fine">GはGrade。G5は当該事象による死亡の判定を示す。</p><p>初回発現までの中央値は141日（14–462日）。24例のうち21例にステロイドが投与され、16例が投与中止、8例が休薬となった。肺切除歴のある20例中8例に発症したが、切除歴の影響を検証した解析ではない。</p><div class="table-scroll" tabindex="0" role="region" aria-label="有害事象と安全性解析集団"><table class="comp-table "><caption>有害事象と安全性解析集団</caption><thead><tr><th scope="col">有害事象・91例</th><th scope="col">人数</th><th scope="col">割合</th></tr></thead><tbody><tr><th scope="row">Grade 3以上の薬剤関連事象</th><td>42</td><td>46.2%</td></tr><tr><th scope="row">薬剤関連事象による減量</th><td>31</td><td>34.1%</td></tr><tr><th scope="row">薬剤関連事象による中止</th><td>23</td><td>25.3%</td></tr><tr><th scope="row">悪心（因果関係を問わず）</th><td>69</td><td>75.8%</td></tr></tbody></table></div><p class="fine">TEAEは治療中に発現・悪化した有害事象。治療関連事象は因果関係を考慮した集計である。<a href="#r1">[1]</a></p>
-<h2 class="sec-h2" id="discussion"><span aria-hidden="true">06</span> 著者の考察と研究の限界</h2>
+
+<h2 class="sec-h2" id="cns"><span>04</span>脳転移の適格基準と成績</h2>
+
+<p>無症候で、ステロイドや抗けいれん薬の継続投与を要しない脳転移例を登録できた。登録時にCNS転移があった33例のPFS中央値は<span class="duration">7.1か月</span>（95% CI 5.5–9.8）、OS中央値は<span class="duration">13.8か月</span>（9.8–20.9）。</p><table class="results"><caption>脳転移の条件と評価</caption><thead><tr><th scope="col">脳照射歴</th><th scope="col">全身PR</th><th scope="col">対象</th></tr></thead><tbody><tr><th scope="row">あり</th><td>8例</td><td>14例</td></tr><tr><th scope="row">なし</th><td>10例</td><td>19例</td></tr></tbody></table><p>この18例は全身の部分奏効例。頭蓋内を系統的に追跡していないため、脳病変に限った奏効率には読み替えられない。</p>
+<p>別報の事後統合解析では、安定した脳転移のうち測定可能病変を有する患者を対象に、RECIST v1.1による盲検独立中央判定で頭蓋内奏効を評価した。<span class="duration">5.4 mg/kg</span>群は7/14例（50%、95% CI 23–77）、<span class="duration">6.4 mg/kg</span>群は9/30例（30%、95% CI 15–49）。<span class="duration">5.4 mg/kg</span>はLung02のみ、<span class="duration">6.4 mg/kg</span>は両試験を含む。活動性脳転移や用量間の優劣には外挿できない。<a href="her2-destiny.html#brain">統合解析の詳細</a></p>
+
+<h2 class="sec-h2" id="safety"><span>05</span>有害事象と投与変更</h2>
+<table class="results"><caption>安全性の要約</caption><thead><tr><th scope="col">評価項目</th><th scope="col">T-DXd <span class="duration">6.4 mg/kg</span></th></tr></thead><tbody><tr><th scope="row">安全性解析</th><td>91例</td></tr><tr><th scope="row">Grade 3以上<small>治療関連</small></th><td>46.2%</td></tr><tr><th scope="row">ILD・肺臓炎<small>独立判定</small></th><td>24例</td></tr><tr><th scope="row">治療関連死亡</th><td>2例</td></tr><tr><th scope="row">投与中止<small>治療関連</small></th><td>25.3%</td></tr></tbody></table>
+<h3 class="sec-h3">間質性肺疾患（ILD）・肺臓炎</h3><p>ステロイド治療歴のある非感染性ILDや、登録時にILDを否定できない患者は除外された。</p><table class="results"><caption>重症度別の患者数｜薬剤関連ILD・独立判定</caption><thead><tr><th scope="col">重症度</th><th scope="col">薬剤関連ILD</th></tr></thead><tbody>
+<tr><th scope="row">全Grade</th><td>24/91（26.4%）</td></tr>
+<tr><th scope="row">Grade 1</th><td>3</td></tr>
+<tr><th scope="row">Grade 2</th><td>15</td></tr>
+<tr><th scope="row">Grade 3</th><td>4</td></tr>
+<tr><th scope="row">Grade 4</th><td>0</td></tr>
+<tr><th scope="row">Grade 5</th><td>2</td></tr></tbody></table><p class="fine">Grade 5は当該事象による死亡の判定を示す。</p><p>初回発現までの中央値は141日（14–462日）。24例のうち21例にステロイドが投与され、16例が投与中止、8例が休薬となった。肺切除歴のある20例中8例に発症したが、切除歴の影響を検証した解析ではない。</p><table class="results"><caption>有害事象と安全性解析集団</caption><thead><tr><th scope="col">有害事象・91例</th><th scope="col">人数</th><th scope="col">割合</th></tr></thead><tbody><tr><th scope="row">Grade 3以上の薬剤関連事象</th><td>42</td><td>46.2%</td></tr><tr><th scope="row">薬剤関連事象による減量</th><td>31</td><td>34.1%</td></tr><tr><th scope="row">薬剤関連事象による中止</th><td>23</td><td>25.3%</td></tr><tr><th scope="row">悪心（因果関係を問わず）</th><td>69</td><td>75.8%</td></tr></tbody></table><p class="fine">TEAEは治療中に発現・悪化した有害事象。治療関連事象は因果関係を考慮した集計である。<a href="#r1">[1]</a></p>
+
+<h2 class="sec-h2" id="discussion"><span>06</span>著者の考察と限界</h2>
+
 <p>著者らはHER2変異の部位や蛋白発現が異なる患者にも奏効がみられた点に注目した。ILDを発症しやすい患者の特定は今後の課題とした。<a href="#r1">[1]</a></p>
 <nav class="ad-links" aria-label="関連する解説"><a href="her2.html#jp">HER2総覧・治療ライン</a><a href="her2-destiny.html#final">Lung02最終解析</a><a href="her2-destiny.html#brain">頭蓋内評価</a></nav>
-<h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献・試験登録</h2>
-<p class="fine">記載は各報告の解析時点に基づく。国内での位置づけは<a href="adc.html#jp">ADC総覧</a>を参照。</p><ol class="refs"><li id="r1">Li BT, Smit EF, Goto Y, et al. Trastuzumab Deruxtecan in HER2-Mutant Non-Small-Cell Lung Cancer. <i>N Engl J Med. 2022;386:241–251.</i><br><a href="https://doi.org/10.1056/NEJMoa2112431">DOI 10.1056/NEJMoa2112431</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/34534430/">PMID 34534430</a>　<a href="https://clinicaltrials.gov/study/NCT03505710">NCT03505710</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_4291452D1029_1_13">エンハーツ点滴静注用100mg（2026年9月、第14版）</a></li><li>Jänne PA, Planchard D, Goto K, et al. Trastuzumab Deruxtecan for ERBB2-Mutant Metastatic Non–Small Cell Lung Cancer With or Without Brain Metastases. JAMA Netw Open. 2025;8:e2543107. <a href="https://pubmed.ncbi.nlm.nih.gov/41222935/">PMID 41222935</a>　<a href="https://doi.org/10.1001/jamanetworkopen.2025.43107">DOI 10.1001/jamanetworkopen.2025.43107</a></li></ol><p class="fine">2026年12月21日　初版。2026年12月22日　更新。解析集団と安全性の要約を追加。</p><p class="jump"><a href="adc.html#trials">ADC総覧に戻る</a><a href="adc-destiny-lung02.html">関連試験　DESTINY-Lung02 →</a></p>
+
+<h2 class="sec-h2" id="references"><span>07</span>原著・関連資料</h2>
+
+<p class="fine">記載は各報告の解析時点に基づく。国内での位置づけは<a href="adc.html#jp">ADC総覧</a>を参照。</p><ol class="refs"><li id="r1">Li BT, Smit EF, Goto Y, et al. Trastuzumab Deruxtecan in HER2-Mutant Non-Small-Cell Lung Cancer. <i>N Engl J Med. 2022;386:241–251.</i><br><a href="https://doi.org/10.1056/NEJMoa2112431">DOI 10.1056/NEJMoa2112431</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/34534430/">PMID 34534430</a>　<a href="https://clinicaltrials.gov/study/NCT03505710">NCT03505710</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_4291452D1029_1_13">エンハーツ点滴静注用100mg（2026年9月、第14版）</a></li><li>Jänne PA, Planchard D, Goto K, et al. Trastuzumab Deruxtecan for ERBB2-Mutant Metastatic Non–Small Cell Lung Cancer With or Without Brain Metastases. JAMA Netw Open. 2025;8:e2543107. <a href="https://pubmed.ncbi.nlm.nih.gov/41222935/">PMID 41222935</a>　<a href="https://doi.org/10.1001/jamanetworkopen.2025.43107">DOI 10.1001/jamanetworkopen.2025.43107</a></li></ol><p class="fine">最終更新 2026年12月23日　レジメンと主要成績を整理。<br>2026年12月21日　初版。2026年12月22日　更新。解析集団と安全性の要約を追加。</p><p class="jump"><a href="adc.html#trials">ADC総覧に戻る</a><a href="adc-destiny-lung02.html">関連試験　DESTINY-Lung02 →</a></p>
 </main></div>
 <script>
 const picker=document.getElementById('trial');
 if(picker)picker.addEventListener('change',()=>{if(picker.value)location.assign(picker.value)});
 addEventListener('pageshow',()=>{if(picker)picker.selectedIndex=0});
-const filter=document.querySelector('.pick');
-if(filter){
- filter.hidden=false;
- filter.querySelectorAll('button').forEach(b=>b.onclick=()=>{
- filter.querySelectorAll('button').forEach(a=>a.setAttribute('aria-pressed',String(a===b)));
- let count=0;
- document.querySelectorAll('[data-antigen]').forEach(r=>{r.hidden=b.value!=='all'&&b.value!==r.dataset.antigen;if(!r.hidden)count++});
- document.querySelector('#count').textContent=count+'試験';
- });
-}
 let prev=[];
 addEventListener('beforeprint',()=>{prev=[...document.querySelectorAll('.forest, tr[data-antigen]')].map(e=>[e,e.hidden,e.open]);prev.forEach(([e])=>{e.hidden=false;if(e.tagName==='DETAILS')e.open=true})});
 addEventListener('afterprint',()=>prev.forEach(([e,h,o])=>{e.hidden=h;if(e.tagName==='DETAILS')e.open=o}));
