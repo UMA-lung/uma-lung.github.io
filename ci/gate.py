@@ -6,8 +6,40 @@ def require(ok):
     if not ok: raise ValueError('blocked')
 
 def validate_name(name):
-    require(name=='.nojekyll' or re.fullmatch(r'(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:html|css|js|png|svg)',name))
+    require(name in ('.nojekyll','sitemap.xml') or re.fullmatch(r'(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:html|css|js|png|svg)',name))
     require(len(name.encode())<=99)
+
+def validate_sitemap(data, listing):
+    """Accept only the generator's exact URL-only XML format."""
+    require(0 < len(data) <= 1024 * 1024)
+    prefix = (b"<?xml version='1.0' encoding='UTF-8'?>\n"
+              b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    suffix = b'</urlset>\n'
+    require(data.startswith(prefix) and data.endswith(suffix))
+    rows = data[len(prefix):-len(suffix)].splitlines(keepends=True)
+    require(0 < len(rows) <= 150000 and len(rows) % 3 == 0)
+    base = 'https://uma-lung.github.io/lungatlas/'
+    previous = None
+    for i in range(0, len(rows), 3):
+        start, loc, end = rows[i:i+3]
+        require(start == b'  <url>\n' and end == b'  </url>\n')
+        match = re.fullmatch(r'    <loc>' + re.escape(base)
+                             + r'((?:mechanisms/)?(?:[A-Za-z0-9_-]+\.html)?)</loc>\n',
+                             loc.decode('ascii'))
+        require(match)
+        path = match.group(1)
+        require(path == '' if previous is None else previous < path)
+        previous = path
+        require(path.split('/')[-1] not in ('home.html','nav.html','index.html'))
+        key = path + 'index.html' if not path or path.endswith('/') else path
+        require(key in listing)
+        head = re.split(r'</head>|<body\b', listing[key].read_text(encoding='utf8'),
+                        maxsplit=1, flags=re.I)
+        require(len(head) == 2)
+        require(not re.search(r'<meta\b[^>]*\b(noindex|none|refresh)\b', head[0], re.I))
+        for tag in re.findall(r'<link\b[^>]*canonical[^>]*>', head[0], re.I):
+            require(re.search(r"""\shref\s*=\s*["']""" + re.escape(base+path)
+                              + r"""["']""", tag))
 
 def package(root):
     require(root.absolute()==root.resolve() and root.is_dir())
@@ -30,6 +62,7 @@ def package(root):
     with tarfile.open(fileobj=out,mode='w',format=tarfile.USTAR_FORMAT) as tar:
         for k,p in sorted(listing.items()):
             b=p.read_bytes()
+            if k=='sitemap.xml':validate_sitemap(b,listing)
             require(not b if k=='.nojekyll' else bool(b))
             if k.endswith('.png'):require(b.startswith(b'\x89PNG\r\n\x1a\n'))
             else:
