@@ -92,19 +92,6 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main .sec-h3{scroll-margin-top:85px}
 @media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
 </style><style>
-.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
-.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
-.lung-intro summary::-webkit-details-marker{display:none}
-.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
-.lung-intro summary:hover{background:#e6f0e7}
-.lung-intro svg{width:44px;height:auto;flex:none}
-.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
-.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
-.main .lung-intro .lung-answer p{margin:0}
-.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
-@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
-@media print{.main .lung-intro{display:none}}
 .main{min-width:0}.main .sec-h2{scroll-margin-top:84px}.main .fine{color:#505f56!important}.main .comp-table td{white-space:normal}.main .comp-table{min-width:510px}.main .comp-table th{white-space:normal}.main .comp-table td,.main .comp-table th{font-variant-numeric:tabular-nums}.main .comp-table caption{text-align:left;color:var(--green-dark);font-weight:600;padding:8px 0}.main .table-scroll{overflow-x:auto;max-width:100%}.main .extra summary{color:var(--green-dark);cursor:pointer;font-weight:600}.main figure svg{width:100%;height:auto;display:block}.main .series-links{row-gap:7px}.main .refs{overflow-wrap:anywhere}.main .refs a{max-width:100%}
 @media print{.main .comp-table{min-width:0;font-size:10pt}.main details>*{display:block}}
 </style><style>
@@ -135,6 +122,31 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .d-bar:before{top:0;bottom:0}
 }
 @media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:calc(50% - 8px);border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main .duration,.main .interval{white-space:nowrap;font-variant-numeric:tabular-nums}
+.main .methods{margin:16px 0;padding-block:10px;border-block:1px solid var(--border)}
+.main .methods summary{font-size:14px}
+.main .methods[open] summary{margin-bottom:10px}
+@media(max-width:540px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.lung-note .speech:before{top:20px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.lung-note .speech:before{display:none}.main .methods>summary{list-style:none}.main .methods>*{display:block}}
+.main .rates{margin:20px 0;padding:14px 0;border-block:1px solid #b5c9bc;break-inside:avoid}
+.main .rates figcaption{font-weight:600;color:#174c35;margin-bottom:10px}
+.main .rates div{display:grid;grid-template-columns:minmax(6em,30%) 1fr 4em;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.rates i{background:#e4ebe5;height:12px}.rates b{display:block;height:100%;background:#237553}.rates div:nth-of-type(even) b{background:#607787}
+.rates strong{text-align:right;font-variant-numeric:tabular-nums}
+
+.main .rates div{grid-template-columns:minmax(6em,33%) minmax(0,1fr) 4em}
+.main figure>svg{display:block;width:100%;max-width:600px;margin:auto}
+.main .d-stack td{overflow-wrap:anywhere}
+.main .comp-table{table-layout:fixed}
+.main .sec-h3{margin:1.6em 0 .55em;color:#164b33;font-size:1.1rem}
+.main .refs li{overflow-wrap:anywhere}
+@media(max-width:700px){.main .d-stack td{grid-template-columns:40% minmax(0,1fr)}.main .d-stack td:before{font-weight:500}.main .rates div{font-size:13px}.main .d-line{grid-template-columns:minmax(0,1fr) auto}.main .d-bar{margin:0 18px}}
+@media print{.rates{print-color-adjust:exact}.main .comp-table{table-layout:auto}.main .table-scroll{break-inside:auto}.main tr,.main figure{break-inside:avoid}}
 </style></head><body>
 <div id="nav-placeholder"></div>
 <script>
@@ -159,28 +171,191 @@ fetch('nav.html').then(response => {
 });
 </script>
 <div class="layout">
-  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#target">01　DLL3とCD3を結ぶ仕組み</a><a class="sb-item" href="#trials">02　再発治療の3試験</a><a class="sb-item" href="#cns">03　脳転移と評価の違い</a><a class="sb-item" href="#safety">04　CRSとICANS</a><a class="sb-item" href="#references">05　原著と追加解析</a></aside><main class="main"><div class="crumb"><a href="sclc-overview.html">小細胞肺癌</a>　/　<a href="sclc-ed.html">進展型</a>　/　DLL3</div><h1 class="art-h1">DLL3とタルラタマブ</h1><div class="opening"><p>プラチナ製剤を含む治療中または治療後に進行した小細胞肺癌で、<a href="dll3-304.html">DeLLphi-304</a>は二次治療のタルラタマブと化学療法を比較した。長期追跡時の全生存期間（OS）中央値は13.6か月対8.4か月、死亡のハザード比は0.62（95% CI 0.51–0.76）だった。</p><p>タルラタマブはT細胞を利用してがん細胞を攻撃する。化学療法と比べて重い血球減少が少ない一方、投与初期には<a href="#safety">サイトカイン放出症候群（CRS）や神経毒性（ICANS）</a>が問題になる。</p></div><details class="lung-intro" open><summary><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+  <aside class="sidebar"><div class="sb-head">DLL3</div><a class="sb-item" href="#position">01　日本での治療ラインと適応</a><a class="sb-item" href="#target">02　DLL3とT細胞を結ぶ仕組み</a><a class="sb-item" href="#trials">03　再発小細胞肺癌の治療成績</a><a class="sb-item" href="#maintenance">04　一次治療後の維持療法</a><a class="sb-item" href="#cns">05　脳転移と頭蓋内評価</a><a class="sb-item" href="#monitor">06　投与方法と導入時の管理</a><a class="sb-item" href="#safety">07　CRS・ICANSとその他の有害事象</a><a class="sb-item" href="#references">08　原著・追加解析・国内資料</a></aside>
+<main class="main"><div class="crumb"><a href="sclc-overview.html">小細胞肺癌</a>　/　<a href="sclc-ed.html">進展型</a>　/　DLL3</div><h1 class="art-h1">DLL3とタルラタマブ</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
  <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
  <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
- <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><span><small>肺くんのひとこと</small>DLL3って何？</span></summary><div class="lung-answer"><p>小細胞肺癌の細胞の表面にある、目印の一つだよ。タルラタマブは片方でその目印を、もう片方で免疫を担うT細胞をつかむ。こうしてT細胞をがん細胞に近づけて、攻撃を助けるんだ。</p></div></details><div class="table-scroll" tabindex="0" role="region" aria-label="日本での位置づけ｜再発小細胞肺癌"><table class="comp-table"><caption>日本での位置づけ｜再発小細胞肺癌</caption><thead><tr><th scope="col">治療ライン</th><th scope="col">対象と根拠</th></tr></thead><tbody><tr><th scope="row">二次治療</th><td>プラチナ製剤併用療法後のPS 0～1。<a href="dll3-304.html#os">DeLLphi-304</a>で化学療法と比較した。</td></tr><tr><th scope="row">三次治療以降</th><td><a href="dll3-301.html#response">DeLLphi-301</a>では前治療2ライン以上の患者で奏効を評価した。</td></tr></tbody></table></div><p>日本肺癌学会の肺癌診療ガイドライン2026年版は、PS 0～1の再発例で二次治療以降のタルラタマブを強く推奨している（推奨の強さ1、エビデンスの強さB）。PS 2以上はこの推奨の対象に含まれない。導入時は<a href="#monitor">CRS・ICANSに対応できる体制</a>を確認する。</p><nav class="series-links" aria-label="DeLLphiシリーズ"><span aria-current="page">総覧</span><a href="dll3-300.html">DeLLphi-300</a><a href="dll3-301.html">DeLLphi-301</a><a href="dll3-304.html">DeLLphi-304</a></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#target">01　DLL3とCD3を結ぶ仕組み</a><a class="sb-item" href="#trials">02　再発治療の3試験</a><a class="sb-item" href="#cns">03　脳転移と評価の違い</a><a class="sb-item" href="#safety">04　CRSとICANS</a><a class="sb-item" href="#references">05　原著と追加解析</a></details><h2 class="sec-h2" id="target"><span aria-hidden="true">01</span> DLL3とCD3を結ぶ仕組み</h2>
-<p>多くの小細胞肺癌では、細胞表面にDLL3（delta-like ligand 3）が発現する。タルラタマブはDLL3とT細胞のCD3に同時に結合する二重特異性T細胞誘導分子（BiTE）で、T細胞による腫瘍細胞の傷害を促す。</p>
-<figure><svg viewBox="0 0 560 195" role="img" aria-label="タルラタマブが小細胞肺癌のDLL3とT細胞のCD3をつなぐ模式図"><g stroke-width="2"><circle cx="92" cy="103" r="75" fill="#f7e2d4" stroke="#ae6a49"/><circle cx="468" cy="103" r="75" fill="#d7eee3" stroke="#34755b"/></g><g stroke-linecap="round" fill="none"><path d="M166 103H202" stroke="#ae6a49" stroke-width="13"/><path d="M394 103H358" stroke="#34755b" stroke-width="13"/><path d="M202 88Q226 103 202 118M215 103L250 78L310 128L345 103M358 88Q334 103 358 118" stroke="#174968" stroke-width="9"/></g><g font-size="20" text-anchor="middle" fill="#183e34" font-weight="600"><text x="92" y="110">小細胞肺癌</text><text x="468" y="110">T細胞</text><text x="194" y="73" fill="#854427">DLL3</text><text x="366" y="73">CD3</text><text x="280" y="165" fill="#174968">タルラタマブ</text></g></svg><figcaption>標的と結合相手の模式図。DeLLphi-304ではDLL3の発現を参加条件にしていない。</figcaption></figure>
-<h2 class="sec-h2" id="trials"><span aria-hidden="true">02</span> 再発治療の3試験</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="各試験が評価したこと"><table class="comp-table"><caption>各試験が評価したこと</caption><thead><tr><th scope="col">試験</th><th scope="col">対象と設計</th><th scope="col">主な問い</th></tr></thead><tbody><tr><th scope="row"><a href="dll3-300.html">DeLLphi-300</a> 第Ⅰ相</th><td>再発・難治例で用量を探索</td><td>どのような毒性が起こるか。頭蓋内病変の変化も探索。</td></tr><tr><th scope="row"><a href="dll3-301.html">DeLLphi-301</a> 第Ⅱ相</th><td>前治療2ライン以上、10 mgと100 mgを評価</td><td>どの程度の患者で腫瘍が縮小し、奏効が続くか。</td></tr><tr><th scope="row"><a href="dll3-304.html">DeLLphi-304</a> 第Ⅲ相</th><td>二次治療で化学療法と無作為化比較</td><td>全生存期間が延長するか。</td></tr></tbody></table></div><div class="table-scroll" tabindex="0" role="region" aria-label="タルラタマブ投与群の成績｜PFS・OSは中央値"><table class="comp-table d-stack"><caption>タルラタマブ投与群の成績｜PFS・OSは中央値</caption><thead><tr><th scope="col">試験・集団</th><th scope="col">奏効率</th><th scope="col">PFS</th><th scope="col">OS</th></tr></thead><tbody><tr><th scope="row"><a href="dll3-300.html#design">300 初報</a>（用量混合）</th><td data-col="奏効率">23.4%</td><td data-col="PFS">3.7か月</td><td data-col="OS">13.2か月</td></tr><tr><th scope="row"><a href="dll3-301.html#response">301 初報</a>（10 mg）</th><td data-col="奏効率">40%</td><td data-col="PFS">4.9か月</td><td data-col="OS">14.3か月</td></tr><tr><th scope="row"><a href="dll3-304.html#os">304 長期追跡</a></th><td data-col="奏効率">35.4%</td><td data-col="PFS">4.2か月</td><td data-col="OS">13.6か月</td></tr></tbody></table></div><p class="fine">PFSは無増悪生存期間、OSは全生存期間。前治療、用量、判定者、追跡期間が異なり、試験間の数値から治療効果の優劣は判断できない。304の分母は未投与例を含む割付全例。</p>
-<h2 class="sec-h2" id="cns"><span aria-hidden="true">03</span> 脳転移と評価の違い</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="脳転移がある患者の登録条件"><table class="comp-table"><caption>脳転移がある患者の登録条件</caption><thead><tr><th scope="col">試験</th><th scope="col">脳転移に対する前治療</th><th scope="col">登録時の状態</th></tr></thead><tbody><tr><th scope="row">DeLLphi-300</th><td>治療済み</td><td>無症状で安定</td></tr><tr><th scope="row">DeLLphi-301</th><td>治療済み</td><td>無症状で安定</td></tr><tr><th scope="row">DeLLphi-304</th><td>治療歴を問わない</td><td>無症状で臨床的に安定</td></tr></tbody></table></div>
-<p><a href="dll3-300.html#cns">300の頭蓋内解析</a>では16例中10例に30%以上の縮小がみられた。全例が脳照射を受けていた。一方、<a href="dll3-304.html#sub">304の脳転移ありの集団</a>で示されたのは生存期間の比較で、過去に脳転移があった患者も含む。未照射病変の奏効率は、この二つの結果からは分からない。</p>
-<h2 class="sec-h2" id="safety"><span aria-hidden="true">04</span> CRSとICANS</h2>
-<p class="d-note" id="monitor"><strong>国内での投与初期の管理</strong>　適正使用ガイドでは、第1サイクルの1日目・8日目とも投与開始から24時間は入院管理とする。各投与開始から48時間は介護者が付き添い、適切な医療機関へ1時間以内に到着できる場所に滞在する。1日目の24時間経過後や15日目以降も状態に応じて入院管理を検討する。緊急時にトシリズマブを速やかに使えるよう準備する。</p><p>CRSでは発熱に加え、低血圧や低酸素を伴うことがある。免疫エフェクター細胞関連神経毒性症候群（ICANS）では、混乱、注意力の低下、書字の異常などが報告された。</p><p><a href="dll3-301.html#time">301の発現時期</a>と<a href="dll3-304.html#safety">304の重症度・投与日別の頻度</a>を読む際は、集計した神経症状の範囲と、いつから時間を測ったかに注目したい。</p>
-<p>長期治療では味覚や食欲の変化にも注意したい。<a href="dll3-304.html#safety">304の長期追跡</a>では治療関連の味覚障害が23.8%にみられた。肺臓炎や呼吸不全による死亡例については<a href="dll3-300.html#design">300</a>と<a href="dll3-301.html#time">301</a>の報告を参照。</p><h2 class="sec-h2" id="references"><span aria-hidden="true">05</span> 原著と追加解析</h2>
-<ol class="refs"><li>Paz-Ares L, et al. Tarlatamab, a First-in-Class DLL3-Targeted Bispecific T-Cell Engager, in Recurrent Small-Cell Lung Cancer: An Open-Label, Phase I Study. <i>J Clin Oncol. 2023</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/36689692/">PMID 36689692</a><a href="https://doi.org/10.1200/JCO.22.02823">DOI 10.1200/JCO.22.02823</a></li>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>タルラタマブは、がん細胞のDLL3を目印にT細胞を引き寄せる薬だよ。再発した小細胞肺癌では、化学療法に比べて生存期間が延びたんだ。</p>
+</div></aside><p>タルラタマブは、がん化学療法後に増悪した小細胞肺癌に用いる二重特異性T細胞誘導分子。二次治療の<a href="#trials">DeLLphi-304</a>で化学療法に比べ全生存期間（OS）が延長し、延長追跡での中央値は13.6か月対8.4か月、死亡HRは0.62（95% CI 0.51–0.76）だった。</p>
+<p>一次治療後に増悪していない患者を対象とした<a href="#maintenance">DeLLphi-305</a>でも、デュルバルマブへの追加でOSが延長した。この維持療法は国内適応外。国内での単剤投与初期には<a href="#safety">サイトカイン放出症候群（CRS）や神経毒性（ICANS）</a>に備え、<a href="#monitor">入院観察と付き添い</a>が必要になる。</p>
+</div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#position">01　日本での治療ラインと適応</a><a class="sb-item" href="#target">02　DLL3とT細胞を結ぶ仕組み</a><a class="sb-item" href="#trials">03　再発小細胞肺癌の治療成績</a><a class="sb-item" href="#maintenance">04　一次治療後の維持療法</a><a class="sb-item" href="#cns">05　脳転移と頭蓋内評価</a><a class="sb-item" href="#monitor">06　投与方法と導入時の管理</a><a class="sb-item" href="#safety">07　CRS・ICANSとその他の有害事象</a><a class="sb-item" href="#references">08　原著・追加解析・国内資料</a></details><nav class="series-links" aria-label="DeLLphiシリーズ"><span aria-current="page">総覧</span><a href="dll3-300.html">DeLLphi-300</a><a href="dll3-301.html">DeLLphi-301</a><a href="dll3-304.html">DeLLphi-304</a></nav>
+<h2 class="sec-h2" id="position"><span aria-hidden="true">01</span> 日本での治療ラインと適応</h2>
+<p>国内のタルラタマブの効能・効果は「がん化学療法後に増悪した小細胞肺癌」。日本肺癌学会の肺癌診療ガイドライン2026年版では、PS 0～1の再発例に対する二次治療以降のタルラタマブ療法を強く推奨している（推奨の強さ1、エビデンスの強さB）。PS 2以上はこの推奨の対象に含まれない。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="一次治療の効果判定と次の治療"><table class="comp-table d-stack"><caption>一次治療の効果判定と次の治療</caption><thead><tr><th scope="col">治療場面</th><th scope="col">対象・治療</th><th scope="col">根拠</th></tr></thead><tbody>
+<tr><th scope="row">二次治療</th><td data-col="対象・治療">プラチナ製剤を含む一次治療中または治療後に増悪。タルラタマブ単剤と化学療法を比較</td><td data-col="根拠"><a href="dll3-304.html#design">DeLLphi-304</a>（第Ⅲ相）</td></tr>
+<tr><th scope="row">三次治療以降</th><td data-col="対象・治療">前治療2ライン以上。タルラタマブ単剤の奏効と安全性を評価</td><td data-col="根拠"><a href="dll3-301.html#design">DeLLphi-301</a>（第Ⅱ相）</td></tr>
+<tr><th scope="row">一次治療の維持期</th><td data-col="対象・治療">導入療法後に非増悪。抗PD-L1抗体とタルラタマブを併用する試験</td><td data-col="根拠"><a href="#maintenance">DeLLphi-303・305</a>（国内適応外）</td></tr>
+</tbody></table></div>
+<p>進展型小細胞肺癌で、導入療法により腫瘍が縮小または安定している時点で始める維持療法は、一次治療の一部にあたる。<strong>タルラタマブを加える一次維持療法は国内未承認</strong>（2026年12月確認）。電子添文では、一次治療での使用と他の抗悪性腫瘍剤との併用について、有効性・安全性は確立していない。</p>
+
+<h2 class="sec-h2" id="target"><span aria-hidden="true">02</span> DLL3とT細胞を結ぶ仕組み</h2>
+<p>DLL3（delta-like ligand 3）は、多くの小細胞肺癌で腫瘍細胞の表面に発現する。タルラタマブは、腫瘍側のDLL3とT細胞側のCD3を同時に認識する二重特異性T細胞誘導分子（BiTE）。両細胞を近づけ、T細胞による腫瘍細胞の傷害を促す。</p>
+<figure><svg viewBox="0 0 560 195" role="img" aria-label="タルラタマブが小細胞肺癌のDLL3とT細胞のCD3をつなぐ模式図"><g stroke-width="2"><circle cx="92" cy="103" r="75" fill="#f7e2d4" stroke="#ae6a49"/><circle cx="468" cy="103" r="75" fill="#d7eee3" stroke="#34755b"/></g><g stroke-linecap="round" fill="none"><path d="M166 103H202" stroke="#ae6a49" stroke-width="13"/><path d="M394 103H358" stroke="#34755b" stroke-width="13"/><path d="M202 88Q226 103 202 118M215 103L250 78L310 128L345 103M358 88Q334 103 358 118" stroke="#174968" stroke-width="9"/></g><g font-size="20" text-anchor="middle" fill="#183e34" font-weight="600"><text x="92" y="110">小細胞肺癌</text><text x="468" y="110">T細胞</text><text x="194" y="73" fill="#854427">DLL3</text><text x="366" y="73">CD3</text><text x="280" y="165" fill="#174968">タルラタマブ</text></g></svg><figcaption>標的と結合相手の模式図。DeLLphi-304ではDLL3の発現を参加条件にしていない。</figcaption></figure><p><a href="adc.html">抗体薬物複合体（ADC）</a>では抗体に結合した薬物が細胞傷害を担う。タルラタマブでは患者自身のT細胞を利用する。前臨床モデルではDLL3発現量が低い細胞に対しても活性がみられた。</p>
+<h3 class="sec-h3">DLL3発現と患者選択</h3>
+<p>DeLLphi-300の追跡解析で、奏効38例中、治療前の腫瘍検体を評価できた33例は全例でDLL3が検出された。残る5例は発現データがなく、この結果だけで治療効果を予測する発現量の閾値は決められない。301と304ではDLL3陽性を登録条件に設けていない。</p>
+
+<h2 class="sec-h2" id="trials"><span aria-hidden="true">03</span> 再発小細胞肺癌の治療成績</h2>
+<h3 class="sec-h3">用量探索から化学療法との比較へ</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="単剤の3試験｜解析集団と効果判定"><table class="comp-table d-stack"><caption>単剤の3試験｜解析集団と効果判定</caption><thead><tr><th scope="col">試験</th><th scope="col">対象・デザイン</th><th scope="col">主要評価項目</th></tr></thead><tbody>
+<tr><th scope="row"><a href="dll3-300.html#design">DeLLphi-300</a> 第Ⅰ相</th><td data-col="対象・デザイン">プラチナ製剤後、PS 0～2。用量探索と拡大107例、10&nbsp;mg以上の追跡152例</td><td data-col="主要評価項目">安全性。腫瘍縮小は担当医判定</td></tr>
+<tr><th scope="row"><a href="dll3-301.html#design">DeLLphi-301</a> 第Ⅱ相</th><td data-col="対象・デザイン">前治療2ライン以上、PS 0～1。Part 1で10&nbsp;mgと100&nbsp;mgに無作為割付。Part 2で10&nbsp;mgを追加</td><td data-col="主要評価項目">盲検下独立中央判定による確定奏効率</td></tr>
+<tr><th scope="row"><a href="dll3-304.html#design">DeLLphi-304</a> 第Ⅲ相</th><td data-col="対象・デザイン">二次治療、PS 0～1。タルラタマブと化学療法に1対1で無作為割付</td><td data-col="主要評価項目">全生存期間（OS）。腫瘍縮小は担当医判定</td></tr>
+</tbody></table></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="治療歴別の有効性｜期間は中央値、単位はか月"><table class="comp-table d-stack"><caption>治療歴別の有効性｜期間は中央値、単位はか月</caption><thead><tr><th scope="col">試験・解析集団</th><th scope="col">ORR</th><th scope="col">DoR</th><th scope="col">PFS</th><th scope="col">OS</th></tr></thead><tbody>
+<tr><th scope="row"><a href="dll3-300.html#update">300 追跡</a> 152例</th><td data-col="ORR">25.0%</td><td data-col="DoR">11.2</td><td data-col="PFS">3.5</td><td data-col="OS">17.5</td></tr>
+<tr><th scope="row"><a href="dll3-301.html#response">301 10&nbsp;mg</a> 100例</th><td data-col="ORR">40%</td><td data-col="DoR">推定不能</td><td data-col="PFS">4.9</td><td data-col="OS">14.3</td></tr>
+<tr><th scope="row"><a href="dll3-304.html#os">304 延長追跡</a> タルラタマブ254例</th><td data-col="ORR">35.4%</td><td data-col="DoR">7.1</td><td data-col="PFS">4.2</td><td data-col="OS">13.6</td></tr>
+<tr><th scope="row">304 化学療法255例</th><td data-col="ORR">20.4%</td><td data-col="DoR">5.5</td><td data-col="PFS">3.2</td><td data-col="OS">8.4</td></tr>
+</tbody></table></div>
+<p>ORRは奏効率、DoRは奏効例の奏効期間、PFSは無増悪生存期間。前治療、用量、判定者が異なるため、群間の直接比較は304の2群に限られる。</p>
+<p>300は2023年10月2日締切。複数の投与間隔を含み、用量探索・拡大107例のORR 23.4%を同じ集団で更新した値ではない。10&nbsp;mg隔週の17例ではORR 35.3%（95% CI 14.2–61.7）だった。</p>
+<p>301は2023年6月27日締切。用量選択を考慮したORRの97.5% CIは10&nbsp;mg群29–52%、100&nbsp;mg群21–44%（ORR 32%）。10&nbsp;mg群では奏効40例中23例で6か月以上奏効が続いた。用量間の優越性を検証する設計ではない。</p>
+<h3 class="sec-h3">DeLLphi-304の生存期間と奏効の持続</h3>
+<p>対照群はトポテカン、アムルビシン、lurbinectedinのいずれか1剤。2025年1月29日の中間解析でOSは事前の有効性境界を超えた（P＜0.001）。2026年2月18日の延長追跡では死亡388例、OSの追跡期間中央値はタルラタマブ群23.3か月、化学療法群22.8か月だった。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="DeLLphi-304｜中央値はか月、括弧内は95% CI"><table class="comp-table d-stack"><caption>DeLLphi-304｜中央値はか月、括弧内は95% CI</caption><thead><tr><th scope="col">解析・指標</th><th scope="col">タルラタマブ</th><th scope="col">化学療法</th><th scope="col">HR</th></tr></thead><tbody>
+<tr><th scope="row">中間解析 OS</th><td data-col="タルラタマブ">13.6（11.1–未到達）</td><td data-col="化学療法">8.3（7.0–10.2）</td><td data-col="HR">0.60（0.47–0.77）</td></tr>
+<tr><th scope="row">延長追跡 OS</th><td data-col="タルラタマブ">13.6（11.9–15.8）</td><td data-col="化学療法">8.4（7.2–10.2）</td><td data-col="HR">0.62（0.51–0.76）</td></tr>
+<tr><th scope="row">延長追跡 PFS</th><td data-col="タルラタマブ">4.2（3.0–4.4）</td><td data-col="化学療法">3.2（2.9–4.2）</td><td data-col="HR">0.69（0.57–0.84）</td></tr>
+</tbody></table></div>
+<figure class="rates"><figcaption>DeLLphi-304｜延長追跡の推定生存率（0〜100%）</figcaption><div>1年　タルラタマブ<i aria-hidden="true"><b style="width:55.9%"></b></i><strong>55.9%</strong></div><div>1年　化学療法<i aria-hidden="true"><b style="width:39.0%"></b></i><strong>39.0%</strong></div><div>2年　タルラタマブ<i aria-hidden="true"><b style="width:30.3%"></b></i><strong>30.3%</strong></div><div>2年　化学療法<i aria-hidden="true"><b style="width:14.9%"></b></i><strong>14.9%</strong></div></figure>
+<p>延長追跡の無増悪生存率は1年で20.6%対5.9%、2年で14.2%対2.3%。中間解析ではPFSの比例ハザード性が成立せず、12か月までの制限平均生存時間を比較した（5.3か月対4.3か月、P＝0.002）。この値はPFS中央値とは異なる。<a href="dll3-304.html#os">解析方法と患者報告症状</a>では、主報で群間差を認めた呼吸困難と咳も扱う。</p>
+<h3 class="sec-h3">アジア地域と日本人の解析</h3>
+<p><a href="dll3-301.html#asia">301のアジア地域41例</a>では10&nbsp;mg群のORR 46.3%、PFS中央値5.4か月（2024年1月12日）、OS中央値19.0か月（同年5月16日）。試験全体の追跡値とは区別する。</p><p>304の延長追跡で人種区分がアジア人の集団はタルラタマブ97例、化学療法107例。死亡HRは0.68（95% CI 0.49–0.93）だった。<a href="dll3-304.html#japan">304の日本人35例</a>はタルラタマブ12例対アムルビシン23例で、中間解析時の死亡HRは0.533（95% CI 0.186–1.529）。患者背景の偏りと推定の幅が大きい。</p>
+
+<h2 class="sec-h2" id="maintenance"><span aria-hidden="true">04</span> 一次治療後の維持療法</h2>
+<p>進展型小細胞肺癌でプラチナ製剤とエトポシド（ETP）を含む導入療法を終え、増悪していない患者が対象となる。303では併用できる用量と安全性を調べ、305では抗PD-L1抗体を継続する患者にタルラタマブを加える意義を検証した。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="導入療法から維持療法への移行"><table class="comp-table d-stack"><caption>導入療法から維持療法への移行</caption><thead><tr><th scope="col">試験</th><th scope="col">導入療法と選択条件</th><th scope="col">維持療法</th></tr></thead><tbody>
+<tr><th scope="row">DeLLphi-303 第Ⅰb相</th><td data-col="導入療法と選択条件">プラチナ製剤＋ETPを4～6サイクル。利用可能な場合は抗PD-L1抗体を併用。非増悪、PS 0～1</td><td data-col="維持療法">タルラタマブ＋アテゾリズマブ48例、または＋デュルバルマブ40例。非無作為化</td></tr>
+<tr><th scope="row">DeLLphi-305 第Ⅲ相</th><td data-col="導入療法と選択条件">プラチナ製剤＋ETPを4サイクル。うち3サイクル以上はデュルバルマブを併用。非増悪、PS 0～1</td><td data-col="維持療法">タルラタマブ＋デュルバルマブ282例とデュルバルマブ単剤281例に無作為割付</td></tr>
+</tbody></table></div>
+<p>両試験でタルラタマブは初回1&nbsp;mgから10&nbsp;mgへ増量。305では第1サイクル8・15日目に10&nbsp;mgを投与し、その後は2週ごとに継続した。303の抗PD-L1抗体はアテゾリズマブ1,680&nbsp;mgまたはデュルバルマブ1,500&nbsp;mgを4週ごとに投与した。305では体重30 kg以上でデュルバルマブ1,500&nbsp;mgを4週ごとに投与した。</p>
+<h3 class="sec-h3">DeLLphi-303｜併用用量と安全性</h3>
+<p>主要目的は安全性の評価と併用用量の決定。用量制限毒性を認めず、タルラタマブ10&nbsp;mg隔週が第Ⅱ相推奨用量となった。2025年2月28日の主要解析ではOSが未成熟で、著者らは同年5月15日まで追跡した事前規定外の解析を報告した。導入療法開始から維持療法開始まで中央値3.6か月、維持療法開始からの追跡期間中央値は18.4か月だった。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="DeLLphi-303｜維持療法の初回投与を起点とした解析"><table class="comp-table d-stack"><caption>DeLLphi-303｜維持療法の初回投与を起点とした解析</caption><thead><tr><th scope="col">指標</th><th scope="col">成績</th><th scope="col">95% CI</th></tr></thead><tbody>
+<tr><th scope="row">確定ORR</th><td data-col="成績">21/88例（24%）</td><td data-col="95% CI">15–34%</td></tr>
+<tr><th scope="row">DoR中央値（奏効21例）</th><td data-col="成績">16.6か月</td><td data-col="95% CI">7.1–推定不能</td></tr>
+<tr><th scope="row">PFS中央値</th><td data-col="成績">5.6か月</td><td data-col="95% CI">3.5–9.0</td></tr>
+<tr><th scope="row">OS中央値</th><td data-col="成績">25.3か月</td><td data-col="95% CI">20.3–推定不能</td></tr>
+</tbody></table></div>
+<p>88例中、維持療法開始時に測定可能病変があったのは77例。ORRの分母は88例で、完全奏効2例、部分奏効19例だった。DoRは維持療法中の初回奏効から算出した。画像は各施設で評価し、2024年7月の統計解析計画の改訂で、増悪判定に再確認を求める規定を外した。非盲検で抗PD-L1抗体単剤の対照群がなく、タルラタマブの上乗せ効果はこの試験からは推定できない。</p>
+<h3 class="sec-h3">DeLLphi-305｜デュルバルマブ単剤との比較</h3>
+<p>国際共同非盲検試験。割付時に脳・肝転移の有無（既往を含む）、導入療法の効果（完全・部分奏効／安定）、最初のプラチナ製剤で層別化した。主要評価項目はOS、重要な副次評価項目は担当医判定のPFS。いずれも<strong>維持療法開始時の無作為化</strong>から測定した。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="2026年7月7日中間解析｜中央値はか月、括弧内は95% CI"><table class="comp-table d-stack"><caption>2026年7月7日中間解析｜中央値はか月、括弧内は95% CI</caption><thead><tr><th scope="col">指標</th><th scope="col">タルラタマブ＋デュルバルマブ</th><th scope="col">デュルバルマブ</th></tr></thead><tbody>
+<tr><th scope="row">OS追跡期間中央値</th><td data-col="タルラタマブ＋デュルバルマブ">15.9</td><td data-col="デュルバルマブ">16.1</td></tr>
+<tr><th scope="row">死亡／割付例</th><td data-col="タルラタマブ＋デュルバルマブ">87/282例</td><td data-col="デュルバルマブ">156/281例</td></tr>
+<tr><th scope="row">OS中央値</th><td data-col="タルラタマブ＋デュルバルマブ">21.1（20.8–推定不能）</td><td data-col="デュルバルマブ">12.7（11.2–14.8）</td></tr>
+<tr><th scope="row">死亡HR</th><td data-col="タルラタマブ＋デュルバルマブ">0.42（0.32–0.54）</td><td data-col="デュルバルマブ">参照群</td></tr>
+<tr><th scope="row">PFS中央値</th><td data-col="タルラタマブ＋デュルバルマブ">7.4（5.6–9.1）</td><td data-col="デュルバルマブ">1.9（1.9–2.0）</td></tr>
+<tr><th scope="row">増悪・死亡HR</th><td data-col="タルラタマブ＋デュルバルマブ">0.34（0.28–0.42）</td><td data-col="デュルバルマブ">参照群</td></tr>
+<tr><th scope="row">確定ORR</th><td data-col="タルラタマブ＋デュルバルマブ">62/235例、26.4%（20.9–32.5）</td><td data-col="デュルバルマブ">10/244例、4.1%（2.0–7.4）</td></tr>
+<tr><th scope="row">DoR中央値</th><td data-col="タルラタマブ＋デュルバルマブ">12.7（7.4–推定不能）</td><td data-col="デュルバルマブ">5.6（3.6–推定不能）</td></tr>
+</tbody></table></div>
+<p>中間解析時の死亡は計243例。OSとPFSは割付全563例で評価し、ともに事前規定の有効性境界を超えた（各P＜0.001）。ORRは無作為化時に測定可能病変が残る479例で、導入療法終了時の画像を基準に担当医が判定した。</p>
+<figure class="rates"><figcaption>DeLLphi-305｜維持療法の割付から1年時点（0〜100%）</figcaption><div>生存・併用群<i aria-hidden="true"><b style="width:79.4%"></b></i><strong>79.4%</strong></div><div>生存・単剤群<i aria-hidden="true"><b style="width:53.3%"></b></i><strong>53.3%</strong></div><div>無増悪生存・併用群<i aria-hidden="true"><b style="width:38.4%"></b></i><strong>38.4%</strong></div><div>無増悪生存・単剤群<i aria-hidden="true"><b style="width:9.5%"></b></i><strong>9.5%</strong></div></figure>
+<details class="methods"><summary>中間解析の時点と多重性の調整</summary><p>死亡399例でHR 0.72を検出する検出力を90%とし、最終計画では約239例の死亡で中間解析を行う設計とした。OS、PFS、ORRの順に階層的に検定。Lan–DeMets法を用い、OSにはO’Brien–Fleming型、PFSにはPocock型を適用した。層別解析では脳・肝転移の有無と導入療法の効果の2因子に集約した。主報の両側有効性境界はOSでP＜0.008、PFSでP＜0.046だった。</p>
+</details><h3 class="sec-h3">再発後に使う場合との違い</h3>
+<p>305の後治療でタルラタマブを投与されたのは併用群3例、単剤群33例。国によって後治療として利用できる時期が異なった。全例が再発時にタルラタマブを使用する戦略との比較ではなく、維持療法での使用後に再投与する効果も確定していない。導入中の増悪例を含まないため、304の二次治療のOSと単純に比較できない。</p>
+
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">05</span> 脳転移と頭蓋内評価</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="脳転移の登録条件と評価項目"><table class="comp-table d-stack"><caption>脳転移の登録条件と評価項目</caption><thead><tr><th scope="col">試験</th><th scope="col">脳転移の条件</th><th scope="col">結果の読み方</th></tr></thead><tbody>
+<tr><th scope="row"><a href="dll3-300.html#cns">DeLLphi-300</a></th><td data-col="脳転移の条件">治療済み、無症状、安定</td><td data-col="結果の読み方">照射後の病変径の変化を探索</td></tr>
+<tr><th scope="row"><a href="dll3-301.html#brain">DeLLphi-301</a></th><td data-col="脳転移の条件">治療済み、無症状、安定</td><td data-col="結果の読み方">脳転移別に神経事象を集計</td></tr>
+<tr><th scope="row"><a href="dll3-304.html#sub">DeLLphi-304</a></th><td data-col="脳転移の条件">治療歴を問わず無症状で臨床的に安定</td><td data-col="結果の読み方">既往を含む脳転移別のOS</td></tr>
+<tr><th scope="row">303</th><td data-col="脳転移の条件">治療済み、無症状</td><td data-col="結果の読み方">維持療法での安全性と全身の効果を評価</td></tr>
+<tr><th scope="row">305</th><td data-col="脳転移の条件">治療歴を問わず無症状。照射例は初回投与の2週間以上前に照射を終了し、臨床的に安定</td><td data-col="結果の読み方">維持療法開始時の割付からOSを評価</td></tr>
+</tbody></table></div>
+<h3 class="sec-h3">DeLLphi-300｜照射後の病変の変化</h3>
+<p>脳画像を評価できた28例から、10 mm以上の病変と複数回の画像がある16例を抽出した。盲検下独立中央判定で修正RANO-BM基準を用いた。全例が脳照射後で、病変は非標的病変として扱われた。</p>
+<figure class="rates"><figcaption>頭蓋内病変の径和が30%以上縮小した割合（0〜100%）</figcaption><div>全体 10/16例<i aria-hidden="true"><b style="width:62.5%"></b></i><strong>62.5%</strong></div><div>うち照射終了後50日以上 3/8例<i aria-hidden="true"><b style="width:37.5%"></b></i><strong>37.5%</strong></div></figure>
+<p>全例に脳画像によるスクリーニングを求めておらず、対象に偏りがあり得る。照射の影響は分離できず、径和の縮小割合を確定頭蓋内奏効率として扱うことはできない。</p>
+<h3 class="sec-h3">DeLLphi-304｜脳転移別の全生存期間</h3>
+<figure class="d-plot"><figcaption>長期追跡の死亡HRと95%信頼区間</figcaption><p class="fine">左ほどタルラタマブ群の死亡ハザードが低い。破線はHR 1。横軸は対数尺度。</p><div class="d-line" aria-hidden="true"><span>部分集団</span><div class="d-bar"><span style="left:0%">0.25</span><span style="left:37.5%">0.5</span><span style="left:75%">1</span></div><span class="d-val">HR（95% CI）</span></div><div class="d-line"><span>脳転移あり（既往含む）</span><div class="d-bar" aria-hidden="true"><i style="left:22.653%;width:33.051%"></i><b style="left:39.622%"></b></div><span class="d-val">0.52（0.38–0.70）</span></div><div class="d-line"><span>脳転移なし</span><div class="d-bar" aria-hidden="true"><i style="left:44.589%;width:29.318%"></i><b style="left:59.436%"></b></div><span class="d-val">0.75（0.57–0.98）</span></div></figure><p>2026年2月18日締切。脳転移ありの死亡はタルラタマブ群76/113例、化学療法群97/115例、OS中央値は14.1か月対7.5か月。脳転移なしでは100/141例対115/140例だった。全死因の死亡を評価した部分集団解析で、頭蓋内制御の程度や脳転移の有無による治療効果の違いは確定できない。</p>
+
+<h2 class="sec-h2" id="monitor"><span aria-hidden="true">06</span> 投与方法と導入時の管理</h2>
+<p>国内の再発例に対する単剤投与を示す。緊急時に十分対応できる施設で、がん化学療法に習熟した医師のもとで開始する。サイトカイン放出症候群（CRS）への対応に備え、トシリズマブを速やかに使用できるよう準備する。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="国内の段階投与｜各回1時間かけて点滴静注"><table class="comp-table d-stack"><caption>国内の段階投与｜各回1時間かけて点滴静注</caption><thead><tr><th scope="col">投与日</th><th scope="col">タルラタマブ</th><th scope="col">CRS予防</th></tr></thead><tbody>
+<tr><th scope="row">1日目</th><td data-col="タルラタマブ">1&nbsp;mg</td><td data-col="CRS予防">投与前1時間以内に副腎皮質ホルモン剤を静注、投与後に輸液</td></tr>
+<tr><th scope="row">8日目</th><td data-col="タルラタマブ">10&nbsp;mg</td><td data-col="CRS予防">1日目と同じ前投薬と投与後の輸液</td></tr>
+<tr><th scope="row">15日目</th><td data-col="タルラタマブ">10&nbsp;mg</td><td data-col="CRS予防">投与後に輸液</td></tr>
+<tr><th scope="row">29日目以降</th><td data-col="タルラタマブ">10&nbsp;mgを2週ごと</td><td data-col="CRS予防">電子添文7.2に定期投与の指定なし</td></tr>
+</tbody></table></div>
+<h3 class="sec-h3">入院観察と付き添い</h3>
+<p><strong>1日目と8日目は、それぞれ投与開始から24時間の入院管理が必要。</strong>両日とも投与開始から48時間は介護者が付き添い、適切な医療機関まで1時間以内の場所に滞在する。1日目の24時間経過後や15日目以降の投与後も、患者の状態に応じて入院管理を検討する。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="国内電子添文7.4｜休薬後に再開する場合の用量"><table class="comp-table d-stack"><caption>国内電子添文7.4｜休薬後に再開する場合の用量</caption><thead><tr><th scope="col">最終投与（休薬日数）</th><th scope="col">休薬が表記の日数以内</th><th scope="col">表記の日数を超えて休薬</th></tr></thead><tbody>
+<tr><th scope="row">1日目 1&nbsp;mg（14日）</th><td data-col="休薬が表記の日数以内">8日目相当の10&nbsp;mg。前投薬と投与後の輸液</td><td data-col="表記の日数を超えて休薬">1&nbsp;mgから再開</td></tr>
+<tr><th scope="row">8日目 10&nbsp;mg（21日）</th><td data-col="休薬が表記の日数以内">15日目相当の10&nbsp;mg。投与後に輸液</td><td data-col="表記の日数を超えて休薬">1&nbsp;mgから再開</td></tr>
+<tr><th scope="row">15日目以降 10&nbsp;mg（28日）</th><td data-col="休薬が表記の日数以内">29日目以降相当の10&nbsp;mg</td><td data-col="表記の日数を超えて休薬">1&nbsp;mgから再開</td></tr>
+</tbody></table></div>
+<p>副作用による休薬では、まず回復・中止基準を確認する。1&nbsp;mgから再開するときは1日目に戻り、前投薬と投与後の輸液を行う。以後も電子添文の投与日程に準じる。<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/112292_4291477D1029_1_04">電子添文7.2～7.4、8.1</a></p>
+<h3 class="sec-h3">臨床試験での観察時間</h3>
+<p><a href="dll3-300.html#monitor">300の外来観察研究</a>は第1サイクルに外来6～8時間（30例）と入院48時間（58例）を非無作為に比較した。CRSは60%対62%で、外来群では付き添い、自己測定、緊急連絡体制などの条件を設けた。301の最初の2回の入院観察はPart 1・2で48時間、Part 3で24時間。304では計画変更後に外来6～8時間の観察を導入した。いずれも国内の入院時間を短縮できる根拠にはならない。</p>
+
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">07</span> CRS・ICANSとその他の有害事象</h2>
+<h3 class="sec-h3">初回投与と増量後のCRS</h3>
+<p>CRSでは発熱に加え、低血圧、低酸素症を伴うことがある。免疫エフェクター細胞関連神経毒性症候群（ICANS）では、混乱、注意力低下、書字の異常などに注意する。</p>
+<figure class="rates"><figcaption>304｜第1サイクルの投与日別CRS、各日252例（0〜100%）</figcaption><div>1日目 99例<i aria-hidden="true"><b style="width:39.3%"></b></i><strong>39.3%</strong></div><div>8日目 88例<i aria-hidden="true"><b style="width:34.9%"></b></i><strong>34.9%</strong></div><div>15日目 12例<i aria-hidden="true"><b style="width:4.8%"></b></i><strong>4.8%</strong></div></figure>
+<p>Grade 3以上のCRSは順に2例、1例、0例。ICANSは9例、7例、0例で、8日目投与後の1例はGrade 5だった。同じ患者が複数の投与日に計上され得る。<a href="dll3-304.html#safety">304の投与日別集計</a></p>
+<h3 class="sec-h3">発現までの時間と回復</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="301｜2023年10月2日、Part 3を含む10&nbsp;mg投与133例"><table class="comp-table d-stack"><caption>301｜2023年10月2日、Part 3を含む10&nbsp;mg投与133例</caption><thead><tr><th scope="col">項目</th><th scope="col">CRS</th><th scope="col">ICANS・関連神経事象</th></tr></thead><tbody>
+<tr><th scope="row">発現例</th><td data-col="CRS">70例（53%）</td><td data-col="ICANS・関連神経事象">13例（10%）</td></tr>
+<tr><th scope="row">Grade 1／2／3</th><td data-col="CRS">42／27／1例</td><td data-col="ICANS・関連神経事象">7／6／0例</td></tr>
+<tr><th scope="row">初回投与から初発までの中央値</th><td data-col="CRS">13.7時間</td><td data-col="ICANS・関連神経事象">30日</td></tr>
+<tr><th scope="row">直前の投与から初発までの中央値</th><td data-col="CRS">15.4時間</td><td data-col="ICANS・関連神経事象">3日</td></tr>
+<tr><th scope="row">消失までの中央値</th><td data-col="CRS">3日</td><td data-col="ICANS・関連神経事象">33日</td></tr>
+</tbody></table></div>
+<p>301の神経事象はICANSに関連し得る事象を含む。初回投与から30日という値は、個々の投与後に発症するまでの時間とは異なる。<a href="dll3-301.html#time">301の安全性解析</a>ではCRSに対して解熱薬、輸液、ステロイドなどを用い、8例にトシリズマブを投与した。CRSによる休薬は4例、中止は0例。ICANSによる休薬と中止は各1例だった。</p>
+<h3 class="sec-h3">国内の休薬・中止基準</h3>
+<p>神経症状は意識状態やICEスコア（見当識、呼称、指示動作、書字、注意力）などを用いて評価し、他の原因も検討する。下表は投与変更の要点であり、症状ごとの緊急処置は<a href="https://www.pmda.go.jp/RMP/www/112292/f08f1ac3-7067-4024-9aaf-d4432db7fddd/112292_42914G2D1026_01_004RMPm.pdf">適正使用ガイド</a>を参照。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="国内電子添文7.3｜CRS・ICANSによる投与変更"><table class="comp-table d-stack"><caption>国内電子添文7.3｜CRS・ICANSによる投与変更</caption><thead><tr><th scope="col">重症度</th><th scope="col">CRS</th><th scope="col">ICANS</th></tr></thead><tbody>
+<tr><th scope="row">Grade 1・2</th><td data-col="CRS">回復まで休薬</td><td data-col="ICANS">回復まで休薬</td></tr>
+<tr><th scope="row">Grade 3</th><td data-col="CRS">回復まで休薬。Grade 3が再発したら中止</td><td data-col="ICANS">回復まで休薬。1週間以内にGrade 1以下に改善しない場合、またはGrade 3の再発時は中止</td></tr>
+<tr><th scope="row">Grade 4</th><td data-col="CRS">中止</td><td data-col="ICANS">中止</td></tr>
+</tbody></table></div>
+<h3 class="sec-h3">再発治療での血液毒性と投与変更</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="304延長追跡｜治療関連有害事象、2026年2月18日"><table class="comp-table d-stack"><caption>304延長追跡｜治療関連有害事象、2026年2月18日</caption><thead><tr><th scope="col">事象・転帰</th><th scope="col">タルラタマブ252例</th><th scope="col">化学療法244例</th></tr></thead><tbody>
+<tr><th scope="row">Grade 3以上</th><td data-col="タルラタマブ252例">70例（27.8%）</td><td data-col="化学療法244例">153例（62.7%）</td></tr>
+<tr><th scope="row">重篤な事象</th><td data-col="タルラタマブ252例">72例（28.6%）</td><td data-col="化学療法244例">76例（31.1%）</td></tr>
+<tr><th scope="row">好中球減少 Grade 3以上</th><td data-col="タルラタマブ252例">6.7%</td><td data-col="化学療法244例">32.0%</td></tr>
+<tr><th scope="row">貧血 Grade 3以上</th><td data-col="タルラタマブ252例">2.4%</td><td data-col="化学療法244例">27.9%</td></tr>
+<tr><th scope="row">味覚障害 全Grade</th><td data-col="タルラタマブ252例">23.8%</td><td data-col="化学療法244例">1.2%</td></tr>
+<tr><th scope="row">食欲低下 全Grade</th><td data-col="タルラタマブ252例">27.4%</td><td data-col="化学療法244例">19.7%</td></tr>
+<tr><th scope="row">CRS 全Grade</th><td data-col="タルラタマブ252例">56.3%</td><td data-col="化学療法244例">0.4%</td></tr>
+<tr><th scope="row">ICANS 全Grade</th><td data-col="タルラタマブ252例">6.0%</td><td data-col="化学療法244例">0%</td></tr>
+<tr><th scope="row">休薬</th><td data-col="タルラタマブ252例">49例（19.4%）</td><td data-col="化学療法244例">135例（55.3%）</td></tr>
+<tr><th scope="row">中止</th><td data-col="タルラタマブ252例">8例（3.2%）</td><td data-col="化学療法244例">16例（6.6%）</td></tr>
+<tr><th scope="row">死亡</th><td data-col="タルラタマブ252例">1例（0.4%）</td><td data-col="化学療法244例">4例（1.6%）</td></tr>
+</tbody></table></div>
+<p>Grade 3以上の血液毒性はタルラタマブ群で少なかったが、重篤な治療関連事象の割合は両群で近い。因果関係を問わず死亡に至った有害事象は22例対21例。<a href="dll3-300.html#safety">300の用量探索での肺臓炎</a>と<a href="dll3-301.html#time">301での呼吸不全</a>はそれぞれの試験で報告された治療関連死亡である。</p>
+<h3 class="sec-h3">維持療法での併用時の安全性</h3>
+<p>303の88例でCRSは49例（56%）、うちGrade 3は1例。直前の投与から発現まで中央値20.9時間だった。ICANSは5例で全例Grade 1～2、初回投与から発現まで中央値9日だった。治療中に発現した有害事象で34例がタルラタマブを休薬し、6例が中止した。治療関連死亡はなかった。</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="305中間解析｜1回以上投与された560例"><table class="comp-table d-stack"><caption>305中間解析｜1回以上投与された560例</caption><thead><tr><th scope="col">集計</th><th scope="col">併用群282例</th><th scope="col">デュルバルマブ群278例</th></tr></thead><tbody>
+<tr><th scope="row">因果関係を問わない・Grade 3以上</th><td data-col="併用群282例">46.8%</td><td data-col="デュルバルマブ群278例">40.6%</td></tr>
+<tr><th scope="row">因果関係を問わない・CRS</th><td data-col="併用群282例">140例（49.6%）</td><td data-col="デュルバルマブ群278例">4例（1.4%）</td></tr>
+<tr><th scope="row">因果関係を問わない・ICANS</th><td data-col="併用群282例">3例（1.1%）</td><td data-col="デュルバルマブ群278例">0例</td></tr>
+<tr><th scope="row">治療関連 Grade 3以上</th><td data-col="併用群282例">59例（20.9%）</td><td data-col="デュルバルマブ群278例">30例（10.8%）</td></tr>
+<tr><th scope="row">治療関連の重篤な事象</th><td data-col="併用群282例">63例（22.3%）</td><td data-col="デュルバルマブ群278例">26例（9.4%）</td></tr>
+<tr><th scope="row">治療関連でデュルバルマブ中止</th><td data-col="併用群282例">9例（3.2%）</td><td data-col="デュルバルマブ群278例">10例（3.6%）</td></tr>
+<tr><th scope="row">治療関連死亡</th><td data-col="併用群282例">0例</td><td data-col="デュルバルマブ群278例">2例（0.7%）</td></tr>
+</tbody></table></div>
+<p>305の併用群ではCRSは最初の2回の投与後に多く、直前の投与から発現まで中央値22.5時間。Grade 3は1例、Grade 4以上はなかった。ICANSは全例Grade 1～2。治療関連事象によりタルラタマブを休薬したのは71例（25.2%）、中止したのは9例（3.2%）だった。</p>
+
+<h2 class="sec-h2" id="references"><span aria-hidden="true">08</span> 原著・追加解析・国内資料</h2>
+<h3 class="sec-h3">作用機序とDeLLphi-300</h3>
+<ol class="refs"><li>Giffin MJ, et al. AMG 757, a Half-Life Extended, DLL3-Targeted Bispecific T-Cell Engager, Shows High Potency and Sensitivity in Preclinical Models of Small-Cell Lung Cancer. <i>Clin Cancer Res.</i> 2021;27:1526–1537. <a href="https://pubmed.ncbi.nlm.nih.gov/33203642/">PMID 33203642</a> <a href="https://doi.org/10.1158/1078-0432.CCR-20-2845">DOI 10.1158/1078-0432.CCR-20-2845</a></li>
+<li>Paz-Ares L, et al. Tarlatamab, a First-in-Class DLL3-Targeted Bispecific T-Cell Engager, in Recurrent Small-Cell Lung Cancer: An Open-Label, Phase I Study. <i>J Clin Oncol. 2023</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/36689692/">PMID 36689692</a><a href="https://doi.org/10.1200/JCO.22.02823">DOI 10.1200/JCO.22.02823</a></li>
 <li>Dowlati A, et al. Sustained Clinical Benefit and Intracranial Activity of Tarlatamab in Previously Treated Small Cell Lung Cancer: DeLLphi-300 Trial Update. <i>J Clin Oncol. 2024</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/39208379/">PMID 39208379</a><a href="https://doi.org/10.1200/JCO.24.00553">DOI 10.1200/JCO.24.00553</a></li>
-<li>Ahn MJ, et al. Tarlatamab for Patients with Previously Treated Small-Cell Lung Cancer. <i>N Engl J Med. 2023</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/37861218/">PMID 37861218</a><a href="https://doi.org/10.1056/NEJMoa2307980">DOI 10.1056/NEJMoa2307980</a></li>
+<li>Chiang AC, et al. Safety of tarlatamab with 6-8-h outpatient versus 48-h inpatient monitoring during cycle 1: DeLLphi-300 phase 1 substudy. <i>ESMO Open. 2025</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/40187110/">PMID 40187110</a><a href="https://doi.org/10.1016/j.esmoop.2025.104538">DOI 10.1016/j.esmoop.2025.104538</a></li></ol><h3 class="sec-h3">再発治療｜DeLLphi-301・304</h3>
+<ol class="refs"><li>Ahn MJ, et al. Tarlatamab for Patients with Previously Treated Small-Cell Lung Cancer. <i>N Engl J Med. 2023</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/37861218/">PMID 37861218</a><a href="https://doi.org/10.1056/NEJMoa2307980">DOI 10.1056/NEJMoa2307980</a></li>
+<li>Ahn MJ, et al. Asian Subgroup Analysis of Patients in the Phase 2 DeLLphi-301 Study of Tarlatamab for Previously Treated Small Cell Lung Cancer. <i>Oncol Ther. 2025</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/40908346/">PMID 40908346</a><a href="https://doi.org/10.1007/s40487-025-00372-0">DOI 10.1007/s40487-025-00372-0</a></li>
 <li>Sands JM, et al. Practical management of adverse events in patients receiving tarlatamab, a delta-like ligand 3-targeted bispecific T-cell engager immunotherapy, for previously treated small cell lung cancer. <i>Cancer. 2025</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/39876075/">PMID 39876075</a><a href="https://doi.org/10.1002/cncr.35738">DOI 10.1002/cncr.35738</a></li>
 <li>Mountzios G, et al. Tarlatamab in Small-Cell Lung Cancer after Platinum-Based Chemotherapy. <i>N Engl J Med. 2025</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/40454646/">PMID 40454646</a><a href="https://doi.org/10.1056/NEJMoa2502099">DOI 10.1056/NEJMoa2502099</a></li>
-<li>Rudin CM, et al. Extended follow-up of tarlatamab in patients with small-cell lung cancer after platinum-based chemotherapy in the randomized phase III DeLLphi-304 study. <i>Ann Oncol. 2026</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/42933636/">PMID 42933636</a><a href="https://doi.org/10.1016/j.annonc.2026.10.095">DOI 10.1016/j.annonc.2026.10.095</a></li><li>日本肺癌学会編．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103040100.html">肺癌診療ガイドライン2026年版　小細胞肺癌・再発例の薬物療法（CQ17）</a>．</li><li><a href="https://www.pmda.go.jp/RMP/www/112292/f08f1ac3-7067-4024-9aaf-d4432db7fddd/112292_42914G2D1026_01_004RMPm.pdf">イムデトラ点滴静注用　適正使用ガイド</a>．「投与にあたって」．PMDA掲載資料．</li></ol><p class="fine">最終更新　2026年12月22日　国内の治療ライン、投与管理と試験別成績を追加。</p><p class="fine">2026年12月21日　初版。同日、脳転移の登録条件を3試験で比較。試験の結果と対象集団を要約した。実際の投与・観察手順は最新の電子添文等を参照。</p></main></div>
+<li>Rudin CM, et al. Extended follow-up of tarlatamab in patients with small-cell lung cancer after platinum-based chemotherapy in the randomized phase III DeLLphi-304 study. <i>Ann Oncol. 2026</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/42933636/">PMID 42933636</a><a href="https://doi.org/10.1016/j.annonc.2026.10.095">DOI 10.1016/j.annonc.2026.10.095</a></li>
+<li>Kurata T, et al. Tarlatamab in small cell lung cancer following platinum-based chemotherapy: subgroup analysis of Japanese patients from the DeLLphi-304 study. <i>Int J Clin Oncol. 2026</i>. <a href="https://pubmed.ncbi.nlm.nih.gov/42762420/">PMID 42762420</a><a href="https://doi.org/10.1007/s10147-026-03192-y">DOI 10.1007/s10147-026-03192-y</a></li></ol><h3 class="sec-h3">維持療法｜DeLLphi-303・305</h3>
+<ol class="refs"><li>Paulson KG, et al. Safety and activity of tarlatamab in combination with a PD-L1 inhibitor as first-line maintenance therapy after chemo-immunotherapy in patients with extensive-stage small-cell lung cancer (DeLLphi-303): a multicentre, non-randomised, phase 1b study. <i>Lancet Oncol.</i> 2025;26:1300–1311. <a href="https://pubmed.ncbi.nlm.nih.gov/40934933/">PMID 40934933</a> <a href="https://doi.org/10.1016/S1470-2045(25)00480-2">DOI 10.1016/S1470-2045(25)00480-2</a></li>
+<li>Pérol M, et al. Tarlatamab–Durvalumab Maintenance for Extensive-Stage Small-Cell Lung Cancer. <i>N Engl J Med.</i> Published online October 24, 2026. <a href="https://pubmed.ncbi.nlm.nih.gov/42929702/">PMID 42929702</a> <a href="https://doi.org/10.1056/NEJMoa2609482">DOI 10.1056/NEJMoa2609482</a></li></ol><h3 class="sec-h3">国内の適応と投与管理</h3>
+<ol class="refs"><li>日本肺癌学会編．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103020100.html">進展型小細胞肺癌の一次治療</a>．</li><li>アムジェン．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/112292_4291477D1029_1_04">イムデトラ点滴静注用1&nbsp;mg・10&nbsp;mg 電子添文</a>．2026年5月改訂、第6版．</li><li>日本肺癌学会編．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103040100.html">肺癌診療ガイドライン2026年版　小細胞肺癌・再発例の薬物療法（CQ17）</a>．</li><li><a href="https://www.pmda.go.jp/RMP/www/112292/f08f1ac3-7067-4024-9aaf-d4432db7fddd/112292_42914G2D1026_01_004RMPm.pdf">イムデトラ点滴静注用　適正使用ガイド</a>．「投与にあたって」．PMDA掲載資料．</li></ol><p class="fine">最終更新　2026年12月23日　維持療法、再発治療の追跡成績、脳転移、投与再開と安全性を改訂。</p><p class="fine">2026年12月22日　国内の治療ライン、投与管理と試験別成績を追加。</p><p class="fine">2026年12月21日　初版。同日、脳転移の登録条件を3試験で比較。試験の結果と対象集団を要約した。実際の投与・観察手順は最新の電子添文等を参照。</p></main></div>
 <script>
 const items=[...document.querySelectorAll('.sidebar .sb-item')];
 function chapter(){
