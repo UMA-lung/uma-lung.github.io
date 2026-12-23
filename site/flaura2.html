@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FLAURA2｜EGFR変異陽性非小細胞肺癌の一次治療 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+.main{min-width:0}.main .sec-h2{scroll-margin-top:84px}.main .fine{color:#505f56!important}.main .comp-table td{white-space:normal}.main .comp-table{min-width:510px}.main .comp-table th{white-space:normal}.main .comp-table td,.main .comp-table th{font-variant-numeric:tabular-nums}.main .comp-table caption{text-align:left;color:var(--green-dark);font-weight:600;padding:8px 0}.main .table-scroll{overflow-x:auto;max-width:100%}.main .extra summary{color:var(--green-dark);cursor:pointer;font-weight:600}.main figure svg{width:100%;height:auto;display:block}.main .series-links{row-gap:7px}.main .refs{overflow-wrap:anywhere}.main .refs a{max-width:100%}
+@media print{.main .comp-table{min-width:0;font-size:10pt}.main details>*{display:block}}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+.main .d-plot{margin:20px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.d-plot figcaption{font-weight:600;color:var(--green-dark)}
+.d-line{display:grid;grid-template-columns: minmax(9em,1fr) 1.4fr 10.6em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #d6dfd6}
+.d-bar{height:22px;position:relative;margin:0 8px}
+.d-bar:before{content:"";position:absolute;left:75%;top:-7px;bottom:-7px;border-left:1px dashed #62746b}
+.d-bar i{position:absolute;top:10px;height:2px;background:#14603c}
+.d-bar b{position:absolute;top:6px;transform:translateX(-50%);width:10px;height:10px;background:#0d5c3a}
+.d-bar span{position:absolute;transform:translateX(-50%);font-size:12px}
+.d-val{text-align:right}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll{overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;gap:6px;text-align:right;grid-template-columns:42% minmax(0,1fr)}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
+.d-line{grid-template-columns:1fr auto;gap:2px;font-size:13px}
+.d-bar{grid-row:2;grid-column:1/-1;margin:0 12px}
+.d-bar:before{top:0;bottom:0}
+}
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:calc(50% - 8px);border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main .duration,.main .interval{white-space:nowrap;font-variant-numeric:tabular-nums}
+.main .methods{margin:16px 0;padding-block:10px;border-block:1px solid var(--border)}
+.main .methods summary{font-size:14px}
+.main .methods[open] summary{margin-bottom:10px}
+@media(max-width:540px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.lung-note .speech:before{top:20px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.lung-note .speech:before{display:none}.main .methods>summary{list-style:none}.main .methods>*{display:block}}
+.main .rates{margin:20px 0;padding:14px 0;border-block:1px solid #b5c9bc;break-inside:avoid}
+.main .rates figcaption{font-weight:600;color:#174c35;margin-bottom:10px}
+.main .rates div{display:grid;grid-template-columns:minmax(6em,30%) 1fr 4em;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.rates i{background:#e4ebe5;height:12px}.rates b{display:block;height:100%;background:#237553}.rates div:nth-of-type(even) b{background:#607787}
+.rates strong{text-align:right;font-variant-numeric:tabular-nums}
+.main .schedule{margin:16px 0}.schedule dt{color:#16553d;font-weight:600}.schedule dd{margin:4px 0 12px;padding-left:12px;border-left:2px solid #aac7b5}
+.main .schedule span{white-space:nowrap}
+@media print{.rates{print-color-adjust:exact}}
+</style><style>
+.f2row{display:grid;grid-template-columns:4em 1fr 3em;gap:8px;align-items:center;margin:6px 0}
+.f2row i{background:#e2e7e2;height:15px}.f2row b{display:block;height:100%;background:#176343}.f2row:last-child b{background:#667887}
+.f2row span{text-align:right}.main li{overflow-wrap:anywhere}
+@media print{.f2row{print-color-adjust:exact}}
+</style><style>
+.forest{display:grid;grid-template-columns:12em 1fr 3em;align-items:center;gap:12px;padding:5px 0}
+.forest div{position:relative;height:24px;background:linear-gradient(90deg,transparent 66.45%,#879888 66.45% 66.95%,transparent 66.95%)}
+.forest i,.forest b{position:absolute;background:#116441;top:11px;height:2px}
+.forest b{top:7px;width:10px;height:10px;transform:translateX(-50%)}
+.forest small{position:relative;display:block;height:1.6em}
+.forest small span{position:absolute;transform:translateX(-50%)}
+.forest small span:nth-child(2){left:33.333%}
+.forest small span:nth-child(3){left:66.667%}
+.forest small span:nth-child(4){left:100%}
+.f2links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:16px 0;border-block:1px solid #c8d4c9;margin:24px 0}
+.main .f2links a{padding:6px 0}
+@media print{.f2links{display:none}.main .extra>p{display:block}}
+@media(max-width:600px){.forest{grid-template-columns:36% 1fr 2.6em;gap:8px;font-size:12px}.forest small{font-size:11px}}
+@media print{.forest{print-color-adjust:exact}.d-plot{break-inside:avoid}}
+</style></head><body>
+<div id="nav-placeholder"></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-egfr')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">FLAURA2</div><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#pfs">02　無増悪生存期間と奏効</a><a class="sb-item" href="#os">03　全生存期間</a><a class="sb-item" href="#sub">04　集団別の治療効果</a><a class="sb-item" href="#cns">05　頭蓋内有効性</a><a class="sb-item" href="#next">06　増悪後の治療</a><a class="sb-item" href="#safety">07　安全性と投与変更</a><a class="sb-item" href="#pro">08　患者報告アウトカム</a><a class="sb-item" href="#discussion">09　考察と限界</a><a class="sb-item" href="#references">10　原著と補足資料</a></aside><main class="main"><div class="crumb"><a href="pharmacotherapy.html#trials">薬物療法</a>　/　<a href="egfr-firstline.html">EGFR変異陽性肺癌の一次治療</a></div><h1 class="art-h1">FLAURA2</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>オシメルチニブが効いていても、やがてがんが進行することがあるんだ。そこで、最初から化学療法を加えるとどうなるかを調べたよ。併用群では進行までの期間も生存期間も延びた一方、重い有害事象も増えたよ。</p></div></aside>
+<p>EGFR遺伝子のエクソン19欠失またはL858R変異を有し、進行期に対する全身治療歴のない非扁平上皮非小細胞肺癌557例を対象に、オシメルチニブ＋プラチナ製剤＋ペメトレキセドとオシメルチニブ単剤を比較した国際共同非盲検第Ⅲ相試験。</p>
+<p>主要評価項目の担当医判定による無増悪生存期間（PFS）中央値は併用群25.5か月、単剤群16.7か月（HR 0.62）。最終解析で全生存期間（OS）中央値は47.5か月、37.6か月（HR 0.77）と、いずれも併用群で有意に延長した。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#pfs">02　無増悪生存期間と奏効</a><a class="sb-item" href="#os">03　全生存期間</a><a class="sb-item" href="#sub">04　集団別の治療効果</a><a class="sb-item" href="#cns">05　頭蓋内有効性</a><a class="sb-item" href="#next">06　増悪後の治療</a><a class="sb-item" href="#safety">07　安全性と投与変更</a><a class="sb-item" href="#pro">08　患者報告アウトカム</a><a class="sb-item" href="#discussion">09　考察と限界</a><a class="sb-item" href="#references">10　原著と補足資料</a></details>
+<h2 class="sec-h2" id="design"><span aria-hidden="true">01</span> 対象と治療</h2>
+<p>ゲフィチニブにカルボプラチンとペメトレキセドを加えた先行試験を踏まえ、第3世代EGFR阻害薬のオシメルチニブでも化学療法の上乗せ効果が得られるかを検討した。安全性を確認する導入試験の後、無作為化比較に進んだ。<a href="#r1">［1］</a></p>
+<h3>適格基準と主な除外基準</h3>
+<p>局所進行または転移性で、18歳以上（日本は20歳以上）、WHO PS 0～1が対象。対象変異は施設または中央検査で確認し、他のEGFR変異の併存も許容した。クレアチニンクリアランス60 mL/分未満、脊髄圧迫、不安定な脳転移は除外した。</p>
+<p>無症候性脳転移は、担当医が直ちに局所治療を要しないと判断すれば未治療でも登録できた。治療済みの脳転移では、治療とステロイド投与を終了後、神経学的に少なくとも2週間安定していることを求めた。<a href="#protocol">［3］</a></p>
+<h3>1対1の割付と投与方法</h3>
+<p>両群ともオシメルチニブ80 mgを1日1回経口投与した。増悪や許容できない毒性などの中止基準に該当するまで投与し、増悪後も担当医が臨床的利益が続くと判断すれば継続できた。併用群では割付前に担当医がプラチナ製剤を選択した。</p>
+<h4>併用群の導入療法　3週ごとに4コース</h4>
+<ul><li>ペメトレキセド（PEM）500 mg/m²　Day 1 静注</li><li>プラチナ製剤は以下のいずれか1剤<ul><li>シスプラチン（CDDP）75 mg/m²　Day 1 静注</li><li>カルボプラチン（CBDCA）AUC 5　Day 1 静注</li></ul></li></ul>
+<h4>併用群の維持療法</h4><p>オシメルチニブの連日投与を継続し、PEM 500 mg/m²を3週ごとに静注した。最終OS解析時点で、併用群のPEM投与は導入を含め中央値11コース（8.3か月）だった。<a href="#r2">［2］</a></p>
+<h2 class="sec-h2" id="pfs"><span aria-hidden="true">02</span> 無増悪生存期間と奏効</h2>
+<p>2023年4月3日データ締切。画像評価は登録前、6週、12週、その後は12週ごとに行った。RECIST 1.1に基づく担当医判定で、増悪または死亡は併用群120例、単剤群166例。PFSの追跡期間中央値はそれぞれ19.5か月、16.5か月だった。<a href="#r1">［1］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>主要解析｜担当医判定、括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群（279例）</th><th scope="col">単剤群（278例）</th></tr></thead><tbody>
+<tr><th scope="row">PFS中央値（月）</th><td data-col="併用群">25.5（24.7～算出不能）</td><td data-col="単剤群">16.7（14.1～21.3）</td></tr>
+<tr><th scope="row">PFS HR</th><td data-col="併用群">0.62（0.49～0.79）</td><td data-col="単剤群">基準</td></tr>
+<tr><th scope="row">12か月PFS率</th><td data-col="併用群">80%（74～84）</td><td data-col="単剤群">66%（60～71）</td></tr>
+<tr><th scope="row">24か月PFS率</th><td data-col="併用群">57%（50～63）</td><td data-col="単剤群">41%（35～47）</td></tr>
+<tr><th scope="row">客観的奏効率（ORR）</th><td data-col="併用群">83%（78～87）</td><td data-col="単剤群">76%（70～80）</td></tr>
+<tr><th scope="row">奏効期間中央値（月）</th><td data-col="併用群">24.0（20.9～27.8）</td><td data-col="単剤群">15.3（12.7～19.4）</td></tr>
+</tbody></table></div>
+<figure class="d-plot"><figcaption>担当医判定による24か月PFS率（0～100%）</figcaption><div class="f2row">併用群<i aria-hidden="true"><b style="width:57%"></b></i><span>57%</span></div><div class="f2row">単剤群<i aria-hidden="true"><b style="width:41%"></b></i><span>41%</span></div></figure>
+<p>増悪または死亡のハザード比（HR）は0.62（95%信頼区間 0.49～0.79、P＜0.001）。奏効期間は奏効した患者のみで評価した。著者らは、抗腫瘍効果が長く続いた背景に、奏効期間の延長がある可能性を挙げた。</p>
+<h3>盲検独立中央判定</h3><p>非盲検試験のため、治療群を知らない中央判定でもPFSを評価した。中央値は29.4か月対19.9か月、HR 0.62（95%信頼区間 0.48～0.80）。中央値は担当医判定と異なるが、治療効果の方向は一致した。</p>
+<details class="extra"><summary>検出力と層別因子</summary><p>HR 0.68を想定し、両側有意水準5%、検出力90%以上に必要な増悪または死亡を約278件と見積もった。層別ログランク検定の層別因子は自己申告の人種（中国人、その他のアジア人、非アジア人）、WHO PS（0、1）、EGFR組織検査の実施先（中央、施設）。<a href="#sap">［4］</a></p></details>
+<h2 class="sec-h2" id="os"><span aria-hidden="true">03</span> 全生存期間</h2>
+<p>2025年6月12日データ締切。全体で315例が死亡し、データ成熟度は57%。全割付例のOS追跡期間中央値は併用群42.6か月、単剤群35.7か月だった。<a href="#r2">［2］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>OS最終解析｜括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群（279例）</th><th scope="col">単剤群（278例）</th></tr></thead><tbody>
+<tr><th scope="row">死亡</th><td data-col="併用群">144/279例</td><td data-col="単剤群">171/278例</td></tr>
+<tr><th scope="row">OS中央値（月）</th><td data-col="併用群">47.5（41.0～算出不能）</td><td data-col="単剤群">37.6（33.2～43.2）</td></tr>
+<tr><th scope="row">OS HR</th><td data-col="併用群">0.77（0.61～0.96）</td><td data-col="単剤群">基準</td></tr>
+<tr><th scope="row">36か月OS率</th><td data-col="併用群">63%（57～69）</td><td data-col="単剤群">51%（45～57）</td></tr>
+</tbody></table></div>
+<figure class="d-plot"><figcaption>36か月OS率（0～100%）</figcaption><div class="f2row">併用群<i aria-hidden="true"><b style="width:63%"></b></i><span>63%</span></div><div class="f2row">単剤群<i aria-hidden="true"><b style="width:51%"></b></i><span>51%</span></div></figure>
+<p>死亡のHRは0.77（95%信頼区間 0.61～0.96、P＝0.02）。生存曲線は早期に交差し、約16か月から併用群が上回る状態が締切まで続いた。比例ハザード性の検定では有意な逸脱を認めなかった（P＝0.10）。</p>
+<details class="extra"><summary>中間解析と最終解析の有意水準</summary><p>PFSに続いてOSを階層的に検定した。PFS主要解析時のOS中間解析に加え、米国食品医薬品局の要請で記述的解析を追加し、両側α 0.000001を割り当てた。O’Brien–Fleming法で全体の両側αを5%に制御し、OS最終解析の有意水準は両側0.04953とした。<a href="#r2">［2］</a></p></details>
+<h2 class="sec-h2" id="sub"><span aria-hidden="true">04</span> 集団別の治療効果</h2>
+<p>担当医判定のPFS（2023年4月）と最終OS（2025年6月）を同じ集団ごとに示す。変異型別では両変異を持つ4例をEx19del群に含め、割付時の変異型が不明な3例を除く。ここでの中枢神経系（CNS）転移の有無は担当医の記録に基づき、PFSには頭蓋外の増悪も含む。<a href="#r1">［1］</a><a href="#r2">［2］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>括弧内は95%信頼区間。例数は併用群／単剤群。</caption><thead><tr><th scope="col">項目</th><th scope="col">PFS HR</th><th scope="col">OS HR</th></tr></thead><tbody>
+<tr><th scope="row">Ex19del（172／169例）</th><td data-col="PFS HR">0.60（0.44～0.83）</td><td data-col="OS HR">0.76（0.56～1.02）</td></tr>
+<tr><th scope="row">L858R（106／107例）</th><td data-col="PFS HR">0.63（0.44～0.90）</td><td data-col="OS HR">0.76（0.55～1.07）</td></tr>
+<tr><th scope="row">CNS転移あり（116／110例）</th><td data-col="PFS HR">0.47（0.33～0.66）</td><td data-col="OS HR">0.72（0.52～0.99）</td></tr>
+<tr><th scope="row">CNS転移なし（163／168例）</th><td data-col="PFS HR">0.75（0.55～1.03）</td><td data-col="OS HR">0.77（0.57～1.05）</td></tr>
+<tr><th scope="row">アジア人（中国人）（71／69例）</th><td data-col="PFS HR">0.49（0.30～0.81）</td><td data-col="OS HR">0.76（0.48～1.20）</td></tr>
+<tr><th scope="row">アジア人（中国人以外）（107／107例）</th><td data-col="PFS HR">0.76（0.53～1.09）</td><td data-col="OS HR">1.00（0.71～1.40）</td></tr>
+<tr><th scope="row">非アジア人（101／102例）</th><td data-col="PFS HR">0.55（0.37～0.83）</td><td data-col="OS HR">0.56（0.39～0.82）</td></tr>
+</tbody></table></div>
+<figure class="d-plot"><figcaption>最終OS｜死亡HRと95%信頼区間</figcaption><p class="fine">左ほど併用群の死亡ハザードが低い。縦線はHR 1。横軸は対数尺度。</p><div class="forest"><span>Ex19del</span><div aria-hidden="true"><i style="left:38.78%;width:28.84%"></i><b style="left:53.47%"></b></div><strong>0.76</strong></div>
+<div class="forest"><span>L858R</span><div aria-hidden="true"><i style="left:37.92%;width:32.00%"></i><b style="left:53.47%"></b></div><strong>0.76</strong></div>
+<div class="forest"><span>CNS転移あり</span><div aria-hidden="true"><i style="left:35.22%;width:30.96%"></i><b style="left:50.87%"></b></div><strong>0.72</strong></div>
+<div class="forest"><span>CNS転移なし</span><div aria-hidden="true"><i style="left:39.63%;width:29.38%"></i><b style="left:54.10%"></b></div><strong>0.77</strong></div>
+<div class="forest"><span>アジア人（中国人）</span><div aria-hidden="true"><i style="left:31.37%;width:44.06%"></i><b style="left:53.47%"></b></div><strong>0.76</strong></div>
+<div class="forest"><span>アジア人（中国人以外）</span><div aria-hidden="true"><i style="left:50.20%;width:32.65%"></i><b style="left:66.67%"></b></div><strong>1.00</strong></div>
+<div class="forest"><span>非アジア人</span><div aria-hidden="true"><i style="left:21.38%;width:35.74%"></i><b style="left:38.78%"></b></div><strong>0.56</strong></div>
+<div class="forest"><span></span><small><span>0.25</span><span>0.5</span><span>1</span><span>2</span></small></div></figure>
+<p>エクソン19欠失（Ex19del）とL858Rでは死亡HRの点推定値が一致した。各集団の信頼区間は多重性を調整していない。集団ごとに信頼区間が1をまたぐかどうかだけでは、群間差が患者背景で変わるとは判断できない。</p>
+<h3>日本人の登録</h3><p>日本人は94例（各群47例）。「中国人以外のアジア人」214例には日本人以外も含まれ、この集団の死亡HRを日本人固有の成績として解釈できない。<a href="#jp">［7］</a></p>
+<h2 class="sec-h2" id="cns"><span aria-hidden="true">05</span> 頭蓋内有効性</h2>
+<p>2023年4月3日データ締切。全例でベースラインと増悪時に脳画像を評価し、登録時にCNS転移がある患者では増悪まで定期評価も行った。神経放射線科医の盲検独立中央判定で、測定可能または測定不能なCNS病変を認めた222例が事前規定の解析集団（cFAS）。このうち測定可能な標的病変がある78例を事後解析した（cEFR）。<a href="#r5">［5］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>CNS中央判定｜奏効率と完全奏効率の分母は各集団の全例</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群</th><th scope="col">単剤群</th></tr></thead><tbody>
+<tr><th scope="row">cFAS 頭蓋内奏効</th><td data-col="併用群">86/118（73%）</td><td data-col="単剤群">72/104（69%）</td></tr>
+<tr><th scope="row">うち完全奏効</th><td data-col="併用群">70/118（59%）</td><td data-col="単剤群">45/104（43%）</td></tr>
+<tr><th scope="row">cFAS 頭蓋内奏効期間中央値</th><td data-col="併用群">未到達</td><td data-col="単剤群">26.2か月</td></tr>
+<tr><th scope="row">cEFR 頭蓋内奏効</th><td data-col="併用群">35/40（88%）</td><td data-col="単剤群">33/38（87%）</td></tr>
+<tr><th scope="row">うち完全奏効</th><td data-col="併用群">19/40（48%）</td><td data-col="単剤群">6/38（16%）</td></tr>
+<tr><th scope="row">cFAS CNS PFS中央値</th><td data-col="併用群">30.2か月</td><td data-col="単剤群">27.6か月</td></tr>
+<tr><th scope="row">CNS増悪または死亡のHR（95%信頼区間）</th><td data-col="併用群">0.58（0.33～1.01）</td><td data-col="単剤群">基準</td></tr>
+</tbody></table></div>
+<p>測定可能病変がある患者では奏効率は近く、完全奏効の割合に差がみられた。少数例の事後解析であり、完全奏効の差を検証した試験ではない。cFASのCNS PFSは無作為化からCNS増悪または全死亡まで。増悪または死亡は59/222例（成熟度27%）。CNS PFSの追跡期間中央値は併用群20.1か月、単剤群13.9か月と異なり、HRの95%信頼区間は1を含んだ（名目上のP＝0.0548）。</p>
+<h3>頭蓋内増悪の累積発生率</h3><p>頭蓋外の増悪と死亡を競合事象とした事後解析では、cFASの24か月時点のCNS増悪は併用群9%（95%信頼区間 4～16）、単剤群23%（14～33）。死亡もイベントに数えるCNS PFSとは意味が異なる。</p>
+<p>ベースラインにCNS転移がない集団で新たなCNS病変を認めた割合は4%対5%。定期的な脳画像評価の条件が異なるため、転移のあった集団との単純比較はできない。</p>
+<h2 class="sec-h2" id="next"><span aria-hidden="true">06</span> 増悪後の治療</h2>
+<p>最終OS解析時点で、増悪後もオシメルチニブを継続したのは併用群125/279例（45%）、単剤群171/278例（62%）。継続例での増悪後の投与期間中央値は2.8か月対2.9か月だった。<a href="#r2">［2］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>増悪を理由にオシメルチニブを中止した患者の初回後治療</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群</th><th scope="col">単剤群</th></tr></thead><tbody>
+<tr><th scope="row">後治療あり／増悪中止例</th><td data-col="併用群">88/127（69%）</td><td data-col="単剤群">143/185（77%）</td></tr>
+<tr><th scope="row">プラチナ製剤を含む化学療法／後治療例</th><td data-col="併用群">39/88（44%）</td><td data-col="単剤群">103/143（72%）</td></tr>
+</tbody></table></div>
+<p>単剤群の72%という値の分母は、増悪で中止し、後治療を受けた143例。割付全例や増悪中止例全体の割合とは異なる。</p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>無作為化からの期間｜2025年6月、全割付例、括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群</th><th scope="col">単剤群</th></tr></thead><tbody>
+<tr><th scope="row">初回後治療開始または死亡まで（月）</th><td data-col="併用群">35.0（31.3～38.8）</td><td data-col="単剤群">24.6（21.6～28.1）</td></tr>
+<tr><th scope="row">HR</th><td data-col="併用群">0.73（0.60～0.89）</td><td data-col="単剤群">基準</td></tr>
+<tr><th scope="row">PFS2中央値（月）</th><td data-col="併用群">33.9（31.2～36.6）</td><td data-col="単剤群">27.6（26.0～30.4）</td></tr>
+<tr><th scope="row">HR</th><td data-col="併用群">0.81（0.65～1.00）</td><td data-col="単剤群">基準</td></tr>
+</tbody></table></div>
+<p>PFS2は無作為化から初回後治療後の増悪または死亡まで。二次治療開始からのPFSとは起点が異なる。これらの副次的な解析から後治療自体の優劣は判断できない。</p>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">07</span> 安全性と投与変更</h2>
+<p>2025年6月12日までに試験薬を1回以上投与された551例が対象。初回投与から投与終了後28日以内、かつ次の抗癌治療開始前に発現した事象をCTCAE v5.0で評価した。<a href="#r2">［2］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>最終OS解析時の安全性｜例数（%）、関連の記載がない項目は因果関係を問わない</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群 276例</th><th scope="col">単剤群 275例</th></tr></thead><tbody>
+<tr><th scope="row">Grade 3以上</th><td data-col="併用群 276例">193（70）</td><td data-col="単剤群 275例">94（34）</td></tr>
+<tr><th scope="row">重篤な有害事象</th><td data-col="併用群 276例">126（46）</td><td data-col="単剤群 275例">75（27）</td></tr>
+<tr><th scope="row">死亡に至った有害事象</th><td data-col="併用群 276例">22（8）</td><td data-col="単剤群 275例">10（4）</td></tr>
+<tr><th scope="row">治療関連の可能性あり・Grade 3以上</th><td data-col="併用群 276例">152（55）</td><td data-col="単剤群 275例">35（13）</td></tr>
+<tr><th scope="row">治療関連の可能性あり・死亡</th><td data-col="併用群 276例">5（2）</td><td data-col="単剤群 275例">2（1）</td></tr>
+<tr><th scope="row">いずれかの試験薬を中止</th><td data-col="併用群 276例">150（54）</td><td data-col="単剤群 275例">20（7）</td></tr>
+<tr><th scope="row">オシメルチニブ中止</th><td data-col="併用群 276例">34（12）</td><td data-col="単剤群 275例">20（7）</td></tr>
+<tr><th scope="row">PEM中止</th><td data-col="併用群 276例">137（50）</td><td data-col="単剤群 275例">該当なし</td></tr>
+<tr><th scope="row">CDDPまたはCBDCA中止</th><td data-col="併用群 276例">46（17）</td><td data-col="単剤群 275例">該当なし</td></tr>
+</tbody></table></div>
+<p>併用群の54%は少なくとも1剤を中止した割合で、全薬剤を中止した割合ではない。オシメルチニブ中止の最多理由となった有害事象は間質性肺疾患（5例対6例）。PEMでは貧血16例、好中球減少症14例が多かった。</p>
+<p class="fine">PEMの有害事象による中止は治療経過の記載では139例、安全性の本文・集計表・補足表では137例。ここでは安全性集計を掲載した。いずれも丸めると50%になる。</p>
+<h3>骨髄抑制と発現時期</h3>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>Grade 3以上の主な有害事象｜因果関係を問わず、最終OS解析時、例数（%）</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群 276例</th><th scope="col">単剤群 275例</th></tr></thead><tbody>
+<tr><th scope="row">貧血</th><td data-col="併用群 276例">56（20）</td><td data-col="単剤群 275例">4（1）</td></tr>
+<tr><th scope="row">好中球減少症</th><td data-col="併用群 276例">37（13）</td><td data-col="単剤群 275例">2（1）</td></tr>
+<tr><th scope="row">好中球数減少</th><td data-col="併用群 276例">32（12）</td><td data-col="単剤群 275例">2（1）</td></tr>
+<tr><th scope="row">血小板数減少</th><td data-col="併用群 276例">21（8）</td><td data-col="単剤群 275例">0</td></tr>
+<tr><th scope="row">血小板減少症</th><td data-col="併用群 276例">19（7）</td><td data-col="単剤群 275例">3（1）</td></tr>
+<tr><th scope="row">発熱性好中球減少症</th><td data-col="併用群 276例">12（4）</td><td data-col="単剤群 275例">0</td></tr>
+</tbody></table></div>
+<p>好中球減少症と検査値としての好中球数減少は別の報告用語で、患者数は合算できない。血小板についても同様である。著者らは、併用群でGrade 3以上の事象が多かった主因に骨髄抑制を挙げた。主要解析時のデータでは、多くの事象の発現頻度は導入期が最も高く、維持期に低下した。</p>
+<h3>休薬と減量</h3><p>2023年4月の主要解析時点で、オシメルチニブの休薬は120例（43%）対52例（19%）、減量は27例（10%）対8例（3%）。併用群で有害事象による休薬と減量は、PEMでそれぞれ117例（42%）と64例（23%）、プラチナ製剤で50例（18%）と49例（18%）だった。<a href="#r1">［1］</a></p>
+<details class="extra"><summary>試験でのオシメルチニブ投与変更規定</summary><p>薬剤との因果関係があるGrade 3以上の非血液毒性では、個別の中止規定がある場合を除き最長3週間休薬。Grade 0～2に改善すれば80 mgまたは40 mgで再開でき、改善しなければ中止した。間質性肺疾患・肺臓炎では永久中止とした。<a href="#r2">［2］</a></p></details>
+<h2 class="sec-h2" id="pro"><span aria-hidden="true">08</span> 患者報告アウトカム</h2>
+<p>2023年4月3日締切の患者報告アウトカム（PRO）解析では、EORTC QLQ-C30で全般的健康状態・生活の質（QOL）や身体機能を、QLQ-LC13で肺癌関連症状を調べた。初回増悪まではQLQ-C30を投与前、4・7・10週と以後6週ごとに、QLQ-LC13を投与前から10週まで毎週、以後3週ごとに評価した。初回増悪後は8週ごとにPFS2イベントまたは締切まで収集した。登録時点で両群の症状は軽く、機能は比較的保たれていた。<a href="#r6">［6］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>ベースラインから増悪または19か月までの平均変化量｜反復測定モデルの最小二乗平均（点）</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群</th><th scope="col">単剤群</th></tr></thead><tbody>
+<tr><th scope="row">全般的健康状態・QOL</th><td data-col="併用群">＋3.32</td><td data-col="単剤群">＋7.38</td></tr>
+<tr><th scope="row">身体機能</th><td data-col="併用群">＋2.37</td><td data-col="単剤群">＋6.74</td></tr>
+<tr><th scope="row">咳嗽</th><td data-col="併用群">−13.23</td><td data-col="単剤群">−11.19</td></tr>
+</tbody></table></div>
+<p>全般的健康状態と身体機能は高いほど良好で、咳嗽は低いほど軽い。両群で咳嗽は改善した。一方、併用群では導入期に疲労と食欲低下が一時的に悪化した。</p>
+<p>個人内の臨床的に意味のある変化の目安は10点。群平均の差から個々の患者の負担は推定できない。群間差の正式な検定はなく、最終OS解析までの長期QOLを評価したものでもない。</p>
+<h2 class="sec-h2" id="discussion"><span aria-hidden="true">09</span> 考察と限界</h2>
+<p>著者らは、単剤群でも増悪後にプラチナ製剤を受けた患者が多い中で、開始時から化学療法を併用した群でOSが延びたことを重視した。ただし、後治療は担当医の判断に委ねられた。全員が増悪時に化学療法へ移行する逐次治療と、初回からの併用を直接比較した試験ではない。<a href="#r2">［2］</a></p>
+<p>導入期にプラチナ製剤を追加し、その後もPEMを併用する治療全体を評価したため、導入と維持の寄与を分けることはできない。PEMをどの程度継続するとよいかも、この試験からは決められない。</p>
+<p>対象はWHO PS 0～1で腎機能が保たれた患者に限られた。著者らは、フレイルのある患者が試験に参加しにくい点を指摘し、期待できる生存期間の延長と毒性の増加を患者と共有して治療を選ぶ重要性を強調した。</p>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">10</span> 原著と補足資料</h2>
+<ol><li id="r1">Planchard D, et al. Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2023;389:1935–1948. Supplementary Appendix併読。<a href="https://doi.org/10.1056/NEJMoa2306434">doi:10.1056/NEJMoa2306434</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37937763/">PMID 37937763</a></li>
+<li id="r2">Jänne PA, et al. Survival with Osimertinib plus Chemotherapy in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2026;394:27–38. Supplementary Appendix併読。<a href="https://doi.org/10.1056/NEJMoa2510308">doi:10.1056/NEJMoa2510308</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/41104938/">PMID 41104938</a></li>
+<li id="protocol">FLAURA2. Clinical Study Protocol, D5169C00001, Version 2, 26 Aug 2021. <a href="https://clinicaltrials.gov/study/NCT04035486">ClinicalTrials.gov</a></li>
+<li id="sap">FLAURA2. Statistical Analysis Plan, Edition 2.0, 9 Jan 2023. <a href="https://www.astrazenecaclinicaltrials.com/study/D5169C00001/">試験公開資料</a>。最終OSの検定手順は文献2の本文と補足資料に基づく。</li><li id="r5">Jänne PA, et al. CNS Efficacy of Osimertinib With or Without Chemotherapy in Epidermal Growth Factor Receptor–Mutated Advanced Non–Small-Cell Lung Cancer. J Clin Oncol. 2024;42:808–820. <a href="https://doi.org/10.1200/JCO.23.02219">doi:10.1200/JCO.23.02219</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/38042525/">PMID 38042525</a></li>
+<li id="r6">Gray JE, et al. Patient-Reported Outcomes in FLAURA2: Osimertinib with or without Chemotherapy in Patients with Previously Untreated EGFR-Mutated Advanced Non–Small Cell Lung Cancer. Clin Cancer Res. 2026;32:2144–2156. <a href="https://doi.org/10.1158/1078-0432.CCR-25-3431">doi:10.1158/1078-0432.CCR-25-3431</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/41801128/">PMID 41801128</a></li>
+<li id="jp">タグリッソ錠40 mg・80 mg 電子添文（2026年12月改訂、第10版）17.1.3。<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">PMDA</a></li></ol>
+<nav class="f2links" aria-label="関連する解説"><a href="egfr-firstline.html">EGFR一次治療</a><a href="flaura.html">FLAURA</a><a href="mariposa.html">MARIPOSA</a><a href="egfr-resistance.html">EGFR-TKI耐性後</a></nav>
+<p class="fine">投与方法は試験での規定を示す。実際の投与に際しては最新の電子添文を参照。</p><p class="fine">最終更新　2026年12月23日</p>
+</main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
