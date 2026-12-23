@@ -39,6 +39,17 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 /* MAIN */
 .main{flex:1;padding:28px 36px 60px;max-width:900px}
 .crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+
+.main .series .track i{background:#27674e}
+.main .series div{grid-template-columns:7em minmax(0,1fr) 3.6em}
+.main .series .track{height:12px}
+.main .study caption,.main .results caption{text-align:left;font-weight:600;padding:0 0 8px;color:var(--green-dark)}
+.main .results .ci{white-space:nowrap;font-size:.93em;color:#41544c}
+.main .results th,.main .results td{line-height:1.55}
+.main .route span{font-size:14px;color:var(--text2)}
+.main .study th{vertical-align:top}
+.main details[id]{scroll-margin-top:95px}
+@media(max-width:540px){.main .series div{grid-template-columns:6.9em minmax(0,1fr) 3.2em;gap:5px}.main .dose th:first-child{width:32%}.main .art-h1{overflow-wrap:normal}.main .results th,.main .results td{padding:8px 3px}}
 </style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
 <style>
 .alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
@@ -82,53 +93,56 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .sb-item.active{background:var(--green-light)}
 @media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
 @media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+.main .results{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0 20px}.results caption{text-align:left;color:var(--green-dark);padding-block:8px;font-weight:600}.results :is(td,th){text-align:right;padding:10px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}.results th:first-child{text-align:left;width:40%;font-weight:500}.results thead{background:var(--surface2)}.series{margin:16px 0;color:var(--green-dark);font-size:14px}.series div{display:grid;grid-template-columns:4em 1fr 4em;align-items:center;gap:6px;margin-top:5px}.series b{text-align:right;font-variant-numeric:tabular-nums}.track{background:var(--surface2)}.track i{display:block;height:12px;background:#15674b;print-color-adjust:exact}.series div+div i{background:#997043}.main .route{border-block:1px solid var(--border);display:flex;gap:8px 20px;flex-wrap:wrap;padding:15px 0}.main figure{margin:18px 0}.main .refs a{overflow-wrap:anywhere}.main .refs{overflow-wrap:anywhere}@media(max-width:540px){.main .results{font-size:13px}.main .results :is(th,td){padding:8px 3px}.main .results th:first-child{width:36%}}@media print{figure,tr,.arm{break-inside:avoid}}
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:calc(50% - 8px);border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main .duration,.main .interval{white-space:nowrap;font-variant-numeric:tabular-nums}
+.main .methods{margin:16px 0;padding-block:10px;border-block:1px solid var(--border)}
+.main .methods summary{font-size:14px}
+.main .methods[open] summary{margin-bottom:10px}
+@media(max-width:540px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.lung-note .speech:before{top:20px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.lung-note .speech:before{display:none}.main .methods>summary{list-style:none}.main .methods>*{display:block}}
 
-.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
-.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
-.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
-.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
-.main .jump{margin:12px 0 24px}
-.main .jump a{margin-right:1.3em}
-.main .sec-h3{scroll-margin-top:85px}
-@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
-</style><style>
-.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
-.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
-.lung-intro summary::-webkit-details-marker{display:none}
-.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
-.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
-.lung-intro summary:hover{background:#e6f0e7}
-.lung-intro svg{width:44px;height:auto;flex:none}
-.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
-.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
-.main .lung-intro .lung-answer p{margin:0}
-.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
-@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
-@media print{.main .lung-intro{display:none}}
-.main{min-width:0}.main .sec-h2{scroll-margin-top:84px}.main .fine{color:#505f56!important}.main .comp-table td{white-space:normal}.main .comp-table{min-width:510px}.main .comp-table th{white-space:normal}.main .comp-table td,.main .comp-table th{font-variant-numeric:tabular-nums}.main .comp-table caption{text-align:left;color:var(--green-dark);font-weight:600;padding:8px 0}.main .table-scroll{overflow-x:auto;max-width:100%}.main .extra summary{color:var(--green-dark);cursor:pointer;font-weight:600}.main figure svg{width:100%;height:auto;display:block}.main .series-links{row-gap:7px}.main .refs{overflow-wrap:anywhere}.main .refs a{max-width:100%}
-@media print{.main .comp-table{min-width:0;font-size:10pt}.main details>*{display:block}}
-</style><style>
-.her-nav{display:flex;gap:.4rem 1rem;flex-wrap:wrap;border-block:1px solid #bfd0c4;padding:.75rem 0;margin:1.25rem 0;font-size:.88rem}.her-nav [aria-current]{font-weight:700;color:#243e31;text-decoration:none}.main .refs{overflow-wrap:anywhere}.main .her-fig svg{width:100%;height:auto;max-width:600px;display:block;margin:auto}.main .table-scroll:focus-visible{outline:2px solid #186142}.main th[scope=row]{text-align:left;background:#edf4ee;color:#174b36;font-weight:600}.main .comp-table td,.main .comp-table th{line-height:1.55;vertical-align:top}.main .table-scroll{overflow-x:auto}.her-fig{margin:1.5em 0}.main .her-fig figcaption{font-size:.88em;color:#435749}
-@media print{.her-nav{display:none}.main .comp-table{min-width:0;width:100%}}
-</style><style>
-.main .outcome{margin:1.2rem 0 .55rem}
-.main .outcome table{border-collapse:collapse;table-layout:fixed;width:100%;font-variant-numeric:tabular-nums;line-height:1.45;color:#203b30}
-.main .outcome caption{text-align:left;font-size:14px;padding:0 0 8px;font-weight:650;color:#14583d}
-.main .outcome :is(th,td){text-align:center;font-size:15px;vertical-align:middle;padding:9px 5px;border-bottom:1px solid #d2ddd4;overflow-wrap:anywhere}
-.main .outcome thead th{background:#155639;color:white;font-weight:600}
-.main .outcome th:first-child{width:29%;text-align:left;padding-left:12px}
-.main .outcome tbody th{background:#eef3ed;color:#184631;font-weight:600}
-.main .outcome tbody tr:last-child{border-bottom:2px solid #819e8c}
-.main .outcome small{display:block;font-size:12px;line-height:1.4;color:#4c6258;font-weight:400}
-.main .outcome b{font-size:18px;font-weight:650}
-.main .outcome+.fine{margin-top:6px}
-.main .trial-jumps{display:flex;flex-wrap:wrap;gap:7px 20px;padding:8px 0;font-size:14px}
-.main .trial-jumps a{text-underline-offset:4px}
-.main .table-scroll .comp-table th[scope=row]{position:sticky;left:0;z-index:1;background:#edf4ee}
-@media(max-width:600px){.main .outcome :is(th,td){font-size:13px;padding:8px 2px}.main .outcome th:first-child{padding-left:4px;width:27%}.main .outcome b{font-size:16px}.main .outcome small{font-size:11px}.main .trial-jumps{gap:6px 15px}.main .table-scroll .comp-table th[scope=row]{max-width:34vw}}
-@media print{.main .outcome{break-inside:avoid}.main .outcome thead th{color:#18362a;border-top:1px solid}.trial-jumps{display:none!important}.main .table-scroll .comp-table th[scope=row]{position:static}}
+
+
+.main .dose,.main .study{width:100%;border-collapse:collapse;font-size:15px;line-height:1.55;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+.main :is(.dose,.study) :is(th,td){text-align:left;padding:8px 10px;border-bottom:1px solid var(--border)}
+.main :is(.dose,.study) th{font-weight:600;color:var(--green-dark)}
+.main .study th{width:26%;white-space:nowrap}
+.main .dose thead,.main .study th,.main .results .ratio{background:var(--surface2)}
+.main .dose td,.main .dose th[scope=row]{white-space:nowrap}
+.main .dose .group th{font-size:0.93em;background:#f4f0e6;color:#62491e}
+.main .dose caption{text-align:left;padding-bottom:7px;font-weight:600;color:var(--green-dark)}
+.main .carry{border-left:3px solid var(--green-mid);padding-left:14px;margin:15px 0}
+.main .carry strong{display:block;color:var(--green-dark)}
+.main .methods dl{display:grid;grid-template-columns:auto 1fr;gap:5px 15px;font-size:14px}
+.main .methods dt{font-weight:600}
+.main .methods dd{margin:0}
+.main .results .ratio :is(th,td){color:var(--green-dark);font-size:0.94em;padding-block:6px}
+.main .results .key :is(td,th){font-weight:600;background:#edf3ea}
+@media(max-width:540px){.main .dose,.main .study{font-size:14px}.main :is(.dose,.study) :is(th,td){padding:7px 4px}.main .study th{width:29%}}
+@media(max-width:355px){.main .dose{font-size:13px}}
+
+.main .results .ratio td{text-align:center}
+.main .results th:first-child{width:33%}
+.main .study th{white-space:normal}
+.main .series div{grid-template-columns:6em 1fr 3.6em}
+.main .dose th[scope=row],.main .dose td{white-space:normal;overflow-wrap:anywhere}
+.main .dose .duration{white-space:nowrap}
+.main .dose th:first-child{width:34%}
+.main .dose abbr{white-space:nowrap}
+.main .sec-h3,.main [id]{scroll-margin-top:90px}
+.main .sec-h3{font-size:17px;margin:26px 0 10px;color:var(--green-dark)}
+.main .results td{font-variant-numeric:tabular-nums}
+.main .refs li{margin-bottom:12px}
+.main .study th{vertical-align:top}
+@media(max-width:540px){.main .series{font-size:13px}.main .results th:first-child{width:34%}.main .results thead th{word-break:normal}.main .sec-h3{font-size:16px}}
+@media print{.main .methods>*{display:block!important}.main .series,.main .dose{break-inside:avoid}}
 </style></head><body>
-<div id="nav-placeholder"></div>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
 <script>
 fetch('nav.html').then(response => {
   if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
@@ -151,26 +165,63 @@ fetch('nav.html').then(response => {
 });
 </script>
 <div class="layout">
-  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#dose">01　第Ia相から用量選択へ</a><a class="sb-item" href="#design">02　適格基準と評価者</a><a class="sb-item" href="#efficacy">03　奏効率・PFS・奏効期間</a><a class="sb-item" href="#brain">04　頭蓋内評価</a><a class="sb-item" href="#safety">05　有害事象の重症度と重篤性</a><a class="sb-item" href="#refs">06　参考文献</a></aside><main class="main"><div class="crumb"><a href="driver-positive.html#her2-trials">変異陽性NSCLC</a>　/　<a href="her2.html">HER2</a>　/　Beamion 既治療</div><h1 class="art-h1">Beamion LUNG-1｜既治療例</h1><div class="opening"><p>白金製剤を含む治療後のHER2 TKD変異陽性例で、ゾンゲルチニブ120 mgを1日1回投与したコホート1の確認奏効率は71%だった。HER2標的ADC既治療のコホート5では48%だった。</p><p>前治療の内容と変異部位に応じて登録先が分かれた。非TKD変異を対象としたコホート3では判定者も異なる。<a href="her2-beamion-firstline.html">未治療例・活動性脳転移</a>は後続報告を参照。</p></div><div class="trial-jumps"><a href="#efficacy">有効性</a><a href="#safety">有害事象</a><a href="#brain">脳転移</a></div><div class="outcome"><table><caption>全身の有効性と安全性　2024年11月29日</caption><thead><tr><th scope="col">評価項目</th><th scope="col">1<br>TKD<br>75例</th><th scope="col">5<br>ADC後<br>31例</th><th scope="col">3<br>非TKD<br>20例</th></tr></thead><tbody><tr><th scope="row">PFS<small>無増悪生存期間</small></th><td><b>12.4</b><small>8.2–NE</small></td><td><b>6.8</b><small>5.4–NE</small></td><td><b>未成熟</b></td></tr><tr><th scope="row">OS<small>全生存期間</small></th><td><b>未報告</b></td><td><b>未報告</b></td><td><b>未報告</b></td></tr><tr><th scope="row">ORR<small>奏効率</small></th><td><b>71%</b><small>60–80%</small></td><td><b>48%</b><small>32–65%</small></td><td><b>30%</b><small>15–52%</small></td></tr><tr><th scope="row">DoR<small>奏効期間</small></th><td><b>14.1</b><small>6.9–NE</small></td><td><b>5.3</b><small>2.8–NE</small></td><td><b>未成熟</b></td></tr><tr><th scope="row">薬剤関連<br>有害事象<small>Grade 3以上</small></th><td><b>17%</b><small>13/75例</small></td><td><b>3%</b><small>1/31例</small></td><td><b>25%</b><small>5/20例</small></td></tr></tbody></table></div><p class="fine">期間は中央値（月）。数値の下段は95%信頼区間。NEは推定不能。未報告は論文に中央値の記載がないことを示し、中央値未到達とは区別する。有害事象の下段は例数。120 mg群。1・5は中央判定、3は担当医判定。コホート3のPFS・DoRは追跡時点でデータが未成熟。OS中央値は各群とも本報告に記載なし。</p><nav class="her-nav" aria-label="HER2の試験"><a href="her2.html">HER2総覧</a><a href="her2-beamion-firstline.html">Beamion 未治療・脳転移</a><span aria-current="page">Beamion 既治療</span><a href="her2-soho-01.html">SOHO-01</a><a href="her2-destiny.html">T-DXd 最終・脳転移解析</a></nav><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#dose">01　第Ia相から用量選択へ</a><a class="sb-item" href="#design">02　適格基準と評価者</a><a class="sb-item" href="#efficacy">03　奏効率・PFS・奏効期間</a><a class="sb-item" href="#brain">04　頭蓋内評価</a><a class="sb-item" href="#safety">05　有害事象の重症度と重篤性</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<aside class="sidebar"><div class="sb-head">Beamion 既治療</div><a class="sb-item" href="#dose">01　レジメンと用量選択</a>
+<a class="sb-item" href="#design">02　治療歴とコホートの違い</a>
+<a class="sb-item" href="#efficacy">03　奏効率・PFS・DoR</a>
+<a class="sb-item" href="#brain">04　安定・無症候性脳転移</a>
+<a class="sb-item" href="#safety">05　有害事象と投与変更</a>
+<a class="sb-item" href="#refs">06　原著・関連資料</a></aside>
+<main class="main" id="trial-overview"><div class="crumb"><a href="driver-positive.html#her2-trials">変異陽性NSCLC</a> › <a href="her2.html">HER2</a> › Beamion 既治療</div>
+<h1 class="art-h1">Beamion LUNG-1｜既治療例</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>白金製剤で治療した後や、HER2を狙う抗体薬物複合体を使った後にも、飲み薬が効くかを調べたよ。抗体薬物複合体による治療後も、ゾンゲルチニブで約半数が奏効したんだ。</p></div></aside>
+<p>白金併用療法を受けたHER2変異陽性の進行非小細胞肺癌を対象とした第Ib相の解析。HER2のチロシンキナーゼ領域（TKD）変異、HER2標的抗体薬物複合体（ADC）の使用歴で分けた3コホートで、ゾンゲルチニブ<span class="duration">120 mg</span>を評価した。</p>
+<p><a href="#efficacy">確認奏効率（ORR）</a>はTKD変異のコホート1で71%、ADC既治療のコホート5で48%。無増悪生存期間（PFS）中央値はそれぞれ<span class="duration">12.4か月</span>、<span class="duration">6.8か月</span>だった。コホート間で前治療を無作為に割り付けておらず、治療順序の優劣は判断できない。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#dose">01　レジメンと用量選択</a>
+<a class="sb-item" href="#design">02　治療歴とコホートの違い</a>
+<a class="sb-item" href="#efficacy">03　奏効率・PFS・DoR</a>
+<a class="sb-item" href="#brain">04　安定・無症候性脳転移</a>
+<a class="sb-item" href="#safety">05　有害事象と投与変更</a>
+<a class="sb-item" href="#refs">06　原著・関連資料</a></details>
+<h2 class="sec-h2" id="dose"><span>01</span>レジメンと用量選択</h2>
+<table class="dose"><caption>第Ib相｜21日を1サイクルとする</caption><thead><tr><th scope="col">薬剤</th><th scope="col">用量・投与方法</th></tr></thead><tbody>
+<tr><th scope="row">ゾンゲルチニブ</th><td><span class="duration">120 mg</span> 1日1回、連日経口投与</td></tr></tbody></table><p>HER2選択的チロシンキナーゼ阻害薬（TKI）。コホート1で<span class="duration">120 mg</span>と<span class="duration">240 mg</span>を比較し、<span class="duration">120 mg</span>を選択した。コホート5・3は当初<span class="duration">240 mg</span>で開始し、用量選択後の新規登録例に<span class="duration">120 mg</span>を投与した。</p><details class="methods"><summary>第Ia相の用量制限毒性と第Ib相の層別化</summary><p>第Ia相はHER2異常をもつ進行固形癌105例が対象で、肺癌に限定されない。1日2回投与17例と1日1回投与88例で、最大耐用量の評価期間に用量制限毒性を2件認めた。<span class="duration">240 mg</span> 1日1回でGrade 3の下痢、<span class="duration">360 mg</span> 1日1回でGrade 3の血小板数減少だった。最大耐用量には達せず、拡大用量として<span class="duration">120 mg</span>と<span class="duration">240 mg</span>の1日1回投与を選択した。</p><p>第Ib相コホート1では当初この2用量に1対1で無作為に割り付けた。投与は1日1回、21日を1サイクルとし、変異型（A775_G776insYVMA、P780_Y781insGSP、その他）で層別化した。中間の用量選択で有効性と安全性を検討し、以後は<span class="duration">120 mg</span>を使用。<span class="duration">240 mg</span>群で休薬や減量が多かった。両用量を合わせて<span class="duration">120 mg</span>の有効性を算出することはできない。</p></details>
+<h2 class="sec-h2" id="design"><span>02</span>治療歴とコホートの違い</h2>
+<p>進行・転移性非小細胞肺癌で白金併用療法歴があり、ECOG PS 0–1、RECIST v1.1で測定可能な中枢神経系（CNS）外の病変を少なくとも1つ有する患者が対象。安定または無症候性の脳転移は登録可能だった。活動性または既存の非感染性間質性肺疾患（ILD）・肺臓炎がある患者と、その既往がある患者は除外された。</p><table class="results"><caption>多コホート・非盲検試験｜<span class="duration">120 mg</span>投与例</caption><thead><tr><th scope="col">コホート</th><th scope="col">主な条件</th><th scope="col">奏効判定</th></tr></thead><tbody>
+<tr><th scope="row">1（75例）</th><td>TKD変異、原則HER2標的薬未使用</td><td>盲検独立中央判定</td></tr>
+<tr><th scope="row">5（31例）</th><td>TKD変異、HER2標的ADC既治療</td><td>盲検独立中央判定</td></tr>
+<tr><th scope="row">3（20例）</th><td>非TKD変異</td><td>治験担当医</td></tr></tbody></table><p>主要評価項目は確認奏効率。奏効期間（DoR）と無増悪生存期間（PFS）も評価した。用量間の無作為化は、ADC歴や変異型ごとのコホート間には適用されない。</p><p>コホート1・3でHER2標的治療歴を除外する規定は登録開始後に追加された。実際に<span class="duration">120 mg</span>を投与した患者のうち、コホート1では7/75例（9%）、3では1/20例（5%）にHER2標的治療歴があった。コホート5ではHER2標的ADC歴が登録条件だったが、補足資料の患者背景でHER2標的治療歴ありと集計されたのは30/31例（97%）である。</p>
+<h2 class="sec-h2" id="efficacy"><span>03</span>奏効率・PFS・DoR</h2>
+<figure><div class="series"><strong>確認ORR｜2024年11月29日締切</strong><div><span>1　TKD</span><span class="track"><i style="width:71%"></i></span><b>71%</b></div><div><span>5　ADC後</span><span class="track"><i style="width:48%"></i></span><b>48%</b></div><div><span>3　非TKD</span><span class="track"><i style="width:30%"></i></span><b>30%</b></div></div><figcaption class="fine">3は担当医判定。前治療と変異型が異なる集団での記述的な結果。 横軸は0～100%。</figcaption></figure><table class="results"><caption>TKD変異｜下段は95% CI</caption><thead><tr><th scope="col">評価項目</th><th scope="col">1<br>75例</th><th scope="col">5　ADC後<br>31例</th></tr></thead><tbody>
+<tr><th scope="row">追跡中央値</th><td><span class="duration">11.3か月</span></td><td><span class="duration">6.8か月</span></td></tr>
+<tr><th scope="row">奏効例</th><td>53/75例</td><td>15/31例</td></tr>
+<tr class="key"><th scope="row">確認ORR</th><td>71%<br><span class="ci">60–80%</span></td><td>48%<br><span class="ci">32–65%</span></td></tr>
+<tr><th scope="row">PFS中央値</th><td><span class="duration">12.4か月</span><br><span class="ci">8.2–NE</span></td><td><span class="duration">6.8か月</span><br><span class="ci">5.4–NE</span></td></tr>
+<tr><th scope="row">DoR中央値</th><td><span class="duration">14.1か月</span><br><span class="ci">6.9–NE</span></td><td><span class="duration">5.3か月</span><br><span class="ci">2.8–NE</span></td></tr></tbody></table><p class="fine">NEは推定不能。全生存期間（OS）中央値はこの報告に記載されていない。</p><p>コホート1では完全奏効5例、部分奏効48例。アジア人は40/75例、日本人は9/75例。コホート5の日本人は1/31例で、日本人だけの奏効率を示すものではない。</p><p>コホート5では、トラスツズマブ デルクステカン（T-DXd）の投与歴がある22例のうち9例が奏効した（41%、95% CI 23–61%）。この22例はコホート5の31例に含まれる。</p><p>ADC後の奏効は、異なる作用機序の薬剤を順に使用した集団での観察である。コホート1との差を前治療による効果の低下と解釈するには、背景と追跡期間の差が大きい。非TKD変異の解析も少数例で探索的である。</p><h3 class="sec-h3">非TKD変異｜コホート3</h3><p>追跡期間中央値<span class="duration">8.3か月</span>で6/20例が奏効した（30%、95% CI 15–52%）。PFSとDoRは未成熟だった。</p><h3 class="sec-h3">事前規定の主解析</h3><p>コホート1の2024年5月23日主解析は50/75例、67%（97.5% CI 54–78）。奏効率30%以下を帰無仮説としてP&lt;0.001だった。コホート5の2024年8月29日主解析は42%（95% CI 26–59）で、基準は25%以下（P＝0.01）。上表の追跡結果とはデータ締切が異なる。</p><details class="methods"><summary>コホート1の信頼水準</summary><p>2用量を評価したため、Bonferroni法で有意水準を分け、各用量の片側αを0.0125とした。主解析のP値は、追跡時のORRに対するものではない。</p></details>
+<h2 class="sec-h2" id="brain"><span>04</span>安定・無症候性脳転移</h2>
 
-<h2 class="sec-h2" id="dose"><span aria-hidden="true">01</span> 第Ia相から用量選択へ</h2>
-<p>第Ia相はHER2異常をもつ進行固形癌105例が対象で、肺癌に限定されない。1日2回投与17例と1日1回投与88例で、最大耐用量の評価期間に用量制限毒性を2件認めた。240 mg 1日1回でGrade 3の下痢、360 mg 1日1回でGrade 3の血小板数減少だった。最大耐用量には達せず、拡大用量として120 mgと240 mgの1日1回投与を選択した。</p><p>第Ib相コホート1では当初この2用量に1対1で無作為に割り付けた。投与は1日1回、21日を1サイクルとし、変異型（A775_G776insYVMA、P780_Y781insGSP、その他）で層別化した。中間の用量選択で有効性と安全性を検討し、以後は120 mgを使用。240 mg群で休薬や減量が多かった。両用量を合わせて120 mgの有効性を算出することはできない。</p>
+<p>全身のRECIST v1.1評価とは別に、脳病変をRANO-BMで評価した。コホート1の<span class="duration">120 mg</span>群でRANO-BM評価が可能だった27例の頭蓋内確認奏効率は41%（95% CI 25–59）。全身の奏効率の分母75例とも、<a href="her2-beamion-firstline.html#cns">活動性脳転移を前向きに登録したコホート4</a>とも異なる。</p>
 
-<h2 class="sec-h2" id="design"><span aria-hidden="true">02</span> 適格基準と評価者</h2>
-<p>進行・転移性非小細胞肺癌で白金併用療法歴があり、ECOG PS 0–1、RECIST v1.1で測定可能な中枢神経系（CNS）外の病変を少なくとも1つを有する患者が対象。安定または無症候性の脳転移は登録可能だった。活動性または既存の非感染性間質性肺疾患（ILD）・肺臓炎がある患者と、その既往がある患者は除外された。</p><p>コホート1・3でHER2標的治療歴を除外する規定は登録開始後に追加された。実際に120 mgを投与した患者のうち、コホート1では7/75例（9%）、3では1/20例（5%）にHER2標的治療歴があった。コホート5ではHER2標的ADC歴が登録条件だったが、補足資料の患者背景でHER2標的治療歴ありと集計されたのは30/31例（97%）である。</p><div class="table-scroll" tabindex="0" role="region" aria-label="120 mg群の主要評価項目"><table class="comp-table"><thead><tr><th scope="col">コホート</th><th scope="col">変異と治療歴</th><th scope="col">奏効判定</th><th scope="col">追跡中央値</th></tr></thead><tbody><tr><th scope="row">1</th><td>TKD・原則HER2標的薬未使用</td><td>盲検下独立中央判定</td><td>11.3か月</td></tr><tr><th scope="row">5</th><td>TKD・ADC既治療</td><td>盲検下独立中央判定</td><td>6.8か月</td></tr><tr><th scope="row">3</th><td>非TKD</td><td>治験担当医</td><td>8.3か月</td></tr></tbody></table></div><p>主要評価項目は確認奏効率。奏効期間（DoR）と無増悪生存期間（PFS）も評価した。用量間の無作為化は、ADC歴や変異型ごとのコホート間には適用されない。</p>
+<h2 class="sec-h2" id="safety"><span>05</span>有害事象と投与変更</h2>
+<table class="results"><caption>治療関連有害事象｜<span class="duration">120 mg</span>投与例</caption><thead><tr><th scope="col">コホート</th><th scope="col">Grade 3以上</th><th scope="col">重篤</th></tr></thead><tbody>
+<tr><th scope="row">1　TKD</th><td>13/75（17%）</td><td>3/75（4%）</td></tr>
+<tr><th scope="row">5　ADC後</th><td>1/31（3%）</td><td>0/31</td></tr>
+<tr><th scope="row">3　非TKD</th><td>5/20（25%）</td><td>3/20（15%）</td></tr></tbody></table><table class="results"><caption>因果関係を問わない有害事象｜例数（%）</caption><thead><tr><th scope="col">コホート</th><th scope="col">Grade 3以上</th><th scope="col">減量／中止</th></tr></thead><tbody>
+<tr><th scope="row">1　75例</th><td>35（47%）</td><td>5（7%）／<br>2（3%）</td></tr>
+<tr><th scope="row">5　31例</th><td>16（52%）</td><td>2（6%）／<br>2（6%）</td></tr>
+<tr><th scope="row">3　20例</th><td>7（35%）</td><td>4（20%）／<br>2（10%）</td></tr></tbody></table><p>コホート1で死亡に至った有害事象は7例。いずれも担当医は薬剤との関連なしと判断した。</p><table class="results"><caption>コホート1｜主な治療関連有害事象（75例）</caption><thead><tr><th scope="col">事象</th><th scope="col">全Grade</th><th scope="col">Grade 3／4<br>例数</th></tr></thead><tbody>
+<tr><th scope="row">下痢</th><td>42（56%）</td><td>1／0</td></tr>
+<tr><th scope="row">発疹</th><td>25（33%）</td><td>0／0</td></tr>
+<tr><th scope="row">AST上昇</th><td>18（24%）</td><td>4／0</td></tr>
+<tr><th scope="row">ALT上昇</th><td>16（21%）</td><td>5／1</td></tr></tbody></table><p>コホート1の薬剤関連下痢は42/75例（56%）。Grade 1が36例、2が5例、3が1例だった。ALT上昇は16例（21%）、うちGrade 3が5例、Grade 4が1例。今回の3コホートで薬剤関連ILDは報告されなかったが、<a href="her2-beamion-firstline.html">未治療コホート</a>では肺障害が報告された。国内電子添文では間質性肺疾患が重大な副作用に挙げられている。試験で除外された患者のリスクは、この試験結果からは推定できない。</p>
+<h2 class="sec-h2" id="refs"><span>06</span>原著・関連資料</h2>
 
-<h2 class="sec-h2" id="efficacy"><span aria-hidden="true">03</span> 奏効率・PFS・奏効期間</h2>
-<p>コホート1の2024年5月23日主解析は50/75例、67%（97.5% CI 54–78）。奏効率30%以下を帰無仮説としてP&lt;0.001だった。コホート5の2024年8月29日主解析は42%（95% CI 26–59）で、基準は25%以下（P＝0.01）。以下は両主解析より後の2024年11月29日の成績。</p><div class="table-scroll" tabindex="0" role="region" aria-label="120 mg群の確認奏効率"><table class="comp-table"><thead><tr><th scope="col">コホート</th><th scope="col">奏効例／投与例</th><th scope="col">奏効率（95% CI）</th></tr></thead><tbody><tr><th scope="row">1</th><td>53/75</td><td>71%（60–80）</td></tr><tr><th scope="row">5</th><td>15/31</td><td>48%（32–65）</td></tr><tr><th scope="row">3</th><td>6/20</td><td>30%（15–52）</td></tr></tbody></table></div><p>コホート1では完全奏効5例、部分奏効48例。DoR中央値14.1か月（95% CI 6.9–上限推定不能）、PFS中央値12.4か月（8.2–上限推定不能）。75例のうちアジア人40例、日本人9例。コホート5の日本人は31例中1例であった。これらは患者背景の内訳で、表の奏効率は各コホート全体の値である。</p><p>ADC後の奏効は、異なる作用機序の薬剤を順に使用した集団での観察である。コホート1との差を前治療による効果の低下と解釈するには、背景と追跡期間の差が大きい。非TKD変異の解析も少数例で探索的である。</p><p>コホート5では、T-DXdの投与歴がある22例のうち9例が奏効した（41%、95% CI 23–61%）。この22例はコホート5の31例に含まれる。</p>
+<ol class="refs"><li>Heymach JV, Ruiter G, Ahn MJ, et al. Zongertinib in Previously Treated HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2025;392:2321–33. <a href="https://pubmed.ncbi.nlm.nih.gov/40293180/">PMID 40293180</a> <a href="https://doi.org/10.1056/NEJMoa2503704">DOI 10.1056/NEJMoa2503704</a></li><li>Heymach JV, et al. HER2-Selective Tyrosine Kinase Inhibitor, Zongertinib (BI 1810631), in Patients With Advanced/Metastatic Solid Tumors With HER2 Alterations: A Phase Ia Dose-Escalation Study. J Clin Oncol. 2025;43:1337–48. <a href="https://pubmed.ncbi.nlm.nih.gov/40030100/">PMID 40030100</a> <a href="https://doi.org/10.1200/JCO-24-01727">DOI 10.1200/JCO-24-01727</a></li><li>Heymach JV, Yamamoto N, Girard N, et al. First-Line Zongertinib in Advanced HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2026;394:1675–84. <a href="https://pubmed.ncbi.nlm.nih.gov/41985129/">PMID 41985129</a> <a href="https://doi.org/10.1056/NEJMoa2516969">DOI 10.1056/NEJMoa2516969</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291096F1020_1">ヘルネクシオス錠60mg　2026年12月改訂（第4版）</a></li></ol><p class="fine">最終更新 2026年12月23日　用量選択、治療歴別の成績、投与変更と安全性を整理。<br>2026年12月22日　初版・同日更新。有効性と安全性の一覧を追加。投与にあたっては最新の電子添文を参照。</p>
 
-<h2 class="sec-h2" id="brain"><span aria-hidden="true">04</span> 頭蓋内評価</h2>
-<p>全身のRECIST v1.1評価とは別に、脳病変をRANO-BMで評価した。コホート1の120 mg群でRANO-BM評価が可能だった27例の頭蓋内確認奏効率は41%（95% CI 25–59）。全身の奏効率の分母75例とも、活動性脳転移を前向きに登録したコホート4とも異なる。</p>
-
-<h2 class="sec-h2" id="safety"><span aria-hidden="true">05</span> 有害事象の重症度と重篤性</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="120 mg群の有害事象"><table class="comp-table"><thead><tr><th scope="col">有害事象</th><th scope="col">1</th><th scope="col">5</th><th scope="col">3</th></tr></thead><tbody><tr><th scope="row">Grade 3以上（全因果）</th><td>35/75（47%）</td><td>16/31（52%）</td><td>7/20（35%）</td></tr><tr><th scope="row">Grade 3以上（治療関連）</th><td>13/75（17%）</td><td>1/31（3%）</td><td>5/20（25%）</td></tr><tr><th scope="row">重篤（治療関連）</th><td>3/75（4%）</td><td>0/31</td><td>3/20（15%）</td></tr></tbody></table></div><p>コホート1の薬剤関連下痢は42/75例（56%）。Grade 1が36例、2が5例、3が1例だった。ALT上昇は16例（21%）、うちGrade 3が5例、Grade 4が1例。今回の3コホートで薬剤関連ILDは報告されなかったが、<a href="her2-beamion-firstline.html">未治療コホート</a>では肺障害が報告された。国内電子添文では間質性肺疾患が重大な副作用に挙げられている。試験で除外された患者のリスクは、この試験結果からは推定できない。</p><div class="outcome"><table><caption>コホート1｜薬剤関連事象（75例）</caption><thead><tr><th scope="col">評価項目</th><th scope="col">全Grade</th><th scope="col">Grade 3</th><th scope="col">Grade 4</th></tr></thead><tbody><tr><th scope="row">下痢</th><td>42（56%）</td><td>1（1%）</td><td>0</td></tr><tr><th scope="row">発疹</th><td>25（33%）</td><td>0</td><td>0</td></tr><tr><th scope="row">AST上昇</th><td>18（24%）</td><td>4（5%）</td><td>0</td></tr><tr><th scope="row">ALT上昇</th><td>16（21%）</td><td>5（7%）</td><td>1（1%）</td></tr></tbody></table></div>
-
-<h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span> 参考文献</h2>
-<ol class="refs"><li>Heymach JV, Ruiter G, Ahn MJ, et al. Zongertinib in Previously Treated HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2025;392:2321–33. <a href="https://pubmed.ncbi.nlm.nih.gov/40293180/">PMID 40293180</a> <a href="https://doi.org/10.1056/NEJMoa2503704">DOI 10.1056/NEJMoa2503704</a></li><li>Heymach JV, et al. HER2-Selective Tyrosine Kinase Inhibitor, Zongertinib (BI 1810631), in Patients With Advanced/Metastatic Solid Tumors With HER2 Alterations: A Phase Ia Dose-Escalation Study. J Clin Oncol. 2025;43:1337–48. <a href="https://pubmed.ncbi.nlm.nih.gov/40030100/">PMID 40030100</a> <a href="https://doi.org/10.1200/JCO-24-01727">DOI 10.1200/JCO-24-01727</a></li><li>Heymach JV, Yamamoto N, Girard N, et al. First-Line Zongertinib in Advanced HER2-Mutant Non–Small-Cell Lung Cancer. N Engl J Med. 2026;394:1675–84. <a href="https://pubmed.ncbi.nlm.nih.gov/41985129/">PMID 41985129</a> <a href="https://doi.org/10.1056/NEJMoa2516969">DOI 10.1056/NEJMoa2516969</a></li><li>PMDA 電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/rdDetail/iyaku/4291096F1020_1">ヘルネクシオス錠60mg　2026年12月改訂（第4版）</a></li></ol><p class="fine">2026年12月22日　初版・同日更新。有効性と安全性の一覧を追加。投与にあたっては最新の電子添文を参照。</p>
-<nav class="her-nav" aria-label="HER2の試験"><a href="her2.html">HER2総覧</a><a href="her2-beamion-firstline.html">Beamion 未治療・脳転移</a><span aria-current="page">Beamion 既治療</span><a href="her2-soho-01.html">SOHO-01</a><a href="her2-destiny.html">T-DXd 最終・脳転移解析</a></nav></main></div>
+<nav class="route" aria-label="HER2の試験"><a href="her2.html">HER2総覧</a><a href="her2-beamion-firstline.html">Beamion 未治療・脳転移</a><span aria-current="page">Beamion 既治療</span><a href="her2-soho-01.html">SOHO-01</a><a href="her2-destiny.html">DESTINY-Lung02</a></nav></main></div>
 <script>
 const items=[...document.querySelectorAll('.sidebar .sb-item')];
 function chapter(){
