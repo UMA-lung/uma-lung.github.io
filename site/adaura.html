@@ -130,6 +130,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main .study th{vertical-align:top}
 @media(max-width:540px){.main .series{font-size:13px}.main .results th:first-child{width:34%}.main .results thead th{word-break:normal}.main .sec-h3{font-size:16px}}
 @media print{.main .methods>*{display:block!important}.main .series,.main .dose{break-inside:avoid}}
+
+.main #references+ol{padding-left:1.6em}
+.main #references+ol li{margin:0 0 1em;line-height:1.65}
+.main .ref-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:14px;margin-top:4px}
+.main .ref-links a{min-width:0;overflow-wrap:anywhere;padding:3px 0}
+.main #references+ol li:target{background:#ecf3e9}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong{color:#16553d}
+.main ul.points strong{font-weight:600}
 </style></head><body>
 <div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
 <script>
@@ -163,14 +173,14 @@ fetch('nav.html').then(response => {
 <a class="sb-item" href="#cns-recurrence">07　再発部位とCNS再発</a>
 <a class="sb-item" href="#safety">08　安全性・治療継続・QOL</a>
 <a class="sb-item" href="#guidelines">09　国内の対象病期と位置づけ</a>
-<a class="sb-item" href="#references">10　原著・関連資料</a></aside><main class="main" id="trial-overview">
+<a class="sb-item" href="#references">10　参考文献</a></aside><main class="main" id="trial-overview">
 <div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="adjuvant.html">術後補助療法</a> › ADAURA</div>
 <h1 class="art-h1">ADAURA</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
  <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
  <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
- <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>EGFR変異陽性肺癌の完全切除後に、オシメルチニブを追加する意義を調べたよ。再発が減り、Ⅱ～ⅢA期では長期追跡でもオシメルチニブ群の8年生存率が高かったんだ。</p></div></aside>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>EGFR変異陽性非小細胞肺癌の完全切除後に、オシメルチニブを最長3年間投与する意義を調べたよ。病理病期Ⅱ～ⅢA期（第7版）では、5年OS率がプラセボ群の73%に対してオシメルチニブ群で85%だったんだ。</p></div></aside>
 <p>EGFR exon 19欠失（Ex19del）またはL858R陽性で完全切除した病理病期ⅠB～ⅢA期（第7版）の非小細胞肺癌682例を対象に、<a href="#design">術後オシメルチニブとプラセボ</a>を比較した二重盲検ランダム化第III相試験。術後化学療法の有無は担当医と患者が選択した。</p>
 <p>主要評価集団のⅡ～ⅢA期では、<a href="#dfs-data">無病生存期間（DFS）</a>の更新解析でHR 0.23（95% CI <span class="interval">0.18–0.30</span>）。<a href="#os-data">5年全生存率（OS率）</a>は85% vs 73%（OSのHR 0.49、95.03% CI <span class="interval">0.33–0.73</span>）。事後探索的な長期追跡での<a href="#os-8y">8年OS率</a>は74% vs 58%だった。<a href="#guidelines">国内の対象病期</a>と試験の登録範囲には違いがある。</p></div>
 <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　レジメンと試験デザイン</a>
@@ -182,13 +192,16 @@ fetch('nav.html').then(response => {
 <a class="sb-item" href="#cns-recurrence">07　再発部位とCNS再発</a>
 <a class="sb-item" href="#safety">08　安全性・治療継続・QOL</a>
 <a class="sb-item" href="#guidelines">09　国内の対象病期と位置づけ</a>
-<a class="sb-item" href="#references">10　原著・関連資料</a></details>
+<a class="sb-item" href="#references">10　参考文献</a></details>
 <h2 class="sec-h2" id="design"><span>01</span>レジメンと試験デザイン</h2>
 <p id="background">完全切除後、必要に応じて術後補助化学療法を行い、その後に無作為化した。試験薬はオシメルチニブ（Osi）またはプラセボ。</p>
 <table class="dose"><caption>術後補助療法｜最長3年間</caption><thead><tr><th scope="col">割付群</th><th scope="col">試験治療</th></tr></thead><tbody>
 <tr><th scope="row">Osi群 339例</th><td><span class="duration">80 mg</span> 1日1回、連日経口投与</td></tr>
 <tr><th scope="row">対照群 343例</th><td>プラセボを1日1回、連日経口投与</td></tr></tbody></table>
-<p class="carry"><strong>手術から無作為化まで</strong>術後化学療法ありなら26週以内、なしなら10週以内。再発、許容できない毒性などで終了する。進行・再発時の治療とは投与期間が異なる。</p>
+<ul class="points">
+<li><strong>手術から無作為化まで</strong>　術後化学療法ありなら26週以内、なしなら10週以内。</li>
+<li><strong>投与終了</strong>　再発、許容できない毒性などで終了する。進行・再発時の治療とは投与期間が異なる。</li>
+</ul>
 <details class="methods"><summary>薬剤の略語と一般名</summary><p>Osi＝オシメルチニブ。EGFRチロシンキナーゼ阻害薬（EGFR-TKI）。</p></details>
 <table class="study"><caption>試験デザイン</caption><tbody>
 <tr><th scope="row">試験相</th><td>国際共同・二重盲検第III相、1：1割付</td></tr>
@@ -197,9 +210,17 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">層別因子</th><td>病期、EGFR変異型、アジア人か否か</td></tr>
 <tr><th scope="row">主要評価</th><td>Ⅱ～ⅢA期470例の担当医判定DFS</td></tr>
 <tr><th scope="row">副次評価</th><td>全体682例のDFS、OS、安全性、健康関連QOLなど</td></tr></tbody></table>
-<p>DFSは無作為化から再発または全死因死亡まで。再発評価は12週、24週、その後5年までは24週ごと、以降は年1回。</p>
+<ul class="points">
+<li><strong>DFSの定義</strong>　DFSは無作為化から再発または全死因死亡まで。</li>
+<li><strong>再発評価</strong>　12週、24週、その後5年までは24週ごと、以降は年1回。</li>
+</ul>
 <h2 class="sec-h2" id="eligibility"><span>02</span>適格基準と切除術式</h2>
-<p>切除断端陰性が条件。第7版ⅠB期の対象は腫瘍径3 cm超、5 cm以下のT2a。日本の参加施設ではⅡ～ⅢA期を対象とした。術前化学療法や放射線療法を受けた患者、区域切除・楔状切除のみの患者は対象外だった。</p>
+<ul class="points">
+<li><strong>切除条件</strong>　切除断端陰性が条件。</li>
+<li><strong>ⅠB期</strong>　第7版ⅠB期の対象は腫瘍径3 cm超、5 cm以下のT2a。</li>
+<li><strong>日本の施設</strong>　Ⅱ～ⅢA期を対象とした。</li>
+<li><strong>主な除外基準</strong>　術前化学療法や放射線療法を受けた患者、区域切除・楔状切除のみの患者は対象外だった。</li>
+</ul>
 <h3 class="sec-h3" id="surgical">術式とリンパ節転移</h3>
 <table class="results"><caption>登録時の手術・病理所見｜全体集団</caption><thead><tr><th scope="col">項目</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
 <tr><th scope="row">肺葉切除</th><td>97%</td><td>94%</td></tr>
@@ -209,7 +230,10 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">N0</th><td>41%</td><td>42%</td></tr>
 <tr><th scope="row">N1</th><td>29%</td><td>28%</td></tr>
 <tr><th scope="row">N2</th><td>31%</td><td>30%</td></tr></tbody></table>
-<p>術式とリンパ節転移は患者背景。特定の術式の優劣を比較した試験ではなく、縮小切除後や術前治療後への適用には限界がある。</p>
+<ul class="points">
+<li><strong>術式とリンパ節</strong>　術式とリンパ節転移は患者背景。</li>
+<li><strong>外挿の限界</strong>　特定の術式の優劣を比較した試験ではなく、縮小切除後や術前治療後への適用には限界がある。</li>
+</ul>
 <h2 class="sec-h2" id="dfs-data"><span>03</span>無病生存期間（DFS）</h2>
 <table class="results"><caption>更新DFS｜2022年4月11日締切、担当医判定</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
 <tr><th scope="row">Ⅱ～ⅢA期</th><td>233例</td><td>237例</td></tr>
@@ -219,18 +243,30 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">DFS中央値</th><td><span class="duration">65.8か月</span></td><td><span class="duration">28.1か月</span></td></tr>
 <tr class="ratio"><th scope="row">DFS HR</th><td colspan="2">0.27（95% CI <span class="interval">0.21–0.34</span>）</td></tr></tbody></table>
 <figure><div class="series"><strong>Ⅱ～ⅢA期の4年DFS率</strong><div><span>Osi群</span><span class="track"><i style="width:70%"></i></span><b>70%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:29%"></i></span><b>29%</b></div></div><div class="series"><strong>ⅠB～ⅢA期全体の4年DFS率</strong><div><span>Osi群</span><span class="track"><i style="width:73%"></i></span><b>73%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:38%"></i></span><b>38%</b></div></div><figcaption class="fine">無作為化から4年時点で再発なく生存している推定割合。 横軸は0～100%。</figcaption></figure>
-<p>更新時のDFSイベント成熟度はⅡ～ⅢA期51%、全体45%。主要仮説はすでに2020年の解析で検証されており、更新値は長期経過を示す。</p>
+<ul class="points">
+<li><strong>成熟度</strong>　更新時のDFSイベント成熟度はⅡ～ⅢA期51%、全体45%。</li>
+<li><strong>検証時点</strong>　主要仮説はすでに2020年の解析で検証されており、更新値は長期経過を示す。</li>
+</ul>
 <details class="methods"><summary>早期の盲検解除と検定順序</summary><p>独立データモニタリング委員会の勧告を受け、予定より早く試験全体の結果を開示した。Ⅱ～ⅢA期のDFS（HR 0.17、99.06% CI <span class="interval">0.11–0.26</span>）、次いで全体のDFS（HR 0.20、99.12% CI <span class="interval">0.14–0.30</span>）を検定し、ともにP＜0.001。両側の境界は順に0.0094、0.0088だった。</p></details>
 <h2 class="sec-h2" id="os-data"><span>04</span>5年・8年OSと後治療</h2>
-<p>5年OS率は事前規定の最終解析（2023年1月27日締切）、8年OS率はその後の<a href="#ref-os-8y">事後探索的解析</a>（2026年5月4日締切）による。いずれも無作為化からの生存率を示す。</p>
+<ul class="points">
+<li><strong>5年OS率</strong>　無作為化を起点とする事前規定の最終解析（2023年1月27日締切）。</li>
+<li><strong>8年OS率</strong>　同じ起点での<a href="#ref-os-8y">事後探索的解析</a>（2026年5月4日締切）。</li>
+</ul>
 <figure><div class="series"><strong>Ⅱ～ⅢA期｜5年OS率</strong><div><span>Osi群</span><span class="track"><i style="width:85%"></i></span><b>85%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:73%"></i></span><b>73%</b></div></div><div class="series"><strong>Ⅱ～ⅢA期｜8年OS率</strong><div><span>Osi群</span><span class="track"><i style="width:74%"></i></span><b>74%</b></div><div><span>プラセボ群</span><span class="track"><i style="width:58%"></i></span><b>58%</b></div></div><figcaption class="fine">横軸は0～100%。Ⅱ～ⅢA期の8年OS率の群間差は16ポイント。</figcaption></figure>
 <h3 class="sec-h3" id="os-8y">8年OS率と追跡の限界</h3>
 <table class="results"><caption>長期追跡｜8年OS率と95% CI</caption><thead><tr><th scope="col">対象</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
 <tr><th scope="row">Ⅱ～ⅢA期</th><td>74%<br><span class="interval">67–80%</span></td><td>58%<br><span class="interval">50–65%</span></td></tr>
 <tr><th scope="row">ⅠB～ⅢA期<br>全体</th><td>79%<br><span class="interval">74–83%</span></td><td>64%<br><span class="interval">58–70%</span></td></tr>
 </tbody></table>
-<p>全682例を解析した。最終解析時の生存者558例のうち、追加の生存情報を得たのは431例（77%）。Osi群は237/297例（80%）、プラセボ群は194/261例（74%）だった。残る127例は前回の最終生存確認日で打ち切った。</p>
-<p>特にプラセボ群では、追加情報のある患者は、ない患者に比べて更新DFS解析時に無再発だった割合が高かった（56% vs 27%）。著者らは、8年OS率が過大に推定され、特にプラセボ群でその影響が大きければ、群間差が小さく見える可能性を指摘している。</p>
+<ul class="points">
+<li><strong>追加追跡</strong>　全682例を解析した。最終解析時の生存者558例のうち、追加の生存情報を得たのは431例（77%）。</li>
+<li><strong>群別の回収率</strong>　Osi群は237/297例（80%）、プラセボ群は194/261例（74%）だった。</li>
+<li><strong>打ち切り</strong>　残る127例は前回の最終生存確認日で打ち切った。</li>
+<li><strong>患者背景</strong>　特にプラセボ群では、追加情報のある患者は、ない患者に比べて更新DFS解析時に無再発だった割合が高かった（56% vs 27%）。</li>
+<li><strong>推定への影響</strong>　著者らは、8年OS率が過大に推定され、特にプラセボ群でその影響が大きければ、群間差が小さく見える可能性を指摘している。</li>
+</ul>
+
 <h3 class="sec-h3">解析時点別の死亡数とOSのHR</h3>
 <table class="results"><caption>Ⅱ～ⅢA期｜無作為化例を対象としたOS解析</caption><thead><tr><th scope="col">評価項目</th><th scope="col">最終解析<br>2023年</th><th scope="col">長期追跡<br>2026年</th></tr></thead><tbody>
 <tr><th scope="row">Osi群<br>死亡数</th><td>35/233例</td><td>57/233例</td></tr>
@@ -242,10 +278,19 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">プラセボ群<br>死亡数</th><td>82/343例</td><td>107/343例</td></tr>
 <tr><th scope="row">OS HR</th><td>0.49<br><span class="interval">0.34–0.70</span></td><td>0.52<br><span class="interval">0.39–0.71</span></td></tr>
 </tbody></table><p class="fine">信頼区間は最終解析で95.03%、長期追跡で95%。2026年解析の追跡期間中央値はOsi群93.3か月、プラセボ群79.6か月。</p>
-<p>ⅠB～ⅢA期全体の5年OS率は88% vs 78%、8年OS率は79% vs 64%。各HRはそれぞれの締切までの全期間に基づき、5年から8年までに限った比較ではない。</p>
-<p>事前規定の最終解析ではⅡ～ⅢA期、全体の順でOSを検定し、ともにP＜0.001（両側有意水準0.0497）。死亡イベントの成熟度はⅡ～ⅢA期21%、全体18%だった。長期追跡では検証的な再検定を行っていない。</p>
+<ul class="points">
+<li><strong>全病期</strong>　ⅠB～ⅢA期全体の5年OS率は88% vs 78%、8年OS率は79% vs 64%。</li>
+<li><strong>HRの対象期間</strong>　各HRはそれぞれの締切までの全期間に基づき、5年から8年までに限った比較ではない。</li>
+<li><strong>検定手順</strong>　事前規定の最終解析ではⅡ～ⅢA期、全体の順でOSを検定し、ともにP＜0.001（両側有意水準0.0497）。</li>
+<li><strong>死亡イベント</strong>　成熟度はⅡ～ⅢA期21%、全体18%だった。</li>
+<li><strong>長期追跡</strong>　検証的な再検定を行っていない。</li>
+</ul>
+
 <h3 class="sec-h3">再発後の治療</h3>
-<p>2023年の最終解析までに後治療を受けたのは76例（22%）vs 184例（54%）。再発後の治療にはOsiも含まれた。それ以降の後治療情報は収集されておらず、8年OS率への影響の大きさは分からない。</p>
+<ul class="points">
+<li><strong>最終解析まで</strong>　2023年の最終解析までに後治療を受けたのは76例（22%）vs 184例（54%）。再発後の治療にはOsiも含まれた。</li>
+<li><strong>その後</strong>　それ以降の後治療情報は収集されておらず、8年OS率への影響の大きさは分からない。</li>
+</ul>
 <h2 class="sec-h2" id="stage-subgroup"><span>05</span>病期別・変異別の成績</h2>
 <table class="results"><caption>第7版の病期別｜各欄はOsi群 vs プラセボ群</caption><thead><tr><th scope="col">病期</th><th scope="col">4年DFS率</th><th scope="col">5年OS率</th></tr></thead><tbody>
 <tr><th scope="row">ⅠB（212例）</th><td>80% vs 59%</td><td>94% vs 88%</td></tr>
@@ -266,18 +311,31 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">L858R</th><td>304</td><td>0.45<br><span class="interval">0.31–0.64</span></td></tr>
 <tr><th scope="row">アジア人</th><td>434</td><td>0.34<br><span class="interval">0.25–0.45</span></td></tr>
 <tr><th scope="row">非アジア人</th><td>248</td><td>0.28<br><span class="interval">0.18–0.43</span></td></tr></tbody></table>
-<p>長期追跡のOS HR（95% CI）は、Ex19delで0.45（0.29–0.68）、L858Rで0.72（0.46–1.11）。アジア人で0.64（0.43–0.93）、非アジア人で0.45（0.27–0.74）だった。</p>
-<p>部分集団の比較は多重性未調整。OSの信頼区間は、最終解析ではⅠB期とⅡ期、長期追跡ではⅠB期で1を含む。集団ごとに治療効果の有無を確定したり、HRの大小だけで適応を決めたりすることはできない。</p>
-<p>中国で登録された159例（77例／82例）の追加解析では、全病期のDFSのHRは0.29（95% CI <span class="interval">0.17–0.48</span>）。OSは死亡21件、HR 0.51（95% CI <span class="interval">0.21–1.20</span>）。日本人のみの成績とは区別する。</p>
+<ul class="points">
+<li><strong>変異型別OS</strong>　長期追跡のOS HR（95% CI）は、Ex19delで0.45（0.29–0.68）、L858Rで0.72（0.46–1.11）。</li>
+<li><strong>人種別OS</strong>　アジア人で0.64（0.43–0.93）、非アジア人で0.45（0.27–0.74）だった。</li>
+<li><strong>多重性</strong>　部分集団の比較は多重性未調整。</li>
+<li><strong>解釈</strong>　OSの信頼区間は、最終解析ではⅠB期とⅡ期、長期追跡ではⅠB期で1を含む。集団ごとに治療効果の有無を確定したり、HRの大小だけで適応を決めたりすることはできない。</li>
+<li><strong>中国の追加解析</strong>　中国で登録された159例（77例／82例）の追加解析では、全病期のDFSのHRは0.29（95% CI <span class="interval">0.17–0.48</span>）。</li>
+<li><strong>中国集団のOS</strong>　OSは死亡21件、HR 0.51（95% CI <span class="interval">0.21–1.20</span>）。日本人のみの成績とは区別する。</li>
+</ul>
+
+
 <h2 class="sec-h2" id="chemo-subgroup"><span>06</span>術後化学療法の有無</h2>
-<p>術後化学療法を受けたのは410例（60%）、中央値4コース。化学療法の選択は無作為化前に行われ、病期・年齢などの患者背景が異なる。</p>
+<ul class="points">
+<li><strong>実施状況</strong>　術後化学療法を受けたのは410例（60%）、中央値4コース。</li>
+<li><strong>治療選択</strong>　化学療法の選択は無作為化前に行われ、病期・年齢などの患者背景が異なる。</li>
+</ul>
 <table class="results"><caption>各集団内でOsiとプラセボを比較｜探索的解析</caption><thead><tr><th scope="col">指標</th><th scope="col">化療あり<br>410例</th><th scope="col">化療なし<br>272例</th></tr></thead><tbody>
 <tr><th scope="row">更新DFS HR<br>95% CI</th><td>0.29<br><span class="interval">0.21–0.39</span></td><td>0.36<br><span class="interval">0.24–0.55</span></td></tr>
 <tr><th scope="row">最終解析<br>OS HR<br>95% CI</th><td>0.49<br><span class="interval">0.30–0.79</span></td><td>0.47<br><span class="interval">0.25–0.83</span></td></tr>
 <tr><th scope="row">5年OS率<br>Osi群</th><td>87%</td><td>88%</td></tr>
 <tr><th scope="row">プラセボ群</th><td>77%</td><td>79%</td></tr></tbody></table>
-<p>長期追跡時のOS HR（95% CI）は術後化学療法ありで0.54（0.36–0.80）、なしで0.58（0.36–0.94）だった。</p>
-<p><strong>化学療法を省略できるかは判断できない。</strong>各列で比較したのはOsiとプラセボ。化学療法の有無を直接比べた結果ではない。</p>
+<ul class="points">
+<li><strong>化学療法別OS</strong>　長期追跡時のOS HR（95% CI）は術後化学療法ありで0.54（0.36–0.80）、なしで0.58（0.36–0.94）だった。</li>
+<li><strong>省略の可否</strong>　各集団内でOsiとプラセボを比較したため、術後化学療法を省略できるかは判断できない。</li>
+</ul>
+
 <h2 class="sec-h2" id="cns-recurrence"><span>07</span>再発部位とCNS再発</h2>
 <table class="results"><caption>更新DFS時点｜全登録例を分母とした再発部位</caption><thead><tr><th scope="col">再発部位</th><th scope="col">Osi群<br>339例</th><th scope="col">プラセボ群<br>343例</th></tr></thead><tbody>
 <tr><th scope="row">再発あり</th><td>93例（27%）</td><td>205例（60%）</td></tr>
@@ -292,10 +350,19 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">全体<br>CNS再発</th><td>20例</td><td>38例</td></tr>
 <tr><th scope="row">4年CNS-DFS率</th><td>92%</td><td>81%</td></tr>
 <tr class="ratio"><th scope="row">HR</th><td colspan="2">0.36（95% CI <span class="interval">0.23–0.57</span>）</td></tr></tbody></table>
-<p>Ⅱ～ⅢA期のOsi群でCNS再発した18例中15例は、投与完了または中止後に再発した。この内訳だけでは3年を超える投与の効果は分からない。</p>
-<p>登録前に頭部CTまたはMRIを実施。追跡中の定期的な頭部画像検査は必須でなく、症状出現時や再発時に評価した。無症候性再発を見逃す可能性があり、CNS以外で再発した後の画像評価も必須ではなかった。</p>
+<ul class="points">
+<li><strong>再発時期</strong>　Ⅱ～ⅢA期のOsi群でCNS再発した18例中15例は、投与完了または中止後に再発した。</li>
+<li><strong>投与期間</strong>　この内訳だけでは3年を超える投与の効果は分からない。</li>
+<li><strong>登録前</strong>　登録前に頭部CTまたはMRIを実施。</li>
+<li><strong>追跡中</strong>　追跡中の定期的な頭部画像検査は必須でなく、症状出現時や再発時に評価した。</li>
+<li><strong>限界</strong>　無症候性再発を見逃す可能性があり、CNS以外で再発した後の画像評価も必須ではなかった。</li>
+</ul>
+
 <h2 class="sec-h2" id="safety"><span>08</span>安全性・治療継続・QOL</h2>
-<p>投与期間中央値は<span class="duration">35.8か月</span> vs <span class="duration">25.1か月</span>。予定の3年間を完遂した割合は66% vs 41%。再発による終了もあるため、完遂率だけで忍容性を比較できない。</p>
+<ul class="points">
+<li><strong>投与期間</strong>　中央値は<span class="duration">35.8か月</span> vs <span class="duration">25.1か月</span>。</li>
+<li><strong>完遂率</strong>　予定の3年間を完遂した割合は66% vs 41%。再発による終了もあるため、完遂率だけで忍容性を比較できない。</li>
+</ul>
 <table class="results"><caption>更新DFS時点｜1回以上投与した安全性解析集団</caption><thead><tr><th scope="col">項目</th><th scope="col">Osi群<br>337例</th><th scope="col">プラセボ群<br>343例</th></tr></thead><tbody>
 <tr class="key"><th scope="row">Grade 3以上</th><td>23%</td><td>14%</td></tr>
 <tr><th scope="row">重篤な事象</th><td>20%</td><td>14%</td></tr>
@@ -309,28 +376,45 @@ fetch('nav.html').then(response => {
 <tr class="key"><th scope="row">投与中止</th><td>13%</td><td>3%</td></tr>
 <tr><th scope="row">死亡に至った事象</th><td>1例</td><td>2例</td></tr>
 <tr class="key"><th scope="row">治療関連死亡</th><td>0例</td><td>0例</td></tr></tbody></table>
-<p>治療関連死亡を除き因果関係を問わない。Osi群の間質性肺疾患（肺臓炎を含む）は全例Grade 1～2。初発までの中央値は84日（範囲56～1,002日）で、11例中9例が投与を中止した。</p>
+<ul class="points">
+<li><strong>集計方法</strong>　治療関連死亡を除き因果関係を問わない。</li>
+<li><strong>間質性肺疾患</strong>　Osi群の間質性肺疾患（肺臓炎を含む）は全例Grade 1～2。</li>
+<li><strong>発現と中止</strong>　初発までの中央値は84日（範囲56～1,002日）で、11例中9例が投与を中止した。</li>
+</ul>
 <h3 class="sec-h3" id="japan">日本人の安全性</h3>
-<p>国内電子添文の日本人Osi投与例46例では、間質性肺疾患の副作用が6例（13.0%）に報告された。2021年2月1日時点の集計で、上表とは時点・因果関係の扱いが異なる。</p>
+<ul class="points">
+<li><strong>国内電子添文</strong>　国内電子添文の日本人Osi投与例46例では、間質性肺疾患の副作用が6例（13.0%）に報告された。</li>
+<li><strong>比較上の注意</strong>　2021年2月1日時点の集計で、上表とは時点・因果関係の扱いが異なる。</li>
+</ul>
 <h3 class="sec-h3" id="qol">健康関連QOL</h3>
-<p>SF-36による身体的・精神的健康のサマリースコアは96週まで維持され、群間に臨床的に意味のある差を認めなかった。3年間の安全性・QOL解析でも、患者報告と有害事象の頻度は別の指標として評価された。</p>
+<ul class="points">
+<li><strong>SF-36</strong>　身体的・精神的健康のサマリースコアは96週まで維持され、群間に臨床的に意味のある差を認めなかった。</li>
+<li><strong>安全性との関係</strong>　3年間の安全性・QOL解析でも、患者報告と有害事象の頻度は別の指標として評価された。</li>
+</ul>
 <h2 class="sec-h2" id="guidelines"><span>09</span>国内の対象病期と位置づけ</h2>
-<p>試験は第7版のⅠB～ⅢA期を登録した。国内のタグリッソ電子添文では、第7版の病理病期ⅠB期に対する有効性・安全性は確立していない。白金製剤を含む術後補助療法の適応があれば、終了後に投与する。術後の投与期間は最長<span class="duration">36か月</span>。</p>
+<ul class="points">
+<li><strong>対象病期</strong>　試験は第7版のⅠB～ⅢA期を登録した。国内のタグリッソ電子添文では、第7版の病理病期ⅠB期に対する有効性・安全性は確立していない。</li>
+<li><strong>化学療法</strong>　白金製剤を含む術後補助療法の適応があれば、終了後に投与する。</li>
+<li><strong>投与期間</strong>　術後の投与期間は最長<span class="duration">36か月</span>。</li>
+</ul>
 <h3 class="sec-h3" id="neutral-review">国内ガイドラインを読む際の注意</h3>
-<p>肺癌診療ガイドライン2026年版では、第9版の病理病期Ⅱ～ⅢB期（N3を除く）完全切除例に、従来の術後補助薬物療法後のOsi追加を弱く推奨している。病期分類の版を確認し、試験のⅠB期という表記をそのまま現在の適応判断に使わない。</p>
-<h2 class="sec-h2" id="references"><span>10</span>原著・関連資料</h2>
-<ol class="refs"><li>Wu YL, Tsuboi M, He J, et al. Osimertinib in Resected EGFR-Mutated Non-Small-Cell Lung Cancer. <em>N Engl J Med. 2020;383:1711–1723.</em> <a href="https://doi.org/10.1056/NEJMoa2027071">DOI 10.1056/NEJMoa2027071</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/32955177/">PMID 32955177</a></li>
-<li>Herbst RS, Wu YL, John T, et al. Adjuvant Osimertinib for Resected EGFR-Mutated Stage IB-IIIA Non-Small-Cell Lung Cancer: Updated Results From the Phase III Randomized ADAURA Trial. <em>J Clin Oncol. 2023;41:1830–1840.</em> <a href="https://doi.org/10.1200/JCO.22.02186">DOI 10.1200/JCO.22.02186</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36720083/">PMID 36720083</a></li>
-<li>Tsuboi M, Herbst RS, John T, et al. Overall Survival with Osimertinib in Resected EGFR-Mutated NSCLC. <em>N Engl J Med. 2023;389:137–147.</em> <a href="https://doi.org/10.1056/NEJMoa2304594">DOI 10.1056/NEJMoa2304594</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37272535/">PMID 37272535</a></li>
-<li id="ref-os-8y">Wu YL, Majem M, John T, et al. Adjuvant Osimertinib in Resected EGFR-Mutated Stage IB–IIIA NSCLC: Exploratory 8-Year Overall Survival Landmark Update from the ADAURA Trial. <em>J Thorac Oncol. 2026;21(12):104179.</em> <a href="https://doi.org/10.1016/j.jtho.2026.104179">DOI 10.1016/j.jtho.2026.104179</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42732874/">PMID 42732874</a></li>
-<li>Wu YL, John T, Grohé C, et al. Postoperative Chemotherapy Use and Outcomes From ADAURA: Osimertinib as Adjuvant Therapy for Resected EGFR-Mutated NSCLC. <em>J Thorac Oncol. 2022;17:423–433.</em> <a href="https://doi.org/10.1016/j.jtho.2021.10.014">DOI 10.1016/j.jtho.2021.10.014</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34740861/">PMID 34740861</a></li>
-<li>Majem M, Goldman JW, John T, et al. Health-Related Quality of Life Outcomes in Patients with Resected Epidermal Growth Factor Receptor-Mutated Non-Small Cell Lung Cancer Who Received Adjuvant Osimertinib in the Phase III ADAURA Trial. <em>Clin Cancer Res. 2022;28:2286–2296.</em> <a href="https://doi.org/10.1158/1078-0432.CCR-21-3530">DOI 10.1158/1078-0432.CCR-21-3530</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35012927/">PMID 35012927</a></li>
-<li>John T, Grohé C, Goldman JW, et al. Three-Year Safety, Tolerability, and Health-Related Quality of Life Outcomes of Adjuvant Osimertinib in Patients With Resected Stage IB to IIIA EGFR-Mutated NSCLC: Updated Analysis From the Phase 3 ADAURA Trial. <em>J Thorac Oncol. 2023;18:1209–1221.</em> <a href="https://doi.org/10.1016/j.jtho.2023.05.015">DOI 10.1016/j.jtho.2023.05.015</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37236398/">PMID 37236398</a></li>
-<li>Wang J, Wu YL, Lu S, et al. Adjuvant Osimertinib in Patients With Stage IB to IIIA EGFR Mutation-Positive NSCLC After Complete Tumor Resection: ADAURA China Subgroup Analysis. <em>JTO Clin Res Rep. 2024;5:100621.</em> <a href="https://doi.org/10.1016/j.jtocrr.2023.100621">DOI 10.1016/j.jtocrr.2023.100621</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38371194/">PMID 38371194</a></li>
+<ul class="points">
+<li><strong>国内推奨</strong>　肺癌診療ガイドライン2026年版では、第9版の病理病期Ⅱ～ⅢB期（N3を除く）完全切除例に、従来の術後補助薬物療法後のOsi追加を弱く推奨している。</li>
+<li><strong>病期分類</strong>　病期分類の版を確認し、試験のⅠB期という表記をそのまま現在の適応判断に使わない。</li>
+</ul>
+<h2 class="sec-h2" id="references"><span>10</span>参考文献</h2>
+<ol class="refs"><li>Wu YL, Tsuboi M, He J, et al. Osimertinib in Resected EGFR-Mutated Non-Small-Cell Lung Cancer. <em>N Engl J Med. 2020;383:1711–1723.</em> <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2027071">DOI 10.1056/NEJMoa2027071</a><a href="https://pubmed.ncbi.nlm.nih.gov/32955177/">PMID 32955177</a></div></li>
+<li>Herbst RS, Wu YL, John T, et al. Adjuvant Osimertinib for Resected EGFR-Mutated Stage IB-IIIA Non-Small-Cell Lung Cancer: Updated Results From the Phase III Randomized ADAURA Trial. <em>J Clin Oncol. 2023;41:1830–1840.</em> <div class="ref-links"><a href="https://doi.org/10.1200/JCO.22.02186">DOI 10.1200/JCO.22.02186</a><a href="https://pubmed.ncbi.nlm.nih.gov/36720083/">PMID 36720083</a></div></li>
+<li>Tsuboi M, Herbst RS, John T, et al. Overall Survival with Osimertinib in Resected EGFR-Mutated NSCLC. <em>N Engl J Med. 2023;389:137–147.</em> <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2304594">DOI 10.1056/NEJMoa2304594</a><a href="https://pubmed.ncbi.nlm.nih.gov/37272535/">PMID 37272535</a></div></li>
+<li id="ref-os-8y">Wu YL, Majem M, John T, et al. Adjuvant Osimertinib in Resected EGFR-Mutated Stage IB–IIIA NSCLC: Exploratory 8-Year Overall Survival Landmark Update from the ADAURA Trial. <em>J Thorac Oncol. 2026;21(12):104179.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.jtho.2026.104179">DOI 10.1016/j.jtho.2026.104179</a><a href="https://pubmed.ncbi.nlm.nih.gov/42732874/">PMID 42732874</a></div></li>
+<li>Wu YL, John T, Grohé C, et al. Postoperative Chemotherapy Use and Outcomes From ADAURA: Osimertinib as Adjuvant Therapy for Resected EGFR-Mutated NSCLC. <em>J Thorac Oncol. 2022;17:423–433.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.jtho.2021.10.014">DOI 10.1016/j.jtho.2021.10.014</a><a href="https://pubmed.ncbi.nlm.nih.gov/34740861/">PMID 34740861</a></div></li>
+<li>Majem M, Goldman JW, John T, et al. Health-Related Quality of Life Outcomes in Patients with Resected Epidermal Growth Factor Receptor-Mutated Non-Small Cell Lung Cancer Who Received Adjuvant Osimertinib in the Phase III ADAURA Trial. <em>Clin Cancer Res. 2022;28:2286–2296.</em> <div class="ref-links"><a href="https://doi.org/10.1158/1078-0432.CCR-21-3530">DOI 10.1158/1078-0432.CCR-21-3530</a><a href="https://pubmed.ncbi.nlm.nih.gov/35012927/">PMID 35012927</a></div></li>
+<li>John T, Grohé C, Goldman JW, et al. Three-Year Safety, Tolerability, and Health-Related Quality of Life Outcomes of Adjuvant Osimertinib in Patients With Resected Stage IB to IIIA EGFR-Mutated NSCLC: Updated Analysis From the Phase 3 ADAURA Trial. <em>J Thorac Oncol. 2023;18:1209–1221.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.jtho.2023.05.015">DOI 10.1016/j.jtho.2023.05.015</a><a href="https://pubmed.ncbi.nlm.nih.gov/37236398/">PMID 37236398</a></div></li>
+<li>Wang J, Wu YL, Lu S, et al. Adjuvant Osimertinib in Patients With Stage IB to IIIA EGFR Mutation-Positive NSCLC After Complete Tumor Resection: ADAURA China Subgroup Analysis. <em>JTO Clin Res Rep. 2024;5:100621.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.jtocrr.2023.100621">DOI 10.1016/j.jtocrr.2023.100621</a><a href="https://pubmed.ncbi.nlm.nih.gov/38371194/">PMID 38371194</a></div></li>
 <li>ClinicalTrials.gov　<a href="https://clinicaltrials.gov/study/NCT02511106">NCT02511106</a></li>
 <li>日本肺癌学会．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102040100.html">術後補助薬物療法</a></li>
 <li>PMDA．電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">タグリッソ錠（2026年12月改訂）</a></li></ol>
-<p class="fine">最終更新 2026年12月23日　レジメン、成績、安全性と出典を再照合し、誌面を改訂。8年OS率と病期・変異型・術後化学療法別の長期追跡結果を追加。<br>2026年6月　DFS主要解析・更新解析とOS最終解析を掲載。旧詳細版の内容と参照先を本ページに統合。</p>
+<p class="fine">最終更新　2026年12月24日</p>
 <nav class="route" aria-label="関連する解説"><a href="adjuvant.html">術後補助療法へ</a><a href="perioperative.html">周術期薬物療法</a></nav></main></div>
 <script>
 const items=[...document.querySelectorAll('.sidebar .sb-item')];

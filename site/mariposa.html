@@ -130,6 +130,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main .study th{vertical-align:top}
 @media(max-width:540px){.main .series{font-size:13px}.main .results th:first-child{width:34%}.main .results thead th{word-break:normal}.main .sec-h3{font-size:16px}}
 @media print{.main .methods>*{display:block!important}.main .series,.main .dose{break-inside:avoid}}
+
+.main #references+ol{padding-left:1.6em}
+.main #references+ol li{margin:0 0 1em;line-height:1.65}
+.main .ref-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:14px;margin-top:4px}
+.main .ref-links a{min-width:0;overflow-wrap:anywhere;padding:3px 0}
+.main #references+ol li:target{background:#ecf3e9}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong{color:#16553d}
+.main ul.points strong{font-weight:600}
 </style></head><body>
 <div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
 <script>
@@ -161,14 +171,14 @@ fetch('nav.html').then(response => {
 <a class="sb-item" href="#subgroup">05　変異別・アジア人の成績</a>
 <a class="sb-item" href="#safety">06　安全性と投与変更</a>
 <a class="sb-item" href="#vte">07　血栓症・投与時反応・肺障害</a>
-<a class="sb-item" href="#references">08　原著・関連資料</a></aside><main class="main" id="trial-overview">
+<a class="sb-item" href="#references">08　参考文献</a></aside><main class="main" id="trial-overview">
 <div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="egfr-firstline.html">EGFR一次治療</a> › MARIPOSA</div>
 <h1 class="art-h1">MARIPOSA</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
  <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
  <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
- <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>一次治療でEGFRとMETを標的にする抗体をEGFR-TKIと組み合わせ、オシメルチニブ単剤と比べたよ。併用でPFSもOSも延びた一方、皮膚障害や静脈血栓塞栓症が増えたんだ。</p></div></aside>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>EGFRとMETを標的とするアミバンタマブを、一次治療からラゼルチニブと併用した試験だよ。オシメルチニブ単剤に比べて3年OS率は51%から60%に上がった一方、皮膚障害や静脈血栓塞栓症が増えたんだ。</p></div></aside>
 <p>EGFR exon 19欠失（Ex19del）またはL858R陽性の未治療進行非小細胞肺癌1,074例を登録した国際共同第III相試験。<a href="#design">3群に無作為化</a>し、アミバンタマブ＋ラゼルチニブとオシメルチニブ単剤を主に比較した。</p>
 <p>独立中央判定の<a href="#pfs">無増悪生存期間（PFS）</a>は中央値<span class="duration">23.7か月</span> vs <span class="duration">16.6か月</span>（HR 0.70、95% CI <span class="interval">0.58–0.85</span>）。<a href="#secondary">全生存期間（OS）</a>のHRは0.75（95% CI <span class="interval">0.61–0.92</span>）、3年OS率は60% vs 51%。<a href="#safety">Grade 3以上の有害事象</a>は80% vs 52%だった。</p></div>
 <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　レジメンと試験デザイン</a>
@@ -178,9 +188,13 @@ fetch('nav.html').then(response => {
 <a class="sb-item" href="#subgroup">05　変異別・アジア人の成績</a>
 <a class="sb-item" href="#safety">06　安全性と投与変更</a>
 <a class="sb-item" href="#vte">07　血栓症・投与時反応・肺障害</a>
-<a class="sb-item" href="#references">08　原著・関連資料</a></details>
+<a class="sb-item" href="#references">08　参考文献</a></details>
 <h2 class="sec-h2" id="design"><span>01</span>レジメンと試験デザイン</h2>
-<p id="regimen">併用群ではアミバンタマブ（Ami）を点滴し、ラゼルチニブ（Laz）を毎日内服する。主対照はオシメルチニブ（Osi）単剤。AmiはEGFRとMETに結合する二重特異性抗体。</p>
+<ul class="points" id="regimen">
+<li><strong>併用群</strong>　アミバンタマブ（Ami）を点滴し、ラゼルチニブ（Laz）を毎日内服する。</li>
+<li><strong>主対照</strong>　オシメルチニブ（Osi）単剤。</li>
+<li><strong>抗体の標的</strong>　AmiはEGFRとMETに結合する二重特異性抗体。</li>
+</ul>
 <table class="dose"><caption>割付比 2：2：1｜28日を1サイクルとする</caption><thead><tr><th scope="col">群・例数</th><th scope="col">試験治療</th></tr></thead><tbody>
 <tr><th scope="row">併用群 429例</th><td>Ami 点滴＋Laz <span class="duration">240 mg</span> 1日1回経口</td></tr>
 <tr><th scope="row">Osi群 429例</th><td>Osi <span class="duration">80 mg</span> 1日1回経口</td></tr>
@@ -198,7 +212,10 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">層別因子</th><td>EGFR変異型、アジア人か否か、脳転移歴</td></tr>
 <tr><th scope="row">主要評価</th><td>併用群とOsi群のPFS。盲検独立中央判定（BICR）、RECIST 1.1</td></tr>
 <tr><th scope="row">副次評価</th><td>OS、奏効率、奏効期間、頭蓋内PFS、安全性など</td></tr></tbody></table>
-<p>腫瘍評価は最初の<span class="duration">30か月</span>は8週ごと、以降12週ごと。<a href="#pfs2-ic">頭部MRI</a>は脳転移歴に応じた間隔で実施した。</p>
+<ul class="points">
+<li><strong>腫瘍評価</strong>　最初の<span class="duration">30か月</span>は8週ごと、以降12週ごと。</li>
+<li><strong>頭部MRI</strong>　<a href="#pfs2-ic">検査</a>は脳転移歴に応じた間隔で実施した。</li>
+</ul>
 <h2 class="sec-h2" id="pfs"><span>02</span>PFS・奏効と単剤群</h2>
 <table class="results"><caption>主要解析｜2023年8月11日締切、追跡期間中央値<span class="duration">22.0か月</span></caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">Osi群</th></tr></thead><tbody>
 <tr><th scope="row">PFS中央値</th><td><span class="duration">23.7か月</span></td><td><span class="duration">16.6か月</span></td></tr>
@@ -206,9 +223,17 @@ fetch('nav.html').then(response => {
 <tr class="ratio"><th scope="row">PFS HR</th><td colspan="2">0.70（95% CI <span class="interval">0.58–0.85</span>）</td></tr>
 <tr><th scope="row">奏効率</th><td>86%</td><td>85%</td></tr>
 <tr><th scope="row">奏効期間中央値</th><td><span class="duration">25.8か月</span></td><td><span class="duration">16.8か月</span></td></tr></tbody></table>
-<p>主要評価項目のPFSは併用群で有意に延長した（P＜0.001）。奏効のオッズ比は1.15（95% CI <span class="interval">0.78–1.70</span>）。奏効期間は確認奏効例（336例／314例）に限った集計で、全例を対象としたPFSとは分母が異なる。</p>
+<ul class="points">
+<li><strong>PFS</strong>　主要評価項目のPFSは併用群で有意に延長した（P＜0.001）。</li>
+<li><strong>奏効</strong>　奏効のオッズ比は1.15（95% CI <span class="interval">0.78–1.70</span>）。</li>
+<li><strong>奏効期間</strong>　確認奏効例（336例／314例）に限った集計で、全例を対象としたPFSとは分母が異なる。</li>
+</ul>
 <h3 class="sec-h3" id="laz-mono">Laz単剤群を設けた理由</h3>
-<p>Amiの寄与を調べるための群で、Laz単剤のPFS中央値は<span class="duration">18.5か月</span>。併用群とLaz単剤群の比較では、PFSのHRは0.72（95% CI <span class="interval">0.57–0.90</span>）、最終解析のOSのHRは0.83（95% CI <span class="interval">0.65–1.06</span>）。主要比較とは区別し、経口単剤同士の同等性も結論できない。</p>
+<ul class="points">
+<li><strong>Laz単剤群</strong>　Amiの寄与を調べるための群で、Laz単剤のPFS中央値は<span class="duration">18.5か月</span>。</li>
+<li><strong>併用群との比較</strong>　Laz単剤に対する併用群のPFSのHRは0.72（95% CI <span class="interval">0.57–0.90</span>）、最終解析のOSのHRは0.83（95% CI <span class="interval">0.65–1.06</span>）。</li>
+<li><strong>解釈</strong>　主要比較とは区別し、経口単剤同士の同等性も結論できない。</li>
+</ul>
 <h2 class="sec-h2" id="secondary"><span>03</span>OSと後治療</h2>
 <table class="results"><caption>OS最終解析｜2024年12月4日締切、追跡期間中央値<span class="duration">37.8か月</span></caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">Osi群</th></tr></thead><tbody>
 <tr><th scope="row">OS中央値</th><td>未到達</td><td><span class="duration">36.7か月</span></td></tr>
@@ -219,13 +244,25 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">後治療開始まで</th><td><span class="duration">30.3か月</span></td><td><span class="duration">24.0か月</span></td></tr>
 <tr><th scope="row">PFS2中央値</th><td><span class="duration">42.9か月</span></td><td><span class="duration">32.8か月</span></td></tr>
 <tr class="ratio"><th scope="row">PFS2 HR</th><td colspan="2">0.74（95% CI <span class="interval">0.61–0.90</span>）</td></tr></tbody></table>
-<p>OSは事前規定の最終解析で有意に延長した（P＝0.005）。併用群のOS中央値は未到達で、延長幅を月数で確定することはできない。</p>
+<ul class="points">
+<li><strong>最終解析</strong>　OSは事前規定の最終解析で有意に延長した（P＝0.005）。</li>
+<li><strong>OS中央値</strong>　併用群のOS中央値は未到達で、延長幅を月数で確定することはできない。</li>
+</ul>
 <figure><div class="series"><strong>1年OS率</strong><div><span>併用群</span><span class="track"><i style="width:90%"></i></span><b>90%</b></div><div><span>Osi群</span><span class="track"><i style="width:88%"></i></span><b>88%</b></div></div><div class="series"><strong>2年OS率</strong><div><span>併用群</span><span class="track"><i style="width:75%"></i></span><b>75%</b></div><div><span>Osi群</span><span class="track"><i style="width:70%"></i></span><b>70%</b></div></div><div class="series"><strong>3年OS率</strong><div><span>併用群</span><span class="track"><i style="width:60%"></i></span><b>60%</b></div><div><span>Osi群</span><span class="track"><i style="width:51%"></i></span><b>51%</b></div></div><figcaption class="fine">無作為化からの推定生存率。 横軸は0～100%。</figcaption></figure>
-<p>表の期間は中央値。PFS2は無作為化から初回後治療中の増悪または死亡までを担当医が評価した。後治療の選択を含む経過を反映し、特定の治療順序の優劣を示すものではない。</p>
+<ul class="points">
+<li><strong>PFS2の定義</strong>　表の期間は中央値。PFS2は無作為化から初回後治療中の増悪または死亡までを担当医が評価した。</li>
+<li><strong>解釈</strong>　後治療の選択を含む経過を反映し、特定の治療順序の優劣を示すものではない。</li>
+</ul>
 <details class="methods"><summary>OSの検定と多重性</summary><p>主要評価項目のPFSに続き、重要な副次評価項目のOSを検定した。中間解析と最終解析で両側αを0.05に制御し、Lan–DeMets法によるO’Brien–Fleming型のα消費を用いた。中間解析は境界を超えず、最終解析の有意水準は0.0484。その他の評価項目の信頼区間は多重性未調整。</p></details>
 <h2 class="sec-h2" id="pfs2-ic"><span>04</span>脳転移と頭蓋内評価</h2>
-<p>無症候性脳転移は未治療でも登録可能。症候性または不安定な場合は放射線治療や手術の後、無症状で臨床的に安定し、ステロイド中止またはプレドニゾン換算<span class="duration">10 mg/日</span>以下の状態が無作為化前にそれぞれ2週間以上続くことが条件だった。</p>
-<p>全員に登録時と追跡中の頭部MRIを実施。脳転移歴があれば最初の<span class="duration">30か月</span>は8週ごと、以後12週ごと。既往がなければ24週ごと。</p>
+<ul class="points">
+<li><strong>無症候性</strong>　無症候性脳転移は未治療でも登録可能。</li>
+<li><strong>症候性・不安定</strong>　放射線治療や手術の後、無症状で臨床的に安定し、ステロイド中止またはプレドニゾン換算<span class="duration">10 mg/日</span>以下の状態が無作為化前にそれぞれ2週間以上続くことが条件だった。</li>
+<li><strong>頭部MRI</strong>　全員に登録時と追跡中の頭部MRIを実施。</li>
+<li><strong>脳転移歴あり</strong>　脳転移歴があれば最初の<span class="duration">30か月</span>は8週ごと、以後12週ごと。</li>
+<li><strong>脳転移歴なし</strong>　24週ごと。</li>
+</ul>
+
 <table class="results"><caption>OS最終解析時の頭蓋内評価｜BICR</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">Osi群</th></tr></thead><tbody>
 <tr><th scope="row">脳転移歴あり</th><td>178例</td><td>173例</td></tr>
 <tr><th scope="row">頭蓋内PFS中央値</th><td><span class="duration">25.4か月</span></td><td><span class="duration">22.2か月</span></td></tr>
@@ -236,7 +273,11 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">確認奏効率</th><td>69%</td><td>70%</td></tr>
 <tr><th scope="row">確認奏効例</th><td>125例</td><td>130例</td></tr>
 <tr><th scope="row">奏効期間中央値</th><td><span class="duration">35.7か月</span></td><td><span class="duration">29.6か月</span></td></tr></tbody></table>
-<p>頭蓋内PFSは頭蓋内増悪または死亡までの期間。HRの信頼区間は1を含む。奏効率はスクリーニングで頭蓋内病変を認めた集団で算出し、確認奏効では初回奏効から4週以上後の再評価を要した。いずれも未治療脳転移だけの解析ではない。</p>
+<ul class="points">
+<li><strong>頭蓋内PFS</strong>　頭蓋内増悪または死亡までの期間。HRの信頼区間は1を含む。</li>
+<li><strong>頭蓋内奏効率</strong>　奏効率はスクリーニングで頭蓋内病変を認めた集団で算出し、確認奏効では初回奏効から4週以上後の再評価を要した。</li>
+<li><strong>解析対象</strong>　いずれも未治療脳転移だけの解析ではない。</li>
+</ul>
 <h2 class="sec-h2" id="subgroup"><span>05</span>変異別・アジア人の成績</h2>
 <table class="results"><caption>探索的な部分集団解析｜併用群 vs Osi群、HR（95% CI）</caption><thead><tr><th scope="col">集団</th><th scope="col">PFS</th><th scope="col">OS</th></tr></thead><tbody>
 <tr><th scope="row">Ex19del</th><td>0.65<br><span class="interval">0.51–0.85</span></td><td>0.66<br><span class="interval">0.50–0.86</span></td></tr>
@@ -245,9 +286,16 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">脳転移歴なし</th><td>0.69<br><span class="interval">0.53–0.89</span></td><td>0.82<br><span class="interval">0.62–1.08</span></td></tr>
 <tr><th scope="row">アジア人</th><td>0.67<br><span class="interval">0.52–0.86</span></td><td>0.75<br><span class="interval">0.58–0.98</span></td></tr>
 <tr><th scope="row">非アジア人</th><td>0.75<br><span class="interval">0.56–0.99</span></td><td>0.74<br><span class="interval">0.54–1.00</span></td></tr></tbody></table>
-<p>上表は全身PFSの主要解析とOS最終解析の各報告による。L858Rで信頼区間が1を含むことだけから、変異型で治療効果が異なるとは判断できない。</p>
+<ul class="points">
+<li><strong>解析時点</strong>　上表は全身PFSの主要解析とOS最終解析の各報告による。</li>
+<li><strong>解釈</strong>　L858Rで信頼区間が1を含むことだけから、変異型で治療効果が異なるとは判断できない。</li>
+</ul>
 <h3 class="sec-h3" id="japan">アジア人を対象にした追加解析</h3>
-<p>アジア人629例のうち併用群250例、Osi群251例、Laz単剤群128例。追跡期間中央値<span class="duration">38.7か月</span>で、OS中央値は未到達 vs <span class="duration">38.4か月</span>、層別HR 0.74（95% CI <span class="interval">0.56–0.97</span>、名目上のP＝0.026）。上表は全体報告の部分集団推定値。国内のAmi電子添文によると、日本人は全体で78例、併用群の安全性解析で29例。アジア人集団の推定値を日本人固有の治療効果とはみなせない。</p>
+<ul class="points">
+<li><strong>アジア人</strong>　629例のうち併用群250例、Osi群251例、Laz単剤群128例。</li>
+<li><strong>アジア人別報</strong>　追跡期間中央値<span class="duration">38.7か月</span>で、OS中央値は未到達 vs <span class="duration">38.4か月</span>、層別HR 0.74（95% CI <span class="interval">0.56–0.97</span>、名目上のP＝0.026）。上表は全体報告の部分集団推定値。</li>
+<li><strong>日本人</strong>　国内のAmi電子添文によると、日本人は全体で78例、併用群の安全性解析で29例。アジア人集団の推定値を日本人固有の治療効果とはみなせない。</li>
+</ul>
 <h3 class="sec-h3" id="risk">予後不良因子別のPFS</h3>
 <table class="results"><caption>バイオマーカー解析｜PFS中央値とHR（95% CI）</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">Osi群</th></tr></thead><tbody>
 <tr><th scope="row">TP53共変異</th><td><span class="duration">18.2か月</span></td><td><span class="duration">12.9か月</span></td></tr>
@@ -258,7 +306,10 @@ fetch('nav.html').then(response => {
 <tr class="ratio"><th scope="row">HR</th><td colspan="2">0.49（<span class="interval">0.27–0.87</span>）</td></tr>
 <tr><th scope="row">肝転移あり</th><td><span class="duration">18.2か月</span></td><td><span class="duration">11.0か月</span></td></tr>
 <tr class="ratio"><th scope="row">HR</th><td colspan="2">0.58（<span class="interval">0.37–0.91</span>）</td></tr></tbody></table>
-<p>血漿のEGFR変異はデジタルPCRで評価。治療開始後の変異消失の有無は開始前に分からず、その結果から初回の薬剤選択を決めることはできない。</p>
+<ul class="points">
+<li><strong>測定法</strong>　血漿のEGFR変異はデジタルPCRで評価。</li>
+<li><strong>治療選択</strong>　治療開始後の変異消失の有無は開始前に分からず、その結果から初回の薬剤選択を決めることはできない。</li>
+</ul>
 <h2 class="sec-h2" id="safety"><span>06</span>安全性と投与変更</h2>
 <table class="results"><caption>OS最終解析時｜1回以上投与、因果関係を問わない</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群<br>421例</th><th scope="col">Osi群<br>428例</th></tr></thead><tbody>
 <tr class="key"><th scope="row">Grade 3以上</th><td>80%</td><td>52%</td></tr>
@@ -271,31 +322,45 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">下痢</th><td>32%</td><td>47%</td></tr>
 <tr><th scope="row">静脈血栓塞栓症</th><td>40%</td><td>11%</td></tr>
 <tr class="key"><th scope="row">死亡に至った事象</th><td>37例（9%）</td><td>34例（8%）</td></tr></tbody></table>
-<p>Grade 3以上の皮疹は17% vs 1%、爪囲炎は12% vs 1%未満。死亡に至った事象には治療との関連がないものも含む。</p>
+<ul class="points">
+<li><strong>皮膚障害</strong>　Grade 3以上の皮疹は17% vs 1%、爪囲炎は12% vs 1%未満。</li>
+<li><strong>死亡例</strong>　死亡に至った事象には治療との関連がないものも含む。</li>
+</ul>
 <table class="results"><caption>PFS主要解析時｜投与変更と治療関連死亡</caption><thead><tr><th scope="col">評価項目</th><th scope="col">併用群</th><th scope="col">Osi群</th></tr></thead><tbody>
 <tr><th scope="row">いずれかの薬剤を休薬</th><td>83%</td><td>39%</td></tr>
 <tr><th scope="row">減量</th><td>59%</td><td>5%</td></tr>
 <tr><th scope="row">いずれかの薬剤を中止</th><td>35%</td><td>14%</td></tr>
 <tr class="key"><th scope="row">治療関連事象で全薬剤を中止</th><td>10%</td><td>3%</td></tr>
 <tr class="key"><th scope="row">治療関連死亡</th><td>4例</td><td>2例</td></tr></tbody></table>
-<p>休薬・減量・いずれかの薬剤の中止は因果関係を問わない。治療関連死亡は主要報告の補足表S11による。OS報告の補足表S3は無作為化後<span class="duration">6か月</span>以内に限定した別集計（治療関連死亡5例 vs 1例）で、両報告の件数は合算できない。</p>
+<ul class="points">
+<li><strong>集計方法</strong>　休薬・減量・いずれかの薬剤の中止は因果関係を問わない。</li>
+<li><strong>治療関連死亡</strong>　主要報告の補足表S11による。OS報告の補足表S3は無作為化後<span class="duration">6か月</span>以内に限定した別集計（治療関連死亡5例 vs 1例）で、両報告の件数は合算できない。</li>
+</ul>
 <h2 class="sec-h2" id="vte"><span>07</span>血栓症・投与時反応・肺障害</h2>
-<p><strong>静脈血栓塞栓症（VTE）</strong>　主要解析時の併用群ではVTEの62%が開始<span class="duration">4か月</span>以内に発生。最終解析での肺塞栓症は19% vs 6%。国内のAmi電子添文では既往歴を確認し、下肢の疼痛・浮腫や急な呼吸困難、胸痛に注意し、定期的に凝固能を確認する。</p>
-<p><strong>投与時反応（IRR）</strong>　初回点滴時に多い。最終解析で併用群のGrade 3以上は6%。初回は2日に分け、2回目以降も症状を観察する。</p>
-<p><strong>間質性肺疾患・肺臓炎</strong>　主要解析時に両群とも全Grade 3%、Grade 3以上1%。呼吸器症状は肺塞栓症や感染症とも重なりうる。</p>
+<ul class="points">
+<li><strong>静脈血栓塞栓症（VTE）</strong>　主要解析時の併用群ではVTEの62%が開始<span class="duration">4か月</span>以内に発生。最終解析での肺塞栓症は19% vs 6%。</li>
+<li><strong>国内電子添文</strong>　国内のAmi電子添文では既往歴を確認し、下肢の疼痛・浮腫や急な呼吸困難、胸痛に注意し、定期的に凝固能を確認する。</li>
+<li><strong>投与時反応（IRR）</strong>　初回点滴時に多い。最終解析で併用群のGrade 3以上は6%。初回は2日に分け、2回目以降も症状を観察する。</li>
+<li><strong>間質性肺疾患・肺臓炎</strong>　主要解析時に両群とも全Grade 3%、Grade 3以上1%。呼吸器症状は肺塞栓症や感染症とも重なりうる。</li>
+</ul>
+
+
 <h3 class="sec-h3" id="position">国内の位置づけ</h3>
-<p>肺癌診療ガイドライン2026年版では、Ex19delまたはL858R陽性、PS 0–1のⅣ期非小細胞肺癌でAmi＋Lazを一次治療として強く推奨している。Osi＋化学療法とは直接比較していない。</p>
+<ul class="points">
+<li><strong>国内推奨</strong>　肺癌診療ガイドライン2026年版では、Ex19delまたはL858R陽性、PS 0–1のⅣ期非小細胞肺癌でAmi＋Lazを一次治療として強く推奨している。</li>
+<li><strong>未検証の比較</strong>　Osi＋化学療法とは直接比較していない。</li>
+</ul>
 <p id="coi" class="fine">試験資金はJanssen Research &amp; Developmentが提供。著者には同社関係者が含まれ、講演料・コンサルティング料・研究費などの開示は各報告の著者開示資料に記載されている。</p>
-<h2 class="sec-h2" id="references"><span>08</span>原著・関連資料</h2>
-<ol class="refs"><li>Cho BC, Lu S, Felip E, et al. Amivantamab plus Lazertinib in Previously Untreated EGFR-Mutated Advanced NSCLC. <em>N Engl J Med. 2024;391:1486–1498.</em> <a href="https://doi.org/10.1056/NEJMoa2403614">DOI 10.1056/NEJMoa2403614</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38924756/">PMID 38924756</a></li>
-<li>Yang JC-H, Lu S, Hayashi H, et al. Overall Survival with Amivantamab-Lazertinib in EGFR-Mutated Advanced NSCLC. <em>N Engl J Med. 2025;393:1681–1693.</em> <a href="https://doi.org/10.1056/NEJMoa2503001">DOI 10.1056/NEJMoa2503001</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40923797/">PMID 40923797</a></li>
-<li>Felip E, Cho BC, Gutiérrez V, et al. Amivantamab plus lazertinib versus osimertinib in first-line EGFR-mutant advanced non-small-cell lung cancer with biomarkers of high-risk disease: a secondary analysis from MARIPOSA. <em>Ann Oncol. 2024;35:805–816.</em> <a href="https://doi.org/10.1016/j.annonc.2024.05.541">DOI 10.1016/j.annonc.2024.05.541</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38942080/">PMID 38942080</a></li>
-<li>Cho BC, Hayashi H, Lee JS, et al. Amivantamab plus lazertinib versus osimertinib as first-line treatment in EGFR-mutated advanced non-small cell lung cancer: MARIPOSA Asian subset. <em>Lung Cancer. 2025;204:108496.</em> <a href="https://doi.org/10.1016/j.lungcan.2025.108496">DOI 10.1016/j.lungcan.2025.108496</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40300278/">PMID 40300278</a></li>
-<li>Hayashi H, Cho BC, Kim YJ, et al. Overall survival for amivantamab plus lazertinib versus osimertinib as first-line treatment in Asian participants with EGFR-mutant advanced NSCLC: A MARIPOSA subset analysis. <em>Lung Cancer. 2026;214:109305.</em> <a href="https://doi.org/10.1016/j.lungcan.2026.109305">DOI 10.1016/j.lungcan.2026.109305</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41689889/">PMID 41689889</a></li>
+<h2 class="sec-h2" id="references"><span>08</span>参考文献</h2>
+<ol class="refs"><li>Cho BC, Lu S, Felip E, et al. Amivantamab plus Lazertinib in Previously Untreated EGFR-Mutated Advanced NSCLC. <em>N Engl J Med. 2024;391:1486–1498.</em> <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2403614">DOI 10.1056/NEJMoa2403614</a><a href="https://pubmed.ncbi.nlm.nih.gov/38924756/">PMID 38924756</a></div></li>
+<li>Yang JC-H, Lu S, Hayashi H, et al. Overall Survival with Amivantamab-Lazertinib in EGFR-Mutated Advanced NSCLC. <em>N Engl J Med. 2025;393:1681–1693.</em> <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2503001">DOI 10.1056/NEJMoa2503001</a><a href="https://pubmed.ncbi.nlm.nih.gov/40923797/">PMID 40923797</a></div></li>
+<li>Felip E, Cho BC, Gutiérrez V, et al. Amivantamab plus lazertinib versus osimertinib in first-line EGFR-mutant advanced non-small-cell lung cancer with biomarkers of high-risk disease: a secondary analysis from MARIPOSA. <em>Ann Oncol. 2024;35:805–816.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.annonc.2024.05.541">DOI 10.1016/j.annonc.2024.05.541</a><a href="https://pubmed.ncbi.nlm.nih.gov/38942080/">PMID 38942080</a></div></li>
+<li>Cho BC, Hayashi H, Lee JS, et al. Amivantamab plus lazertinib versus osimertinib as first-line treatment in EGFR-mutated advanced non-small cell lung cancer: MARIPOSA Asian subset. <em>Lung Cancer. 2025;204:108496.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.lungcan.2025.108496">DOI 10.1016/j.lungcan.2025.108496</a><a href="https://pubmed.ncbi.nlm.nih.gov/40300278/">PMID 40300278</a></div></li>
+<li>Hayashi H, Cho BC, Kim YJ, et al. Overall survival for amivantamab plus lazertinib versus osimertinib as first-line treatment in Asian participants with EGFR-mutant advanced NSCLC: A MARIPOSA subset analysis. <em>Lung Cancer. 2026;214:109305.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.lungcan.2026.109305">DOI 10.1016/j.lungcan.2026.109305</a><a href="https://pubmed.ncbi.nlm.nih.gov/41689889/">PMID 41689889</a></div></li>
 <li>ClinicalTrials.gov　<a href="https://clinicaltrials.gov/study/NCT04487080">NCT04487080</a></li>
 <li>日本肺癌学会．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html">EGFR変異陽性肺癌の一次治療</a></li>
 <li>PMDA．電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291473A1024_1_07">ライブリバント点滴静注<span class="duration">350 mg</span>（2026年3月改訂）</a></li></ol>
-<p class="fine">最終更新　2026年12月23日</p>
+<p class="fine">最終更新　2026年12月24日</p>
 <nav class="route" aria-label="関連する解説"><a href="egfr-firstline.html">EGFR一次治療へ</a><a href="flaura2.html">FLAURA2</a><a href="flaura.html">FLAURA</a><a href="egfr-resistance.html">EGFR-TKI耐性後</a></nav></main></div>
 <script>
 const items=[...document.querySelectorAll('.sidebar .sb-item')];

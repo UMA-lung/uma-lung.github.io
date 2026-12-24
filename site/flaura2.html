@@ -174,6 +174,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 @media print{.f2links{display:none}.main .extra>p{display:block}}
 @media(max-width:600px){.forest{grid-template-columns:36% 1fr 2.6em;gap:8px;font-size:12px}.forest small{font-size:11px}}
 @media print{.forest{print-color-adjust:exact}.d-plot{break-inside:avoid}}
+
+.main #references+ol{padding-left:1.6em}
+.main #references+ol li{margin:0 0 1em;line-height:1.65}
+.main .ref-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:14px;margin-top:4px}
+.main .ref-links a{min-width:0;overflow-wrap:anywhere;padding:3px 0}
+.main #references+ol li:target{background:#ecf3e9}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong{color:#16553d}
+.main ul.points strong{font-weight:600}
 </style></head><body>
 <div id="nav-placeholder"></div>
 <script>
@@ -198,27 +208,41 @@ fetch('nav.html').then(response => {
 });
 </script>
 <div class="layout">
-<aside class="sidebar"><div class="sb-head">FLAURA2</div><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#pfs">02　無増悪生存期間と奏効</a><a class="sb-item" href="#os">03　全生存期間</a><a class="sb-item" href="#sub">04　集団別の治療効果</a><a class="sb-item" href="#cns">05　頭蓋内有効性</a><a class="sb-item" href="#next">06　増悪後の治療</a><a class="sb-item" href="#safety">07　安全性と投与変更</a><a class="sb-item" href="#pro">08　患者報告アウトカム</a><a class="sb-item" href="#discussion">09　考察と限界</a><a class="sb-item" href="#references">10　原著と補足資料</a></aside><main class="main"><div class="crumb"><a href="pharmacotherapy.html#trials">薬物療法</a>　/　<a href="egfr-firstline.html">EGFR変異陽性肺癌の一次治療</a></div><h1 class="art-h1">FLAURA2</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+<aside class="sidebar"><div class="sb-head">FLAURA2</div><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#pfs">02　無増悪生存期間と奏効</a><a class="sb-item" href="#os">03　全生存期間</a><a class="sb-item" href="#sub">04　集団別の治療効果</a><a class="sb-item" href="#cns">05　頭蓋内有効性</a><a class="sb-item" href="#next">06　増悪後の治療</a><a class="sb-item" href="#safety">07　安全性と投与変更</a><a class="sb-item" href="#pro">08　患者報告アウトカム</a><a class="sb-item" href="#discussion">09　考察と限界</a><a class="sb-item" href="#references">10　参考文献</a></aside><main class="main"><div class="crumb"><a href="pharmacotherapy.html#trials">薬物療法</a>　/　<a href="egfr-firstline.html">EGFR変異陽性肺癌の一次治療</a></div><h1 class="art-h1">FLAURA2</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
  <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
  <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
- <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>オシメルチニブが効いていても、やがてがんが進行することがあるんだ。そこで、最初から化学療法を加えるとどうなるかを調べたよ。併用群では進行までの期間も生存期間も延びた一方、重い有害事象も増えたよ。</p></div></aside>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>EGFR変異陽性の進行非小細胞肺癌で、オシメルチニブに一次治療から化学療法を加える意義を調べたよ。併用群ではOS中央値が47.5か月と単剤群の37.6か月を上回った一方、骨髄抑制などの有害事象が増えたんだ。</p></div></aside>
 <p>EGFR遺伝子のエクソン19欠失またはL858R変異を有し、進行期に対する全身治療歴のない非扁平上皮非小細胞肺癌557例を対象に、オシメルチニブ＋プラチナ製剤＋ペメトレキセドとオシメルチニブ単剤を比較した国際共同非盲検第Ⅲ相試験。</p>
 <p>主要評価項目の担当医判定による無増悪生存期間（PFS）中央値は併用群25.5か月、単剤群16.7か月（HR 0.62）。最終解析で全生存期間（OS）中央値は47.5か月、37.6か月（HR 0.77）と、いずれも併用群で有意に延長した。</p></div>
-<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#pfs">02　無増悪生存期間と奏効</a><a class="sb-item" href="#os">03　全生存期間</a><a class="sb-item" href="#sub">04　集団別の治療効果</a><a class="sb-item" href="#cns">05　頭蓋内有効性</a><a class="sb-item" href="#next">06　増悪後の治療</a><a class="sb-item" href="#safety">07　安全性と投与変更</a><a class="sb-item" href="#pro">08　患者報告アウトカム</a><a class="sb-item" href="#discussion">09　考察と限界</a><a class="sb-item" href="#references">10　原著と補足資料</a></details>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#pfs">02　無増悪生存期間と奏効</a><a class="sb-item" href="#os">03　全生存期間</a><a class="sb-item" href="#sub">04　集団別の治療効果</a><a class="sb-item" href="#cns">05　頭蓋内有効性</a><a class="sb-item" href="#next">06　増悪後の治療</a><a class="sb-item" href="#safety">07　安全性と投与変更</a><a class="sb-item" href="#pro">08　患者報告アウトカム</a><a class="sb-item" href="#discussion">09　考察と限界</a><a class="sb-item" href="#references">10　参考文献</a></details>
 <h2 class="sec-h2" id="design"><span aria-hidden="true">01</span> 対象と治療</h2>
 <p>ゲフィチニブにカルボプラチンとペメトレキセドを加えた先行試験を踏まえ、第3世代EGFR阻害薬のオシメルチニブでも化学療法の上乗せ効果が得られるかを検討した。安全性を確認する導入試験の後、無作為化比較に進んだ。<a href="#r1">［1］</a></p>
 <h3>適格基準と主な除外基準</h3>
-<p>局所進行または転移性で、18歳以上（日本は20歳以上）、WHO PS 0～1が対象。対象変異は施設または中央検査で確認し、他のEGFR変異の併存も許容した。クレアチニンクリアランス60 mL/分未満、脊髄圧迫、不安定な脳転移は除外した。</p>
-<p>無症候性脳転移は、担当医が直ちに局所治療を要しないと判断すれば未治療でも登録できた。治療済みの脳転移では、治療とステロイド投与を終了後、神経学的に少なくとも2週間安定していることを求めた。<a href="#protocol">［3］</a></p>
+<ul class="points">
+<li><strong>対象</strong>　局所進行または転移性で、18歳以上（日本は20歳以上）、WHO PS 0～1。</li>
+<li><strong>変異の確認</strong>　対象変異は施設または中央検査で確認し、他のEGFR変異の併存も許容した。</li>
+<li><strong>主な除外基準</strong>　クレアチニンクリアランス60 mL/分未満、脊髄圧迫、不安定な脳転移は除外した。</li>
+<li><strong>未治療脳転移</strong>　無症候性脳転移は、担当医が直ちに局所治療を要しないと判断すれば未治療でも登録できた。</li>
+<li><strong>治療済み脳転移</strong>　治療とステロイド投与を終了後、神経学的に少なくとも2週間安定していることを求めた。<a href="#protocol">［3］</a></li>
+</ul>
+
 <h3>1対1の割付と投与方法</h3>
-<p>両群ともオシメルチニブ80 mgを1日1回経口投与した。増悪や許容できない毒性などの中止基準に該当するまで投与し、増悪後も担当医が臨床的利益が続くと判断すれば継続できた。併用群では割付前に担当医がプラチナ製剤を選択した。</p>
+<ul class="points">
+<li><strong>共通</strong>　両群ともオシメルチニブ80 mgを1日1回経口投与した。</li>
+<li><strong>投与期間</strong>　増悪や許容できない毒性などの中止基準に該当するまで投与し、増悪後も担当医が臨床的利益が続くと判断すれば継続できた。</li>
+<li><strong>併用群</strong>　割付前に担当医がプラチナ製剤を選択した。</li>
+</ul>
 <h4>併用群の導入療法　3週ごとに4コース</h4>
 <ul><li>ペメトレキセド（PEM）500 mg/m²　Day 1 静注</li><li>プラチナ製剤は以下のいずれか1剤<ul><li>シスプラチン（CDDP）75 mg/m²　Day 1 静注</li><li>カルボプラチン（CBDCA）AUC 5　Day 1 静注</li></ul></li></ul>
 <h4>併用群の維持療法</h4><p>オシメルチニブの連日投与を継続し、PEM 500 mg/m²を3週ごとに静注した。最終OS解析時点で、併用群のPEM投与は導入を含め中央値11コース（8.3か月）だった。<a href="#r2">［2］</a></p>
 <h2 class="sec-h2" id="pfs"><span aria-hidden="true">02</span> 無増悪生存期間と奏効</h2>
-<p>2023年4月3日データ締切。画像評価は登録前、6週、12週、その後は12週ごとに行った。RECIST 1.1に基づく担当医判定で、増悪または死亡は併用群120例、単剤群166例。PFSの追跡期間中央値はそれぞれ19.5か月、16.5か月だった。<a href="#r1">［1］</a></p>
+<ul class="points">
+<li><strong>画像評価</strong>　2023年4月3日データ締切。画像評価は登録前、6週、12週、その後は12週ごとに行った。</li>
+<li><strong>担当医判定</strong>　RECIST 1.1に基づく担当医判定で、増悪または死亡は併用群120例、単剤群166例。</li>
+<li><strong>追跡期間</strong>　PFSの追跡期間中央値はそれぞれ19.5か月、16.5か月だった。<a href="#r1">［1］</a></li>
+</ul>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>主要解析｜担当医判定、括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群（279例）</th><th scope="col">単剤群（278例）</th></tr></thead><tbody>
 <tr><th scope="row">PFS中央値（月）</th><td data-col="併用群">25.5（24.7～算出不能）</td><td data-col="単剤群">16.7（14.1～21.3）</td></tr>
 <tr><th scope="row">PFS HR</th><td data-col="併用群">0.62（0.49～0.79）</td><td data-col="単剤群">基準</td></tr>
@@ -228,11 +252,20 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">奏効期間中央値（月）</th><td data-col="併用群">24.0（20.9～27.8）</td><td data-col="単剤群">15.3（12.7～19.4）</td></tr>
 </tbody></table></div>
 <figure class="d-plot"><figcaption>担当医判定による24か月PFS率（0～100%）</figcaption><div class="f2row">併用群<i aria-hidden="true"><b style="width:57%"></b></i><span>57%</span></div><div class="f2row">単剤群<i aria-hidden="true"><b style="width:41%"></b></i><span>41%</span></div></figure>
-<p>増悪または死亡のハザード比（HR）は0.62（95%信頼区間 0.49～0.79、P＜0.001）。奏効期間は奏効した患者のみで評価した。著者らは、抗腫瘍効果が長く続いた背景に、奏効期間の延長がある可能性を挙げた。</p>
-<h3>盲検独立中央判定</h3><p>非盲検試験のため、治療群を知らない中央判定でもPFSを評価した。中央値は29.4か月対19.9か月、HR 0.62（95%信頼区間 0.48～0.80）。中央値は担当医判定と異なるが、治療効果の方向は一致した。</p>
+<ul class="points">
+<li><strong>PFS</strong>　増悪または死亡のHRは0.62（95% CI 0.49～0.79、P＜0.001）。</li>
+<li><strong>奏効期間</strong>　奏効例に限った解析。著者らは、奏効の持続がPFS延長に寄与した可能性を挙げた。</li>
+</ul>
+<h3>盲検独立中央判定</h3><ul class="points">
+<li><strong>評価方法</strong>　非盲検試験のため、治療群を知らない中央判定でもPFSを評価した。</li>
+<li><strong>中央判定PFS</strong>　中央値は29.4か月対19.9か月、HR 0.62（95%信頼区間 0.48～0.80）。中央値は担当医判定と異なるが、治療効果の方向は一致した。</li>
+</ul>
 <details class="extra"><summary>検出力と層別因子</summary><p>HR 0.68を想定し、両側有意水準5%、検出力90%以上に必要な増悪または死亡を約278件と見積もった。層別ログランク検定の層別因子は自己申告の人種（中国人、その他のアジア人、非アジア人）、WHO PS（0、1）、EGFR組織検査の実施先（中央、施設）。<a href="#sap">［4］</a></p></details>
 <h2 class="sec-h2" id="os"><span aria-hidden="true">03</span> 全生存期間</h2>
-<p>2025年6月12日データ締切。全体で315例が死亡し、データ成熟度は57%。全割付例のOS追跡期間中央値は併用群42.6か月、単剤群35.7か月だった。<a href="#r2">［2］</a></p>
+<ul class="points">
+<li><strong>解析時点</strong>　2025年6月12日データ締切。全体で315例が死亡し、データ成熟度は57%。</li>
+<li><strong>追跡期間</strong>　全割付例のOS追跡期間中央値は併用群42.6か月、単剤群35.7か月だった。<a href="#r2">［2］</a></li>
+</ul>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>OS最終解析｜括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群（279例）</th><th scope="col">単剤群（278例）</th></tr></thead><tbody>
 <tr><th scope="row">死亡</th><td data-col="併用群">144/279例</td><td data-col="単剤群">171/278例</td></tr>
 <tr><th scope="row">OS中央値（月）</th><td data-col="併用群">47.5（41.0～算出不能）</td><td data-col="単剤群">37.6（33.2～43.2）</td></tr>
@@ -240,10 +273,18 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">36か月OS率</th><td data-col="併用群">63%（57～69）</td><td data-col="単剤群">51%（45～57）</td></tr>
 </tbody></table></div>
 <figure class="d-plot"><figcaption>36か月OS率（0～100%）</figcaption><div class="f2row">併用群<i aria-hidden="true"><b style="width:63%"></b></i><span>63%</span></div><div class="f2row">単剤群<i aria-hidden="true"><b style="width:51%"></b></i><span>51%</span></div></figure>
-<p>死亡のHRは0.77（95%信頼区間 0.61～0.96、P＝0.02）。生存曲線は早期に交差し、約16か月から併用群が上回る状態が締切まで続いた。比例ハザード性の検定では有意な逸脱を認めなかった（P＝0.10）。</p>
+<ul class="points">
+<li><strong>OSのHR</strong>　0.77（95%信頼区間 0.61～0.96、P＝0.02）。</li>
+<li><strong>生存曲線</strong>　早期に交差し、約16か月から併用群が上回る状態が締切まで続いた。</li>
+<li><strong>比例ハザード性</strong>　比例ハザード性の検定では有意な逸脱を認めなかった（P＝0.10）。</li>
+</ul>
 <details class="extra"><summary>中間解析と最終解析の有意水準</summary><p>PFSに続いてOSを階層的に検定した。PFS主要解析時のOS中間解析に加え、米国食品医薬品局の要請で記述的解析を追加し、両側α 0.000001を割り当てた。O’Brien–Fleming法で全体の両側αを5%に制御し、OS最終解析の有意水準は両側0.04953とした。<a href="#r2">［2］</a></p></details>
 <h2 class="sec-h2" id="sub"><span aria-hidden="true">04</span> 集団別の治療効果</h2>
-<p>担当医判定のPFS（2023年4月）と最終OS（2025年6月）を同じ集団ごとに示す。変異型別では両変異を持つ4例をEx19del群に含め、割付時の変異型が不明な3例を除く。ここでの中枢神経系（CNS）転移の有無は担当医の記録に基づき、PFSには頭蓋外の増悪も含む。<a href="#r1">［1］</a><a href="#r2">［2］</a></p>
+<ul class="points">
+<li><strong>解析時点</strong>　担当医判定のPFS（2023年4月）と最終OS（2025年6月）を同じ集団ごとに示す。</li>
+<li><strong>変異型</strong>　両変異を持つ4例をEx19del群に含め、割付時の変異型が不明な3例を除く。</li>
+<li><strong>CNS転移</strong>　ここでの中枢神経系（CNS）転移の有無は担当医の記録に基づき、PFSには頭蓋外の増悪も含む。<a href="#r1">［1］</a><a href="#r2">［2］</a></li>
+</ul>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>括弧内は95%信頼区間。例数は併用群／単剤群。</caption><thead><tr><th scope="col">項目</th><th scope="col">PFS HR</th><th scope="col">OS HR</th></tr></thead><tbody>
 <tr><th scope="row">Ex19del（172／169例）</th><td data-col="PFS HR">0.60（0.44～0.83）</td><td data-col="OS HR">0.76（0.56～1.02）</td></tr>
 <tr><th scope="row">L858R（106／107例）</th><td data-col="PFS HR">0.63（0.44～0.90）</td><td data-col="OS HR">0.76（0.55～1.07）</td></tr>
@@ -261,10 +302,17 @@ fetch('nav.html').then(response => {
 <div class="forest"><span>アジア人（中国人以外）</span><div aria-hidden="true"><i style="left:50.20%;width:32.65%"></i><b style="left:66.67%"></b></div><strong>1.00</strong></div>
 <div class="forest"><span>非アジア人</span><div aria-hidden="true"><i style="left:21.38%;width:35.74%"></i><b style="left:38.78%"></b></div><strong>0.56</strong></div>
 <div class="forest"><span></span><small><span>0.25</span><span>0.5</span><span>1</span><span>2</span></small></div></figure>
-<p>エクソン19欠失（Ex19del）とL858Rでは死亡HRの点推定値が一致した。各集団の信頼区間は多重性を調整していない。集団ごとに信頼区間が1をまたぐかどうかだけでは、群間差が患者背景で変わるとは判断できない。</p>
+<ul class="points">
+<li><strong>変異型別OS</strong>　エクソン19欠失（Ex19del）とL858Rでは死亡HRの点推定値が一致した。</li>
+<li><strong>解釈</strong>　各集団の信頼区間は多重性を調整していない。集団ごとに信頼区間が1をまたぐかどうかだけでは、群間差が患者背景で変わるとは判断できない。</li>
+</ul>
 <h3>日本人の登録</h3><p>日本人は94例（各群47例）。「中国人以外のアジア人」214例には日本人以外も含まれ、この集団の死亡HRを日本人固有の成績として解釈できない。<a href="#jp">［7］</a></p>
 <h2 class="sec-h2" id="cns"><span aria-hidden="true">05</span> 頭蓋内有効性</h2>
-<p>2023年4月3日データ締切。全例でベースラインと増悪時に脳画像を評価し、登録時にCNS転移がある患者では増悪まで定期評価も行った。神経放射線科医の盲検独立中央判定で、測定可能または測定不能なCNS病変を認めた222例が事前規定の解析集団（cFAS）。このうち測定可能な標的病変がある78例を事後解析した（cEFR）。<a href="#r5">［5］</a></p>
+<ul class="points">
+<li><strong>脳画像</strong>　2023年4月3日データ締切。全例でベースラインと増悪時に脳画像を評価し、登録時にCNS転移がある患者では増悪まで定期評価も行った。</li>
+<li><strong>事前規定</strong>　神経放射線科医の盲検独立中央判定で、測定可能または測定不能なCNS病変を認めた222例が事前規定の解析集団（cFAS）。</li>
+<li><strong>事後解析</strong>　このうち測定可能な標的病変がある78例を事後解析した（cEFR）。<a href="#r5">［5］</a></li>
+</ul>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>CNS中央判定｜奏効率と完全奏効率の分母は各集団の全例</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群</th><th scope="col">単剤群</th></tr></thead><tbody>
 <tr><th scope="row">cFAS 頭蓋内奏効</th><td data-col="併用群">86/118（73%）</td><td data-col="単剤群">72/104（69%）</td></tr>
 <tr><th scope="row">うち完全奏効</th><td data-col="併用群">70/118（59%）</td><td data-col="単剤群">45/104（43%）</td></tr>
@@ -274,11 +322,21 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">cFAS CNS PFS中央値</th><td data-col="併用群">30.2か月</td><td data-col="単剤群">27.6か月</td></tr>
 <tr><th scope="row">CNS増悪または死亡のHR（95%信頼区間）</th><td data-col="併用群">0.58（0.33～1.01）</td><td data-col="単剤群">基準</td></tr>
 </tbody></table></div>
-<p>測定可能病変がある患者では奏効率は近く、完全奏効の割合に差がみられた。少数例の事後解析であり、完全奏効の差を検証した試験ではない。cFASのCNS PFSは無作為化からCNS増悪または全死亡まで。増悪または死亡は59/222例（成熟度27%）。CNS PFSの追跡期間中央値は併用群20.1か月、単剤群13.9か月と異なり、HRの95%信頼区間は1を含んだ（名目上のP＝0.0548）。</p>
+<ul class="points">
+<li><strong>頭蓋内奏効</strong>　測定可能病変がある患者では奏効率は近く、完全奏効の割合に差がみられた。少数例の事後解析であり、完全奏効の差を検証した試験ではない。</li>
+<li><strong>CNS PFS</strong>　cFASのCNS PFSは無作為化からCNS増悪または全死亡まで。増悪または死亡は59/222例（成熟度27%）。</li>
+<li><strong>追跡期間</strong>　CNS PFSの追跡期間中央値は併用群20.1か月、単剤群13.9か月と異なり、HRの95%信頼区間は1を含んだ（名目上のP＝0.0548）。</li>
+</ul>
 <h3>頭蓋内増悪の累積発生率</h3><p>頭蓋外の増悪と死亡を競合事象とした事後解析では、cFASの24か月時点のCNS増悪は併用群9%（95%信頼区間 4～16）、単剤群23%（14～33）。死亡もイベントに数えるCNS PFSとは意味が異なる。</p>
-<p>ベースラインにCNS転移がない集団で新たなCNS病変を認めた割合は4%対5%。定期的な脳画像評価の条件が異なるため、転移のあった集団との単純比較はできない。</p>
+<ul class="points">
+<li><strong>新規CNS病変</strong>　ベースラインにCNS転移がない集団で新たなCNS病変を認めた割合は4%対5%。</li>
+<li><strong>評価頻度</strong>　定期的な脳画像評価の条件が異なるため、転移のあった集団との単純比較はできない。</li>
+</ul>
 <h2 class="sec-h2" id="next"><span aria-hidden="true">06</span> 増悪後の治療</h2>
-<p>最終OS解析時点で、増悪後もオシメルチニブを継続したのは併用群125/279例（45%）、単剤群171/278例（62%）。継続例での増悪後の投与期間中央値は2.8か月対2.9か月だった。<a href="#r2">［2］</a></p>
+<ul class="points">
+<li><strong>増悪後の継続</strong>　最終OS解析時点で、増悪後もオシメルチニブを継続したのは併用群125/279例（45%）、単剤群171/278例（62%）。</li>
+<li><strong>継続期間</strong>　継続例での増悪後の投与期間中央値は2.8か月対2.9か月だった。<a href="#r2">［2］</a></li>
+</ul>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>増悪を理由にオシメルチニブを中止した患者の初回後治療</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群</th><th scope="col">単剤群</th></tr></thead><tbody>
 <tr><th scope="row">後治療あり／増悪中止例</th><td data-col="併用群">88/127（69%）</td><td data-col="単剤群">143/185（77%）</td></tr>
 <tr><th scope="row">プラチナ製剤を含む化学療法／後治療例</th><td data-col="併用群">39/88（44%）</td><td data-col="単剤群">103/143（72%）</td></tr>
@@ -290,9 +348,15 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">PFS2中央値（月）</th><td data-col="併用群">33.9（31.2～36.6）</td><td data-col="単剤群">27.6（26.0～30.4）</td></tr>
 <tr><th scope="row">HR</th><td data-col="併用群">0.81（0.65～1.00）</td><td data-col="単剤群">基準</td></tr>
 </tbody></table></div>
-<p>PFS2は無作為化から初回後治療後の増悪または死亡まで。二次治療開始からのPFSとは起点が異なる。これらの副次的な解析から後治療自体の優劣は判断できない。</p>
+<ul class="points">
+<li><strong>PFS2の定義</strong>　PFS2は無作為化から初回後治療後の増悪または死亡まで。二次治療開始からのPFSとは起点が異なる。</li>
+<li><strong>限界</strong>　これらの副次的な解析から後治療自体の優劣は判断できない。</li>
+</ul>
 <h2 class="sec-h2" id="safety"><span aria-hidden="true">07</span> 安全性と投与変更</h2>
-<p>2025年6月12日までに試験薬を1回以上投与された551例が対象。初回投与から投与終了後28日以内、かつ次の抗癌治療開始前に発現した事象をCTCAE v5.0で評価した。<a href="#r2">［2］</a></p>
+<ul class="points">
+<li><strong>解析対象</strong>　2025年6月12日までに試験薬を1回以上投与された551例が対象。</li>
+<li><strong>集計期間</strong>　初回投与から投与終了後28日以内、かつ次の抗癌治療開始前に発現した事象をCTCAE v5.0で評価した。<a href="#r2">［2］</a></li>
+</ul>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>最終OS解析時の安全性｜例数（%）、関連の記載がない項目は因果関係を問わない</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群 276例</th><th scope="col">単剤群 275例</th></tr></thead><tbody>
 <tr><th scope="row">Grade 3以上</th><td data-col="併用群 276例">193（70）</td><td data-col="単剤群 275例">94（34）</td></tr>
 <tr><th scope="row">重篤な有害事象</th><td data-col="併用群 276例">126（46）</td><td data-col="単剤群 275例">75（27）</td></tr>
@@ -304,8 +368,13 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">PEM中止</th><td data-col="併用群 276例">137（50）</td><td data-col="単剤群 275例">該当なし</td></tr>
 <tr><th scope="row">CDDPまたはCBDCA中止</th><td data-col="併用群 276例">46（17）</td><td data-col="単剤群 275例">該当なし</td></tr>
 </tbody></table></div>
-<p>併用群の54%は少なくとも1剤を中止した割合で、全薬剤を中止した割合ではない。オシメルチニブ中止の最多理由となった有害事象は間質性肺疾患（5例対6例）。PEMでは貧血16例、好中球減少症14例が多かった。</p>
-<p class="fine">PEMの有害事象による中止は治療経過の記載では139例、安全性の本文・集計表・補足表では137例。ここでは安全性集計を掲載した。いずれも丸めると50%になる。</p>
+<ul class="points">
+<li><strong>中止の定義</strong>　併用群の54%は少なくとも1剤を中止した割合で、全薬剤を中止した割合ではない。</li>
+<li><strong>オシメルチニブ</strong>　オシメルチニブ中止の最多理由となった有害事象は間質性肺疾患（5例対6例）。</li>
+<li><strong>PEM</strong>　貧血16例、好中球減少症14例が多かった。</li>
+<li><strong>集計の違い</strong>　PEMの有害事象による中止は治療経過の記載では139例、安全性の本文・集計表・補足表では137例。ここでは安全性集計を掲載した。いずれも丸めると50%になる。</li>
+</ul>
+
 <h3>骨髄抑制と発現時期</h3>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>Grade 3以上の主な有害事象｜因果関係を問わず、最終OS解析時、例数（%）</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群 276例</th><th scope="col">単剤群 275例</th></tr></thead><tbody>
 <tr><th scope="row">貧血</th><td data-col="併用群 276例">56（20）</td><td data-col="単剤群 275例">4（1）</td></tr>
@@ -315,31 +384,58 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">血小板減少症</th><td data-col="併用群 276例">19（7）</td><td data-col="単剤群 275例">3（1）</td></tr>
 <tr><th scope="row">発熱性好中球減少症</th><td data-col="併用群 276例">12（4）</td><td data-col="単剤群 275例">0</td></tr>
 </tbody></table></div>
-<p>好中球減少症と検査値としての好中球数減少は別の報告用語で、患者数は合算できない。血小板についても同様である。著者らは、併用群でGrade 3以上の事象が多かった主因に骨髄抑制を挙げた。主要解析時のデータでは、多くの事象の発現頻度は導入期が最も高く、維持期に低下した。</p>
-<h3>休薬と減量</h3><p>2023年4月の主要解析時点で、オシメルチニブの休薬は120例（43%）対52例（19%）、減量は27例（10%）対8例（3%）。併用群で有害事象による休薬と減量は、PEMでそれぞれ117例（42%）と64例（23%）、プラチナ製剤で50例（18%）と49例（18%）だった。<a href="#r1">［1］</a></p>
-<details class="extra"><summary>試験でのオシメルチニブ投与変更規定</summary><p>薬剤との因果関係があるGrade 3以上の非血液毒性では、個別の中止規定がある場合を除き最長3週間休薬。Grade 0～2に改善すれば80 mgまたは40 mgで再開でき、改善しなければ中止した。間質性肺疾患・肺臓炎では永久中止とした。<a href="#r2">［2］</a></p></details>
+<ul class="points">
+<li><strong>集計上の注意</strong>　好中球減少症と検査値としての好中球数減少は別の報告用語で、患者数は合算できない。血小板についても同様である。</li>
+<li><strong>骨髄抑制</strong>　著者らは、併用群でGrade 3以上の事象が多かった主因に骨髄抑制を挙げた。</li>
+<li><strong>発現時期</strong>　主要解析時のデータでは、多くの事象の発現頻度は導入期が最も高く、維持期に低下した。</li>
+</ul>
+<h3>休薬と減量</h3><ul class="points">
+<li><strong>オシメルチニブ</strong>　2023年4月の主要解析時点で、オシメルチニブの休薬は120例（43%）対52例（19%）、減量は27例（10%）対8例（3%）。</li>
+<li><strong>化学療法</strong>　併用群で有害事象による休薬と減量は、PEMでそれぞれ117例（42%）と64例（23%）、プラチナ製剤で50例（18%）と49例（18%）だった。<a href="#r1">［1］</a></li>
+</ul>
+<details class="extra"><summary>試験でのオシメルチニブ投与変更規定</summary><ul class="points">
+<li><strong>休薬</strong>　薬剤との因果関係があるGrade 3以上の非血液毒性では、個別の中止規定がある場合を除き最長3週間休薬。</li>
+<li><strong>再開</strong>　Grade 0～2に改善すれば80 mgまたは40 mgで再開でき、改善しなければ中止した。</li>
+<li><strong>永久中止</strong>　間質性肺疾患・肺臓炎では永久中止とした。<a href="#r2">［2］</a></li>
+</ul></details>
 <h2 class="sec-h2" id="pro"><span aria-hidden="true">08</span> 患者報告アウトカム</h2>
-<p>2023年4月3日締切の患者報告アウトカム（PRO）解析では、EORTC QLQ-C30で全般的健康状態・生活の質（QOL）や身体機能を、QLQ-LC13で肺癌関連症状を調べた。初回増悪まではQLQ-C30を投与前、4・7・10週と以後6週ごとに、QLQ-LC13を投与前から10週まで毎週、以後3週ごとに評価した。初回増悪後は8週ごとにPFS2イベントまたは締切まで収集した。登録時点で両群の症状は軽く、機能は比較的保たれていた。<a href="#r6">［6］</a></p>
+<ul class="points">
+<li><strong>評価尺度</strong>　2023年4月3日締切の患者報告アウトカム（PRO）解析では、EORTC QLQ-C30で全般的健康状態・生活の質（QOL）や身体機能を、QLQ-LC13で肺癌関連症状を調べた。</li>
+<li><strong>増悪まで</strong>　初回増悪まではQLQ-C30を投与前、4・7・10週と以後6週ごとに、QLQ-LC13を投与前から10週まで毎週、以後3週ごとに評価した。</li>
+<li><strong>増悪後</strong>　初回増悪後は8週ごとにPFS2イベントまたは締切まで収集した。</li>
+<li><strong>登録時</strong>　登録時点で両群の症状は軽く、機能は比較的保たれていた。<a href="#r6">［6］</a></li>
+</ul>
 <div class="table-scroll"><table class="comp-table d-stack"><caption>ベースラインから増悪または19か月までの平均変化量｜反復測定モデルの最小二乗平均（点）</caption><thead><tr><th scope="col">項目</th><th scope="col">併用群</th><th scope="col">単剤群</th></tr></thead><tbody>
 <tr><th scope="row">全般的健康状態・QOL</th><td data-col="併用群">＋3.32</td><td data-col="単剤群">＋7.38</td></tr>
 <tr><th scope="row">身体機能</th><td data-col="併用群">＋2.37</td><td data-col="単剤群">＋6.74</td></tr>
 <tr><th scope="row">咳嗽</th><td data-col="併用群">−13.23</td><td data-col="単剤群">−11.19</td></tr>
 </tbody></table></div>
-<p>全般的健康状態と身体機能は高いほど良好で、咳嗽は低いほど軽い。両群で咳嗽は改善した。一方、併用群では導入期に疲労と食欲低下が一時的に悪化した。</p>
-<p>個人内の臨床的に意味のある変化の目安は10点。群平均の差から個々の患者の負担は推定できない。群間差の正式な検定はなく、最終OS解析までの長期QOLを評価したものでもない。</p>
+<ul class="points">
+<li><strong>尺度の読み方</strong>　全般的健康状態と身体機能は高いほど良好で、咳嗽は低いほど軽い。</li>
+<li><strong>症状の変化</strong>　両群で咳嗽は改善した。一方、併用群では導入期に疲労と食欲低下が一時的に悪化した。</li>
+<li><strong>解釈</strong>　個人内の臨床的に意味のある変化の目安は10点。群平均の差から個々の患者の負担は推定できない。</li>
+<li><strong>限界</strong>　群間差の正式な検定はなく、最終OS解析までの長期QOLを評価したものでもない。</li>
+</ul>
+
 <h2 class="sec-h2" id="discussion"><span aria-hidden="true">09</span> 考察と限界</h2>
-<p>著者らは、単剤群でも増悪後にプラチナ製剤を受けた患者が多い中で、開始時から化学療法を併用した群でOSが延びたことを重視した。ただし、後治療は担当医の判断に委ねられた。全員が増悪時に化学療法へ移行する逐次治療と、初回からの併用を直接比較した試験ではない。<a href="#r2">［2］</a></p>
-<p>導入期にプラチナ製剤を追加し、その後もPEMを併用する治療全体を評価したため、導入と維持の寄与を分けることはできない。PEMをどの程度継続するとよいかも、この試験からは決められない。</p>
-<p>対象はWHO PS 0～1で腎機能が保たれた患者に限られた。著者らは、フレイルのある患者が試験に参加しにくい点を指摘し、期待できる生存期間の延長と毒性の増加を患者と共有して治療を選ぶ重要性を強調した。</p>
-<h2 class="sec-h2" id="references"><span aria-hidden="true">10</span> 原著と補足資料</h2>
-<ol><li id="r1">Planchard D, et al. Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2023;389:1935–1948. Supplementary Appendix併読。<a href="https://doi.org/10.1056/NEJMoa2306434">doi:10.1056/NEJMoa2306434</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37937763/">PMID 37937763</a></li>
-<li id="r2">Jänne PA, et al. Survival with Osimertinib plus Chemotherapy in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2026;394:27–38. Supplementary Appendix併読。<a href="https://doi.org/10.1056/NEJMoa2510308">doi:10.1056/NEJMoa2510308</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/41104938/">PMID 41104938</a></li>
+<ul class="points">
+<li><strong>後治療</strong>　単剤群でも増悪後にプラチナ製剤を受けた患者が多い中、初回からの併用でOSが延長した。</li>
+<li><strong>比較の限界</strong>　後治療は担当医が選択し、増悪時に全員が化学療法へ移る逐次療法との比較は行っていない。<a href="#r2">［2］</a></li>
+<li><strong>導入と維持</strong>　導入期とPEM維持療法の寄与は分けられず、PEMの至適投与期間も不明。</li>
+<li><strong>対象患者</strong>　WHO PS 0～1で腎機能が保たれた患者が対象で、フレイルのある患者への適用には限界がある。</li>
+<li><strong>治療選択</strong>　著者らは生存期間の延長と毒性の増加を患者と共有する重要性を指摘した。</li>
+</ul>
+
+
+<h2 class="sec-h2" id="references"><span aria-hidden="true">10</span> 参考文献</h2>
+<ol><li id="r1">Planchard D, et al. Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2023;389:1935–1948. <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2306434">DOI 10.1056/NEJMoa2306434</a><a href="https://pubmed.ncbi.nlm.nih.gov/37937763/">PMID 37937763</a></div></li>
+<li id="r2">Jänne PA, et al. Survival with Osimertinib plus Chemotherapy in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2026;394:27–38. <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2510308">DOI 10.1056/NEJMoa2510308</a><a href="https://pubmed.ncbi.nlm.nih.gov/41104938/">PMID 41104938</a></div></li>
 <li id="protocol">FLAURA2. Clinical Study Protocol, D5169C00001, Version 2, 26 Aug 2021. <a href="https://clinicaltrials.gov/study/NCT04035486">ClinicalTrials.gov</a></li>
-<li id="sap">FLAURA2. Statistical Analysis Plan, Edition 2.0, 9 Jan 2023. <a href="https://www.astrazenecaclinicaltrials.com/study/D5169C00001/">試験公開資料</a>。最終OSの検定手順は文献2の本文と補足資料に基づく。</li><li id="r5">Jänne PA, et al. CNS Efficacy of Osimertinib With or Without Chemotherapy in Epidermal Growth Factor Receptor–Mutated Advanced Non–Small-Cell Lung Cancer. J Clin Oncol. 2024;42:808–820. <a href="https://doi.org/10.1200/JCO.23.02219">doi:10.1200/JCO.23.02219</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/38042525/">PMID 38042525</a></li>
-<li id="r6">Gray JE, et al. Patient-Reported Outcomes in FLAURA2: Osimertinib with or without Chemotherapy in Patients with Previously Untreated EGFR-Mutated Advanced Non–Small Cell Lung Cancer. Clin Cancer Res. 2026;32:2144–2156. <a href="https://doi.org/10.1158/1078-0432.CCR-25-3431">doi:10.1158/1078-0432.CCR-25-3431</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/41801128/">PMID 41801128</a></li>
+<li id="sap">FLAURA2. Statistical Analysis Plan, Edition 2.0, 9 Jan 2023. <a href="https://www.astrazenecaclinicaltrials.com/study/D5169C00001/">試験公開資料</a></li><li id="r5">Jänne PA, et al. CNS Efficacy of Osimertinib With or Without Chemotherapy in Epidermal Growth Factor Receptor–Mutated Advanced Non–Small-Cell Lung Cancer. J Clin Oncol. 2024;42:808–820. <div class="ref-links"><a href="https://doi.org/10.1200/JCO.23.02219">DOI 10.1200/JCO.23.02219</a><a href="https://pubmed.ncbi.nlm.nih.gov/38042525/">PMID 38042525</a></div></li>
+<li id="r6">Gray JE, et al. Patient-Reported Outcomes in FLAURA2: Osimertinib with or without Chemotherapy in Patients with Previously Untreated EGFR-Mutated Advanced Non–Small Cell Lung Cancer. Clin Cancer Res. 2026;32:2144–2156. <div class="ref-links"><a href="https://doi.org/10.1158/1078-0432.CCR-25-3431">DOI 10.1158/1078-0432.CCR-25-3431</a><a href="https://pubmed.ncbi.nlm.nih.gov/41801128/">PMID 41801128</a></div></li>
 <li id="jp">タグリッソ錠40 mg・80 mg 電子添文（2026年12月改訂、第10版）17.1.3。<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">PMDA</a></li></ol>
 <nav class="f2links" aria-label="関連する解説"><a href="egfr-firstline.html">EGFR一次治療</a><a href="flaura.html">FLAURA</a><a href="mariposa.html">MARIPOSA</a><a href="egfr-resistance.html">EGFR-TKI耐性後</a></nav>
-<p class="fine">投与方法は試験での規定を示す。実際の投与に際しては最新の電子添文を参照。</p><p class="fine">最終更新　2026年12月23日</p>
+<p class="fine">投与方法は試験での規定を示す。実際の投与に際しては最新の電子添文を参照。</p><p class="fine">最終更新　2026年12月24日</p>
 </main></div>
 <script>
 const items=[...document.querySelectorAll('.sidebar .sb-item')];

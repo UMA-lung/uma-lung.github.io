@@ -130,6 +130,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main .study th{vertical-align:top}
 @media(max-width:540px){.main .series{font-size:13px}.main .results th:first-child{width:34%}.main .results thead th{word-break:normal}.main .sec-h3{font-size:16px}}
 @media print{.main .methods>*{display:block!important}.main .series,.main .dose{break-inside:avoid}}
+
+.main #references+ol{padding-left:1.6em}
+.main #references+ol li{margin:0 0 1em;line-height:1.65}
+.main .ref-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:14px;margin-top:4px}
+.main .ref-links a{min-width:0;overflow-wrap:anywhere;padding:3px 0}
+.main #references+ol li:target{background:#ecf3e9}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong{color:#16553d}
+.main ul.points strong{font-weight:600}
 </style></head><body>
 <div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
 <script>
@@ -160,14 +170,14 @@ fetch('nav.html').then(response => {
 <a class="sb-item" href="#tab-subgroup">04　変異別・アジア人・脳転移</a>
 <a class="sb-item" href="#tab-safety">05　安全性と投与変更</a>
 <a class="sb-item" href="#tab-clinical">06　一次治療での位置づけ</a>
-<a class="sb-item" href="#references">07　原著・関連資料</a></aside><main class="main" id="trial-overview">
+<a class="sb-item" href="#references">07　参考文献</a></aside><main class="main" id="trial-overview">
 <div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="egfr-firstline.html">EGFR一次治療</a> › FLAURA</div>
 <h1 class="art-h1">FLAURA</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
  <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
  <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
- <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>第1世代のEGFR-TKIに耐性がついた後に使われていたオシメルチニブを、最初から使う意義を調べたよ。第1世代と比べてPFSもOSも延びたんだ。</p></div></aside>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>EGFR変異陽性の進行非小細胞肺癌で、オシメルチニブを一次治療から使う意義を調べたよ。第1世代EGFR-TKIに比べて、PFS中央値は10.2か月から18.9か月に延び、OSも改善したんだ。</p></div></aside>
 <p>EGFR exon 19欠失（Ex19del）またはL858R陽性の未治療進行非小細胞肺癌556例を対象に、<a href="#tab-overview">一次治療</a>のオシメルチニブとゲフィチニブまたはエルロチニブを比較した二重盲検ランダム化第III相試験。</p>
 <p>主要評価項目の<a href="#tab-results">無増悪生存期間（PFS）</a>は中央値<span class="duration">18.9か月</span> vs <span class="duration">10.2か月</span>（HR 0.46、95% CI <span class="interval">0.37–0.57</span>）。<a href="#os">全生存期間（OS）</a>は中央値<span class="duration">38.6か月</span> vs <span class="duration">31.8か月</span>（HR 0.80、95.05% CI <span class="interval">0.64–1.00</span>）。対照群の全例が増悪後にオシメルチニブを受けられたわけではない。</p></div>
 <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#tab-overview">01　レジメンと試験デザイン</a>
@@ -176,13 +186,17 @@ fetch('nav.html').then(response => {
 <a class="sb-item" href="#tab-subgroup">04　変異別・アジア人・脳転移</a>
 <a class="sb-item" href="#tab-safety">05　安全性と投与変更</a>
 <a class="sb-item" href="#tab-clinical">06　一次治療での位置づけ</a>
-<a class="sb-item" href="#references">07　原著・関連資料</a></details>
+<a class="sb-item" href="#references">07　参考文献</a></details>
 <h2 class="sec-h2" id="tab-overview"><span>01</span>レジメンと試験デザイン</h2>
 <p>両群とも経口単剤。対照群ではゲフィチニブまたはエルロチニブを用いた。</p>
 <table class="dose"><caption>一次治療｜1日1回、連日経口投与</caption><thead><tr><th scope="col">割付群</th><th scope="col">薬剤・1回量</th></tr></thead><tbody>
 <tr><th scope="row">Osi群</th><td>オシメルチニブ <span class="duration">80 mg</span></td></tr>
 <tr><th scope="row">対照群</th><td>ゲフィチニブ <span class="duration">250 mg</span>（183例）<br>またはエルロチニブ <span class="duration">150 mg</span>（94例）</td></tr></tbody></table>
-<p class="carry"><strong>増悪時の扱い</strong>臨床的利益が続くと担当医が判断した場合は、画像上の増悪後も投与を継続できた。対照群からの切り替えには当初、盲検独立中央判定による増悪と、増悪後の血漿または組織でのT790M陽性が必要だった。試験計画書第4版の倫理審査承認後は、担当医判定の増悪でもOsiへの切り替えが可能となった。</p>
+<ul class="points">
+<li><strong>増悪後の継続</strong>　臨床的利益が続くと担当医が判断した場合は、画像上の増悪後も投与を継続できた。</li>
+<li><strong>切り替え条件</strong>　対照群からの切り替えには当初、盲検独立中央判定による増悪と、増悪後の血漿または組織でのT790M陽性が必要だった。</li>
+<li><strong>計画書第4版</strong>　倫理審査承認後は、担当医判定の増悪でもOsiへの切り替えが可能となった。</li>
+</ul>
 <details class="methods"><summary>薬剤の略語と一般名</summary><p>Osi＝オシメルチニブ。対照群の2剤は第1世代EGFRチロシンキナーゼ阻害薬（TKI）。</p></details>
 <table class="study"><caption>試験デザイン</caption><tbody>
 <tr><th scope="row">試験相</th><td>国際共同・二重盲検第III相</td></tr>
@@ -192,7 +206,10 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">層別因子</th><td>EGFR変異型、アジア人／非アジア人</td></tr>
 <tr><th scope="row">主要評価</th><td>担当医判定のPFS（RECIST 1.1）</td></tr>
 <tr><th scope="row">副次評価</th><td>OS、奏効率、奏効期間、安全性など</td></tr></tbody></table>
-<p>画像評価は最初の<span class="duration">18か月</span>は6週ごと、その後は12週ごと。PFSは盲検独立中央判定でも同様の傾向だった。<a href="#cns">脳転移の登録条件と評価</a>には別途注意が必要になる。</p>
+<ul class="points">
+<li><strong>画像評価</strong>　最初の18か月は6週ごと、以後は12週ごと。</li>
+<li><strong>中央判定</strong>　盲検独立中央判定でもPFSは同様の傾向を示した（<a href="#cns">脳転移の評価条件</a>）。</li>
+</ul>
 <h2 class="sec-h2" id="tab-results"><span>02</span>PFS・OSと奏効</h2>
 <table class="results"><caption>無作為化集団｜PFS・奏効は2017年6月12日、OSは2019年6月25日締切</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Osi群</th><th scope="col">対照群</th></tr></thead><tbody>
 <tr><th scope="row">PFS中央値</th><td><span class="duration">18.9か月</span></td><td><span class="duration">10.2か月</span></td></tr>
@@ -202,21 +219,36 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">奏効率</th><td>80%</td><td>76%</td></tr>
 <tr><th scope="row">奏効期間中央値</th><td><span class="duration">17.2か月</span></td><td><span class="duration">8.5か月</span></td></tr>
 <tr><th scope="row">病勢制御率</th><td>97%</td><td>92%</td></tr></tbody></table>
-<p>PFSはOsi群で有意に延長した（P＜0.001）。奏効率に有意差はなく（P＝0.24）、奏効例での奏効期間中央値に差がみられた。</p>
+<ul class="points">
+<li><strong>PFS</strong>　Osi群で有意に延長した（P＜0.001）。</li>
+<li><strong>奏効</strong>　奏効率に有意差はなく（P＝0.24）、奏効例での奏効期間中央値に差がみられた。</li>
+</ul>
 <h3 class="sec-h3" id="os">OS最終解析と有意水準</h3>
-<p>死亡321件（成熟度58%）でOSを解析した。P＝0.046は事前に定めた両側有意水準0.0495を下回る。信頼上限は丸めて1.00と表示されるため、上限だけで有意性を判定しない。</p>
+<ul class="points">
+<li><strong>最終解析</strong>　死亡321件（成熟度58%）で解析。</li>
+<li><strong>有意性</strong>　P＝0.046は規定の両側有意水準0.0495を下回った。95% CIの上限1.00は丸めた値。</li>
+</ul>
 <figure><div class="series"><strong>1年OS率</strong><div><span>Osi群</span><span class="track"><i style="width:89%"></i></span><b>89%</b></div><div><span>対照群</span><span class="track"><i style="width:83%"></i></span><b>83%</b></div></div><div class="series"><strong>2年OS率</strong><div><span>Osi群</span><span class="track"><i style="width:74%"></i></span><b>74%</b></div><div><span>対照群</span><span class="track"><i style="width:59%"></i></span><b>59%</b></div></div><div class="series"><strong>3年OS率</strong><div><span>Osi群</span><span class="track"><i style="width:54%"></i></span><b>54%</b></div><div><span>対照群</span><span class="track"><i style="width:44%"></i></span><b>44%</b></div></div><figcaption class="fine">無作為化からの推定生存率。 横軸は0～100%。</figcaption></figure>
 <details class="methods"><summary>なぜ95.05%信頼区間なのか</summary><p>PFSの主要解析時に行ったOS中間解析の境界はP＜0.0015。P＝0.007では境界を超えなかった。中間解析を考慮し、最終検定には残りのαに対応する95.05%信頼区間を用いた。</p></details>
 <h2 class="sec-h2" id="subsequent"><span>03</span>後治療と獲得耐性</h2>
-<p>初回の後治療を受けたのはOsi群133例、対照群180例。対照群で初回の後治療がOsiだったのは85例（試験内70例、試験外15例）。後治療を受けた患者の47%、割付全例の31%に当たる。</p>
+<ul class="points">
+<li><strong>後治療</strong>　初回の後治療を受けたのはOsi群133例、対照群180例。</li>
+<li><strong>対照群からOsiへ</strong>　対照群で初回の後治療がOsiだったのは85例（試験内70例、試験外15例）。後治療を受けた患者の47%、割付全例の31%に当たる。</li>
+</ul>
 <table class="results"><caption>無作為化から後治療の開始または死亡まで｜探索的解析</caption><thead><tr><th scope="col">評価項目</th><th scope="col">Osi群</th><th scope="col">対照群</th></tr></thead><tbody>
 <tr><th scope="row">初回後治療</th><td><span class="duration">25.5か月</span></td><td><span class="duration">13.7か月</span></td></tr>
 <tr class="ratio"><th scope="row">HR</th><td colspan="2">0.478（95% CI <span class="interval">0.393–0.581</span>）</td></tr>
 <tr><th scope="row">2回目の後治療</th><td><span class="duration">31.1か月</span></td><td><span class="duration">23.4か月</span></td></tr>
 <tr class="ratio"><th scope="row">HR</th><td colspan="2">0.687（95% CI <span class="interval">0.561–0.842</span>）</td></tr></tbody></table>
-<p>いずれも中央値。後治療の開始時期は臨床判断にも左右される。試験内でOsiへ移行した割合はEx19delで53/174例、L858Rで17/103例だった。</p>
+<ul class="points">
+<li><strong>表の読み方</strong>　期間は中央値。後治療の開始時期は臨床判断にも左右される。</li>
+<li><strong>試験内の切り替え</strong>　試験内でOsiへ移行した割合はEx19delで53/174例、L858Rで17/103例だった。</li>
+</ul>
 <h3 class="sec-h3" id="resistance">増悪時の血漿解析</h3>
-<p>治療前後の血漿で評価できたOsi群109例では、MET増幅17例（16%）、EGFR C797S変異7例（6%）。組織型の転化は血漿解析だけでは評価できず、全登録例での発生率とは区別する。<a href="egfr-resistance-biopsy.html">耐性機序と再生検へ</a></p>
+<ul class="points">
+<li><strong>血漿解析</strong>　治療前後の血漿で評価できたOsi群109例では、MET増幅17例（16%）、EGFR C797S変異7例（6%）。</li>
+<li><strong>限界</strong>　組織型の転化は血漿解析だけでは評価できず、全登録例での発生率とは区別する。<a href="egfr-resistance-biopsy.html">耐性機序と再生検へ</a></li>
+</ul>
 <h2 class="sec-h2" id="tab-subgroup"><span>04</span>変異別・アジア人・脳転移</h2>
 <table class="results"><caption>部分集団別HR（95% CI）｜探索的解析</caption><thead><tr><th scope="col">集団（例数）</th><th scope="col">PFS</th><th scope="col">OS</th></tr></thead><tbody>
 <tr><th scope="row">Ex19del（349）</th><td>0.43<br><span class="interval">0.32–0.56</span></td><td>0.68<br><span class="interval">0.51–0.90</span></td></tr>
@@ -227,18 +259,33 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">女性（350）</th><td>0.40<br><span class="interval">0.30–0.52</span></td><td>0.79<br><span class="interval">0.60–1.04</span></td></tr>
 <tr><th scope="row">65歳未満（298）</th><td>0.44<br><span class="interval">0.33–0.58</span></td><td>0.72<br><span class="interval">0.54–0.97</span></td></tr>
 <tr><th scope="row">65歳以上（258）</th><td>0.49<br><span class="interval">0.35–0.67</span></td><td>0.87<br><span class="interval">0.63–1.22</span></td></tr></tbody></table>
-<p>L858Rとアジア人のOSの点推定値は1.00。各集団で同等性を検証した試験ではなく、変異型や人種による治療効果の違いはこの表だけで判断できない。</p>
+<ul class="points">
+<li><strong>OS</strong>　L858Rとアジア人のOSの点推定値は1.00。</li>
+<li><strong>解釈</strong>　各集団で同等性を検証した試験ではなく、変異型や人種による治療効果の違いはこの表だけで判断できない。</li>
+</ul>
 <h3 class="sec-h3" id="cns">中枢神経系（CNS）転移と全身PFS</h3>
-<p>神経学的に安定したCNS転移を許容。局所治療やステロイド治療を受けた場合は試験治療開始の2週間以上前に終了することが条件だった。症候性で不安定な脳転移は除外。登録時の頭部画像検査はCNS転移が既知または疑われる患者のみ必須だった。</p>
+<ul class="points">
+<li><strong>登録可</strong>　神経学的に安定したCNS転移を許容。局所治療やステロイド治療を受けた場合は試験治療開始の2週間以上前に終了することが条件だった。</li>
+<li><strong>除外</strong>　症候性で不安定な脳転移は除外。</li>
+<li><strong>頭部画像</strong>　登録時の頭部画像検査はCNS転移が既知または疑われる患者のみ必須だった。</li>
+</ul>
 <table class="results"><caption>登録時に既知または治療歴のあるCNS転移｜全身の評価</caption><thead><tr><th scope="col">指標</th><th scope="col">あり（116例）</th><th scope="col">なし（440例）</th></tr></thead><tbody>
 <tr><th scope="row">PFS中央値<br>Osi群</th><td><span class="duration">15.2か月</span></td><td><span class="duration">19.1か月</span></td></tr>
 <tr><th scope="row">対照群</th><td><span class="duration">9.6か月</span></td><td><span class="duration">10.9か月</span></td></tr>
 <tr><th scope="row">PFS HR<br>95% CI</th><td>0.47<br><span class="interval">0.30–0.74</span></td><td>0.46<br><span class="interval">0.36–0.59</span></td></tr>
 <tr><th scope="row">OS HR<br>95% CI</th><td>0.83<br><span class="interval">0.53–1.30</span></td><td>0.79<br><span class="interval">0.61–1.01</span></td></tr></tbody></table>
-<p>全登録例でCNS進行を認めたのは17/279例（6%）vs 42/277例（15%）。全例での定期的な頭部画像検査はなく、無症候性病変を見逃した可能性がある。</p>
+<ul class="points">
+<li><strong>CNS進行</strong>　全登録例でCNS進行を認めたのは17/279例（6%）vs 42/277例（15%）。</li>
+<li><strong>検出の限界</strong>　全例での定期的な頭部画像検査はなく、無症候性病変を見逃した可能性がある。</li>
+</ul>
 <h3 class="sec-h3" id="asia">アジア施設での頭蓋内評価</h3>
-<p>アジアの施設で登録されたアジア人322例（日本人120例を含む）では、全身PFS中央値<span class="duration">16.5か月</span> vs <span class="duration">11.0か月</span>（HR 0.54、95% CI <span class="interval">0.41–0.72</span>）。上表の人種別347例とは集団が異なる。</p>
-<p>このうち神経放射線科医による盲検独立中央判定で、測定可否を問わず登録時にCNS病変があった72例（39例／33例）のCNS-PFS中央値は未到達 vs <span class="duration">13.8か月</span>（HR 0.55、95% CI <span class="interval">0.25–1.17</span>）。推定幅が広く、日本人のみ、あるいは未治療脳転移のみの成績ではない。</p>
+<ul class="points">
+<li><strong>集団</strong>　アジア施設のアジア人322例（日本人120例を含む）で、上表の人種別347例とは異なる。</li>
+<li><strong>全身PFS</strong>　中央値16.5か月 vs 11.0か月（HR 0.54、95% CI 0.41–0.72）。</li>
+<li><strong>CNS-PFS</strong>　神経放射線科医の盲検独立中央判定で登録時にCNS病変を認めた72例（測定可否を問わず39例／33例）では、中央値未到達 vs 13.8か月（HR 0.55、95% CI 0.25–1.17）。</li>
+<li><strong>限界</strong>　推定幅が広く、日本人や未治療脳転移例に限定した結果ではない。</li>
+</ul>
+
 <h2 class="sec-h2" id="tab-safety"><span>05</span>安全性と投与変更</h2>
 <table class="results"><caption>OS最終解析時｜因果関係を問わない有害事象</caption><thead><tr><th scope="col">項目</th><th scope="col">Osi群<br>279例</th><th scope="col">対照群<br>277例</th></tr></thead><tbody>
 <tr class="key"><th scope="row">Grade 3以上</th><td>42%</td><td>47%</td></tr>
@@ -253,20 +300,31 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">減量</th><td>4%</td><td>6%</td></tr>
 <tr class="key"><th scope="row">投与中止</th><td>15%</td><td>18%</td></tr>
 <tr class="key"><th scope="row">死亡に至った事象</th><td>9例</td><td>10例</td></tr></tbody></table>
-<p>投与期間中央値は<span class="duration">20.7か月</span> vs <span class="duration">11.5か月</span>。PFS主要解析時のGrade 3以上の頻度は34% vs 45%で、追跡期間の異なる集計を混ぜない。間質性肺疾患と肺臓炎は報告用語ごとに示した。</p>
-<p>Osi群の中止理由には間質性肺疾患6例、肺臓炎5例、QT延長4例があった。Grade 3以上のQT延長は4例 vs 2例。死亡に至った事象のうち、治療との関連を否定できなかったのはOsi群0例、対照群2例（心膜炎、下痢）だった。</p>
+<ul class="points">
+<li><strong>投与期間</strong>　中央値は<span class="duration">20.7か月</span> vs <span class="duration">11.5か月</span>。</li>
+<li><strong>主要解析時</strong>　PFS主要解析時のGrade 3以上の頻度は34% vs 45%で、追跡期間の異なる集計を混ぜない。</li>
+<li><strong>集計方法</strong>　間質性肺疾患と肺臓炎は報告用語ごとに示した。</li>
+<li><strong>中止理由</strong>　Osi群の中止理由には間質性肺疾患6例、肺臓炎5例、QT延長4例があった。</li>
+<li><strong>QT延長</strong>　Grade 3以上のQT延長は4例 vs 2例。</li>
+<li><strong>治療関連死亡</strong>　死亡に至った事象のうち、治療との関連を否定できなかったのはOsi群0例、対照群2例（心膜炎、下痢）だった。</li>
+</ul>
+
 <h2 class="sec-h2" id="tab-clinical"><span>06</span>一次治療での位置づけ</h2>
-<p>FLAURAで直接比較したのは、第1世代TKIで開始する方法と、初めからOsiを使用する方法。増悪時に全員がOsiへ移行する治療順序との比較ではない。Osiに化学療法を加える意義や、<a href="mariposa.html">MARIPOSAの併用療法</a>との比較は別の試験で評価された。</p>
-<p>国内の肺癌診療ガイドライン2026年版は、Ex19delまたはL858R陽性、PS 0–1のⅣ期非小細胞肺癌で、一次治療のOsi単剤を弱く推奨している。併用療法の対象と有害事象は<a href="egfr-firstline.html">EGFR一次治療</a>にまとめた。</p>
-<h2 class="sec-h2" id="references"><span>07</span>原著・関連資料</h2>
-<ol class="refs"><li>Soria JC, Ohe Y, Vansteenkiste J, et al. Osimertinib in Untreated EGFR-Mutated Advanced Non-Small-Cell Lung Cancer. <em>N Engl J Med. 2018;378:113–125.</em> <a href="https://doi.org/10.1056/NEJMoa1713137">DOI 10.1056/NEJMoa1713137</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29151359/">PMID 29151359</a></li>
-<li>Ramalingam SS, Vansteenkiste J, Planchard D, et al. Overall Survival with Osimertinib in Untreated, EGFR-Mutated Advanced NSCLC. <em>N Engl J Med. 2020;382:41–50.</em> <a href="https://doi.org/10.1056/NEJMoa1913662">DOI 10.1056/NEJMoa1913662</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/31751012/">PMID 31751012</a></li>
-<li>Cho BC, Chewaskulyong B, Lee KH, et al. Osimertinib versus Standard of Care EGFR TKI as First-Line Treatment in Patients with EGFRm Advanced NSCLC: FLAURA Asian Subset. <em>J Thorac Oncol. 2019;14:99–106.</em> <a href="https://doi.org/10.1016/j.jtho.2018.09.004">DOI 10.1016/j.jtho.2018.09.004</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30240852/">PMID 30240852</a></li>
-<li>Chmielecki J, Gray JE, Cheng Y, et al. Candidate mechanisms of acquired resistance to first-line osimertinib in EGFR-mutated advanced non-small cell lung cancer. <em>Nat Commun. 2023;14:1070.</em> <a href="https://doi.org/10.1038/s41467-023-35961-y">DOI 10.1038/s41467-023-35961-y</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36849494/">PMID 36849494</a></li>
+<ul class="points">
+<li><strong>直接比較</strong>　初回治療のOsiと第1世代TKIを比較し、増悪後の全例にOsiを投与する逐次療法は検証していない。</li>
+<li><strong>併用療法</strong>　化学療法の上乗せや<a href="mariposa.html">MARIPOSAの併用療法</a>は別試験で評価した。</li>
+<li><strong>国内推奨</strong>　国内の肺癌診療ガイドライン2026年版は、Ex19delまたはL858R陽性、PS 0–1のⅣ期非小細胞肺癌で、一次治療のOsi単剤を弱く推奨している。併用療法の対象と有害事象は<a href="egfr-firstline.html">EGFR一次治療</a>にまとめた。</li>
+</ul>
+
+<h2 class="sec-h2" id="references"><span>07</span>参考文献</h2>
+<ol class="refs"><li>Soria JC, Ohe Y, Vansteenkiste J, et al. Osimertinib in Untreated EGFR-Mutated Advanced Non-Small-Cell Lung Cancer. <em>N Engl J Med. 2018;378:113–125.</em> <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa1713137">DOI 10.1056/NEJMoa1713137</a><a href="https://pubmed.ncbi.nlm.nih.gov/29151359/">PMID 29151359</a></div></li>
+<li>Ramalingam SS, Vansteenkiste J, Planchard D, et al. Overall Survival with Osimertinib in Untreated, EGFR-Mutated Advanced NSCLC. <em>N Engl J Med. 2020;382:41–50.</em> <div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa1913662">DOI 10.1056/NEJMoa1913662</a><a href="https://pubmed.ncbi.nlm.nih.gov/31751012/">PMID 31751012</a></div></li>
+<li>Cho BC, Chewaskulyong B, Lee KH, et al. Osimertinib versus Standard of Care EGFR TKI as First-Line Treatment in Patients with EGFRm Advanced NSCLC: FLAURA Asian Subset. <em>J Thorac Oncol. 2019;14:99–106.</em> <div class="ref-links"><a href="https://doi.org/10.1016/j.jtho.2018.09.004">DOI 10.1016/j.jtho.2018.09.004</a><a href="https://pubmed.ncbi.nlm.nih.gov/30240852/">PMID 30240852</a></div></li>
+<li>Chmielecki J, Gray JE, Cheng Y, et al. Candidate mechanisms of acquired resistance to first-line osimertinib in EGFR-mutated advanced non-small cell lung cancer. <em>Nat Commun. 2023;14:1070.</em> <div class="ref-links"><a href="https://doi.org/10.1038/s41467-023-35961-y">DOI 10.1038/s41467-023-35961-y</a><a href="https://pubmed.ncbi.nlm.nih.gov/36849494/">PMID 36849494</a></div></li>
 <li>ClinicalTrials.gov　<a href="https://clinicaltrials.gov/study/NCT02296125">NCT02296125</a></li>
 <li>日本肺癌学会．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html">EGFR変異陽性肺癌の一次治療</a></li>
 <li>PMDA．電子添文　<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">タグリッソ錠（2026年12月改訂）</a></li></ol>
-<p class="fine">最終更新　2026年12月23日</p>
+<p class="fine">最終更新　2026年12月24日</p>
 <nav class="route" aria-label="関連する解説"><a href="egfr-firstline.html">EGFR一次治療へ</a><a href="flaura2.html">FLAURA2</a><a href="mariposa.html">MARIPOSA</a><a href="egfr-resistance.html">EGFR-TKI耐性後</a></nav></main></div>
 <script>
 const items=[...document.querySelectorAll('.sidebar .sb-item')];
