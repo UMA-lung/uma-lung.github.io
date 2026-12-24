@@ -3,1344 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEYNOTE-671 詳細解説 — LungAtlas</title>
+<title>KEYNOTE-671｜切除可能非小細胞肺癌の周術期治療 — LungAtlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface2: #f4f2ec;
-  --border: #e3e1da;
-  --border2: #d3d1c7;
-  --green-dark: #0d5c3a;
-  --green-mid: #1a7a4e;
-  --green-light: #e4f0e8;
-  --green-pale: #f0f7f2;
-  --blue-dark: #0c3d6e;
-  --blue-light: #e3edf8;
-  --purple-dark: #3b2d7a;
-  --purple-light: #eeebfb;
-  --amber-dark: #6b3d00;
-  --amber-light: #fdf0d8;
-  --red-dark: #6b1c1c;
-  --red-light: #fce8e8;
-  --text: #1a1a18;
-  --text2: #57564f;
-  --text3: #8a8880;
-  --font: 'Inter', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --radius: 10px;
-  --radius-lg: 14px;
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
   --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
   --serif:'Source Serif 4','Noto Serif JP',serif;
 }
 /* 見出しserif（第2段階） */
 .art-h1,.sec-h2{font-family:var(--serif)}
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
 
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.6;
-}
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
 
-.layout { display: flex; min-height: calc(100vh - 52px); }
-
-.sidebar {
-  width: 220px; flex-shrink: 0; background: var(--surface);
-  border-right: 1px solid var(--border); padding: 20px 0;
-  position: sticky; top: 52px; height: calc(100vh - 52px); overflow-y: auto;
-}
-.sb-section { margin-bottom: 4px; }
-.sb-head {
-  font-size: 10px; font-weight: 600; letter-spacing: .07em;
-  color: var(--text3); padding: 8px 18px 4px; text-transform: uppercase;
-}
-.sb-item {
-  display: block; padding: 8px 18px; font-size: 12.5px; color: var(--text2);
-  text-decoration: none; border-left: 2px solid transparent;
-  transition: all .15s; cursor: pointer; line-height: 1.4;
-}
-.sb-item:hover { background: var(--green-pale); color: var(--green-dark); }
-.sb-item.active {
-  background: var(--green-light); color: var(--green-dark);
-  font-weight: 500; border-left-color: var(--green-mid);
-}
-.sb-sub {
-  display: block; padding: 5px 18px 5px 30px; font-size: 11.5px;
-  color: var(--text3); text-decoration: none; cursor: pointer; transition: color .15s;
-}
-.sb-sub:hover { color: var(--green-dark); font-weight: 500; }
-.sb-sub.active { color: var(--green-dark); font-weight: 500; }
-
-.main { flex: 1; padding: 28px 36px 60px; max-width: 900px; }
-
-.crumb { font-size: 11.5px; color: var(--text3); margin-bottom: 10px; }
-.crumb span { color: var(--green-mid); }
-.crumb a { color: var(--text3); text-decoration: none; }
-.crumb a:hover { color: var(--green-mid); }
-
-.updated {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: 11px; font-weight: 500; color: var(--green-dark);
-  background: var(--green-light); padding: 4px 12px;
-  border-radius: 20px; margin-bottom: 14px;
-}
-.updated::before { content: '↻'; font-size: 12px; }
-
-.art-h1 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
-
-.hero-banner {
-  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
-  color: #fff; border-radius: var(--radius-lg); padding: 22px 26px;
-  margin-bottom: 20px;
-}
-.hero-message {
-  font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 10px;
-}
-.hero-sub {
-  font-size: 12.5px; color: rgba(255,255,255,0.85); line-height: 1.8;
-}
-
-.lead {
-  font-size: 13.5px; color: var(--text2); line-height: 1.75;
-  padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
-}
-
-.sec-h2 {
-  font-size: 14px; font-weight: 600; color: var(--text);
-  margin: 28px 0 12px; display: flex; align-items: center; gap: 8px;
-}
-.sec-h2::before {
-  content: ''; display: block; width: 3px; height: 15px;
-  background: var(--green-mid); border-radius: 2px; flex-shrink: 0;
-}
-
-.sec-h3 {
-  font-size: 13px; font-weight: 600; color: var(--text2);
-  margin: 20px 0 10px; padding-left: 10px;
-  border-left: 2px solid var(--border2);
-}
-
-.note-box {
-  background: var(--surface2); border: 1px solid var(--border2);
-  border-radius: var(--radius); padding: 12px 14px;
-  font-size: 12.5px; color: var(--text2); line-height: 1.7;
-}
-.info-box {
-  background: var(--amber-light); border-left: 3px solid #d97a00;
-  border-radius: 0 8px 8px 0; padding: 11px 14px;
-  font-size: 12.5px; color: var(--amber-dark); line-height: 1.75; margin: 14px 0;
-}
-.caution-box {
-  background: var(--red-light); border-left: 3px solid #c0392b;
-  border-radius: 0 8px 8px 0; padding: 11px 14px;
-  font-size: 12.5px; color: var(--red-dark); line-height: 1.75; margin: 14px 0;
-}
-.tip-box {
-  background: var(--blue-light); border-left: 3px solid #1a6fbd;
-  border-radius: 0 8px 8px 0; padding: 11px 14px;
-  font-size: 12.5px; color: var(--blue-dark); line-height: 1.75; margin: 14px 0;
-}
-
-.trial-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); margin-bottom: 16px; overflow: hidden;
-}
-.tc-top { padding: 18px 20px 16px; border-bottom: 1px solid var(--border); }
-.tc-body { padding: 16px 20px; }
-.tc-meta {
-  display: flex; align-items: center; gap: 8px;
-  flex-wrap: wrap; margin-bottom: 10px;
-}
-.trial-link {
-  font-size: 13.5px; font-weight: 600; color: var(--green-dark);
-  text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-  font-family: var(--mono); letter-spacing: .01em;
-}
-.trial-link:hover { opacity: .7; }
-.trial-link .ext { font-size: 11px; opacity: .7; }
-.jbadge {
-  font-size: 10.5px; font-weight: 500; padding: 2px 9px;
-  border-radius: 8px; white-space: nowrap;
-}
-.j-nejm  { background: var(--blue-light); color: var(--blue-dark); }
-.j-lancet { background: var(--red-light); color: var(--red-dark); }
-.j-jco   { background: var(--purple-light); color: var(--purple-dark); }
-.j-annoncol { background: var(--amber-light); color: var(--amber-dark); }
-.ybadge {
-  font-size: 10.5px; color: var(--text3);
-  background: var(--surface2); padding: 2px 8px; border-radius: 8px;
-}
-.drug-title { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
-.drug-sub { font-size: 12.5px; color: var(--text2); margin-bottom: 12px; }
-
-.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 12px; }
-.stat { background: var(--green-pale); border-radius: 8px; padding: 10px 13px; }
-.stat-val { font-size: 17px; font-weight: 600; color: var(--green-dark); font-family: var(--mono); }
-.stat-label { font-size: 10.5px; color: var(--text3); margin-top: 2px; line-height: 1.4; }
-.stat-vs { font-size: 11px; color: var(--text2); margin-top: 2px; }
-
-.data-table {
-  width: 100%; border-collapse: collapse; font-size: 12.5px;
-  margin-bottom: 12px; overflow-x: auto; display: block;
-}
-.data-table th {
-  padding: 9px 12px; text-align: left; font-weight: 600; color: var(--text);
-  background: var(--surface2); border-bottom: 2px solid var(--border2);
-  white-space: nowrap;
-}
-.data-table td {
-  padding: 8px 12px; border-bottom: 1px solid var(--border);
-  color: var(--text2); vertical-align: top; line-height: 1.6;
-}
-.data-table tr:nth-child(even) td { background: var(--green-pale); }
-.data-table tr:last-child td { border-bottom: none; }
-.td-key { font-weight: 500; color: var(--text); white-space: nowrap; }
-.td-pembro { color: var(--green-dark); font-weight: 500; }
-.td-chemo { color: var(--text3); }
-
-sup.ref {
-  font-size: 9px; color: var(--green-dark); font-weight: 600;
-  vertical-align: super; font-family: var(--mono);
-}
-
-.ref-list {
-  list-style: none; counter-reset: ref-counter;
-  display: flex; flex-direction: column; gap: 8px;
-}
-.ref-list li {
-  counter-increment: ref-counter;
-  display: flex; gap: 8px; align-items: flex-start;
-  font-size: 11.5px; color: var(--text2); line-height: 1.65;
-}
-.ref-list li::before {
-  content: '[' counter(ref-counter) ']';
-  font-family: var(--mono); font-size: 10.5px; color: var(--green-dark);
-  font-weight: 600; flex-shrink: 0; padding-top: 1px;
-  min-width: 28px;
-}
-.ref-list a { color: var(--green-mid); text-decoration: none; }
-.ref-list a:hover { text-decoration: underline; }
-
-.trial-meta-row {
-  display: flex; gap: 8px; flex-wrap: wrap;
-  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
-}
-.trial-meta-item { background: var(--surface2); border-radius: 6px; padding: 6px 10px; font-size: 11px; }
-.meta-label { font-weight: 600; color: var(--text3); margin-right: 4px; }
-.meta-val { color: var(--text2); }
-.meta-val a { color: var(--green-dark); text-decoration: none; }
-
-.gl-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
-.gl-item {
-  display: flex; align-items: flex-start; gap: 8px;
-  border-radius: 8px; padding: 9px 13px; font-size: 12px; line-height: 1.65;
-}
-.gl-jp { background: var(--green-light); color: var(--green-dark); }
-.gl-us { background: var(--blue-light); color: var(--blue-dark); }
-.gl-eu { background: var(--purple-light); color: var(--purple-dark); }
-.gl-flag { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
-
-.trial-desc { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
-.body-text { font-size: 13px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
-
-.point-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.point-list li {
-  display: flex; gap: 8px; align-items: flex-start;
-  font-size: 12.5px; color: var(--text2); line-height: 1.65;
-}
-.point-list li::before { content: '•'; color: var(--green-mid); flex-shrink: 0; font-weight: 600; }
-.point-list.pros li::before { color: var(--green-dark); }
-.point-list.cons li::before { content: '△'; color: #c0392b; font-size: 11px; }
-
-.review-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 20px 22px; margin-bottom: 16px;
-}
-.review-half {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
-}
-.review-col {
-  background: var(--surface2); border-radius: var(--radius);
-  padding: 14px 16px;
-}
-.review-col-title {
-  font-size: 11.5px; font-weight: 600; margin-bottom: 10px;
-  letter-spacing: .03em;
-}
-.rc-pros { color: var(--green-dark); }
-.rc-cons { color: var(--red-dark); }
-
-.flow-diagram { margin: 4px 0; display: flex; flex-direction: column; gap: 10px; }
-.flow-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.flow-label {
-  font-size: 10.5px; font-weight: 600; color: var(--text3); min-width: 80px;
-  flex-shrink: 0; text-align: right; padding-right: 10px;
-  border-right: 2px solid var(--border2); line-height: 1.4;
-}
-.flow-box {
-  padding: 8px 12px; border-radius: 8px; font-size: 12px; line-height: 1.5;
-  text-align: center; border: 1px solid var(--border2); flex-shrink: 0;
-}
-.f-pembro { background: var(--green-pale); border-color: var(--green-mid); color: var(--green-dark); font-weight: 500; }
-.f-chemo { background: var(--blue-light); border-color: #5a9fd4; color: var(--blue-dark); }
-.f-surgery { background: var(--amber-light); border-color: #d97a00; color: var(--amber-dark); font-weight: 500; }
-.f-postop { background: var(--green-pale); border-color: var(--green-mid); color: var(--green-dark); font-weight: 500; }
-.f-postop-pbo { background: var(--surface2); border-style: dashed; color: var(--text3); font-size: 11px; }
-.flow-arr { font-size: 16px; color: var(--border2); flex-shrink: 0; padding: 0 2px; }
-
-.footer {
-  background: var(--surface); border-top: 1px solid var(--border);
-  padding: 20px 36px; font-size: 12px; color: var(--text3);
-  display: flex; align-items: center; justify-content: space-between;
-}
-.footer-logo { font-weight: 600; color: var(--text); }
-.footer-logo span { color: var(--green-mid); }
-
-@media (max-width: 768px) {
-  .sidebar { display: none; }
-  .main { padding: 20px 18px 40px; }
-  .stat-row { grid-template-columns: 1fr 1fr; }
-  .review-half { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-  .flow-row { gap: 4px; }
-  .flow-label { min-width: 60px; font-size: 10px; }
-}
-
-.mini-bar-section {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 16px;
-}
-.mini-bar-title { font-size: 11px; font-weight: 600; color: var(--text3); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
-.mini-bar-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.mini-bar-item { background: var(--surface2); border-radius: 8px; padding: 10px 14px; }
-.mini-bar-metric { font-size: 11.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-.mini-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
-.mini-bar-name { font-size: 10px; color: var(--text3); min-width: 50px; flex-shrink: 0; }
-.mini-bar-track { flex: 1; height: 12px; background: var(--border); border-radius: 3px; overflow: hidden; }
-.mini-bar-fill-pembro { height: 100%; background: var(--green-mid); border-radius: 3px; }
-.mini-bar-fill-chemo { height: 100%; background: #5a9fd4; border-radius: 3px; }
-.mini-bar-pct { font-size: 10.5px; font-weight: 600; color: var(--text); min-width: 38px; text-align: right; }
-
-.surgical-summary {
-  background: var(--green-pale); border: 1px solid var(--green-mid);
-  border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 16px;
-}
-.surgical-summary-title { font-size: 11px; font-weight: 600; color: var(--green-dark); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .06em; }
-.surgical-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.ss-item { font-size: 11.5px; }
-.ss-label { color: var(--text3); font-size: 10.5px; display: block; }
-.ss-val { font-weight: 600; color: var(--green-dark); }
-
-.checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
-.checklist-card { background: var(--surface2); border-radius: var(--radius); padding: 14px 16px; }
-.checklist-title { font-size: 11.5px; font-weight: 600; color: var(--green-dark); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border2); }
-.checklist-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
-.checklist-card ul li { font-size: 11px; color: var(--text2); line-height: 1.6; display: flex; gap: 6px; align-items: flex-start; }
-.checklist-card ul li::before { content: '□'; color: var(--green-mid); flex-shrink: 0; font-size: 12px; }
-@media (max-width: 768px) {
-  .mini-bar-grid { grid-template-columns: 1fr; }
-  .surgical-summary-grid { grid-template-columns: repeat(2, 1fr); }
-  .checklist-grid { grid-template-columns: 1fr; }
-}
-</style>
-  <link rel="stylesheet" href="mobile.css">
-
-  <link rel="stylesheet" href="article-journal.css">
-  <link rel="stylesheet" href="article-journal-v1.css">
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
 <style>
-.alt .main :is(.trial-card,.review-card,.review-col,.checklist-card,.tc-body,.tc-top,.tip-box,.info-box,.warn-box,.note-box){
- background:transparent;box-shadow:none;border:0;border-radius:0;padding:0;min-width:0}
-.alt .main :is(.tc-body,.tc-top,.review-card,.checklist-card){margin-block:16px}
-.alt .main :is(.data-table,.comp-table){width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.alt .main .data-table :is(th,td){color:var(--text2);font-size:14px;line-height:1.65;padding:9px;border:0;border-bottom:1px solid var(--border);background:transparent;vertical-align:top}
-.alt .main .data-table th{color:var(--green-dark);font-weight:600;background:var(--surface2)}
-.alt .main .data-table tr{background:transparent}
-.alt .main .tc-body{max-width:100%;overflow-x:auto}
-.alt .main :is(.point-list,.checklist,.refs-list) li{font-size:14px;line-height:1.8;overflow-wrap:anywhere}
-.alt .main .sec-h2{scroll-margin-top:80px}
-.alt .main :is(.drug-title,.drug-sub,.tc-meta,.tox-row){line-height:1.75;flex-wrap:wrap}
-.alt .main :is(.jbadge,.ybadge,.tox,.new-badge){background:transparent;border:0;padding:0 8px 0 0;color:var(--text2);font-size:13px}
-.alt .main .toc a{display:block;padding:7px 0}
-.alt .main .op-section{scroll-margin-top:80px}
-.alt .main .op-guide{margin:14px 0}
-.alt .main .op-back{display:none}
-@media(max-width:850px){.alt .main :is(.review-half,.checklist-grid){display:block}.alt .main .data-table{min-width:590px}}
-@media print{.alt .main .tc-body{overflow:visible}.alt .main .data-table{min-width:0}.alt .main .data-table :is(th,td){font-size:9pt;padding:3px;white-space:normal}}
-</style>
-<style>
-.alt .main{min-width:0}
-.alt .main .art-h1{text-wrap:balance;line-height:1.35}
-.alt .main .updated{display:block;margin:6px 0 12px;color:#52645c;font-size:12px}
-.updated summary{cursor:pointer;width:fit-content}
-.updated summary::marker{color:#617469}
-.alt .main .opening{border-bottom:0}
-.alt .main .toc summary{cursor:pointer;padding:10px 0}
-.alt .main .table-scroll{max-width:100%;overscroll-behavior-x:contain}
-.alt .main .table-scroll:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
-@media screen and (min-width:851px){.alt .layout>.sidebar{max-height:calc(100vh - 66px);overflow-y:auto}}
-@media screen and (max-width:850px){
-.alt .main .table-scroll{background:linear-gradient(to left,var(--bg) 60%,transparent) right/32px 100% no-repeat local,linear-gradient(to left,#16362722,transparent) right/12px 100% no-repeat scroll}
-.alt .main .toc{border-block:1px solid var(--border);margin:18px 0;padding:0}
-.alt .main .toc a{padding:9px 0}
-.alt .footer{flex-wrap:wrap;gap:8px}
-}
-.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
-.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
-html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
-.alt .main :is(h2,h3,h4,[id]){scroll-margin-top:72px}
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
 
-.alt .main .art-h1 .title-treatment{display:block;font-size:.76em;margin-top:5px}
-.alt .main .schedule{min-width:0;table-layout:fixed}
-.alt .main .schedule th:first-child{width:22%}
-.alt .main .schedule tbody th,.alt .main .data-table .td-key{white-space:normal}
-.alt .main .schedule :is(th,td){overflow-wrap:anywhere;line-height:1.6!important}
-.alt .main .tc-body{overflow:visible}
-.alt .main .tc-body>.table-scroll{margin-block:12px}
-.alt .main :is(.caution-box,.note-box,.info-box,.warn-box){border:0!important;padding:0!important;background:transparent!important;font-size:14px!important;line-height:1.8!important;color:var(--text2)!important}
-.alt .main .data-table{table-layout:auto}
-@media(max-width:600px){
-.alt .main .schedule :is(th,td){padding:8px 5px}
-.alt .main .schedule th:first-child{width:21%}
-.alt .main .schedule tbody th{white-space:normal}
-.alt .main .data-table tr>:first-child{min-width:108px!important;max-width:155px}
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+.main{min-width:0}.main .sec-h2{scroll-margin-top:84px}.main .fine{color:#505f56!important}.main .comp-table td{white-space:normal}.main .comp-table{min-width:510px}.main .comp-table th{white-space:normal}.main .comp-table td,.main .comp-table th{font-variant-numeric:tabular-nums}.main .comp-table caption{text-align:left;color:var(--green-dark);font-weight:600;padding:8px 0}.main .table-scroll{overflow-x:auto;max-width:100%}.main .extra summary{color:var(--green-dark);cursor:pointer;font-weight:600}.main figure svg{width:100%;height:auto;display:block}.main .series-links{row-gap:7px}.main .refs{overflow-wrap:anywhere}.main .refs a{max-width:100%}
+@media print{.main .comp-table{min-width:0;font-size:10pt}.main details>*{display:block}}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+.main .d-plot{margin:20px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.d-plot figcaption{font-weight:600;color:var(--green-dark)}
+.d-line{display:grid;grid-template-columns: minmax(9em,1fr) 1.4fr 10.6em;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #d6dfd6}
+.d-bar{height:22px;position:relative;margin:0 8px}
+.d-bar:before{content:"";position:absolute;left:75%;top:-7px;bottom:-7px;border-left:1px dashed #62746b}
+.d-bar i{position:absolute;top:10px;height:2px;background:#14603c}
+.d-bar b{position:absolute;top:6px;transform:translateX(-50%);width:10px;height:10px;background:#0d5c3a}
+.d-bar span{position:absolute;transform:translateX(-50%);font-size:12px}
+.d-val{text-align:right}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll{overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;gap:6px;text-align:right;grid-template-columns:42% minmax(0,1fr)}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
+.d-line{grid-template-columns:1fr auto;gap:2px;font-size:13px}
+.d-bar{grid-row:2;grid-column:1/-1;margin:0 12px}
+.d-bar:before{top:0;bottom:0}
 }
-</style>
-</head>
-<body>
-
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:calc(50% - 8px);border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main .duration,.main .interval{white-space:nowrap;font-variant-numeric:tabular-nums}
+.main .methods{margin:16px 0;padding-block:10px;border-block:1px solid var(--border)}
+.main .methods summary{font-size:14px}
+.main .methods[open] summary{margin-bottom:10px}
+@media(max-width:540px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.lung-note .speech:before{top:20px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.lung-note .speech:before{display:none}.main .methods>summary{list-style:none}.main .methods>*{display:block}}
+.main .rates{margin:20px 0;padding:14px 0;border-block:1px solid #b5c9bc;break-inside:avoid}
+.main .rates figcaption{font-weight:600;color:#174c35;margin-bottom:10px}
+.main .rates div{display:grid;grid-template-columns:minmax(6em,30%) 1fr 4em;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.rates i{background:#e4ebe5;height:12px}.rates b{display:block;height:100%;background:#237553}.rates div:nth-of-type(even) b{background:#607787}
+.rates strong{text-align:right;font-variant-numeric:tabular-nums}
+.main .schedule{margin:16px 0}.schedule dt{color:#16553d;font-weight:600}.schedule dd{margin:4px 0 12px;padding-left:12px;border-left:2px solid #aac7b5}
+.main .schedule span{white-space:nowrap}
+@media print{.rates{print-color-adjust:exact}}
+</style><style>
+.f2row{display:grid;grid-template-columns:4em 1fr 4em;gap:8px;align-items:center;margin:6px 0}
+.f2row i{background:#e2e7e2;height:15px}.f2row b{display:block;height:100%;background:#176343}.f2row:last-child b{background:#667887}
+.f2row span{text-align:right}.main li{overflow-wrap:anywhere}
+@media print{.f2row{print-color-adjust:exact}}
+</style><style>
+.forest{display:grid;grid-template-columns:12em 1fr 3em;align-items:center;gap:12px;padding:5px 0}
+.forest div{position:relative;height:24px;background:linear-gradient(90deg,transparent 66.45%,#879888 66.45% 66.95%,transparent 66.95%)}
+.forest i,.forest b{position:absolute;background:#116441;top:11px;height:2px}
+.forest b{top:7px;width:10px;height:10px;transform:translateX(-50%)}
+.forest small{position:relative;display:block;height:1.6em}
+.forest small span{position:absolute;transform:translateX(-50%)}
+.forest small span:nth-child(2){left:33.333%}
+.forest small span:nth-child(3){left:66.667%}
+.forest small span:nth-child(4){left:100%}
+.f2links{display:flex;gap:8px 18px;flex-wrap:wrap;padding:16px 0;border-block:1px solid #c8d4c9;margin:24px 0}
+.main .f2links a{padding:6px 0}
+@media print{.f2links{display:none}.main .extra>p{display:block}}
+@media(max-width:600px){.forest{grid-template-columns:36% 1fr 2.6em;gap:8px;font-size:12px}.forest small{font-size:11px}}
+@media print{.forest{print-color-adjust:exact}.d-plot{break-inside:avoid}}
+h3[id],li[id]{scroll-margin-top:86px}.main .comp-table td,.main .comp-table th{overflow-wrap:anywhere}
+.main #references+ol{padding-left:1.6em}
+.main #references+ol li{margin:0 0 1em;line-height:1.65}
+.main .ref-links{display:flex;flex-wrap:wrap;gap:0 1.2em;font-size:14px;margin-top:4px}
+.main .ref-links a{min-width:0;overflow-wrap:anywhere;padding:3px 0}
+.main #references+ol li:target{background:#ecf3e9}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong{color:#16553d}
+.main ul.points strong{font-weight:600}
+</style></head><body>
 <div id="nav-placeholder"></div>
 <script>
-fetch('nav.html')
-  .then(function(r){ return r.text(); })
-  .then(function(h){
-    const placeholder = document.getElementById('nav-placeholder');
-    placeholder.innerHTML = h;
-    const notice = placeholder.querySelector('.disclaimer-footer');
-    if (notice) {
-      const policy = document.createElement('details');
-      policy.className = 'guide-policy';
-      const label = document.createElement('summary');
-      label.textContent = '免責事項・AI使用方針';
-      policy.append(label);
-      notice.before(policy);
-      policy.append(notice);
-    }
-    if (!document.getElementById('la-mobile')) {
-      var s = document.createElement('script');
-      s.id  = 'la-mobile';
-      s.src = 'mobile.js';
-      document.body.appendChild(s);
-    }
-  });
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
 </script>
-
 <div class="layout">
-  <aside class="sidebar">
-    <div class="sb-section">
-      <div class="sb-head">薬物療法</div>
-      <div style="padding:2px 18px 4px">
-        <div style="font-size:10.5px;color:var(--text3);padding:4px 0 2px">1次治療</div>
-        <a class="sb-sub" href="driver-positive.html">変異陽性 NSCLC</a>
-        <a class="sb-sub" href="driver-negative.html">変異陰性 NSCLC</a>
-      </div>
-      <a class="sb-item" href="perioperative.html">周術期薬物療法</a>
-      <a class="sb-item" href="cm816.html">CheckMate 816 詳細</a>
-      <a class="sb-item active" href="kn671.html">KEYNOTE-671 詳細</a>
-    </div>
-    <div class="sb-section">
-      <div class="sb-head">このページ</div>
-      <a class="sb-sub" href="#trial-overview">試験概要</a>
-      <a class="sb-sub" href="#background">01　試験背景</a>
-      <a class="sb-sub" href="#design">02　試験デザイン・患者背景</a>
-      <a class="sb-sub" href="#regimen-details">03　治療レジメン</a>
-      <a class="sb-sub" href="#primary-data">04　有効性と解析時点</a>
-      <a class="sb-sub" href="#followup">05　中間解析と長期追跡</a>
-      <a class="sb-sub" href="#surgical-outcomes">06　手術実施率と切除成績</a>
-      <a class="sb-sub" href="#downstaging">07　リンパ節と原発巣の病期変化</a>
-      <a class="sb-sub" href="#postop-death">08　術後30日・90日以内の死亡</a>
-      <a class="sb-sub" href="#surgery-non-completion">09　手術に至らなかった理由</a>
-      <a class="sb-sub" href="#adjuvant-therapy">10　術後補助療法と後治療</a>
-      <a class="sb-sub" href="#safety">11　安全性</a>
-      <a class="sb-sub" href="#ae-details">12　有害事象の内訳</a>
-      <a class="sb-sub" href="#subgroup">13　サブグループ解析</a>
-      <a class="sb-sub" href="#pdl1-detail">14　PD-L1発現別の解析</a>
-      <a class="sb-sub" href="#pcr-surrogate">15　病理学的完全奏効と生存期間</a>
-      <a class="sb-sub" href="#qol">16　健康関連QOL</a>
-      <a class="sb-sub" href="#vs-cm816">17　CheckMate 816との試験設計の違い</a>
-      <a class="sb-sub" href="#checklist">18　治療前後の確認事項</a>
-      <a class="sb-sub" href="#neutral-review">19　結果の解釈と限界</a>
-      <a class="sb-sub" href="#references">20　参考文献</a>
-    </div>
-  </aside>
 
-  <main class="main">
-    <div class="crumb"><a href="index.html#chemo">薬物療法</a> › <a href="perioperative.html">周術期薬物療法</a> › <span>KEYNOTE-671</span></div>
-    <details class="updated"><summary>最終更新 2026年12月21日</summary>術式別の死亡数と術後治療の開始・完了例数を追記</details>
-    <h1 class="art-h1" id="trial-overview">KEYNOTE-671<span class="title-treatment">周術期ペムブロリズマブ療法</span></h1>
-    <div class="opening"><p>KEYNOTE-671は、切除可能なⅡ～ⅢB期（N2）の非小細胞肺癌797例を対象とした。術前のシスプラチン併用化学療法にペムブロリズマブまたはプラセボを加え、術後も同じ割付で最大13サイクル投与した。</p>
-    <p><a href="#followup">第2回中間解析</a>で死亡のハザード比は0.72（95%信頼区間 0.56–0.93、片側p＝0.0052）だった。術後に再度割り付けていないため、<a href="#adjuvant-therapy">術後投与</a>だけの効果は分離できない。</p></div>
-    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#background">01　試験背景</a><a class="sb-item" href="#design">02　試験デザイン・患者背景</a><a class="sb-item" href="#regimen-details">03　治療レジメン</a><a class="sb-item" href="#primary-data">04　有効性と解析時点</a><a class="sb-item" href="#followup">05　中間解析と長期追跡</a><a class="sb-item" href="#surgical-outcomes">06　手術実施率と切除成績</a><a class="sb-item" href="#downstaging">07　リンパ節と原発巣の病期変化</a><a class="sb-item" href="#postop-death">08　術後30日・90日以内の死亡</a><a class="sb-item" href="#surgery-non-completion">09　手術に至らなかった理由</a><a class="sb-item" href="#adjuvant-therapy">10　術後補助療法と後治療</a><a class="sb-item" href="#safety">11　安全性</a><a class="sb-item" href="#ae-details">12　有害事象の内訳</a><a class="sb-item" href="#subgroup">13　サブグループ解析</a><a class="sb-item" href="#pdl1-detail">14　PD-L1発現別の解析</a><a class="sb-item" href="#pcr-surrogate">15　病理学的完全奏効と生存期間</a><a class="sb-item" href="#qol">16　健康関連QOL</a><a class="sb-item" href="#vs-cm816">17　CheckMate 816との試験設計の違い</a><a class="sb-item" href="#checklist">18　治療前後の確認事項</a><a class="sb-item" href="#neutral-review">19　結果の解釈と限界</a><a class="sb-item" href="#references">20　参考文献</a></details>
-
-    <h2 class="sec-h2" id="background"><span>01</span>試験背景</h2>
-    <div class="note-box">
-      切除可能NSCLCでは、根治切除後も一定割合が再発する。1994年以降30年にわたり、周術期化学療法による上乗せは限定的（5年生存の絶対的改善は数%程度）で、有意なOS改善を示した周術期・術前レジメンは存在しなかった。免疫チェックポイント阻害薬を術前（腫瘍が体内に存在し腫瘍特異的T細胞応答を惹起しやすい時点）と術後（微小残存病変の制御）の両方に用いる「周術期」アプローチが、単独アプローチを上回る可能性が仮説とされた。KEYNOTE-671は、術前ペムブロリズマブ＋化学療法に術後ペムブロリズマブ単剤を加えた周術期レジメンの有効性を検証する目的で計画された。なお本試験は、術前免疫療法と術後免疫療法それぞれの寄与を分離評価する設計ではない（原著が明示的に限界として記載）。
-    </div>
-
-    <!-- 試験デザイン・患者背景 -->
-    <h2 class="sec-h2" id="design"><span>02</span>試験デザイン・患者背景</h2>
-
-    <h3 class="sec-h3">投与スケジュール</h3>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="投与スケジュール" tabindex="0"><table class="comp-table schedule">
-<thead><tr><th scope="col">時期</th><th scope="col">ペムブロリズマブ群<br>397例</th><th scope="col">対照群<br>400例</th></tr></thead>
-<tbody><tr><th scope="row">術前</th><td>ペムブロリズマブ 200 mg</td><td>プラセボ</td></tr>
-<tr><th scope="row">併用療法</th><td colspan="2">シスプラチンを含む化学療法とともに3週ごとに4サイクル</td></tr>
-<tr><th scope="row">手術</th><td colspan="2">初回投与から20週以内（4サイクル完遂例）</td></tr>
-<tr><th scope="row">術後</th><td>ペムブロリズマブ単剤</td><td>プラセボ</td></tr>
-<tr><th scope="row">投与期間</th><td colspan="2">術後4～12週に開始し、3週ごとに最大13サイクル</td></tr></tbody></table></div>
-        <div class="note-box" style="margin-top:12px">
-          術前と術後を合わせて最大17サイクル。無作為化は病期（II vs III）・PD-L1 TPS（&lt;50% vs ≥50%）・組織型（扁平 vs 非扁平）・地域（東アジア vs その他）で層別化。
-        </div>
-      </div>
-    </div>
-
-    <h3 class="sec-h3">適格基準</h3>
-    <div class="trial-card">
-      <div class="tc-body">
-        <ul class="point-list">
-          <li>前治療歴のない病理学的確定切除可能NSCLC</li>
-          <li>Stage II・IIIA・IIIB(N2：同側縦隔または気管分岐下リンパ節≥1個転移)（AJCC第8版）</li>
-          <li>外科コンサルト・治験医評価で切除可能と判断</li>
-          <li>PD-L1発現を問わない（中央検査で22C3 pharmDx評価）</li>
-          <li>ECOG PS 0–1（無作為化前10日以内）</li>
-        </ul>
-        <div class="note-box" style="margin-top:10px">
-          <strong>主な除外基準：</strong>2年以内に全身治療を要した活動性自己免疫疾患、免疫抑制を要する病態、ステロイドを要した間質性肺疾患または肺臓炎の既往。<strong>EGFR変異・ALK転座は必須除外とされず、実際に少数が登録された</strong>（EGFR陽性：ペムブロ14例/プラセボ19例、ALK陽性：12例/9例）。EGFR/ALK検査は治験医裁量で局所実施され、大半は「不明」であった。ドライバー変異陽性例はサブグループ解析で確定的な解釈を行うには少数すぎ（ALK陽性は計21例で30例未満のためフォレストプロットから除外）、実臨床ではEGFR/ALK等のドライバー検索を行い、陽性例では対応するTKI戦略（術後オシメルチニブ・アレクチニブ等）を優先的に検討する。
-        </div>
-      </div>
-    </div>
-
-    <h3 class="sec-h3">患者背景（Baseline Characteristics・ITT集団）</h3>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="患者背景（Baseline Characteristics・ITT集団）" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">項目</th>
-              <th>ペムブロ群（n=397）</th>
-              <th>プラセボ群（n=400）</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">年齢中央値</td><td>63歳（26–83）</td><td>64歳（35–81）</td></tr>
-            <tr><td class="td-key">65歳以上</td><td>44.3%</td><td>46.5%</td></tr>
-            <tr><td class="td-key">男性</td><td>70.3%</td><td>71.0%</td></tr>
-            <tr><td class="td-key">東アジア</td><td>31.0%</td><td>30.2%</td></tr>
-            <tr><td class="td-key">Stage III</td><td>70.3%（IIIA 54.7%／IIIB 15.6%）</td><td>69.8%（IIIA 56.2%／IIIB 13.5%）</td></tr>
-            <tr><td class="td-key">N2</td><td>42.3%</td><td>46.8%</td></tr>
-            <tr><td class="td-key">非扁平上皮</td><td>56.9%</td><td>56.8%</td></tr>
-            <tr><td class="td-key">PD-L1 TPS ≥50%</td><td>33.2%</td><td>33.5%</td></tr>
-            <tr><td class="td-key">PD-L1 TPS 1–49%</td><td>32.0%</td><td>28.8%</td></tr>
-            <tr><td class="td-key">PD-L1 TPS &lt;1%</td><td>34.8%</td><td>37.8%</td></tr>
-            <tr><td class="td-key">現/既喫煙</td><td>86.4%</td><td>88.3%</td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:8px">出典：NEJM 2023 Table 1<sup class="ref">[1]</sup>。両群でバランス良好。黒人は全体で2%（797例中16例）と少数だが、米国登録例78例中では10%（8例）を占めた。</div>
-      </div>
-    </div>
-
-    <h3 class="sec-h3">エンドポイント定義</h3>
-    <div class="trial-card">
-      <div class="tc-body">
-        <ul class="point-list">
-          <li><strong>EFS</strong>（event-free survival）：無作為化から、計画手術を妨げる局所進行・切除不能・RECIST v1.1による進行/再発（治験医評価）・全死亡のいずれか最初の事象までの期間。<strong>共同主要評価項目</strong>。</li>
-          <li><strong>OS</strong>（overall survival）：無作為化から全死亡までの期間。<strong>共同主要評価項目</strong>。</li>
-          <li><strong>mPR</strong>（major pathologic response）：切除原発巣・郭清リンパ節の残存生存腫瘍細胞≤10%。盲検下中央病理判定。<strong>主要副次評価項目</strong>。</li>
-          <li><strong>pCR</strong>（病理学的完全奏効）：切除原発巣・郭清リンパ節に浸潤癌なし（ypT0/Tis ypN0）。盲検下中央病理判定。<strong>主要副次評価項目</strong>。</li>
-        </ul>
-        <div class="note-box" style="margin-top:10px">
-          <strong>多重性制御：</strong>familywise type I error 0.025（片側）をEFS・OS・mPR・pCRの4仮説で厳密に制御。各仮説の初期α配分はEFS 0.01・OS 0.0148・mPR 0.0001・pCR 0.0001。EFS/mPR/pCRが棄却されればOS検定に全αを配分。第2回中間解析でのOS優越境界は片側p=0.0054。CheckMate 816（共同主要：pCR・EFS）と異なり、KEYNOTE-671の共同主要評価項目は<strong>EFSとOS</strong>である点に注意。
-        </div>
-      </div>
-    </div>
-
-    <!-- 治療レジメン -->
-    <h2 class="sec-h2" id="regimen-details"><span>03</span>治療レジメン</h2>
-    <p class="body-text">
-      KEYNOTE-671では、術前にペムブロリズマブ 200 mgを3週ごとに投与し、組織型に応じたシスプラチンベース化学療法と4サイクル併用した。手術後はペムブロリズマブ単剤を3週ごとに最大13サイクル投与した。化学療法はシスプラチンを基盤とし、組織型によりペメトレキセドまたはゲムシタビンが併用された。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="治療レジメン" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:160px">相</th>
-              <th style="min-width:260px">レジメン</th>
-              <th style="min-width:150px">投与スケジュール</th>
-              <th style="min-width:170px">注意点</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">術前（非扁平上皮）</td>
-              <td>ペムブロリズマブ 200 mg + CDDP 75 mg/m² + PEM 500 mg/m²</td>
-              <td>q3w × 4 cycles</td>
-              <td>CDDP適応・腎機能・PEM適応（葉酸/B12補充）を確認</td>
-            </tr>
-            <tr>
-              <td class="td-key">術前（扁平上皮）</td>
-              <td>ペムブロリズマブ 200 mg + CDDP 75 mg/m² + GEM 1,000 mg/m²（day1, 8）</td>
-              <td>q3w × 4 cycles</td>
-              <td>GEMはday1/8投与。骨髄抑制に注意</td>
-            </tr>
-            <tr>
-              <td class="td-key">術後</td>
-              <td>ペムブロリズマブ 200 mg 単剤</td>
-              <td>q3w × 最大13 cycles</td>
-              <td>術後4〜12週以内に開始。irAEに注意</td>
-            </tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-          用量・スケジュールはNEJM 2023本文に準拠<sup class="ref">[1]</sup>。手術はlobectomy・bilobectomy・pneumonectomy・sleeve lobectomy/pneumonectomy（胸壁合併切除の有無を問わず）が許容され、楔状切除・区域切除は不可。縦隔リンパ節（N2）郭清が推奨された。<strong>本試験はシスプラチンベースに限定</strong>されたが、転移期データに基づき結果はカルボプラチンベースにも一般化可能と原著が記載し、各国の承認もこれを反映している。
-        </div>
-        <div class="info-box" style="margin-top:10px">
-          <strong>術前・術後の寄与の分離不可：</strong>本試験は術前免疫療法と術後免疫療法を一体の「周術期レジメン」として検証したもの。術前・術後それぞれの効果を分離するには、術前ペムブロ＋術後プラセボ、術前プラセボ＋術後ペムブロの2群を加えた大規模デザインが必要であり、本試験単独では術後ペムブロリズマブ単剤の上乗せ効果を定量できない（原著が明示）。
-        </div>
-      </div>
-    </div>
-
-    <!-- 主要データ表 -->
-    <h2 class="sec-h2" id="primary-data"><span>04</span>有効性と解析時点</h2>
-<p>無イベント生存期間（EFS）は第1回中間解析でHR 0.58（95%信頼区間 0.46–0.72）だった。第2回中間解析の更新値は0.59（0.48–0.72）で、同時点の全生存期間（OS）は事前に定めた片側有意水準0.0054を満たした。<sup class="ref">[1,2]</sup></p>
-
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="有効性と解析時点" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">項目</th>
-              <th style="min-width:180px">ペムブロ＋化学療法</th>
-              <th style="min-width:140px">化学療法＋プラセボ</th>
-              <th style="min-width:230px">解釈・出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">pCR率</td>
-              <td class="td-pembro">18.1%（95%CI 14.5–22.3）</td>
-              <td class="td-chemo">4.0%（2.3–6.4）</td>
-              <td>差14.2%（10.1–18.7）, p&lt;0.0001<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">mPR率</td>
-              <td class="td-pembro">30.2%（25.7–35.0）</td>
-              <td class="td-chemo">11.0%（8.1–14.5）</td>
-              <td>差19.2%（13.9–24.7）, p&lt;0.0001<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">EFS中央値（第1回中間解析）</td>
-              <td class="td-pembro">未到達（95%CI 34.1–NR）</td>
-              <td class="td-chemo">17.0か月（14.3–22.0）</td>
-              <td>中央値25.2か月時点<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">EFS HR（第1回中間解析）</td>
-              <td class="td-pembro">0.58（0.46–0.72）</td>
-              <td class="td-chemo">—</td>
-              <td>p&lt;0.001。24か月EFS率 62.4% vs 40.6%<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">EFS中央値（第2回中間解析）</td>
-              <td class="td-pembro">47.2か月（32.9–NR）</td>
-              <td class="td-chemo">18.3か月（14.8–22.1）</td>
-              <td>36か月EFS率 54% vs 35%<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">EFS HR（第2回中間解析）</td>
-              <td class="td-pembro">0.59（0.48–0.72）</td>
-              <td class="td-chemo">—</td>
-              <td>中央値36.6か月時点。EFSは前回有意のため正式検定なし<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">36か月OS率（第2回中間解析）</td>
-              <td class="td-pembro">71%（66–76）</td>
-              <td class="td-chemo">64%（58–69）</td>
-              <td>OS差7ポイント<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">OS HR（第2回中間解析）</td>
-              <td class="td-pembro">0.72（0.56–0.93）</td>
-              <td class="td-chemo">—</td>
-              <td>片側p=0.0052（境界0.0054）。統計学的有意<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">OS中央値（第2回中間解析）</td>
-              <td class="td-pembro">未到達</td>
-              <td class="td-chemo">52.4か月（45.7–NR）</td>
-              <td>ペムブロ群は中央値・95%CI下限とも未到達<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">試験内手術実施率（術前治療開始例）</td><td>82.1%（325/396）</td><td>79.4%（317/399）</td><td>第2回中間解析・手術解析 [2,3]</td>
-
-            </tr>
-            <tr>
-              <td class="td-key">R0切除率（手術施行例中）</td>
-              <td class="td-pembro">92.0%</td>
-              <td class="td-chemo">84.2%</td>
-              <td>手術施行例を分母<sup class="ref">[1,3]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">Grade 3–5 治療関連AE</td>
-              <td class="td-pembro">44.9%（第1回）／45%（第2回）</td>
-              <td class="td-chemo">37.3%／38%</td>
-              <td>as-treated集団<sup class="ref">[1,2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">Grade ≥3 免疫関連AE</td>
-              <td class="td-pembro">5.8%（第1回）／7%（第2回）</td>
-              <td class="td-chemo">1.5%／2%</td>
-              <td>ペムブロ群で増加<sup class="ref">[1,2]</sup></td>
-            </tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:8px">
-          OS中央値の対照群「52.4か月」は第2回中間解析（Lancet 2024）の値。第1回中間解析（NEJM 2023）時点では対照群OS中央値45.5か月と報告されており、追跡期間が異なる別カットの値である点に注意。
-        </div>
-      </div>
-    </div>
-
-    <!-- 長期追跡データ -->
-    <h2 class="sec-h2" id="followup"><span>05</span>中間解析と長期追跡</h2>
-    <p class="body-text">
-      KEYNOTE-671は複数回の解析が報告されている。<strong>事前に規定した有意水準を満たしたのは、EFSが第1回中間解析（NEJM 2023）、OSが第2回中間解析（Lancet 2024）</strong>である。それ以降の4年・5年追跡は探索的解析（統計学的検定なし）として報告された。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="中間解析と長期追跡" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">解析時点</th>
-              <th style="min-width:130px">追跡中央値</th>
-              <th style="min-width:160px">EFS HR</th>
-              <th style="min-width:160px">OS HR</th>
-              <th style="min-width:160px">出典・位置づけ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">第1回中間解析（IA1）</td>
-              <td>25.2か月</td>
-              <td class="td-pembro">0.58（0.46–0.72）（事前規定の検定）</td>
-              <td>OS未達（p=0.02・境界未達）</td>
-              <td>NEJM 2023<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">第2回中間解析（IA2）</td>
-              <td>36.6か月</td>
-              <td class="td-pembro">0.59（0.48–0.72）</td>
-              <td class="td-pembro">0.72（0.56–0.93）（事前規定の検定）</td>
-              <td>Lancet 2024<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">4年追跡（探索的）</td>
-              <td>41.1か月</td>
-              <td class="td-pembro">0.57（0.47–0.69）</td>
-              <td class="td-pembro">0.73（0.58–0.92）</td>
-              <td>ESMO IO 2024<sup class="ref">[4]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">5年追跡（探索的）</td>
-              <td>60.4か月</td>
-              <td class="td-pembro">0.58（0.48–0.69）</td>
-              <td class="td-pembro">0.74（0.59–0.92）</td>
-              <td>ESMO 2025 LBA67<sup class="ref">[5]</sup></td>
-            </tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-          4年・5年は探索的（検定なし）。5年追跡時点（ESMO 2025）の探索的数値：5年OS率 64.6%（95%CI 59.5–69.2）vs 53.6%（48.3–58.6）、対照群OS中央値70.7か月、5年EFS率 49.9% vs 26.5%、新たな安全性シグナルなし<sup class="ref">[5]</sup>。HR点推定値は時点間で概ね安定。
-        </div>
-        <div class="info-box" style="margin-top:8px">
-          <strong>制限時間平均生存（RMST）：</strong>第2回中間解析の感度解析では、60か月時点のRMSTがペムブロ群46.6か月 vs 対照群42.5か月（差4.2か月、95%CI 1.1–7.3）。比例ハザード性の検証として報告された<sup class="ref">[2]</sup>。
-        </div>
-      </div>
-    </div>
-
-    <!-- 外科アウトカム -->
-    <h2 class="sec-h2" id="surgical-outcomes"><span>06</span>手術実施率と切除成績</h2>
-<p>無作為化されたのはペムブロリズマブ群397例、プラセボ群400例で、術前治療を開始したのはそれぞれ396例と399例だった。このうち325例と317例が手術を受けた。手術時期や切除断端の解析は、手術を受けた患者に限られる。<sup class="ref">[2,3]</sup></p>
-    <p>手術遅延の定義は術前治療の回数で異なる。4サイクル投与例では初回投与から20週を超えた場合、1～3サイクル投与例では最終投与から8週を超えた場合を遅延とした。<sup class="ref">[3]</sup></p>
-
-    <h3 class="sec-h3">術式・アプローチ・手術時期（手術集団）</h3>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="術式・アプローチ・手術時期（手術集団）" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:220px">外科アウトカム</th>
-              <th style="min-width:160px">ペムブロ群（n=325）</th>
-              <th style="min-width:140px">プラセボ群（n=317）</th>
-              <th style="min-width:130px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">手術遅延（規定超過）</td><td class="td-pembro">4.9%（16例）</td><td class="td-chemo">7.6%（24例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">うちAEによる遅延</td><td>3.1%（10例）</td><td>2.5%（8例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">無作為化→手術 中央値</td><td>15.4週</td><td>15.4週</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">最終術前投与→手術 中央値</td><td>5.9週</td><td>5.6週</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">Lobectomy</td><td class="td-pembro">78.8%（256例）</td><td class="td-chemo">75.1%（238例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">Bilobectomy</td><td>8.0%（26例）</td><td>8.2%（26例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">Pneumonectomy（肺全摘）</td><td>11.4%（37例）</td><td>12.3%（39例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">その他（開胸等）</td><td>1.8%（6例）</td><td>4.4%（14例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">入院期間中央値</td><td>8日（1–50）</td><td>8日（1–65）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-手術例の入院期間中央値は両群とも8日だった。術式と手術時期の解析は、群間の同等性を検証する目的では行われていない。
-        </div>
-      </div>
-    </div>
-
-    <h3 class="sec-h3">完全切除（surgical completeness・病期別）</h3>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="完全切除（surgical completeness・病期別）" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">切除完全性</th>
-              <th style="min-width:160px">ペムブロ群</th>
-              <th style="min-width:140px">プラセボ群</th>
-              <th style="min-width:130px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">R0（全体）</td><td class="td-pembro">92.0%（299例）</td><td class="td-chemo">84.2%（267例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">R0（Stage II）</td><td class="td-pembro">94.9%</td><td class="td-chemo">86.4%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">R0（Stage III）</td><td class="td-pembro">90.7%</td><td class="td-chemo">83.2%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">R1</td><td>5.2%（17例）</td><td>9.8%（31例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">R2</td><td>1.2%（4例）</td><td>1.3%（4例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">切除不能（術中判明）</td><td>1.5%（5例）</td><td>4.7%（15例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-R0切除を得たのはペムブロリズマブ群299/325例、プラセボ群267/317例だった。切除断端の状態は割付後に決まるため、R0切除例に限った比較から治療効果の差を断定できない。
-        </div>
-      </div>
-    </div>
-
-    <!-- 病期ダウンステージ -->
-    <h2 class="sec-h2" id="downstaging"><span>07</span>リンパ節と原発巣の病期変化</h2>
-    <p class="body-text">
-      術前ペムブロリズマブは、リンパ節・原発巣・全体病期のいずれでもダウンステージを増加させた。特にN（リンパ節）ダウンステージは臨床的に重要であり、ペムブロリズマブ群でより高頻度であった。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="リンパ節と原発巣の病期変化" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:220px">ダウンステージ（手術集団）</th>
-              <th style="min-width:160px">ペムブロ群</th>
-              <th style="min-width:140px">プラセボ群</th>
-              <th style="min-width:130px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">Nダウンステージ（あり）</td><td class="td-pembro">38.9%</td><td class="td-chemo">28.4%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">うち pN0 へのダウンステージ</td><td class="td-pembro">34.3%</td><td class="td-chemo">23.4%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">Tダウンステージ（あり）</td><td class="td-pembro">69.5%</td><td class="td-chemo">47.9%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">うち T0（術後）</td><td class="td-pembro">28.7%</td><td class="td-chemo">6.6%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">全体病期ダウンステージ</td><td class="td-pembro">69.2%</td><td class="td-chemo">47.5%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">うち病期0（術後）</td><td class="td-pembro">27.4%</td><td class="td-chemo">6.9%</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-          術前ペムブロリズマブは、リンパ節・原発巣・全体病期のダウンステージをいずれも増加させた。これは病理学的奏効（pCR/mPR）の高さと整合する。ただしダウンステージは記述的所見であり、術後治療の要否を直接規定するものではない。
-        </div>
-      </div>
-    </div>
-
-    <!-- 術後90日以内死亡 -->
-    <h2 class="sec-h2" id="postop-death"><span>08</span>術後30日・90日以内の死亡</h2>
-    <p class="body-text">
-      第2回中間解析時に手術を受けていた642例を対象に、術後30日以内と90日以内の全死亡を集計した。術後30日以内の死亡8例はすべて手術関連と判定された。<sup class="ref">[3]</sup>
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="術後30日・90日以内の死亡" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">術後死亡</th>
-              <th style="min-width:160px">ペムブロリズマブ群</th>
-              <th style="min-width:140px">プラセボ群</th>
-              <th style="min-width:130px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">術後30日以内死亡</td><td class="td-pembro">6/325（1.8%）</td><td class="td-chemo">2/317（0.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">術後90日以内死亡（累積）</td><td class="td-pembro">13/325（4.0%）</td><td class="td-chemo">5/317（1.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">肺葉・二葉切除後90日以内</td><td>10/282（3.5%）</td><td>4/264（1.5%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">肺全摘後90日以内</td><td>3/37（8.1%）</td><td>1/39（2.6%）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="caution-box" style="margin-top:10px">
-          <strong>術後30日以内死亡の死因（ペムブロ群6例）：</strong>肺塞栓2例、術中動脈損傷による肺出血・肺敗血症・呼吸不全・敗血症性ショック各1例——いずれも手術関連と判定。<strong>プラセボ群2例：</strong>肺炎・呼吸不全各1例（手術関連）。31〜90日の追加死亡（ペムブロ7例・プラセボ3例）は手術関連ではなく、悪性腫瘍進行3例、心停止・肺出血・免疫関連肺疾患（治験薬関連）・原因不明各1例（ペムブロ群）等。
-        </div>
-        <div class="note-box" style="margin-top:8px">
-          術式別の死亡数は原著の手術例数と公表割合から算出した。肺全摘後の死亡は両群合わせて4例だった。術式は無作為に割り付けられておらず、少数例の比較から薬剤や術式による死亡リスクの差は判断できない。
-        </div>
-      </div>
-    </div>
-
-    <!-- 手術未施行理由 -->
-    <h2 class="sec-h2" id="surgery-non-completion"><span>09</span>手術に至らなかった理由</h2>
-    <p class="body-text">
-      術前治療を受けたペムブロリズマブ群の<strong>6.3%</strong>が、術前相のAEにより手術を受けなかった（外科解析論文）。NEJM本文・FDA labelでも、AEによる手術未施行は約6%と報告されている。手術キャンセルに至ったirAE/輸注反応による治療中止は1.8%（7例）で、その内訳は免疫関連肺疾患・心筋炎・大腸炎・筋炎・間質性肺疾患(2例)・呼吸困難・肺臓炎であった。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="手術に至らなかった理由" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:260px">手術関連の中断・遅延（ペムブロ群）</th>
-              <th style="min-width:140px">割合</th>
-              <th style="min-width:180px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">術前相AEにより手術未施行</td><td class="td-pembro">6.3%（25例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">irAE/輸注反応による治療中止</td><td class="td-pembro">1.8%（7例）</td><td>Ann Thorac Surg<sup class="ref">[3]</sup></td></tr>
-            <tr><td class="td-key">術後治療を受けられず（AE）</td><td class="td-pembro">19例（術後）</td><td>NEJM Fig.1<sup class="ref">[2]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-          手術未施行の理由は疾患進行・AE・患者/医師判断・切除不能などに分かれ、同義ではない。Lancet試験プロファイル（Fig.1）では、ペムブロ群で「手術意図なく術前治療中止」31例（AE 16例・進行5例・同意撤回6例等）、「術前完遂も手術未施行」23例（AE 8例・進行10例等）が報告されている。術前治療を行っても一定割合が予定手術に至らない点は、術前治療の選択時に考慮すべきである。
-        </div>
-      </div>
-    </div>
-
-    <!-- 術後・後治療 -->
-    <h2 class="sec-h2" id="adjuvant-therapy"><span>10</span>術後補助療法と後治療</h2>
-<p>術後の試験薬を1回以上投与した患者と、予定した13回を完了した患者を区別する。以下は術前治療を開始した患者を分母とした第2回中間解析の集計である。<sup class="ref">[2]</sup></p>
-    <div class="table-scroll" role="region" aria-label="術前治療開始後の経過" tabindex="0"><table class="comp-table"><caption>術前治療開始後の経過</caption><thead><tr><th scope="col">治療段階</th><th scope="col">ペムブロリズマブ群（396例）</th><th scope="col">プラセボ群（399例）</th></tr></thead><tbody>
-<tr><th scope="row">試験内手術</th><td>325例（82.1%）</td><td>317例（79.4%）</td></tr>
-<tr><th scope="row">術後投与を開始</th><td>290例（73%）</td><td>267例（67%）</td></tr>
-<tr><th scope="row">術後13回を完了</th><td>191例（48%）</td><td>174例（44%）</td></tr></tbody></table></div>
-    <p>術後の試験薬は再発後の後治療とは別に集計されている。以下の後治療は無作為化した患者全体が対象となる。</p>
-
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="術後補助療法と後治療" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:240px">後治療（ITT集団）</th>
-              <th style="min-width:160px">ペムブロ群</th>
-              <th style="min-width:140px">プラセボ群</th>
-              <th style="min-width:130px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">何らかの後治療</td><td class="td-pembro">30%（118/397）</td><td class="td-chemo">52%（208/400）</td><td>Lancet 2024<sup class="ref">[2]</sup></td></tr>
-            <tr><td class="td-key">うち PD-1/PD-L1阻害薬</td><td class="td-pembro">8%（30例）</td><td class="td-chemo">29%（114例）</td><td>Lancet 2024<sup class="ref">[2]</sup></td></tr>
-            <tr><td class="td-key">進行/再発例での後治療</td><td>80%（99/124）</td><td>86%（178/208）</td><td>Lancet 2024<sup class="ref">[2]</sup></td></tr>
-            <tr><td class="td-key">進行/再発例でのPD-1/L1</td><td>21%（26例）</td><td>50%（104例）</td><td>Lancet 2024<sup class="ref">[2]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-          対照群では再発後にPD-1/PD-L1阻害薬を受けた患者が多く（進行/再発例の50%）、これは対照群の一部が「救済免疫療法」を受けたことを意味する。OSの解釈では、対照群の後治療（クロスオーバー的ICI使用を含む）の影響を考慮する必要がある。原著は、対照群の後治療は局所再発・遠隔転移に対する世界標準を反映したものと記載。周術期ICI戦略（KN671）・術前のみICI戦略（CM816）・術後のみICI戦略（IMpower010・PEARLS/KN091）の直接比較データは存在しないため、戦略間の優劣は断定しない。
-        </div>
-        <div class="info-box" style="margin-top:8px">
-          <strong>術後治療の寄与に関する探索的所見：</strong>術後時点からのランドマーク解析（postrandomization因子・要注意）では、術後治療を受けた患者では周術期ペムブロリズマブがOSを改善したが、術後治療を受けなかった患者では明確なOS便益がみられなかった。両群とも術後治療を受けた患者の方がEFS・OSが長かった。これは術前・術後の両相が便益に寄与する可能性を排除しないが、術後因子に基づく探索的解析であり、確定的結論には別デザインの試験が必要（原著が明示）。
-        </div>
-      </div>
-    </div>
-
-    <!-- 安全性 -->
-    <h2 class="sec-h2" id="safety"><span>11</span>安全性</h2>
-    <p class="body-text">
-      ペムブロリズマブ追加によりGrade 3–5治療関連AEは数値上やや増加した（44.9% vs 37.3%、第1回中間解析）。免疫関連AEの割合はペムブロリズマブ群で高かった（全grade 25.3% vs 10.5%、Grade≥3 5.8% vs 1.5%）。最も多いirAEは甲状腺機能低下・亢進・肺臓炎であった。健康関連QOLは周術期を通じて対照群と差がなく、新たな安全性シグナルは報告されていない。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="安全性" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:260px">安全性項目（as-treated）</th>
-              <th style="min-width:150px">ペムブロ群（n=396）</th>
-              <th style="min-width:140px">プラセボ群（n=399）</th>
-              <th style="min-width:160px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">治療関連AE（any grade）</td><td class="td-pembro">96.7%</td><td class="td-chemo">95.0%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">Grade 3–5 治療関連AE</td><td class="td-pembro">44.9%</td><td class="td-chemo">37.3%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">重篤 治療関連AE</td><td class="td-pembro">17.7%</td><td class="td-chemo">14.3%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">治療関連死亡</td><td class="td-pembro">4例（1.0%）</td><td class="td-chemo">3例（0.8%）</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">全治療中止に至るAE</td><td class="td-pembro">12.6%</td><td class="td-chemo">5.3%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">免疫関連AE/輸注反応（any grade）</td><td class="td-pembro">25.3%</td><td class="td-chemo">10.5%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">Grade ≥3 免疫関連AE</td><td class="td-pembro">5.8%</td><td class="td-chemo">1.5%</td><td>NEJM 2023<sup class="ref">[1]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="caution-box" style="margin-top:10px">
-          <strong>治療関連死亡の死因：</strong>ペムブロ群4例＝免疫関連肺疾患・肺炎・心臓突然死（術前/手術相 各1例）、心房細動（術後相1例）。プラセボ群3例＝急性冠症候群・肺炎・肺出血（いずれも術前/手術相）。免疫関連死亡はペムブロ群の肺臓炎1例。
-        </div>
-        <div class="caution-box" style="margin-top:8px">
-          <strong>irAEの管理：</strong>最も多いirAEは甲状腺機能低下・亢進・肺臓炎（術前/手術相・術後相とも）。術前相のirAEは手術時期・ステロイド使用・周術期感染リスクに影響しうる。術後相でも長期にわたるirAE監視（甲状腺機能・肝酵素・クレアチニンの定期評価）が必要。術後相のGrade≥3治療関連AEはペムブロ12%（34/290）vs プラセボ6%（16/267）と、術後ペムブロリズマブ単剤の負担が反映される。
-        </div>
-      </div>
-    </div>
-
-    <!-- AE Details -->
-    <h2 class="sec-h2" id="ae-details"><span>12</span>有害事象の内訳</h2>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="有害事象の内訳" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:200px">治療関連AE</th>
-              <th style="min-width:150px">ペムブロ any/G3-4</th>
-              <th style="min-width:150px">プラセボ any/G3-4</th>
-              <th style="min-width:120px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">悪心</td><td class="td-pembro">54.3% / 2.0%</td><td class="td-chemo">51.1% / 1.5%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">好中球減少</td><td class="td-pembro">42.2% / 20.7%</td><td class="td-chemo">41.9% / 19.5%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">貧血</td><td class="td-pembro">36.1% / 7.3%</td><td class="td-chemo">33.8% / 5.5%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">白血球減少</td><td class="td-pembro">28.0% / 5.3%</td><td class="td-chemo">24.6% / 5.5%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">倦怠感</td><td class="td-pembro">27.3% / 1.5%</td><td class="td-chemo">23.6% / 0.8%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">血小板減少</td><td class="td-pembro">18.7% / 5.1%</td><td class="td-chemo">18.5% / 6.0%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">皮疹</td><td class="td-pembro">11.4% / 0.8%</td><td class="td-chemo">6.5% / 0%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-            <tr><td class="td-key">ALT上昇</td><td class="td-pembro">12.9% / 1.8%</td><td class="td-chemo">7.8% / 1.0%</td><td>NEJM<sup class="ref">[1]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-          手術を受けた患者で、手術期に有害事象を認めた割合はペムブロリズマブ群71.1%、プラセボ群71.3%だった。<sup class="ref">[1]</sup>
-        </div>
-      </div>
-    </div>
-
-    <!-- サブグループ解析 -->
-    <h2 class="sec-h2" id="subgroup"><span>13</span>サブグループ解析</h2>
-    <div class="info-box">
-      以下のサブグループ解析はいずれも探索的であり、本試験は各サブグループでの治療効果差を検出する検出力を持たない。多重比較の調整も行われていない。原著は「すべてのEFS・OSサブグループで95%CIが全体集団のそれと重なった」と明記しており、HRは点推定値として参考にとどめる。30例未満のサブグループ（ALK転座陽性21例）はフォレストプロットから除外。EGFR陽性（計33例）も少数で確定的解釈は不可。
-    </div>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="サブグループ解析" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:180px">サブグループ</th>
-              <th style="min-width:220px">所見（EFS/OS）</th>
-              <th style="min-width:160px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">Stage II</td>
-              <td>EFS HR 0.65（0.42–1.01）／OS HR 0.67（0.41–1.10）。EFSは便益方向だがCI上限が1に接近</td>
-              <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">Stage III</td>
-              <td>EFS HR 0.54（0.42–0.70）／OS（III N2）HR 0.74（0.51–1.07）。主たる構成集団</td>
-              <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">扁平上皮 / 非扁平上皮</td>
-              <td>EFS HR 0.57（扁平）/ 0.58（非扁平）。組織型別のサブグループ解析。</td>
-              <td>NEJM<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">N status（N0/N1/N2）</td>
-              <td>リンパ節転移別の探索的解析で、EFSのHRはN0で0.58、N1で0.56、N2で0.63だった。</td>
-              <td>Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">65歳以上 / 非喫煙 / 東アジア / 非白人</td>
-              <td>OSの相対的便益が点推定値上、明確さが低下（OS未成熟が一因の可能性）。EFSは便益方向</td>
-              <td>Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">EGFR陽性 / ALK陽性</td>
-              <td>少数（EGFR計33例・ALK計21例）。ALKは30例未満でフォレストプロット除外。確定的解釈不可</td>
-              <td>NEJM<sup class="ref">[1]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">pCR / mPR 達成</td>
-              <td>達成例でEFS便益がより顕著（後述のpCRサロゲートの項を参照）</td>
-              <td>NEJM<sup class="ref">[1]</sup></td>
-            </tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
-
-    <!-- PD-L1別 HR -->
-    <h2 class="sec-h2" id="pdl1-detail"><span>14</span>PD-L1発現別の解析</h2>
-    <p class="body-text">
-      PD-L1発現が高いほど相対的便益が大きい傾向が、EFS・OSいずれでも一貫して観察された。ただし全カテゴリーでHRはペムブロリズマブ群を支持し、95%CIは互いに重なる。原著は「PD-L1低発現でも便益方向だが、確実性は相対的に限定的」と慎重に解釈している。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="PD-L1発現別の解析" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:160px">PD-L1 TPS</th>
-              <th style="min-width:200px">EFS HR（第1回中間解析）</th>
-              <th style="min-width:200px">OS HR（第2回中間解析）</th>
-              <th style="min-width:120px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="td-key">TPS ≥50%</td>
-              <td class="td-pembro">0.42（0.28–0.65）</td>
-              <td class="td-pembro">0.55（0.33–0.92）</td>
-              <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">TPS 1–49%</td>
-              <td class="td-pembro">0.51（0.34–0.75）</td>
-              <td>0.69（0.44–1.07）</td>
-              <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">TPS &lt;1%</td>
-              <td>0.77（0.55–1.07）</td>
-              <td>0.91（0.63–1.32）</td>
-              <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">TPS &lt;50%（参考）</td>
-              <td class="td-pembro">0.64（0.49–0.82）</td>
-              <td class="td-pembro">0.79（0.60–1.06）</td>
-              <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-            <tr>
-              <td class="td-key">TPS ≥1%（参考）</td>
-              <td class="td-pembro">0.47（0.36–0.63）</td>
-              <td class="td-pembro">0.62（0.45–0.87）</td>
-              <td>NEJM<sup class="ref">[1]</sup> / Lancet<sup class="ref">[2]</sup></td>
-            </tr>
-          </tbody>
-        </table></div>
-        <div class="info-box" style="margin-top:10px">
-          <strong>解釈上の注意：</strong>PD-L1低発現（TPS &lt;1%）ではEFS HR 0.77・OS HR 0.91と便益の確実性が相対的に低下する。ただし95%CIは全体集団と重なり、原著は「すべての場合でHRはペムブロリズマブ群を支持し、CIは互いに重なる」と記載。PD-L1別HRは治療適応を決める確定的閾値ではない。CheckMate 816でもPD-L1陰性例で便益が限定的との探索的所見があり、複数の周術期ICI試験で「PD-L1高発現でより大きな便益」の傾向は一貫している。事前規定外サブグループ（TPS 1–49%・≥1%・&lt;1%）も含まれる点に注意。
-        </div>
-      </div>
-    </div>
-
-    <!-- pCRサロゲート論 -->
-    <h2 class="sec-h2" id="pcr-surrogate"><span>15</span>病理学的完全奏効と生存期間</h2>
-    <div class="trial-card">
-      <div class="tc-body">
-        <p class="body-text">
-          KEYNOTE-671の探索的解析（NEJM Fig.3）では、pCR/mPR達成例でEFSの便益がより顕著であった。一方、pCR/mPR非達成例でも便益が認められた点が重要である：
-        </p>
-        <ul class="point-list">
-          <li><strong>pCR達成例：</strong>EFS HR 0.33（95%CI 0.09–1.22）／<strong>pCR非達成例：</strong>0.69（0.55–0.85）</li>
-          <li><strong>mPR達成例：</strong>EFS HR 0.54（0.24–1.22）／<strong>mPR非達成例：</strong>0.73（0.58–0.92）</li>
-        </ul>
-        <p class="body-text" style="margin-top:8px">
-          注目すべきは、<strong>pCR非達成例でのEFS HRがCheckMate 816（0.84, 95%CI 0.61–1.17）よりKEYNOTE-671（0.69, 0.55–0.85）で良好だった</strong>点で、原著はこれを「術後（adjuvant）相が便益に寄与する可能性を示唆する」と慎重に記載している（ただしクロススタディ比較は注意）。代替エンドポイントとして確立するには：
-        </p>
-        <ul class="point-list cons">
-          <li>pCR/mPR達成群は治療で選択された集団であり、奏効自体が予後良好な腫瘍生物学を反映する可能性。</li>
-          <li>pCR非達成例でも便益がみられ、効果が病理学的奏効のみを介するとは限らない。</li>
-          <li>規制当局レベルで代替エンドポイントとして扱うには複数試験のtrial-level surrogacy検証が必要。</li>
-          <li>KEYNOTE-671ではpCR/mPRは主要副次評価項目であり、共同主要評価項目はEFSとOS。</li>
-          <li>pCR達成例にも本試験では術後ペムブロリズマブが投与されており、術後治療省略の可否は未解決。</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- QoL -->
-    <h2 class="sec-h2" id="qol"><span>16</span>健康関連QOL</h2>
-    <p class="body-text">
-      Lancet 2024では、EORTC QLQ-C30/LC13による患者報告アウトカム（PRO）が報告された。周術期ペムブロリズマブは、術前相・術後相のいずれでも全般的健康状態/QOL（GHS/QoL）を悪化させなかった。
-    </p>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="健康関連QOL" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:240px">GHS/QoL（ベースラインからの変化）</th>
-              <th style="min-width:160px">ペムブロ群</th>
-              <th style="min-width:140px">プラセボ群</th>
-              <th style="min-width:130px">出典</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">術前相 week11（LSM変化）</td><td>−9.3点</td><td>−10.7点</td><td>Lancet<sup class="ref">[2]</sup></td></tr>
-            <tr><td class="td-key">術後相 week10（LSM変化）</td><td>−1.5点</td><td>−3.7点</td><td>Lancet<sup class="ref">[2]</sup></td></tr>
-            <tr><td class="td-key">改善または安定の割合</td><td class="td-pembro">59%（54–64）</td><td class="td-chemo">52%（47–57）</td><td>Lancet<sup class="ref">[2]</sup></td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-          両群とも術前相でQOLが低下（化学療法・腫瘍症状の影響）し、術後相でほぼベースラインに回復。10点閾値での群間差はなく、術後ペムブロリズマブ単剤（対照群は無治療）でもQOLは悪化しなかった。原著は「irAEは術後相で対照群より多いが、QOLには悪影響を及ぼさない」と結論。なおQLQ-LC13は切除不能例向けに開発された指標であり、切除可能集団での使用には限界がある（原著が言及）。
-        </div>
-      </div>
-    </div>
-
-    <!-- CM816との比較 -->
-    <h2 class="sec-h2" id="vs-cm816"><span>17</span>CheckMate 816との試験設計の違い</h2>
-    <div class="caution-box">
-      <strong>直接比較は存在しない：</strong>CheckMate 816とKEYNOTE-671を直接比較したランダム化試験は存在しない。以下は両試験のデザイン・報告値を並置したもので、数値を横並びに比較して優劣を結論することはできない。適格基準（病期範囲・AJCC版）、治療相（術前のみ vs 周術期）、サイクル数、化学療法レジメン、薬剤（nivolumab vs pembrolizumab）、解析時点・成熟度がいずれも異なる。
-    </div>
-    <div class="trial-card">
-      <div class="tc-body">
-        <div class="table-scroll" role="region" aria-label="CheckMate 816との試験設計の違い" tabindex="0"><table class="data-table">
-          <thead>
-            <tr>
-              <th style="min-width:160px">項目</th>
-              <th style="min-width:200px">CheckMate 816</th>
-              <th style="min-width:200px">KEYNOTE-671</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="td-key">薬剤</td><td>ニボルマブ</td><td>ペムブロリズマブ</td></tr>
-            <tr><td class="td-key">治療戦略</td><td>術前のみ（術後ICIなし）</td><td>周術期（術前＋術後単剤）</td></tr>
-            <tr><td class="td-key">術前サイクル数</td><td>3サイクル</td><td>4サイクル</td></tr>
-            <tr><td class="td-key">術後免疫療法</td><td>なし</td><td>ペムブロリズマブ単剤 最大13サイクル</td></tr>
-            <tr><td class="td-key">対象病期</td><td>IB（≥4cm）–IIIA（AJCC第7版）</td><td>II–IIIA–IIIB(N2)（AJCC第8版）</td></tr>
-            <tr><td class="td-key">共同主要評価項目</td><td>pCR・EFS</td><td>EFS・OS</td></tr>
-            <tr><td class="td-key">EGFR/ALK陽性</td><td>適格基準で除外</td><td>必須除外なし（少数登録・解析対象外）</td></tr>
-            <tr><td class="td-key">pCR率</td><td>24.0% vs 2.2%</td><td>18.1% vs 4.0%</td></tr>
-            <tr><td class="td-key">OS HR（検定時点）</td><td>0.72（最終解析・p=0.048）</td><td>0.72（第2回中間解析・片側p=0.0052）</td></tr>
-            <tr><td class="td-key">pCR非達成例 EFS HR</td><td>0.84（0.61–1.17）</td><td>0.69（0.55–0.85）</td></tr>
-            <tr><td class="td-key">白金製剤</td><td>シスプラチンまたはカルボプラチン</td><td>シスプラチンベース（カルボにも一般化可）</td></tr>
-          </tbody>
-        </table></div>
-        <div class="note-box" style="margin-top:10px">
-両試験で死亡のHRは0.72だった。CheckMate 816は最終解析、KEYNOTE-671は第2回中間解析の値で、対象病期や治療期間も異なる。両レジメンの効果が同等とは判断できない。
-        </div>
-        <div class="tip-box" style="margin-top:8px">
-          周術期NSCLCのICI試験は、KN671・AEGEAN（デュルバルマブ）・CheckMate 77T（ニボルマブ）・Neotorch（トリパリマブ）・RATIONALE-315（チスレリズマブ）など複数が陽性結果を報告。KEYNOTE-671はこのうち最初に統計学的に有意なOS改善を示した試験である（原著が記載）。これらの相互比較も間接比較に留まる。
-        </div>
-      </div>
-    </div>
-
-    <!-- 治療前後の確認事項 -->
-    <h2 class="sec-h2" id="checklist"><span>18</span>治療前後の確認事項</h2>
-    <div class="checklist-grid">
-      <div class="checklist-card">
-        <div class="checklist-title">Before Treatment：治療開始前</div>
-        <ul>
-          <li>EGFR変異・ALK融合等のドライバー遺伝子を確認する（陽性例ではTKI戦略を優先検討）</li>
-          <li>PD-L1 TPSを評価する（高発現でより大きな便益傾向。低発現でも便益方向だが確実性は限定的）</li>
-          <li>切除可能性を呼吸器外科・腫瘍内科・放射線診断科で確認する</li>
-          <li>N2症例・bulky N2・multiple N2では手術適応を慎重に検討する</li>
-          <li>CDDP適応を確認する（腎機能・聴力・PS・末梢神経障害・併存症）</li>
-          <li>PEM適応を確認する（非扁平上皮・腎機能・葉酸/B12補充）</li>
-          <li>ICI注意例を確認する（間質性肺炎・自己免疫疾患・臓器移植歴・ステロイド使用）</li>
-          <li>術前4サイクル＋術後最大13サイクルの全体スケジュール・通院負担を共有する</li>
-        </ul>
-      </div>
-      <div class="checklist-card">
-        <div class="checklist-title">Before Surgery：手術前</div>
-        <ul>
-          <li>術前治療後のCT/PET-CTで腫瘍縮小・リンパ節変化・炎症性変化を評価する</li>
-          <li>RECIST上の進行だけでなく、pseudoprogressionや炎症性変化も鑑別する</li>
-          <li>irAE・肺臓炎・感染症・薬剤性肺障害の有無を確認する（手術未施行AEの一因は間質性肺疾患）</li>
-          <li>ステロイド使用歴・免疫抑制薬使用歴を確認する</li>
-          <li>肺門・縦隔リンパ節周囲の炎症・線維化を想定する</li>
-          <li>静脈血栓塞栓症リスクを確認する（術前相で3.3%報告）</li>
-          <li>予定術式に応じて周術期のリスクを説明する</li>
-        </ul>
-      </div>
-      <div class="checklist-card">
-        <div class="checklist-title">After Surgery：術後</div>
-        <ul>
-          <li>pCR・mPR・残存viable tumor割合を確認する</li>
-          <li>ypTNM・R0/R1/R2・リンパ節ダウンステージを確認する</li>
-          <li>術後ペムブロリズマブ開始時期（術後4〜12週）を計画する</li>
-          <li>術後相のirAE（甲状腺・肝・肺・消化管）を長期に監視する</li>
-          <li>術後相のGrade≥3 AE（ペムブロ12% vs プラセボ6%）と完遂率を記録する</li>
-          <li>pCR達成例でも本試験では術後ペムブロリズマブが投与されている点に留意する</li>
-          <li>ドライバー変異が後から判明した場合は個別に再検討する</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- 総合評価 -->
-    <h2 class="sec-h2" id="neutral-review"><span>19</span>結果の解釈と限界</h2>
-    <div class="review-card">
-      <div class="review-half">
-        <div class="review-col">
-          <div class="review-col-title rc-pros">強み</div>
-          <ul class="point-list pros">
-            <li>EFSとOSの両方を共同主要評価項目とし、いずれも検定済みで有意差を示した</li>
-            <li>周術期ICI試験として最初に統計学的に有意なOS改善を示した</li>
-            <li>PD-L1発現を問わず登録し、幅広い切除可能NSCLC（Stage II–IIIB N2）を対象</li>
-            <li>大規模（n=797）・189施設・二重盲検・プラセボ対照の堅牢なデザイン</li>
-            <li>R0切除率・リンパ節ダウンステージがペムブロリズマブ群で高い（92% vs 84%）</li>
-            <li>組織型別のEFSと健康関連QOLを評価</li>
-            <li>術前ペムブロリズマブは手術選択・時期・入院期間に悪影響を与えない</li>
-          </ul>
-        </div>
-        <div class="review-col">
-          <div class="review-col-title rc-cons">留意点・限界</div>
-          <ul class="point-list cons">
-            <li>術前相と術後相の効果を分離評価する設計ではない（術後上乗せ効果は不明）</li>
-            <li>術前のみ（CM816）と周術期（KN671）の直接比較データはない</li>
-            <li>Grade ≥3 irAEがペムブロリズマブ群で増加（5.8% vs 1.5%）</li>
-            <li>術後最大1年の追加投与に伴う通院・毒性・コスト負担</li>
-            <li>PD-L1 &lt;1%（OS HR 0.91）・高齢・非喫煙・東アジアでOSの確実性が低下（OS未成熟）</li>
-            <li>EGFR変異・ALK融合陽性例は少数で、各集団での効果の推定には限界がある</li>
-            <li>肺全摘例が少なく、術式別の死亡リスクの推定には限界がある</li>
-            <li>対照群の後治療（進行例の50%がICI）がOS解釈に影響しうる</li>
-            <li>追跡期間は早期病期試験としてまだ短い（原著が限界として記載）</li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- 参考文献 -->
-    <h2 class="sec-h2" id="references"><span>20</span>参考文献</h2>
-    <div class="trial-card">
-      <div class="tc-body">
-        <ol class="ref-list">
-          <li>Wakelee H, Liberman M, Kato T, et al. Perioperative Pembrolizumab for Early-Stage Non–Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2023;389(6):491-503. <a href="https://pubmed.ncbi.nlm.nih.gov/37272513/" target="_blank" rel="noopener">PMID: 37272513</a>. doi:10.1056/NEJMoa2302983（第1回中間解析：EFS HR 0.58・pCR 18.1%・mPR 30.2%・PD-L1別EFS HR・治療関連AE・患者背景・手術アウトカム）</li>
-          <li>Spicer JD, Garassino MC, Wakelee H, et al. Neoadjuvant pembrolizumab plus chemotherapy followed by adjuvant pembrolizumab compared with neoadjuvant chemotherapy alone in patients with early-stage non-small-cell lung cancer (KEYNOTE-671): a randomised, double-blind, placebo-controlled, phase 3 trial. <em>Lancet.</em> 2024;404(10459):1240-1252. <a href="https://pubmed.ncbi.nlm.nih.gov/39288781/" target="_blank" rel="noopener">PMID: 39288781</a>. doi:10.1016/S0140-6736(24)01756-2（第2回中間解析：OS HR 0.72・PD-L1別OS HR・後治療・QOL・安全性）</li>
-          <li>Liberman M, Jones DR, Wakelee H, et al. Clinical Characteristics and Surgical Outcomes of Patients Receiving Perioperative Pembrolizumab in KEYNOTE-671. <em>Ann Thorac Surg.</em> 2026;121(2):281-289. doi:10.1016/j.athoracsur.2025.10.016（外科アウトカム：術式・R0・手術遅延・ダウンステージ・術後30/90日死亡・術式別死亡率）</li>
-          <li>KEYNOTE-671 4-year follow-up. ESMO Immuno-Oncology Congress 2024（4年追跡・探索的：OS HR 0.73・EFS HR 0.57・48か月OS率68.0% vs 56.7%）.</li>
-          <li>Wakelee H, et al. 5-year update of KEYNOTE-671. ESMO Congress 2025, LBA67（5年追跡・探索的：OS HR 0.74・5年OS率64.6% vs 53.6%・5年EFS率49.9% vs 26.5%・新規シグナルなし）.</li>
-          <li>1210P. Subgroup analyses of the phase III KEYNOTE-671 study. <em>Ann Oncol.</em> 2024;35(suppl_2)（ESMO 2024：PD-L1別・病期別・組織型別サブグループ解析）.</li>
-          <li>KEYTRUDA Prescribing Information（FDA label）. Merck, 2024/2025. 参照：<a href="https://www.keytrudahcp.com/efficacy/nsclc-perioperative-regimen/" target="_blank" rel="noopener">keytrudahcp.com（KEYNOTE-671）</a>（アクセス日：2026年6月19日）.</li>
-        </ol>
-      </div>
-    </div>
-
-    <!-- 関連ページ -->
-    <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border)">
-      <div style="font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.05em;text-transform:uppercase;margin-bottom:12px">関連ページ</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a href="perioperative.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
-          ← 周術期薬物療法 概要（CM816・KN671・AEGEAN）
-        </a>
-        <a href="cm816.html" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);background:var(--green-light);padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:500">
-          CheckMate 816 詳細 →
-        </a>
-      </div>
-    </div>
-
-  </main>
-</div>
-
-<footer class="footer">
-  <span class="footer-logo">Lung<span>Atlas</span></span>
-  <span>医療専門家向け学術情報サイト。本ページの情報は診療の代替となるものではありません。</span>
-</footer>
-
-</body>
-</html>
+<aside class="sidebar"><div class="sb-head">KEYNOTE-671</div><a class="sb-item" href="#background">01　背景と試験デザイン</a><a class="sb-item" href="#regimen-details">02　治療と手術計画</a><a class="sb-item" href="#primary-data">03　評価項目と統計</a><a class="sb-item" href="#surgery-non-completion">04　手術への到達</a><a class="sb-item" href="#surgical-outcomes">05　術式と周術期成績</a><a class="sb-item" href="#downstaging">06　病理学的奏効</a><a class="sb-item" href="#followup">07　EFS・OSと5年追跡</a><a class="sb-item" href="#subgroup">08　病期・PD-L1・日本人</a><a class="sb-item" href="#safety">09　安全性と治療完遂</a><a class="sb-item" href="#neutral-review">10　考察と限界</a><a class="sb-item" href="#references">11　参考文献</a></aside><main class="main"><div class="crumb"><a href="pharmacotherapy.html#local">薬物療法</a>　/　<a href="perioperative.html">周術期治療</a></div><h1 class="art-h1" id="trial-overview">KEYNOTE-671</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>切除可能な非小細胞肺癌でも、術後再発は大きな課題なんだ。術前化学療法にペムブロリズマブを併用し、術後も継続することで、無イベント生存期間だけでなく全生存期間の延長も示されたよ。</p></div></aside>
+<p>未治療で切除可能なⅡ～ⅢB期（ⅢB期はN2）の非小細胞肺癌797例を対象に、術前シスプラチン併用化学療法と手術を基本として、術前・術後にペムブロリズマブまたはプラセボを投与した国際共同二重盲検無作為化第Ⅲ相試験。</p>
+<p>共同主要評価項目の無イベント生存期間（EFS）は第1回、全生存期間（OS）は第2回中間解析でペムブロリズマブ群が有意に延長した。5年時点のEFS率はペムブロリズマブ群とプラセボ群でそれぞれ49.9%対26.5%、OS率は64.6%対53.6%だった。<a href="#r1">［1］</a><a href="#r2">［2］</a><a href="#r3">［3］</a></p>
+</div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#background">01　背景と試験デザイン</a><a class="sb-item" href="#regimen-details">02　治療と手術計画</a><a class="sb-item" href="#primary-data">03　評価項目と統計</a><a class="sb-item" href="#surgery-non-completion">04　手術への到達</a><a class="sb-item" href="#surgical-outcomes">05　術式と周術期成績</a><a class="sb-item" href="#downstaging">06　病理学的奏効</a><a class="sb-item" href="#followup">07　EFS・OSと5年追跡</a><a class="sb-item" href="#subgroup">08　病期・PD-L1・日本人</a><a class="sb-item" href="#safety">09　安全性と治療完遂</a><a class="sb-item" href="#neutral-review">10　考察と限界</a><a class="sb-item" href="#references">11　参考文献</a></details>
+<h2 class="sec-h2" id="background"><span aria-hidden="true">01</span> 背景と試験デザイン</h2>
+<p>術前に抗腫瘍免疫を誘導し、術後も微小残存病変を抑えるという仮説を検証した。<a href="#r1">［1］</a></p>
+<h3 id="design">切除可能性と適格基準</h3>
+<ul class="points"><li><strong>対象</strong>　外科医と協議し、切除可能と判断したⅡ～ⅢB期（ⅢB期はN2、AJCC第8版）の成人。</li><li><strong>全身状態</strong>　ECOG PS 0～1。PD-L1発現は問わない。</li><li><strong>主な除外</strong>　過去2年に全身治療を要した活動性自己免疫疾患、免疫抑制を要する状態、ステロイド治療を要した非感染性肺臓炎の既往。<a href="#r1">［1］</a></li></ul>
+<p>病期（Ⅱ／Ⅲ）、PD-L1 TPS（50%未満／以上、22C3中央判定）、組織型（扁平／非扁平）、地域（東アジア／その他）で層別し、1対1に割り付けた。<a href="#r1">［1］</a><a href="#r2">［2］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>無作為化集団（ITT）｜初回報告の表1</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">割付</th><td data-col="ペムブロリズマブ群">397例</td><td data-col="プラセボ群">400例</td></tr>
+<tr><th scope="row">年齢中央値</th><td data-col="ペムブロリズマブ群">63歳</td><td data-col="プラセボ群">64歳</td></tr>
+<tr><th scope="row">男性</th><td data-col="ペムブロリズマブ群">70.3%</td><td data-col="プラセボ群">71.0%</td></tr>
+<tr><th scope="row">東アジア</th><td data-col="ペムブロリズマブ群">31.0%</td><td data-col="プラセボ群">30.2%</td></tr>
+<tr><th scope="row">ⅢA期／ⅢB期</th><td data-col="ペムブロリズマブ群">54.7%／15.6%</td><td data-col="プラセボ群">56.2%／13.5%</td></tr>
+<tr><th scope="row">臨床的N2</th><td data-col="ペムブロリズマブ群">42.3%</td><td data-col="プラセボ群">46.8%</td></tr>
+<tr><th scope="row">非扁平上皮癌</th><td data-col="ペムブロリズマブ群">56.9%</td><td data-col="プラセボ群">56.8%</td></tr>
+<tr><th scope="row">PD-L1 TPS 50%以上</th><td data-col="ペムブロリズマブ群">33.2%</td><td data-col="プラセボ群">33.5%</td></tr>
+<tr><th scope="row">EGFR変異陽性／ALK転座陽性</th><td data-col="ペムブロリズマブ群">14例／12例</td><td data-col="プラセボ群">19例／9例</td></tr>
+</tbody></table></div>
+<p>EGFR・ALK検査は任意で、陽性例も登録した。いずれも半数以上が検査結果不明で、陽性例の評価には限界がある。<a href="#r1">［1］</a></p>
+<h2 class="sec-h2" id="regimen-details"><span aria-hidden="true">02</span> 治療と手術計画</h2>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>術前4サイクル → 手術 → 術後最大13サイクル</caption><thead><tr><th scope="col">時期・組織型</th><th scope="col">内容</th><th scope="col">日程</th></tr></thead><tbody>
+<tr><th scope="row">術前の試験薬</th><td data-col="内容">ペムブロリズマブ200 mgまたはプラセボ</td><td data-col="日程">3週ごと、1日目</td></tr>
+<tr><th scope="row">非扁平上皮癌</th><td data-col="内容">CDDP 75 mg/m²＋PEM 500 mg/m²</td><td data-col="日程">いずれも1日目</td></tr>
+<tr><th scope="row">扁平上皮癌</th><td data-col="内容">CDDP 75 mg/m²＋GEM 1,000 mg/m²</td><td data-col="日程">CDDPは1日目、GEMは1・8日目</td></tr>
+<tr><th scope="row">手術</th><td data-col="内容">肺葉切除、二葉切除、肺全摘など</td><td data-col="日程">4サイクル投与時は初回投与から20週以内</td></tr>
+<tr><th scope="row">術後</th><td data-col="内容">同じ割付の試験薬を単独投与</td><td data-col="日程">術後4～12週に開始、3週ごと</td></tr>
+</tbody></table></div>
+<p>CDDPはシスプラチン、PEMはペメトレキセド、GEMはゲムシタビン。規定のプラチナ製剤はCDDPのみ。<a href="#r1">［1］</a></p>
+<ul class="points"><li><strong>術式</strong>　気管支形成や胸壁合併切除は可。区域切除・楔状切除は計画術式から除外。</li><li><strong>リンパ節</strong>　到達可能な同側縦隔リンパ節の郭清を推奨。最低限、気管分岐下と肺葉に応じた縦隔のもう1領域を切除。<a href="#r1">［1］</a><a href="#r6">［6］</a></li></ul>
+<p>断端陽性、肉眼的残存、リンパ節被膜外進展では術後4～8週に放射線治療を開始する規定だった。<a href="#r1">［1］</a></p>
+<h2 class="sec-h2" id="primary-data"><span aria-hidden="true">03</span> 評価項目と統計</h2>
+<p>共同主要評価項目はEFSとOS。</p><ul class="points"><li><strong>EFS</strong>　無作為化から最初の進行・再発・死亡まで。局所進行による手術中止や、術中に判明した切除不能も含む。</li><li><strong>OS</strong>　無作為化から死亡まで。<a href="#r1">［1］</a><a href="#r2">［2］</a></li></ul>
+<p>副次評価項目の主要病理学的奏効（MPR）と病理学的完全奏効（pCR）は盲検下で中央判定した。<a href="#r1">［1］</a></p>
+<details class="extra"><summary>統計解析と多重性の調整</summary>
+<ul class="points"><li><strong>設計</strong>　EFS・OSとも想定ハザード比（HR）0.70、検出力90%。</li><li><strong>解析</strong>　群間比較は層別ログランク検定、HRの推定は層別Coxモデル。</li><li><strong>多重性</strong>　EFS、OS、MPR、pCR全体で片側有意水準2.5%。<a href="#r1">［1］</a><a href="#r2">［2］</a></li></ul>
+</details>
+<h2 class="sec-h2" id="surgery-non-completion"><span aria-hidden="true">04</span> 手術への到達</h2>
+<ul class="points"><li><strong>分母</strong>　術前治療を開始した396例対399例。</li><li><strong>手術を見送った場合</strong>　局所進行・遠隔転移以外の理由なら、放射線治療後にペムブロリズマブまたはプラセボの単独投与に進めた。<a href="#r3">［3］</a><a href="#r6">［6］</a></li></ul>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>治療の各段階に到達した人数｜5年報</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">術前治療開始</th><td data-col="ペムブロリズマブ群">396例</td><td data-col="プラセボ群">399例</td></tr>
+<tr><th scope="row">試験内手術</th><td data-col="ペムブロリズマブ群">325例（82.1%）</td><td data-col="プラセボ群">317例（79.4%）</td></tr>
+<tr><th scope="row">手術または放射線治療後の単独投与開始</th><td data-col="ペムブロリズマブ群">290例（73.2%）</td><td data-col="プラセボ群">267例（66.9%）</td></tr>
+<tr><th scope="row">単独投与を完遂</th><td data-col="ペムブロリズマブ群">191例（48.2%）</td><td data-col="プラセボ群">174例（43.6%）</td></tr>
+</tbody></table></div>
+<h3 id="delay">手術の見送りと遅延</h3>
+<p>ペムブロリズマブ群では術前の有害事象で25/396例（6.3%）が手術を見送った。以下の遅延率は実際に手術を受けた患者での集計。<a href="#r2">［2］</a><a href="#r4">［4］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>手術例の時期と遅延｜325例対317例</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">無作為化から手術までの中央値</th><td data-col="ペムブロリズマブ群">15.4週</td><td data-col="プラセボ群">15.4週</td></tr>
+<tr><th scope="row">術前最終投与からの中央値</th><td data-col="ペムブロリズマブ群">5.9週</td><td data-col="プラセボ群">5.6週</td></tr>
+<tr><th scope="row">規定を超えた遅延</th><td data-col="ペムブロリズマブ群">16例（4.9%）</td><td data-col="プラセボ群">24例（7.6%）</td></tr>
+<tr><th scope="row">うち有害事象による遅延</th><td data-col="ペムブロリズマブ群">10例（3.1%）</td><td data-col="プラセボ群">8例（2.5%）</td></tr>
+<tr><th scope="row">事務的な遅延</th><td data-col="ペムブロリズマブ群">5例</td><td data-col="プラセボ群">14例</td></tr>
+<tr><th scope="row">患者・医師の判断による遅延</th><td data-col="ペムブロリズマブ群">1例</td><td data-col="プラセボ群">2例</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>術前4サイクル</strong>　初回投与から手術まで20週を超えると遅延。</li><li><strong>術前1～3サイクル</strong>　最終投与から手術まで8週を超えると遅延。<a href="#r4">［4］</a></li></ul>
+<h2 class="sec-h2" id="surgical-outcomes"><span aria-hidden="true">05</span> 術式と周術期成績</h2>
+<p>2023年7月10日時点の手術例642例を対象とした記述的解析。無作為化した全例の比較とは異なる。<a href="#r4">［4］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>術式と切除の完全性｜325例対317例</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">肺葉切除</th><td data-col="ペムブロリズマブ群">256例（78.8%）</td><td data-col="プラセボ群">238例（75.1%）</td></tr>
+<tr><th scope="row">二葉切除</th><td data-col="ペムブロリズマブ群">26例（8.0%）</td><td data-col="プラセボ群">26例（8.2%）</td></tr>
+<tr><th scope="row">肺全摘</th><td data-col="ペムブロリズマブ群">37例（11.4%）</td><td data-col="プラセボ群">39例（12.3%）</td></tr>
+<tr><th scope="row">試験開胸など、その他</th><td data-col="ペムブロリズマブ群">6例（1.8%）</td><td data-col="プラセボ群">14例（4.4%）</td></tr>
+<tr><th scope="row">入院期間中央値（範囲）</th><td data-col="ペムブロリズマブ群">8日（1～50）</td><td data-col="プラセボ群">8日（1～65）</td></tr>
+<tr><th scope="row">R0（遺残なし）</th><td data-col="ペムブロリズマブ群">299例（92.0%）</td><td data-col="プラセボ群">267例（84.2%）</td></tr>
+<tr><th scope="row">R1（顕微鏡的遺残）</th><td data-col="ペムブロリズマブ群">17例（5.2%）</td><td data-col="プラセボ群">31例（9.8%）</td></tr>
+<tr><th scope="row">R2（肉眼的遺残）</th><td data-col="ペムブロリズマブ群">4例（1.2%）</td><td data-col="プラセボ群">4例（1.3%）</td></tr>
+<tr><th scope="row">術中に切除不能と判明</th><td data-col="ペムブロリズマブ群">5例（1.5%）</td><td data-col="プラセボ群">15例（4.7%）</td></tr>
+<tr><th scope="row">Ⅱ期のR0</th><td data-col="ペムブロリズマブ群">94/99例（94.9%）</td><td data-col="プラセボ群">89/103例（86.4%）</td></tr>
+<tr><th scope="row">Ⅲ期のR0</th><td data-col="ペムブロリズマブ群">205/226例（90.7%）</td><td data-col="プラセボ群">178/214例（83.2%）</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>R1</strong>　N2リンパ節の被膜外進展は含めない。</li><li><strong>手術期の有害事象</strong>　全Grade 71.7%対72.2%、Grade 3～5は25.5%対21.5%。</li><li><strong>主な事象</strong>　処置に伴う疼痛17.8%対18.0%、貧血14.8%対17.0%。<a href="#r4">［4］</a></li></ul>
+<h3 id="postop-death">術後30日・90日以内の全死亡</h3>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>術後死亡｜90日集計は30日以内を含む</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">30日以内</th><td data-col="ペムブロリズマブ群">6/325例（1.8%）</td><td data-col="プラセボ群">2/317例（0.6%）</td></tr>
+<tr><th scope="row">90日以内</th><td data-col="ペムブロリズマブ群">13/325例（4.0%）</td><td data-col="プラセボ群">5/317例（1.6%）</td></tr>
+<tr><th scope="row">肺葉・二葉切除後90日以内</th><td data-col="ペムブロリズマブ群">10/282例（3.5%）</td><td data-col="プラセボ群">4/264例（1.5%）</td></tr>
+<tr><th scope="row">肺全摘後90日以内</th><td data-col="ペムブロリズマブ群">3/37例（8.1%）</td><td data-col="プラセボ群">1/39例（2.6%）</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>術後30日以内</strong>　死亡8例は全例が手術関連。</li><li><strong>肺全摘後90日以内</strong>　死亡は両群計4例。術式は無作為化されておらず、薬剤との因果関係は判断できない。術式別死亡数は補足表4による。<a href="#r4">［4］</a></li></ul>
+<h2 class="sec-h2" id="downstaging"><span aria-hidden="true">06</span> 病理学的奏効</h2>
+<ul class="points"><li><strong>MPR</strong>　原発巣と切除リンパ節の残存生存腫瘍が10%以下。</li><li><strong>pCR</strong>　浸潤癌の残存なし（ypT0/Tis、ypN0）。<a href="#r1">［1］</a></li></ul>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>中央病理判定｜ITT、括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th><th scope="col">層別調整差（ポイント）</th></tr></thead><tbody>
+<tr><th scope="row">MPR</th><td data-col="ペムブロリズマブ群">30.2%（25.7～35.0）</td><td data-col="プラセボ群">11.0%（8.1～14.5）</td><td data-col="層別調整差（ポイント）">19.2（13.9～24.7）</td></tr>
+<tr><th scope="row">pCR</th><td data-col="ペムブロリズマブ群">18.1%（14.5～22.3）</td><td data-col="プラセボ群">4.0%（2.3～6.4）</td><td data-col="層別調整差（ポイント）">14.2（10.1～18.7）</td></tr>
+</tbody></table></div>
+<p>いずれも片側P＜0.0001。上表は未手術例を含む。手術例に限るとpCR率は72/325例（22.2%）対16/317例（5.0%）。<a href="#r1">［1］</a><a href="#r3">［3］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>治療前の臨床病期から術後病理病期への変化｜手術例</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">N因子の低下</th><td data-col="ペムブロリズマブ群">38.9%</td><td data-col="プラセボ群">28.4%</td></tr>
+<tr><th scope="row">pN0まで低下</th><td data-col="ペムブロリズマブ群">34.3%</td><td data-col="プラセボ群">23.4%</td></tr>
+<tr><th scope="row">T因子の低下</th><td data-col="ペムブロリズマブ群">69.5%</td><td data-col="プラセボ群">47.9%</td></tr>
+</tbody></table></div>
+<p>N因子の2行は術後N因子不明の4例対14例を除いた321例対303例が分母。治療前N2例だけの陰性化率は算出できない。<a href="#r4">［4］</a></p>
+<h2 class="sec-h2" id="followup"><span aria-hidden="true">07</span> EFS・OSと5年追跡</h2>
+<p>2025年7月3日時点。無作為化からデータカットオフまでの期間は中央値60.4か月（42.6～85.5か月）。5年値はKaplan–Meier法による推定値。<a href="#r3">［3］</a></p>
+<figure class="d-plot"><figcaption>5年EFS率（0～100%）｜差 23.4ポイント</figcaption>
+<div class="f2row">ペムブロ<i aria-hidden="true"><b style="width:49.9%"></b></i><span>49.9%</span></div>
+<div class="f2row">対照<i aria-hidden="true"><b style="width:26.5%"></b></i><span>26.5%</span></div>
+</figure>
+<figure class="d-plot"><figcaption>5年OS率（0～100%）｜差 11.0ポイント</figcaption>
+<div class="f2row">ペムブロ<i aria-hidden="true"><b style="width:64.6%"></b></i><span>64.6%</span></div>
+<div class="f2row">対照<i aria-hidden="true"><b style="width:53.6%"></b></i><span>53.6%</span></div>
+</figure>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>5年追跡｜ITT、括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th><th scope="col">HR</th></tr></thead><tbody>
+<tr><th scope="row">EFS中央値（月）</th><td data-col="ペムブロリズマブ群">57.1（38.0～未到達）</td><td data-col="プラセボ群">18.4（14.8～22.1）</td><td data-col="HR">0.58（0.48～0.69）</td></tr>
+<tr><th scope="row">OS中央値（月）</th><td data-col="ペムブロリズマブ群">未到達</td><td data-col="プラセボ群">70.7（53.7～未到達）</td><td data-col="HR">0.74（0.59～0.92）</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>5年EFS率の95%信頼区間</strong>　44.6～55.0%対21.7～31.5%。</li><li><strong>5年OS率の95%信頼区間</strong>　59.5～69.2%対48.3～58.6%。死亡は142例対182例。<a href="#r3">［3］</a></li></ul>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>最初のEFSイベント｜5年報の補足表4</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">イベント総数</th><td data-col="ペムブロリズマブ群">191/397例</td><td data-col="プラセボ群">273/400例</td></tr>
+<tr><th scope="row">局所・領域再発または進行</th><td data-col="ペムブロリズマブ群">66例（16.6%）</td><td data-col="プラセボ群">113例（28.3%）</td></tr>
+<tr><th scope="row">遠隔転移</th><td data-col="ペムブロリズマブ群">72例（18.1%）</td><td data-col="プラセボ群">112例（28.0%）</td></tr>
+<tr><th scope="row">死亡が最初の事象</th><td data-col="ペムブロリズマブ群">53例（13.4%）</td><td data-col="プラセボ群">45例（11.3%）</td></tr>
+<tr><th scope="row">不明</th><td data-col="ペムブロリズマブ群">0例</td><td data-col="プラセボ群">3例</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>進行・再発後の治療</strong>　138例中108例（78.3%）対228例中202例（88.6%）。</li><li><strong>PD-1／PD-L1阻害薬を含む治療</strong>　30/138例（21.7%）対117/228例（51.3%）。<a href="#r3">［3］</a></li></ul>
+<h3 id="interim">中間解析で確認された効果</h3>
+<ul class="points"><li><strong>第1回</strong>　EFSが有意に延長。HR 0.58（95%信頼区間0.46～0.72）。</li><li><strong>第2回</strong>　OSも有意に延長。HR 0.72（95%信頼区間0.56～0.93）、片側P＝0.0052（境界0.0054）。</li><li><strong>5年追跡</strong>　有意差の再検定なし。<a href="#r1">［1］</a><a href="#r2">［2］</a><a href="#r3">［3］</a></li></ul>
+<h3 id="adjuvant-therapy">pCRが得られたら術後投与を省略できるか</h3>
+<p><span id="pcr-surrogate">省略できるかは不明。pCR例で術後投与を続ける場合と省く場合を無作為に比較していない。</span><a href="#r3">［3］</a></p>
+<h2 class="sec-h2" id="subgroup"><span aria-hidden="true">08</span> 病期・PD-L1・日本人</h2>
+<h3 id="pdl1-detail">5年追跡時の病期・組織型・PD-L1別の結果</h3>
+<p>HRはプラセボ群に対するペムブロリズマブ群の非層別推定値。サブグループ間の効果の差は検証していない。<a href="#r3">［3］</a></p>
+<figure class="d-plot"><figcaption>EFSのHRと95%信頼区間｜対数軸、左側がペムブロリズマブ群に有利</figcaption><div aria-hidden="true">
+<div class="forest">Ⅱ期<div><i style="left:16.181%;width:37.288%"></i><b style="left:35.219%"></b></div>0.52</div>
+<div class="forest">Ⅲ期<div><i style="left:30.358%;width:20.511%"></i><b style="left:40.471%"></b></div>0.58</div>
+<div class="forest">N2<div><i style="left:32.362%;width:25.344%"></i><b style="left:45.205%"></b></div>0.64</div>
+<div class="forest">非扁平上皮癌<div><i style="left:34.286%;width:23.996%"></i><b style="left:46.685%"></b></div>0.66</div>
+<div class="forest">扁平上皮癌<div><i style="left:18.853%;width:27.097%"></i><b style="left:32.362%"></b></div>0.49</div>
+<div class="forest">TPS 50%以上<div><i style="left:10.345%;width:34.860%"></i><b style="left:27.186%"></b></div>0.44</div>
+<div class="forest">TPS 1～49%<div><i style="left:21.385%;width:31.447%"></i><b style="left:37.034%"></b></div>0.54</div>
+<div class="forest">TPS 1%未満<div><i style="left:37.917%;width:27.778%"></i><b style="left:52.187%"></b></div>0.74</div>
+<div class="forest">HR<small><span>0.25</span><span>0.5</span><span>1</span><span>2</span></small></div></div></figure>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>5年報の図1・2｜括弧内は95%信頼区間</caption><thead><tr><th scope="col">集団</th><th scope="col">EFS HR</th><th scope="col">OS HR</th></tr></thead><tbody>
+<tr><th scope="row">Ⅱ期</th><td data-col="EFS HR">0.52（0.35～0.76）</td><td data-col="OS HR">0.67（0.43～1.05）</td></tr>
+<tr><th scope="row">Ⅲ期</th><td data-col="EFS HR">0.58（0.47～0.72）</td><td data-col="OS HR">0.75（0.58～0.96）</td></tr>
+<tr><th scope="row">N2</th><td data-col="EFS HR">0.64（0.49～0.83）</td><td data-col="OS HR">0.82（0.60～1.12）</td></tr>
+<tr><th scope="row">非扁平上皮癌</th><td data-col="EFS HR">0.66（0.51～0.84）</td><td data-col="OS HR">0.79（0.58～1.08）</td></tr>
+<tr><th scope="row">扁平上皮癌</th><td data-col="EFS HR">0.49（0.37～0.65）</td><td data-col="OS HR">0.68（0.50～0.92）</td></tr>
+<tr><th scope="row">TPS 50%以上</th><td data-col="EFS HR">0.44（0.31～0.64）</td><td data-col="OS HR">0.65（0.42～1.00）</td></tr>
+<tr><th scope="row">TPS 1～49%</th><td data-col="EFS HR">0.54（0.39～0.75）</td><td data-col="OS HR">0.67（0.45～0.99）</td></tr>
+<tr><th scope="row">TPS 1%未満</th><td data-col="EFS HR">0.74（0.55～0.98）</td><td data-col="OS HR">0.87（0.62～1.21）</td></tr>
+</tbody></table></div>
+<p>TPS 1%未満とN2では、EFSのHRは1未満だが、OSの信頼区間は1をまたぐ。PD-L1発現だけで投与の境界値は決められない。<a href="#r3">［3］</a></p>
+<h3 id="stage-ii">Ⅱ期に限った追加報告</h3>
+<ul class="points"><li><strong>対象</strong>　Ⅱ期239例（118例対121例）。2024年8月19日時点、追跡中央値49.9か月。</li><li><strong>生存期間</strong>　EFS HR 0.50（0.34～0.74）、OS HR 0.69（0.43～1.11）。</li><li><strong>病理学的奏効</strong>　群間差はMPRで25.7ポイント、pCRで21.3ポイント。</li><li><strong>安全性</strong>　Grade 3～4の治療関連有害事象は50.0%対40.5%。治療関連死亡なし。<a href="#r6">［6］</a></li></ul>
+<h3 id="japan">日本の施設で登録された82例</h3>
+<p>第3回中間解析（2024年8月19日）の事後解析。無作為化から中央値52.7か月。国内の生存率は4年時点の推定値。<a href="#r5">［5］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>日本人解析｜ITT 39例対43例、括弧内は95%信頼区間</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">EFSイベント</th><td data-col="ペムブロリズマブ群">15例</td><td data-col="プラセボ群">27例</td></tr>
+<tr><th scope="row">EFS中央値</th><td data-col="ペムブロリズマブ群">未到達</td><td data-col="プラセボ群">25.1か月</td></tr>
+<tr><th scope="row">48か月EFS率</th><td data-col="ペムブロリズマブ群">60.3%（42.8～74.0）</td><td data-col="プラセボ群">39.2%（24.8～53.4）</td></tr>
+<tr><th scope="row">死亡</th><td data-col="ペムブロリズマブ群">9例</td><td data-col="プラセボ群">13例</td></tr>
+<tr><th scope="row">48か月OS率</th><td data-col="ペムブロリズマブ群">79.5%（63.1～89.2）</td><td data-col="プラセボ群">68.9%（52.4～80.7）</td></tr>
+<tr><th scope="row">MPR</th><td data-col="ペムブロリズマブ群">11例（28%）</td><td data-col="プラセボ群">3例（7%）</td></tr>
+<tr><th scope="row">pCR</th><td data-col="ペムブロリズマブ群">5例（13%）</td><td data-col="プラセボ群">1例（2%）</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>EFS</strong>　HR 0.54（95%信頼区間0.29～1.02）。</li><li><strong>OS</strong>　HR 0.76（95%信頼区間0.33～1.78）。中央値は両群とも未到達。</li><li><strong>解釈</strong>　どちらも信頼区間が1を含み、日本人だけでは効果を確定できない。<a href="#r5">［5］</a></li></ul>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>日本人解析｜手術と術後治療</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">試験内手術</th><td data-col="ペムブロリズマブ群">33/39例</td><td data-col="プラセボ群">39/43例</td></tr>
+<tr><th scope="row">有害事象による手術見送り</th><td data-col="ペムブロリズマブ群">5/39例</td><td data-col="プラセボ群">0/43例</td></tr>
+<tr><th scope="row">手術遅延</th><td data-col="ペムブロリズマブ群">0/33例</td><td data-col="プラセボ群">2/39例</td></tr>
+<tr><th scope="row">術前最終投与から手術までの中央値</th><td data-col="ペムブロリズマブ群">5.7週</td><td data-col="プラセボ群">5.3週</td></tr>
+<tr><th scope="row">肺葉切除／二葉切除／肺全摘</th><td data-col="ペムブロリズマブ群">29／2／2例</td><td data-col="プラセボ群">35／4／0例</td></tr>
+<tr><th scope="row">R0切除</th><td data-col="ペムブロリズマブ群">32/33例（97%）</td><td data-col="プラセボ群">37/39例（95%）</td></tr>
+<tr><th scope="row">pN0への病期低下</th><td data-col="ペムブロリズマブ群">13/33例（39%）</td><td data-col="プラセボ群">8/39例（21%）</td></tr>
+<tr><th scope="row">手術または放射線治療後の単独投与開始</th><td data-col="ペムブロリズマブ群">28/39例</td><td data-col="プラセボ群">31/43例</td></tr>
+<tr><th scope="row">治療完遂</th><td data-col="ペムブロリズマブ群">18/39例</td><td data-col="プラセボ群">24/43例</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>術後90日以内の死亡</strong>　両群各1例。</li><li><strong>Grade 3～4の治療関連有害事象</strong>　23/39例（59%）対20/43例（47%）。</li><li><strong>治療関連有害事象による中止</strong>　13例（33%）対6例（14%）。治療関連死亡なし。</li><li><strong>免疫介在性有害事象・注入時反応</strong>　17例（44%）対3例（7%）。肺臓炎は3例対0例。<a href="#r5">［5］</a></li></ul>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">09</span> 安全性と治療完遂</h2>
+<p>試験治療を1回以上受けた患者が対象。免疫介在性有害事象・注入時反応は因果関係を問わず集計し、治療関連有害事象と重複しうる。<a href="#r2">［2］</a><a href="#r3">［3］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack"><caption>5年報の補足表7｜全治療期間、396例対399例</caption><thead><tr><th scope="col">項目</th><th scope="col">ペムブロリズマブ群</th><th scope="col">プラセボ群</th></tr></thead><tbody>
+<tr><th scope="row">治療関連有害事象</th><td data-col="ペムブロリズマブ群">383例（96.7%）</td><td data-col="プラセボ群">381例（95.5%）</td></tr>
+<tr><th scope="row">Grade 3～5</th><td data-col="ペムブロリズマブ群">179例（45.2%）</td><td data-col="プラセボ群">151例（37.8%）</td></tr>
+<tr><th scope="row">重篤な治療関連有害事象</th><td data-col="ペムブロリズマブ群">73例（18.4%）</td><td data-col="プラセボ群">59例（14.8%）</td></tr>
+<tr><th scope="row">治療関連事象による全試験治療の中止</th><td data-col="ペムブロリズマブ群">55例（13.9%）</td><td data-col="プラセボ群">21例（5.3%）</td></tr>
+<tr><th scope="row">治療関連死亡</th><td data-col="ペムブロリズマブ群">4例（1.0%）</td><td data-col="プラセボ群">3例（0.8%）</td></tr>
+<tr><th scope="row">免疫介在性有害事象・注入時反応</th><td data-col="ペムブロリズマブ群">103例（26.0%）</td><td data-col="プラセボ群">37例（9.3%）</td></tr>
+<tr><th scope="row">同 Grade 3～5</th><td data-col="ペムブロリズマブ群">25例（6.3%）</td><td data-col="プラセボ群">7例（1.8%）</td></tr>
+</tbody></table></div>
+<h3 id="ae-details">時期別の毒性と肺臓炎</h3>
+<p>第2回中間解析でのGrade 3～5の治療関連有害事象。術前治療と単独投与の開始例がそれぞれの分母で、人数は合算できない。</p><ul class="points"><li><strong>術前・手術期</strong>　161/396例（41%）対147/399例（37%）。治療関連死亡は3例対3例。</li><li><strong>単独投与期</strong>　34/290例（12%）対16/267例（6%）。治療関連死亡は1例対0例。<a href="#r2">［2］</a></li></ul>
+<ul class="points"><li><strong>血液毒性（Grade 3以上、治療関連）</strong>　好中球数減少21%対20%、貧血7%対6%、血小板数減少5%対6%。</li><li><strong>免疫介在性肺臓炎</strong>　全Gradeで24例対7例、Grade 3～5で9例対1例。ペムブロリズマブ群で1例死亡。<a href="#r2">［2］</a></li></ul>
+<h3 id="qol">健康関連QOL</h3>
+<p>5年報での全般的健康状態・QOLの改善または安定（EORTC QLQ-C30）は236/395例（59.7%）対211/398例（53.0%）。群間差は6.8ポイント（95%信頼区間 −0.1～13.6）。<a href="#r3">［3］</a></p>
+<h2 class="sec-h2" id="neutral-review"><span aria-hidden="true">10</span> 考察と限界</h2>
+<ul class="points"><li><strong>長期成績</strong>　著者らはEFSとOSの改善が5年時点でも続いたと評価した。</li><li><strong>治療完遂</strong>　単独投与を完遂したのは術前治療開始例の半数弱。生存解析には手術を見送った患者や治療中止例も含む。<a href="#r3">［3］</a></li></ul>
+<h3 id="vs-cm816">CheckMate 816との設計の違い</h3>
+<p>CheckMate 816は術前ニボルマブ＋化学療法3サイクルを術前化学療法と比較した。KEYNOTE-671との試験間比較から術後投与の必要性は判断できない。<a href="#r1">［1］</a><a href="#r7">［7］</a></p>
+<h3 id="vs-aegean">AEGEANとの違い</h3>
+<p>両試験とも切除可能なⅡ～ⅢB期（ⅢB期はN2、AJCC第8版）が対象。術前は免疫療法とプラチナ併用化学療法を組み合わせ、術後も免疫療法を継続した。<a href="#r1">［1］</a><a href="#r8">［8］</a></p>
+<div class="table-scroll"><table class="comp-table d-stack" aria-labelledby="vs-aegean"><thead><tr><th scope="col">項目</th><th scope="col">KEYNOTE-671</th><th scope="col">AEGEAN</th></tr></thead><tbody>
+<tr><th scope="row">術前の免疫療法</th><td data-col="KEYNOTE-671">ペムブロリズマブ（抗PD-1抗体）200 mg、3週ごと、4サイクル</td><td data-col="AEGEAN">デュルバルマブ（抗PD-L1抗体）1,500 mg、3週ごと、4サイクル</td></tr>
+<tr><th scope="row">プラチナ製剤</th><td data-col="KEYNOTE-671">シスプラチン</td><td data-col="AEGEAN">シスプラチンまたはカルボプラチン</td></tr>
+<tr><th scope="row">肺全摘予定例</th><td data-col="KEYNOTE-671">登録可</td><td data-col="AEGEAN">計画書改訂後は除外</td></tr>
+<tr><th scope="row">術後の免疫療法</th><td data-col="KEYNOTE-671">3週ごと、最大13サイクル</td><td data-col="AEGEAN">4週ごと、最大12サイクル</td></tr>
+<tr><th scope="row">主要な有効性解析</th><td data-col="KEYNOTE-671">無作為化した797例全例（ITT）</td><td data-col="AEGEAN">無作為化した802例からEGFR変異またはALK転座が確認された62例を除く740例（修正ITT）</td></tr>
+<tr><th scope="row">共同主要評価項目</th><td data-col="KEYNOTE-671">EFSとOS</td><td data-col="AEGEAN">EFSとpCR</td></tr>
+</tbody></table></div>
+<p>AEGEANでは計画書改訂後、腫瘍径（7 cm超）以外の理由でT4とされた患者も除外した。肺全摘率の比較には適格基準の違いが影響する。<a href="#r8">［8］</a></p>
+<ul class="points"><li><strong>AEGEANの更新解析（2024年5月10日）</strong>　EFS HR 0.69（95%信頼区間0.55～0.88）、OS HR 0.89（0.70～1.14）。</li><li><strong>試験間比較の限界</strong>　解析集団と追跡期間が異なるため、HRの大小から薬剤の優劣は判断できない。<a href="#r2">［2］</a><a href="#r9">［9］</a></li></ul>
+<h3 id="checklist">術前から術後までの確認事項</h3>
+<ul class="points"><li><strong>治療前</strong>　病期、切除可能性、予定術式、シスプラチン併用の可否。</li><li><strong>術前治療中</strong>　病勢進行や有害事象が手術に及ぼす影響。</li><li><strong>術後</strong>　切除断端、リンパ節、残存腫瘍、術後の回復状況。<a href="#r1">［1］</a><a href="#r3">［3］</a><a href="#r4">［4］</a></li></ul>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">11</span> 参考文献</h2>
+<ol>
+<li id="r1">Wakelee H, et al. Perioperative Pembrolizumab for Early-Stage Non–Small-Cell Lung Cancer. N Engl J Med. 2023;389:491–503.<div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2302983">doi:10.1056/NEJMoa2302983</a><a href="https://pubmed.ncbi.nlm.nih.gov/37272513/">PMID 37272513</a></div></li>
+<li id="r2">Spicer JD, et al. Neoadjuvant pembrolizumab plus chemotherapy followed by adjuvant pembrolizumab compared with neoadjuvant chemotherapy alone in patients with early-stage non-small-cell lung cancer (KEYNOTE-671): a randomised, double-blind, placebo-controlled, phase 3 trial. Lancet. 2024;404:1240–1252.<div class="ref-links"><a href="https://doi.org/10.1016/S0140-6736(24)01756-2">doi:10.1016/S0140-6736(24)01756-2</a><a href="https://pubmed.ncbi.nlm.nih.gov/39288781/">PMID 39288781</a></div></li>
+<li id="r3">Wakelee H, et al. Five-year outcomes of perioperative pembrolizumab for early-stage non-small-cell lung cancer from the randomized KEYNOTE-671 study. Ann Oncol. 2026;37:1524–1536.<div class="ref-links"><a href="https://doi.org/10.1016/j.annonc.2026.08.005">doi:10.1016/j.annonc.2026.08.005</a><a href="https://pubmed.ncbi.nlm.nih.gov/42628840/">PMID 42628840</a></div></li>
+<li id="r4">Liberman M, et al. Clinical Characteristics and Surgical Outcomes of Patients Receiving Perioperative Pembrolizumab in KEYNOTE-671. Ann Thorac Surg. 2026;121:281–289.<div class="ref-links"><a href="https://doi.org/10.1016/j.athoracsur.2025.10.016">doi:10.1016/j.athoracsur.2025.10.016</a><a href="https://pubmed.ncbi.nlm.nih.gov/41203001/">PMID 41203001</a></div></li>
+<li id="r5">Tsuboi M, et al. Perioperative Pembrolizumab in Japanese Participants With Early-Stage NSCLC: Subgroup Analysis From KEYNOTE-671. JTO Clin Res Rep. 2026;7:101009.<div class="ref-links"><a href="https://doi.org/10.1016/j.jtocrr.2026.101009">doi:10.1016/j.jtocrr.2026.101009</a><a href="https://pubmed.ncbi.nlm.nih.gov/42774586/">PMID 42774586</a></div></li>
+<li id="r6">Tsuboi M, et al. A Subgroup Analysis of Perioperative Pembrolizumab in Clinical Stage II Non-Small-Cell Lung Cancer from the Randomized KEYNOTE-671 Study. Eur J Cardiothorac Surg. 2026;68:ezag028.<div class="ref-links"><a href="https://doi.org/10.1093/ejcts/ezag028">doi:10.1093/ejcts/ezag028</a><a href="https://pubmed.ncbi.nlm.nih.gov/41875364/">PMID 41875364</a></div></li>
+<li id="r7">Forde PM, et al. Neoadjuvant Nivolumab plus Chemotherapy in Resectable Lung Cancer. N Engl J Med. 2022;386:1973–1985.<div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2202170">doi:10.1056/NEJMoa2202170</a><a href="https://pubmed.ncbi.nlm.nih.gov/35403841/">PMID 35403841</a></div></li>
+<li id="r8">Heymach JV, et al. Perioperative Durvalumab for Resectable Non–Small-Cell Lung Cancer. N Engl J Med. 2023;389:1672–1684.<div class="ref-links"><a href="https://doi.org/10.1056/NEJMoa2304875">doi:10.1056/NEJMoa2304875</a><a href="https://pubmed.ncbi.nlm.nih.gov/37870974/">PMID 37870974</a></div></li>
+<li id="r9">Heymach JV, et al. Perioperative Durvalumab for Resectable Non–Small Cell Lung Cancer: Updated Outcomes From the Phase III AEGEAN Trial. J Clin Oncol. 2026;44:3406–3413.<div class="ref-links"><a href="https://doi.org/10.1200/JCO-25-02659">doi:10.1200/JCO-25-02659</a><a href="https://pubmed.ncbi.nlm.nih.gov/42664473/">PMID 42664473</a></div></li>
+</ol><nav class="f2links" aria-label="関連する解説"><a href="perioperative.html">周術期治療</a><a href="cm816.html">CheckMate 816</a><a href="perioperative.html#aegean">AEGEAN</a><a href="pharmacotherapy.html#local">薬物療法</a></nav>
+<p class="fine">投与方法は試験での規定を示す。実際の投与に際しては最新の電子添文を参照。</p><p class="fine">最終更新　2026年12月24日</p>
+</main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
