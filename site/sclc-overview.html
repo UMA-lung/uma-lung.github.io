@@ -1,12 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>小細胞肺癌（SCLC）総論 — LungAtlas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
@@ -39,202 +36,114 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 /* MAIN */
 .main{flex:1;padding:28px 36px 60px;max-width:900px}
 .crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
-.crumb span{color:var(--green-mid)}
-.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
-.updated::before{content:'↻';font-size:12px}
-.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
-.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
-.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
-.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
-.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
-
-/* SUMMARY TABLE */
-.summary-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
-.st-header{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;background:var(--surface2);border-bottom:1px solid var(--border)}
-.st-cell{padding:10px 14px;font-size:12px;font-weight:600;color:var(--text);border-right:1px solid var(--border)}
-.st-cell:last-child{border-right:none}
-.st-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--border)}
-.st-row:last-child{border-bottom:none}
-.st-row:nth-child(even){background:#f8fbf9}
-.st-d{padding:10px 14px;font-size:12px;color:var(--text2);border-right:1px solid var(--border);line-height:1.5}
-.st-d:last-child{border-right:none}
-.highlight-cell{background:var(--green-light);color:var(--green-dark);font-weight:600}
-.warn-cell{background:var(--red-light);color:var(--red-dark)}
-.neutral-cell{color:var(--text3)}
-
-/* DECISION CARDS */
-.dec-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
-.dec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
-.dec-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
-.dec-head:hover{background:var(--surface2)}
-.dec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
-.ic-green{background:var(--green-light);color:var(--green-dark)}
-.ic-blue{background:var(--blue-light);color:var(--blue-dark)}
-.ic-amber{background:var(--amber-light);color:var(--amber-dark)}
-.ic-red{background:var(--red-light);color:var(--red-dark)}
-.ic-purple{background:var(--purple-light);color:var(--purple-dark)}
-.dec-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
-.dec-sub{font-size:12px;color:var(--text3);line-height:1.5}
-.rec-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-left:auto;flex-shrink:0;white-space:nowrap}
-.rb-green{background:var(--green-light);color:var(--green-dark)}
-.rb-blue{background:var(--blue-light);color:var(--blue-dark)}
-.rb-amber{background:var(--amber-light);color:var(--amber-dark)}
-.dec-body{padding:16px 20px;display:none}
-.dec-body.open{display:block}
-.dec-reason{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
-.dec-evidence{background:var(--green-pale);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
-.dec-caution{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--amber-dark);line-height:1.7}
-.tox-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tox{font-size:11px;background:var(--red-light);color:var(--red-dark);padding:3px 10px;border-radius:10px}
-
-/* FLOW */
-.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
-.flow-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
-.flow-step:last-child{border-bottom:none}
-.step-num{width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.step-body{flex:1}
-.step-title{font-size:13px;font-weight:600;margin-bottom:3px}
-.step-detail{font-size:12px;color:var(--text2);line-height:1.65}
-.branch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.branch-item{font-size:11px;font-weight:500;padding:4px 10px;border-radius:8px;cursor:default}
-.bi-green{background:var(--green-light);color:var(--green-dark)}
-.bi-blue{background:var(--blue-light);color:var(--blue-dark)}
-.bi-amber{background:var(--amber-light);color:var(--amber-dark)}
-
-/* INFO / NOTE */
-.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
-.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
-.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
-
-/* COMPARISON TABLE */
-.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
-.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
-.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
-.comp-table tr:nth-child(even) td{background:#f8fbf9}
-.comp-table .best{color:var(--green-dark);font-weight:600}
-.comp-table .worst{color:var(--red-dark)}
-.comp-table .mid{color:var(--amber-dark)}
-
-/* NEXT ROW */
-.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
-.next-btn:hover{background:#cce8d4}
-
-/* TRIAL LINK */
-.trial-link{font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;font-family:var(--mono)}
-.trial-link:hover{opacity:.7}
-
-/* FOOTER */
-.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
-.footer-logo{font-weight:600;color:var(--text)}
-.footer-logo span{color:var(--green-mid)}
-
-.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
-.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
-.meta-val{color:var(--text2)}
-.meta-val a{color:var(--green-dark);text-decoration:none}
-
-@media(max-width:768px){
-  .sidebar{display:none}
-  .main{padding:20px 18px 40px}
-  .comp-table{font-size:11px}
-  .nav-links{display:none}
-  .summary-table .st-header,.summary-table .st-row{grid-template-columns:1fr 1fr}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.main .unit{white-space:nowrap}
+.alt .main .art-h1{line-height:1.35}
+.main .sclc-links{display:flex;flex-wrap:wrap;gap:0 1.25em;padding:0 0 10px}
+.main .sclc-links a{display:inline-block;font-weight:600;padding:6px 0}
+.main .points{padding-left:1.25em;margin:.6em 0 1em;list-style:disc}
+.main .points li{line-height:1.8;margin:.5em 0}
+.main .points strong,.main .points li::marker{color:#16553d}
+.main .stage{margin:1em 0;border-block:1px solid var(--border)}
+.main .stage div{display:grid;grid-template-columns:9em 1fr;gap:1em;padding:12px 0}
+.main .stage div+div{border-top:1px solid var(--border)}
+.main .stage dt{font-weight:600;color:#16553d}
+.main .stage dd{margin:0}
+.main .refs a{display:inline;margin:0}
+.main .refs{line-height:1.75}
+.main h2,.main h3{scroll-margin-top:72px}
+@media(max-width:600px){
+.alt .main .art-h1{font-size:25px}
+.main .stage div{display:block}
+.main .stage dt{margin-bottom:4px}
+.main .sclc-links{gap:0 1em}
+.main .sclc-links a{padding:10px 0}
 }
-
-/* TRIAL REF BLOCK */
-.trial-ref-block{margin:12px 0 28px 0;display:flex;flex-direction:column;gap:8px}
-.trial-ref-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.trial-ref-name{font-weight:bold;font-size:.95em;min-width:100px;color:#1a1a1a}
-.trial-ref-btn{display:inline-block;padding:4px 12px;border-radius:5px;text-decoration:none;font-size:.85em;font-weight:bold;transition:opacity .2s}
-.trial-ref-btn:hover{opacity:.8}
-.trial-ref-btn.detail{background:#0d5c3a;color:#fff}
-.trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
+@media print{
+.alt .main .toc,.alt .sidebar,.main .sclc-links,#nav-placeholder{display:none!important}
+.main li,.stage,.main p{break-inside:avoid}
+.main :is(h1,h2,h3),.main .refs{break-after:avoid}
+.alt .main .sec-h2{margin-top:18px}
+.alt .main :is(p,li,dt,dd){font-size:10pt!important;line-height:1.55!important}
+}
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
-</head>
-<body>
-
+<style>
+.main .strata{border-block:1px solid var(--border2);margin:1em 0}
+.main .strata summary{cursor:pointer;color:#16553d;font-weight:600;padding:12px 0}
+.main .refs li{overflow-wrap:anywhere}
+.main .care a{display:inline-block;padding:5px 0}
+@media print{.strata::details-content{display:block;content-visibility:visible}.alt .main .refs li{font-size:9pt!important;line-height:1.4!important;margin:4px 0!important}.main .stage div,.main .refs{break-inside:avoid}.main #references{break-before:page}}
+</style></head><body>
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
-  .then(function(r){ return r.text(); })
-  .then(function(h){
-    document.getElementById('nav-placeholder').innerHTML = h;
-    if (!document.getElementById('la-mobile')) {
-      var s = document.createElement('script');
-      s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
-      document.body.appendChild(s);
-    }
-  });
-</script>
-
-<div class="layout">
-  <aside class="sidebar">
-    <div class="sb-head">このページの内容</div>
-    <a class="sb-item active" href="#epidemiology">疫学・生物学的特徴</a>
-    <a class="sb-item" href="#staging">病期分類</a>
-    <a class="sb-item" href="#pathology">病理・診断</a>
-    <a class="sb-item" href="#treatment-map">治療体系マップ</a>
-    <div class="sb-head" style="margin-top:12px">関連ページ</div>
-    <a class="sb-sub" href="/lungatlas/sclc-ld.html">限局型（LD-SCLC）</a>
-    <a class="sb-sub" href="/lungatlas/sclc-ed.html">進展型（ED-SCLC）</a>
-  </aside>
-
-  <main class="main">
-    <div class="crumb"><a href="/lungatlas/index.html#chemo">薬物療法</a> › SCLC › <span>総論</span></div>
-    <div class="updated">最終更新 2026年7月 — 骨格作成中（臨床データ未流し込み）</div>
-    <h1 class="art-h1">小細胞肺癌（SCLC）<br>総論</h1>
-    <p class="lead">小細胞肺癌の疫学・生物学的特徴・病期分類・診断の概要と、限局型・進展型それぞれの治療ページへの導入をまとめる。</p>
-
-    <h2 class="sec-h2" id="epidemiology">疫学・生物学的特徴</h2>
-    <!-- 要確認：vaultから流し込み -->
-
-    <h2 class="sec-h2" id="staging">病期分類（VALG 2-stage・TNM併記）</h2>
-
-    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:12px">
-      肺癌のTNM病期分類（第9版）の詳細は <a href="/lungatlas/tnm-staging.html" style="color:var(--green-dark);font-weight:500">TNM分類 第9版ページ</a> を参照。
-    </p>
-
-    <div class="warn-box">
-      <strong>SCLCへのTNM第9版適用に関する留意点：</strong><br>
-      肺癌取扱い規約第9版は「TNM分類および病期分類は小細胞癌に対しても適用される」と明記するが、第9版で新設されたN2a/N2b・M1c1/M1c2の区分はNSCLCデータに基づくものであり、SCLC症例での検証は確認されていない（N記述子論文はSCLCを明示的に解析除外）。詳細は <a href="/lungatlas/tnm-staging.html#sclc" style="color:var(--amber-dark);font-weight:500">TNM分類ページのSCLC適用セクション</a> を参照。
-    </div>
-
-    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-top:12px">
-      <!-- 近日追記予定：VALG 2-stage（limited/extensive disease）とTNM stage との対応関係（歴史的経緯含む） -->
-      VALG伝統的分類（limited disease / extensive disease）との対応関係は近日追記予定。
-    </p>
-
-    <h2 class="sec-h2" id="pathology">病理・診断</h2>
-    <!-- 要確認：vaultから流し込み -->
-
-    <h2 class="sec-h2" id="treatment-map">治療体系マップ</h2>
-    <!-- 要確認：vaultから流し込み -->
-    <p><a href="/lungatlas/sclc-ld.html">限局型（LD-SCLC）→</a></p>
-    <p><a href="/lungatlas/sclc-ed.html">進展型（ED-SCLC）→</a></p>
-
-  </main>
-</div>
-
-<footer class="footer">
-  <span class="footer-logo"><span>lung</span>atlas</span>
-  <span>Built on trials, not textbooks. — lungatlas.io</span>
-</footer>
-
-<script>
-// スムーズスクロール
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const id=a.getAttribute('href').slice(1);
-    const el=document.getElementById(id);
-    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
-  });
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
 });
 </script>
-</body>
-</html>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#epidemiology">01　疫学と危険因子</a><a class="sb-item" href="#biology">02　生物学的特徴</a><a class="sb-item" href="#pathology">03　病理診断</a><a class="sb-item" href="#clinical">04　臨床像</a><a class="sb-item" href="#staging">05　病期分類</a><a class="sb-item" href="#treatment-map">06　治療と予後</a><a class="sb-item" href="#references">07　参考文献</a></aside>
+<main class="main">
+<div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › 小細胞肺癌</div>
+<h1 class="art-h1">小細胞肺癌の総論</h1>
+<div class="opening"><p>小細胞肺癌は、増殖が速く、早期から遠隔転移を来す高悪性度の神経内分泌癌である。中枢気道や縦隔の病変による症状に加え、腫瘍随伴症候群が診断の手がかりになる。</p>
+<p>初回の化学療法や放射線療法に反応しやすい一方、再発が多い。治療方針を決める際は、病変の広がりと全身状態（PS）を評価する。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#epidemiology">01　疫学と危険因子</a><a class="sb-item" href="#biology">02　生物学的特徴</a><a class="sb-item" href="#pathology">03　病理診断</a><a class="sb-item" href="#clinical">04　臨床像</a><a class="sb-item" href="#staging">05　病期分類</a><a class="sb-item" href="#treatment-map">06　治療と予後</a><a class="sb-item" href="#references">07　参考文献</a></details>
+<h2 class="sec-h2" id="epidemiology"><span aria-hidden="true">01</span> 疫学と危険因子</h2>
+<ul class="points"><li><strong>頻度と喫煙歴</strong>　小細胞肺癌（SCLC）は肺癌全体の約<span class="unit">10～15%</span>を占める。大半の患者に喫煙歴があり、喫煙歴のない患者での発症はまれである。</li><li><strong>肺腺癌の治療歴</strong>　EGFR遺伝子変異陽性の肺腺癌では、EGFR阻害薬への耐性獲得時に小細胞癌への組織型転化を認めることがある。</li></ul>
+<h2 class="sec-h2" id="biology"><span aria-hidden="true">02</span> 生物学的特徴</h2>
+<ul class="points"><li><strong>癌抑制遺伝子</strong>　多くのSCLCでは、<i>TP53</i>がコードするp53と、<i>RB1</i>がコードするRBがともに機能を失っている。</li><li><strong>増殖と転移</strong>　原発巣の増大が速く、早期からリンパ節や遠隔臓器へ転移する。脳、肝臓、副腎、骨、骨髄が主な遠隔転移部位である。</li></ul><details class="strata"><summary>4つの分子サブタイプ</summary>
+<p>研究で用いられる分類の一つでは、高発現する転写因子により、ASCL1優位を<span class="unit">SCLC-A</span>、NEUROD1優位を<span class="unit">SCLC-N</span>、POU2F3優位を<span class="unit">SCLC-P</span>と呼ぶ。これら3因子の発現が低く、免疫関連遺伝子の発現が高い群を<span class="unit">SCLC-I</span>（inflamed）とする。</p></details>
+<h2 class="sec-h2" id="pathology"><span aria-hidden="true">03</span> 病理診断</h2>
+<ul class="points"><li><strong>形態</strong>　細胞質に乏しい小型細胞が密に増殖する。核のクロマチンは微細顆粒状で、核小体は目立たない。隣り合う核が互いの形に沿って変形する（nuclear molding）。核分裂像が多く、しばしば壊死を伴う。</li><li><strong>免疫染色</strong>　シナプトフィジン、<span class="unit">クロモグラニンA</span>、CD56などで神経内分泌分化を確認する。この3つのうちCD56は感度が最も高い一方、特異度は最も低い。</li><li><strong>鑑別</strong>　カルチノイドや大細胞神経内分泌癌でも同じマーカーが陽性になり得る。細胞形態と核分裂像を合わせて評価し、カルチノイドとの鑑別にはKi-67標識率も参考にする。</li></ul>
+<h2 class="sec-h2" id="clinical"><span aria-hidden="true">04</span> 臨床像</h2>
+<ul class="points"><li><strong>中枢気道と縦隔</strong>　中枢気道に発生しやすく、咳、喘鳴、呼吸困難、血痰を来す。縦隔の病変が上大静脈を圧迫すると顔面や上半身の浮腫、食道を圧迫すると嚥下困難が生じる。</li><li><strong>腫瘍随伴症候群</strong>　内分泌異常には抗利尿ホルモン不適合分泌症候群（SIADH）やクッシング症候群がある。神経症状を来すものにはランバート・イートン筋無力症候群や感覚性ニューロパチーがある。</li></ul>
+<h2 class="sec-h2" id="staging"><span aria-hidden="true">05</span> 病期分類</h2>
+<p>外科切除の適応を検討するときは<a href="tnm-staging.html#sclc">TNM分類（第9版）</a>を用いる。化学放射線療法と薬物療法の選択には、限局型と進展型の区分が広く使われる。</p>
+<dl class="stage">
+<div><dt>限局型（LD）</dt><dd>病変が原発巣と同側の胸郭内にとどまるか、対側縦隔・対側鎖骨上窩のリンパ節までに限られ、悪性胸水や心嚢水を伴わない。</dd></div>
+<div><dt>進展型（ED）</dt><dd>限局型の範囲を超える場合や、悪性胸水・心嚢水を伴う場合。</dd></div>
+</dl><p>限局型の定義は試験によって異なる。ここでは日本肺癌学会の肺癌診療ガイドライン2026年版に従った。</p>
+
+
+<h2 class="sec-h2" id="treatment-map"><span aria-hidden="true">06</span> 治療と予後</h2>
+<dl class="stage care">
+<div id="limited"><dt><a href="sclc-ld.html">限局型の治療</a></dt><dd>臨床病期<span class="unit">Ⅰ～ⅡA期</span>でN0なら手術適応を検討する。その他の限局型で<span class="unit">PS 0–2</span>なら、化学療法の早期から胸部照射を併用する。</dd></div>
+<div id="extensive"><dt><a href="sclc-ed.html">進展型の治療</a></dt><dd><span class="unit">PS 0–1</span>では、プラチナ製剤とエトポシドに<span class="unit">PD-L1阻害薬</span>を併用する。</dd></div>
+<div id="relapse"><dt><a href="sclc-ed.html#second-line">再発時の治療</a></dt><dd>プラチナ製剤を含む治療後に増悪した<span class="unit">PS 0–1</span>の患者では、二次治療以降に<span class="unit">タルラタマブ</span>が推奨される。</dd></div>
+</dl>
+<p>予後には病期とPSに加え、体重減少、血清LDH値、脳転移や肝転移の有無などが関係する。</p>
+<p class="care"><a href="dll3.html">DLL3とタルラタマブの投与管理</a>　<a href="dll3-304.html">DeLLphi-304の試験成績</a></p>
+<h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献</h2>
+<ol class="refs">
+<li>Rudin CM, Brambilla E, Faivre-Finn C, Sage J. Small-cell lung cancer. <em>Nat Rev Dis Primers.</em> 2021;7:3. DOI 10.1038/s41572-020-00235-0 · PMID 33446664</li>
+<li>Boettiger K, Kovács I, Horvath L, et al. Small Cell Lung Cancer Classification: Unraveling Heterogeneity to Enable Personalized Treatments. <em>Cancer Res.</em> 2026;86:1101–1112. DOI 10.1158/0008-5472.CAN-25-1483 · PMID 41411619</li>
+<li>Lalla M, Dhillon P, Polat BE, Cheng H. Update 2026: Management of Small Cell Lung Cancer. <em>Lung.</em> 2026;204:62. DOI 10.1007/s00408-026-00927-6 · PMID 42618851</li>
+<li>日本肺癌学会編．臨床・病理 肺癌取扱い規約．第9版．金原出版，2025．ISBN 978-4-307-20485-9．</li>
+<li>日本肺癌学会編．肺癌診療ガイドライン2026年版．小細胞肺癌の治療．総論、限局型、進展型、再発．</li>
+</ol>
+<p class="fine">最終更新　2026年12月24日</p></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

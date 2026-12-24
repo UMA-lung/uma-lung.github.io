@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>進展型小細胞肺癌（ED-SCLC）治療 — LungAtlas</title>
+<title>進展型小細胞肺癌の治療 — LungAtlas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
@@ -39,460 +39,201 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 /* MAIN */
 .main{flex:1;padding:28px 36px 60px;max-width:900px}
 .crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
-.crumb span{color:var(--green-mid)}
-.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
-.updated::before{content:'↻';font-size:12px}
-.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
-.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
-.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
-.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
-.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
-
-/* SUMMARY TABLE */
-.summary-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
-.st-header{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;background:var(--surface2);border-bottom:1px solid var(--border)}
-.st-cell{padding:10px 14px;font-size:12px;font-weight:600;color:var(--text);border-right:1px solid var(--border)}
-.st-cell:last-child{border-right:none}
-.st-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--border)}
-.st-row:last-child{border-bottom:none}
-.st-row:nth-child(even){background:#f8fbf9}
-.st-d{padding:10px 14px;font-size:12px;color:var(--text2);border-right:1px solid var(--border);line-height:1.5}
-.st-d:last-child{border-right:none}
-.highlight-cell{background:var(--green-light);color:var(--green-dark);font-weight:600}
-.warn-cell{background:var(--red-light);color:var(--red-dark)}
-.neutral-cell{color:var(--text3)}
-
-/* DECISION CARDS */
-.dec-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
-.dec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
-.dec-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
-.dec-head:hover{background:var(--surface2)}
-.dec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
-.ic-green{background:var(--green-light);color:var(--green-dark)}
-.ic-blue{background:var(--blue-light);color:var(--blue-dark)}
-.ic-amber{background:var(--amber-light);color:var(--amber-dark)}
-.ic-red{background:var(--red-light);color:var(--red-dark)}
-.ic-purple{background:var(--purple-light);color:var(--purple-dark)}
-.dec-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
-.dec-sub{font-size:12px;color:var(--text3);line-height:1.5}
-.rec-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-left:auto;flex-shrink:0;white-space:nowrap}
-.rb-green{background:var(--green-light);color:var(--green-dark)}
-.rb-blue{background:var(--blue-light);color:var(--blue-dark)}
-.rb-amber{background:var(--amber-light);color:var(--amber-dark)}
-.dec-body{padding:16px 20px;display:none}
-.dec-body.open{display:block}
-.dec-reason{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
-.dec-evidence{background:var(--green-pale);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
-.dec-caution{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--amber-dark);line-height:1.7}
-.tox-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tox{font-size:11px;background:var(--red-light);color:var(--red-dark);padding:3px 10px;border-radius:10px}
-
-/* FLOW */
-.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
-.flow-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
-.flow-step:last-child{border-bottom:none}
-.step-num{width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.step-body{flex:1}
-.step-title{font-size:13px;font-weight:600;margin-bottom:3px}
-.step-detail{font-size:12px;color:var(--text2);line-height:1.65}
-.branch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.branch-item{font-size:11px;font-weight:500;padding:4px 10px;border-radius:8px;cursor:default}
-.bi-green{background:var(--green-light);color:var(--green-dark)}
-.bi-blue{background:var(--blue-light);color:var(--blue-dark)}
-.bi-amber{background:var(--amber-light);color:var(--amber-dark)}
-
-/* INFO / NOTE */
-.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
-.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
-.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
-
-/* COMPARISON TABLE */
-.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
-.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
-.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
-.comp-table tr:nth-child(even) td{background:#f8fbf9}
-.comp-table .best{color:var(--green-dark);font-weight:600}
-.comp-table .worst{color:var(--red-dark)}
-.comp-table .mid{color:var(--amber-dark)}
-
-/* NEXT ROW */
-.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
-.next-btn:hover{background:#cce8d4}
-
-/* TRIAL LINK */
-.trial-link{font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;font-family:var(--mono)}
-.trial-link:hover{opacity:.7}
-
-/* FOOTER */
-.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
-.footer-logo{font-weight:600;color:var(--text)}
-.footer-logo span{color:var(--green-mid)}
-
-.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
-.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
-.meta-val{color:var(--text2)}
-.meta-val a{color:var(--green-dark);text-decoration:none}
-
-@media(max-width:768px){
-  .sidebar{display:none}
-  .main{padding:20px 18px 40px}
-  .comp-table{font-size:11px}
-  .nav-links{display:none}
-  .summary-table .st-header,.summary-table .st-row{grid-template-columns:1fr 1fr}
-}
-
-/* TRIAL REF BLOCK */
-.trial-ref-block{margin:12px 0 28px 0;display:flex;flex-direction:column;gap:8px}
-.trial-ref-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.trial-ref-name{font-weight:bold;font-size:.95em;min-width:100px;color:#1a1a1a}
-.trial-ref-btn{display:inline-block;padding:4px 12px;border-radius:5px;text-decoration:none;font-size:.85em;font-weight:bold;transition:opacity .2s}
-.trial-ref-btn:hover{opacity:.8}
-.trial-ref-btn.detail{background:#0d5c3a;color:#fff}
-.trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
-
-/* Stat boxes — 流用: adaura.html / flaura.html */
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
-.stat{background:var(--green-pale);border-radius:8px;padding:10px 13px}
-.stat-val{font-size:17px;font-weight:600;color:var(--green-dark);font-family:var(--mono)}
-.stat-label{font-size:10.5px;color:var(--text3);margin-top:2px;line-height:1.4}
-.stat-vs{font-size:11px;color:var(--text2);margin-top:2px}
-
-/* COI bar — 流用: flaura.html */
-.coi-bar{background:#FFF3CD;border:1px solid #e8d28a;border-radius:var(--radius);padding:10px 14px;margin-bottom:22px;font-size:12px;color:var(--amber-dark);line-height:1.7}
-.coi-bar strong{font-weight:600}
-
-/* Reference list — 流用: adaura.html */
-.ref-list{list-style:none;counter-reset:ref-counter;display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
-.ref-list li{counter-increment:ref-counter;display:flex;gap:8px;align-items:flex-start;font-size:11.5px;color:var(--text2);line-height:1.65}
-.ref-list li::before{content:'[' counter(ref-counter) ']';font-family:var(--mono);font-size:10.5px;color:var(--green-dark);font-weight:600;flex-shrink:0;padding-top:1px;min-width:28px}
-.ref-list a{color:var(--green-mid);text-decoration:none}
-.ref-list a:hover{text-decoration:underline}
-@media(max-width:768px){.stat-row{grid-template-columns:1fr 1fr}}
-</style>
-  <link rel="stylesheet" href="mobile.css">
-  <link rel="stylesheet" href="article-journal.css">
-  <link rel="stylesheet" href="article-journal-v1.css">
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
 <style>
-.alt .main{min-width:0}
-.alt .main .art-h1{text-wrap:balance;line-height:1.35}
-.alt .main .updated{display:block;margin:6px 0 12px;color:#52645c;font-size:12px}
-.updated summary{cursor:pointer;width:fit-content}
-.updated summary::marker{color:#617469}
-.alt .main .opening{border-bottom:0}
-.alt .main .toc summary{cursor:pointer;padding:10px 0}
-.alt .main .table-scroll{max-width:100%;overscroll-behavior-x:contain}
-.alt .main .table-scroll:focus-visible{outline:2px solid var(--green-mid);outline-offset:2px}
-@media screen and (min-width:851px){.alt .layout>.sidebar{max-height:calc(100vh - 66px);overflow-y:auto}}
-@media screen and (max-width:850px){
-.alt .main .table-scroll{background:linear-gradient(to left,var(--bg) 60%,transparent) right/32px 100% no-repeat local,linear-gradient(to left,#16362722,transparent) right/12px 100% no-repeat scroll}
-.alt .main .toc{border-block:1px solid var(--border);margin:18px 0;padding:0}
-.alt .main .toc a{padding:9px 0}
-.alt .footer{flex-wrap:wrap;gap:8px}
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
+.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
+.mech b,.arm b{display:block;color:var(--green-dark)}
+.mech svg{width:100%;grid-column:1/-1;max-height:180px}
+.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
+.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
+.arm>div+div{border-color:#906437;background:var(--surface2)}
+.arm small{display:block;font-size:13px}
+.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
+.design{border-bottom:1px solid var(--border);padding-bottom:12px}
+.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+.forest summary{padding:11px 2px;font-weight:600}
+.forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.forest tbody th{font-weight:500}.forest tbody tr:hover{background:var(--green-pale)}
+.forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
+.mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
+.mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
+.main .forest .table-scroll{margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
+.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
+@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
+@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
+ .tools[hidden]{display:none}</style><style>
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+</style><style>
+
+.main .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;border-bottom:1px solid var(--border);margin:15px 0}
+.main .routes a{position:relative;text-decoration:none;padding:13px 22px 13px 2px;border-top:1px solid var(--border);line-height:1.6}
+.main .routes a::after{content:'↓';position:absolute;right:5px;top:14px;color:var(--green-mid)}
+.main .routes span{display:block;font-size:13px;color:#465d52}
+.main .routes a:hover strong{text-decoration:underline}
+.main .routes a:hover{background:#eff6ef}
+.main .art-h1{overflow-wrap:anywhere}
+.main .comp-table{min-width:520px}
+.main .table-scroll{margin:15px 0;overflow-x:auto}
+.main .refs{word-break:normal}
+@media(max-width:680px){.main .routes{grid-template-columns:1fr}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.main .comp-table{min-width:0}.main .routes a::after{display:none}}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll:has(.comp-table){overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;grid-template-columns:42% minmax(0,1fr);gap:6px;text-align:right}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
 }
-.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
-.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
-html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
-.alt .main :is(h2,h3,h4,[id]){scroll-margin-top:72px}
-
-.alt .main h4{margin:16px 0 4px;font-size:15px;color:var(--green-dark)}
-.alt .main h4+ul li{font-size:14px;line-height:1.8;margin:4px 0}
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+</style><style>.main .eglinks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.main .eglinks a{border:1px solid #acc6b5;padding:9px 13px;border-radius:7px;background:#f3f8f3;color:#155436;text-decoration:none}.main .eglinks a:hover{background:#dfefe3}.main .axis{display:block;position:relative;height:22px;background:linear-gradient(90deg,#eff6f1 74.8%,#698476 74.8% 75.2%,#f7f3ec 75.2%)}.axis b,.axis i{position:absolute;background:#116043;height:3px;top:10px}.axis i{width:11px;height:11px;top:6px;transform:translateX(-50%)}.main .fine,.main .refs{overflow-wrap:anywhere}</style><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main .methods summary{cursor:pointer;font-weight:600}
+.main .methods{margin:1em 0}
+.main .refs li{overflow-wrap:anywhere}
+@media(max-width:600px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.main .lung-note .speech:before{display:none}.main .table-scroll{overflow:visible}}
 </style>
+<style>@media(max-width:600px){.main .comp-table.d-stack td[data-col]::before{white-space:pre-line!important;word-break:normal!important;overflow-wrap:normal!important}}</style>
 <style>
-.alt .main .trial-results{min-width:0;table-layout:fixed}
-.alt .main .trial-results tbody th{white-space:normal}
-.alt .main .trial-results tr>:first-child{width:27%}
-@media(max-width:550px){.alt .main .trial-results :is(th,td){padding:8px 4px;line-height:1.55!important}}
-</style>
-</head>
-<body>
-
-<div id="nav-placeholder"></div>
+.main .unit{white-space:nowrap}.main .d-stack td>span{min-width:0}.main h2,.main h3{scroll-margin-top:70px;break-after:avoid}
+@media print{#refs{break-before:page}.alt .main .toc,.alt .sidebar{display:none!important}.main ul.points>li,.main .refs li{break-inside:avoid}.alt .main :is(p,li){font-size:10pt!important;line-height:1.6!important}.alt .main ol.refs li,.alt .main ol.refs li *{font-size:9.5pt!important;line-height:1.5!important;margin-block:3px!important}.alt .main .eglinks{display:none!important}.main .sec-h2{margin-top:18px!important}}
+</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
 <script>
-fetch('nav.html')
-  .then(function(r){ return r.text(); })
-  .then(function(h){
-    const placeholder = document.getElementById('nav-placeholder');
-    placeholder.innerHTML = h;
-    const notice = placeholder.querySelector('.disclaimer-footer');
-    if (notice) {
-      const policy = document.createElement('details');
-      policy.className = 'guide-policy';
-      const label = document.createElement('summary');
-      label.textContent = '免責事項・AI使用方針';
-      policy.append(label);
-      notice.before(policy);
-      policy.append(notice);
-    }
-    if (!document.getElementById('la-mobile')) {
-      var s = document.createElement('script');
-      s.id  = 'la-mobile';
-      s.src = 'mobile.js';
-      document.body.appendChild(s);
-    }
-  });
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
 </script>
-
 <div class="layout">
-  <aside class="sidebar">
-    <div class="sb-head">このページの内容</div>
-    <a class="sb-item" href="#chemo-io">01　化学免疫療法</a>
-    <a class="sb-item" href="#maintenance">02　維持療法</a>
-    <a class="sb-item" href="#second-line">03　二次治療以降</a>
-    <a class="sb-item" href="#rt-pci">04　予防的全脳照射</a>
-    <div class="sb-head" style="margin-top:12px">関連ページ</div>
-    <a class="sb-sub" href="sclc-overview.html">SCLC 総論</a>
-    <a class="sb-sub" href="sclc-ld.html">限局型（LD-SCLC）</a>
-  </aside>
-
-  <main class="main">
-    <div class="crumb"><a href="index.html#chemo">薬物療法</a> › SCLC › <span>進展型（ED-SCLC）</span></div>
-    <details class="updated"><summary>最終更新 2026年12月21日</summary>DeLLphi-304のPFS解析・ICANS・書誌情報を更新。CASPIANのPFSと両試験の有害事象の集計区分を訂正</details>
-    <h1 class="art-h1">進展型小細胞肺癌の治療</h1>
-    <div class="opening" id="overview"><p>進展型小細胞肺癌（ED-SCLC）の一次治療では、<a href="#impower133">IMpower133</a>と<a href="#caspian">CASPIAN</a>で、白金製剤とエトポシドにPD-L1阻害薬を加えることで全生存期間（OS）が延長した。</p>
-    <p>導入療法後に増悪がなかった患者を対象としたのが<a href="#imforte">IMforte</a>、白金製剤を含む一次治療後に増悪した患者を対象としたのが<a href="#dellphi304">DeLLphi-304</a>である。</p></div>
-
-    <details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#chemo-io">01　化学免疫療法</a>
-    <a class="sb-item" href="#maintenance">02　維持療法</a>
-    <a class="sb-item" href="#second-line">03　二次治療以降</a>
-    <a class="sb-item" href="#rt-pci">04　予防的全脳照射</a></details>
-
-    <h2 class="sec-h2" id="chemo-io"><span>01</span>化学免疫療法</h2>
-    <p>IMpower133とCASPIANはいずれもPS 0–1の患者を対象とした。白金製剤とエトポシドに加えたPD-L1阻害薬は、IMpower133ではアテゾリズマブ、CASPIANではデュルバルマブだった。</p>
-
-    <p>IMpower133ではカルボプラチンを用いた。CASPIANではシスプラチンも選択でき、対照群では最大6サイクルの化学療法と予防的全脳照射（PCI）が許容された。表の数値は各試験内での比較である。</p>
-
-    <!-- 2試験比較表 -->
-    <div class="table-scroll" role="region" aria-label="一次治療の試験成績" tabindex="0">
-      <table class="comp-table trial-results">
-        <caption>一次治療の中間解析（介入群／対照群）</caption>
-        <thead><tr><th scope="col">評価項目</th><th scope="col">IMpower133</th><th scope="col">CASPIAN</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">併用薬</th><td>アテゾリズマブ</td><td>デュルバルマブ</td></tr>
-          <tr><th scope="row">対照群</th><td>化学療法＋プラセボ</td><td>化学療法単独</td></tr>
-          <tr><th scope="row">OS中央値<br>（か月）</th><td>12.3／10.3</td><td>13.0／10.3</td></tr>
-          <tr><th scope="row">OSのHR<br>（95% CI）</th><td>0.70<br>（0.54–0.91）<br>p=0.007</td><td>0.73<br>（0.59–0.91）<br>p=0.0047</td></tr>
-          <tr><th scope="row">PFS中央値<br>（か月）</th><td>5.2／4.3</td><td>5.1／5.4</td></tr>
-          <tr><th scope="row">PFSのHR<br>（95% CI）</th><td>0.77<br>（0.62–0.96）<br>p=0.02</td><td>0.78<br>（0.65–0.94）</td></tr>
-          <tr><th scope="row">奏効率</th><td>60.2%／64.4%</td><td>68%／58%</td></tr>
-          <tr><th scope="row">Grade 3～4<br>有害事象</th><td>56.6%／56.1%</td><td>62%／62%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note-box" style="margin-bottom:24px">アテゾリズマブとデュルバルマブを直接比較した試験ではない。</div>
-
-    <!-- IMpower133 詳細 -->
-    <p>PS 2では白金製剤とエトポシドまたはイリノテカンの併用が中心となる。カルボプラチン＋エトポシド＋デュルバルマブも選択肢だが、PS 2はCASPIANの対象外だった。</p>
-    <h3 class="sec-h3" id="impower133">IMpower133</h3>
-    <div class="flow-card">
-
-      <h4>試験デザイン</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>第1相（安全性）/第3相（有効性）、ランダム化、二重盲検、プラセボ対照</li>
-        <li>対象：未治療ED-SCLC、PS 0-1、安定した無症候性脳転移は許容</li>
-        <li>介入群：アテゾリズマブ（1200mg D1）＋カルボプラチン（AUC5 D1）＋エトポシド（100mg/m² D1-3）を21日毎×4サイクル→アテゾリズマブ単独維持療法（3週毎）</li>
-        <li>対照群：プラセボ＋同レジメン→プラセボ維持療法</li>
-        <li>主要評価項目：OS、治験責任医師判定PFS</li>
-        <li>副次評価項目：ORR、DOR、1年生存率等</li>
-      </ul>
-
-      <h4>患者背景</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>登録数：アテゾリズマブ群201例、プラセボ群202例</li>
-        <li>年齢中央値64歳、PS1が約65%、脳転移あり約9%</li>
-      </ul>
-
-      <h4>有効性（中間解析）</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：12.3か月 vs 10.3か月、HR 0.70（95%CI 0.54–0.91）、p=0.007</li>
-        <li>PFS：5.2か月 vs 4.3か月、HR 0.77（95%CI 0.62–0.96）、p=0.02</li>
-        <li>ORR：60.2% vs 64.4%</li>
-        <li>サブグループ：TMB（10/Mb、16/Mbカットオフ）問わず一貫したベネフィット（探索的解析）</li>
-      </ul>
-
-      <h4>安全性</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>全原因のGrade 3～4有害事象：112/198例（56.6%）vs 110/196例（56.1%）</li>
-        <li>治療関連死：各群3例（1.5%）</li>
-        <li>免疫関連有害事象：39.9%（発疹、甲状腺機能低下症等）</li>
-      </ul>
-
-    </div>
-
-    <!-- CASPIAN 詳細 -->
-    <h3 class="sec-h3" id="caspian">CASPIAN</h3>
-    <div class="flow-card">
-
-      <h4>試験デザイン</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>第3相、ランダム化、非盲検</li>
-        <li>対象：未治療ED-SCLC、PS 0-1、無症候性/安定した脳転移は許容</li>
-        <li>介入群：デュルバルマブ（1500mg）＋EP（エトポシド＋カルボプラチンまたはシスプラチン選択）を21日毎×4サイクル→デュルバルマブ単独維持療法（4週毎）</li>
-        <li>対照群：EP単独（最大6サイクル、PCI可）</li>
-        <li>主要評価項目：OS</li>
-        <li>副次評価項目：PFS、ORR、安全性等</li>
-      </ul>
-
-      <h4>患者背景</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>登録数：デュルバルマブ+EP群268例、EP群269例</li>
-        <li>年齢中央値62–63歳、PS1が約65%、脳転移あり約10%</li>
-      </ul>
-
-      <h4>有効性（中間解析）</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：13.0か月 vs 10.3か月、HR 0.73（95%CI 0.59–0.91）、p=0.0047</li>
-        <li>PFS中央値はデュルバルマブ併用群5.1か月（95% CI 4.7–6.2）、EP群5.4か月（4.8–6.2）。HR 0.78（95% CI 0.65–0.94）</li>
-        <li>12か月無増悪生存率は18%と5%だった。中間解析では多重性を調整する検定手順上、PFSの有意差検定は行われていない。</li>
-        <li>確認奏効率は68%と58%だった。</li>
-
-      </ul>
-
-      <h4>安全性</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>全原因のGrade 3～4有害事象：163/265例（62%）vs 166/266例（62%）</li>
-        <li>治療関連死：5例（2%）vs 2例（1%）</li>
-        <li>免疫関連有害事象：デュルバルマブ+EP群20%（甲状腺機能低下症・亢進症等）</li>
-      </ul>
-
-    </div>
-
-    <!-- 出典 -->
-    <h3 class="sec-h3">出典</h3>
-    <ol class="ref-list">
-      <li>Horn L, Mansfield AS, Szczęsna A, et al. First-Line Atezolizumab plus Chemotherapy in Extensive-Stage Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2018;379(23):2220-2229. doi: <a href="https://doi.org/10.1056/NEJMoa1809064" target="_blank" rel="noopener">10.1056/NEJMoa1809064</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/30280641/" target="_blank" rel="noopener">PMID: 30280641</a>（IMpower133）</li>
-      <li>Paz-Ares L, Dvorkin M, Chen Y, et al. Durvalumab plus platinum–etoposide versus platinum–etoposide in first-line treatment of extensive-stage small-cell lung cancer (CASPIAN): a randomised, controlled, open-label, phase 3 trial. <em>Lancet.</em> 2019;394(10212):1929-1939. doi: <a href="https://doi.org/10.1016/S0140-6736(19)32222-6" target="_blank" rel="noopener">10.1016/S0140-6736(19)32222-6</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/31590988/" target="_blank" rel="noopener">PMID: 31590988</a>（CASPIAN）</li>
-    </ol>
-
-    <h2 class="sec-h2" id="maintenance"><span>02</span>維持療法</h2>
-
-    <p>IMforteでは、アテゾリズマブ、カルボプラチン、エトポシドによる導入療法に660例が登録された。4サイクル後に増悪がなく維持療法に移行した483例を、アテゾリズマブにルルビネクテジンを追加する群とアテゾリズマブ単剤群に無作為に割り付けた。</p>
-
-    <p class="fine">IMforteのOSとPFSの起点は維持療法への無作為割付時であり、導入療法の開始時とは異なる。</p>
-
-    <!-- IMforte 詳細 -->
-    <h3 class="sec-h3" id="imforte">IMforte</h3>
-    <div class="flow-card">
-
-      <h4>試験デザイン</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>第3相、ランダム化（1:1）、非盲検（open-label）</li>
-        <li>対象：アテゾリズマブ+カルボプラチン+エトポシドの4サイクル誘導療法後にPDなし（CR/PR/SD）、PS0-1、CNS転移なし</li>
-        <li>介入群（Arm A）：ルルビネクテジン 3.2mg/m² ＋ アテゾリズマブ 1200mg、21日毎 IV。ペグフィルグラスチム（G-CSF）一次予防必須</li>
-        <li>対照群（Arm B）：アテゾリズマブ 1200mg、21日毎 IV（単剤維持）</li>
-        <li>主要評価項目：IRF判定PFS、OS</li>
-        <li>副次評価項目：治験医師判定PFS、ORR、DOR、PFS率・OS率、安全性、HRQoL等</li>
-      </ul>
-
-      <h4>患者背景</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>登録数：介入群242例、アテゾ単独群241例</li>
-        <li>年齢中央値：介入群65.0歳、対照群67.0歳</li>
-        <li>PS1：介入群57%、対照群58%</li>
-        <li>肝転移（誘導開始時）：介入群41%、対照群39%</li>
-        <li>PCI既往：介入群14%、対照群15%</li>
-      </ul>
-
-      <h4>有効性（中間解析）</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：13.2か月（95%CI 11.9–16.4） vs 10.6か月（95%CI 9.5–12.2）、HR 0.73（95%CI 0.57–0.95）、p=0.017</li>
-        <li>PFS（IRF判定）：5.4か月（95%CI 4.2–5.8） vs 2.1か月（95%CI 1.6–2.7）、HR 0.54（95%CI 0.43–0.67）、p&lt;0.0001</li>
-        <li>ORR（維持開始後・IRF判定）：19%（34/175） vs 10%（19/182）</li>
-        <li>サブグループ解析：肝転移の有無、PS（0 vs 1）、PCIの有無等で探索的に解析</li>
-      </ul>
-
-      <h4>安全性</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>Grade 3以上有害事象：38%（92/242） vs 22%（53/240）</li>
-        <li>治療関連死：介入群2例（敗血症、発熱性好中球減少症）、対照群1例（敗血症）</li>
-        <li>血液毒性（Grade3–4）：貧血 8% vs 1%、好中球数減少 7% vs 0%、血小板数減少 7% vs 0%（介入群で高頻度）</li>
-      </ul>
-
-    </div>
-
-    <!-- 出典 -->
-    <h3 class="sec-h3">出典</h3>
-    <ol class="ref-list">
-      <li>Paz-Ares L, et al. Lurbinectedin plus atezolizumab versus atezolizumab alone as maintenance therapy in patients with extensive-stage small-cell lung cancer (IMforte): a randomised, open-label, phase 3 study. <em>Lancet.</em> 2025;405:2129-2143. doi: <a href="https://doi.org/10.1016/S0140-6736(25)01011-6" target="_blank" rel="noopener">10.1016/S0140-6736(25)01011-6</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40473449/" target="_blank" rel="noopener">PMID: 40473449</a>（IMforte）</li>
-    </ol>
-
-    <h2 class="sec-h2" id="second-line"><span>03</span>二次治療以降</h2>
-
-    <p>PS 0–1の再発例では、二次治療からタルラタマブが選択肢になる。</p>
-
-    <p>DeLLphi-304では、白金製剤を含む一次治療後に増悪した患者を対象に、タルラタマブと治験医師が選択した化学療法を比較した。</p>
-
-    <!-- DeLLphi-304 詳細 -->
-    <h3 class="sec-h3" id="dellphi304">DeLLphi-304</h3>
-    <div class="flow-card">
-
-      <h4>試験デザイン</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>第3相、ランダム化（1:1）、非盲検（open-label）</li>
-        <li>対象：1ラインのプラチナ製剤ベース化学療法後に進行・再発したSCLC、PS0-1、DLL3発現不問、無症候性・臨床的に安定なら脳転移許容</li>
-        <li>介入群：タルラタマブ（C1D1に1mgステップアップ→D8・D15に10mg→以降Q2W 10mg、60分点滴静注）</li>
-        <li>対照群：治験医師選択化学療法（トポテカン／ルルビネクテジン／アムルビシン。日本ではアムルビシン 40mg/m² D1-3、21日毎）</li>
-        <li>主要評価項目：OS</li>
-        <li>副次評価項目：PFS、ORR、DOR、DCR、安全性・耐容性、PRO</li>
-      </ul>
-
-      <h4>患者背景</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>登録数：タルラタマブ群254例、化学療法群255例</li>
-        <li>年齢中央値：64歳 vs 66歳</li>
-        <li>PS1：68% vs 75%</li>
-        <li>脳転移あり：44% vs 45%</li>
-        <li>前治療 抗PD-(L)1使用：71% vs 71%</li>
-      </ul>
-
-      <h4>有効性</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>OS：13.6か月（95%CI 11.1-NR） vs 8.3か月（95%CI 7.0-10.2）、HR 0.60（95%CI 0.47–0.77）、p&lt;0.001</li>
-        <li>OS率：6か月 76% vs 62%、12か月 53% vs 37%</li>
-        <li>治験医師判定のPFS中央値はタルラタマブ群4.2か月（95% CI 3.4–4.5）、化学療法群3.7か月（2.9–4.2）。6か月PFS率は31% vs 23%、12か月PFS率は20% vs 4%。</li>
-        <li>比例ハザードの仮定が成立しなかったため、無作為化から12か月までの制限平均無増悪生存時間（RMST）を比較した。タルラタマブ群は5.3か月、化学療法群は4.3か月（p=0.002）。3か月を境に各期間のイベント数で重み付けした平均HRは0.71（95% CI 0.59–0.86）。</li>
-        <li>ORR（確定奏効）：35%（95%CI 29–41） vs 20%（95%CI 16–26）</li>
-        <li>DOR中央値：6.9か月（95%CI 4.5–12.4） vs 5.5か月（95%CI 4.2–5.7）</li>
-        <li>サブグループ別の死亡HR（95% CI、探索的解析）：脳転移あり（既往を含む） 0.45（0.31–0.65）／なし 0.81（0.58–1.13）、前治療IO使用あり 0.61（0.45–0.82）／なし 0.65（0.42–1.03）</li>
-      </ul>
-
-      <h4>安全性</h4>
-      <ul style="font-size:12.5px;color:var(--text2);line-height:1.75;padding-left:18px;margin-bottom:12px">
-        <li>Grade 3以上有害事象（全原因）：54% vs 80%（化学療法群で高い）</li>
-        <li>CRS（サイトカイン放出症候群）：全Grade 56%（142/252）、Grade1 42%、Grade2 13%、Grade 3以上 1%（3/252）。大半が低Grade</li>
-        <li>免疫エフェクター細胞関連神経毒性症候群（ICANS）はタルラタマブ群の15/252例（6.0%）に発現した。Grade 2以上は8例（3.2%）で、うち1例（0.4%）はGrade 5だった。</li>
-        <li>味覚障害：24%（61/252） vs 2%（4/244）</li>
-        <li>治療中止に至ったAE：5% vs 12%</li>
-      </ul>
-
-    </div>
-
-    <div class="warn-box">タルラタマブはDLL3標的BiTE抗体。CRSが高頻度（56%）のため、step-up dosingプロトコルに従ったCRS/ICANSモニタリングと対応体制（入院管理等）が必要。</div>
-
-    <p>DeLLphi-304の対照群では、国・地域によって選択できる化学療法が異なった。全体の結果は、対照群の各薬剤に対する効果を個別に示すものではない。</p>
-
-    <!-- 出典 -->
-    <h3 class="sec-h3">出典</h3>
-    <ol class="ref-list">
-      <li>Mountzios G, Sun L, Cho BC, et al. Tarlatamab in Small-Cell Lung Cancer after Platinum-Based Chemotherapy. <em>N Engl J Med.</em> 2025;393:349-361. doi: <a href="https://doi.org/10.1056/NEJMoa2502099" target="_blank" rel="noopener">10.1056/NEJMoa2502099</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40454646/" target="_blank" rel="noopener">PMID: 40454646</a>（DeLLphi-304）</li>
-    </ol>
-
-    <h2 class="sec-h2" id="rt-pci"><span>04</span>予防的全脳照射</h2>
-    <p>進展型での予防的全脳照射（PCI）を検討した国内第Ⅲ相試験では、白金製剤を含む化学療法に奏効し、頭部MRIで脳転移を認めなかった224例をPCI群と経過観察群に割り付けた。両群とも登録後1年間は3か月ごと、その後は18か月と24か月に頭部MRIを行った。</p>
-    <p>全生存期間の中央値はPCI群11.6か月、経過観察群13.7か月だった（死亡のハザード比 1.27、95%信頼区間 0.96–1.68、p＝0.094）。定期的に頭部MRIを行う条件下で、PCIによる全生存期間の延長は示されなかった。</p>
-    <p class="fine">Takahashi T, Yamanaka T, Seto T, et al. Prophylactic cranial irradiation versus observation in patients with extensive-disease small-cell lung cancer: a multicentre, randomised, open-label, phase 3 trial. <a href="https://doi.org/10.1016/S1470-2045(17)30230-9">Lancet Oncol. 2017;18:663–671.</a></p>
-
-    <p class="fine">各試験の著者の利益相反については、参考文献に挙げた原著の開示欄を参照。</p>
-
-    <p class="fine" id="guidelines">日本肺癌学会編『肺癌診療ガイドライン2026年版』　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103020100.html">進展型小細胞肺癌</a> ／ <a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103040100.html">再発小細胞肺癌</a> ／ <a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/3/260103030100.html">予防的全脳照射</a></p>
-  </main>
-</div>
-
-<footer class="footer">
-  <span class="footer-logo"><span>lung</span>atlas</span>
-  <a href="about.html">このサイトについて</a>
-</footer>
-
-</body>
-</html>
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#chemo-io">01　一次治療</a><a class="sb-item" href="#maintenance">02　維持療法</a><a class="sb-item" href="#second-line">03　二次治療以降</a><a class="sb-item" href="#rt-pci">04　予防的全脳照射</a><a class="sb-item" href="#refs">05　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="sclc-overview.html">小細胞肺癌</a> › 進展型</div>
+<h1 class="art-h1">進展型小細胞肺癌の治療</h1>
+<div class="opening" id="overview"><p>PS 0–1の一次治療では、プラチナ製剤とエトポシドにPD-L1阻害薬を加えるとOSが延長する。<a href="#impower133">IMpower133</a>と<a href="#caspian">CASPIAN</a>では、導入4コース後もPD-L1阻害薬を継続した。</p>
+<p>アテゾリズマブ併用後に増悪のない患者を対象とした<a href="#imforte">IMforte</a>では維持療法にルルビネクテジンを追加するとPFSとOSが延長した。プラチナ製剤による治療後に増悪した患者では、<a href="#dellphi304">DeLLphi-304</a>でタルラタマブが化学療法よりOSを延長した。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#chemo-io">01　一次治療</a><a class="sb-item" href="#maintenance">02　維持療法</a><a class="sb-item" href="#second-line">03　二次治療以降</a><a class="sb-item" href="#rt-pci">04　予防的全脳照射</a><a class="sb-item" href="#refs">05　参考文献</a></details>
+<h2 class="sec-h2" id="chemo-io"><span aria-hidden="true">01</span>一次治療</h2>
+<ul class="points"><li><strong>PS 0–1</strong>　プラチナ製剤＋エトポシド（ETP）にPD-L1阻害薬を併用する。アテゾリズマブ（Atezo）の試験ではカルボプラチン（CBDCA）を、デュルバルマブ（Durva）の試験ではCBDCAまたはシスプラチン（CDDP）を用いた。</li><li><strong>PS 2</strong>　肺癌診療ガイドライン2026年版はプラチナ製剤＋ETPまたはイリノテカンを強く推奨し、CBDCA＋ETP＋Durvaを弱く推奨している。下記2試験はPS 2を含まない。</li><li><strong>PS 3–4</strong>　PS 3ではCBDCA＋ETPまたは分割投与のCDDP＋ETPを、PS 4では薬物療法を行わないことを弱く推奨している。</li></ul><h3 class="sec-h3" id="impower133">IMpower133</h3><p>未治療の<span class="unit">403例</span>を対象とした二重盲検第Ⅰ/Ⅲ相試験。主要評価項目はOSと治験担当医判定のPFSで、追跡期間中央値<span class="unit">13.9か月</span>でいずれも有意に延長した。OSの中間解析でのHRは0.70（<span class="unit">95%</span> CI 0.54–0.91）。</p><ul class="points"><li><strong>導入</strong>　3週ごとに4コース。第1日にAtezo <span class="unit">1,200 mg</span>またはプラセボとCBDCA AUC 5、第1–3日にETP <span class="unit">100 mg/m²</span>を投与した。</li><li><strong>維持</strong>　Atezoまたはプラセボを3週ごとに継続した。</li></ul><div class="table-scroll" tabindex="0" role="region" aria-label="IMpower133の有効性"><table class="comp-table d-stack"><thead><tr><th scope="col">評価項目</th><th scope="col">Atezo併用 <span class="unit">201例</span></th><th scope="col">対照 <span class="unit">202例</span></th><th scope="col">HR（<span class="unit">95%</span> CI）</th></tr></thead><tbody><tr><th scope="row">OS中央値（追跡期間中央値<span class="unit">22.9か月</span>）</th><td data-col="Atezo併用&#10;201例"><span><span class="unit">12.3か月</span></span></td><td data-col="対照&#10;202例"><span><span class="unit">10.3か月</span></span></td><td data-col="HR（95% CI）"><span>0.76（0.60–0.95）</span></td></tr><tr><th scope="row">PFS中央値（主要解析）</th><td data-col="Atezo併用&#10;201例"><span><span class="unit">5.2か月</span></span></td><td data-col="対照&#10;202例"><span><span class="unit">4.3か月</span></span></td><td data-col="HR（95% CI）"><span>0.77（0.62–0.96）</span></td></tr></tbody></table></div><div class="table-scroll" tabindex="0" role="region" aria-label="IMpower133更新解析の安全性、例数"><table class="comp-table d-stack"><thead><tr><th scope="col">有害事象</th><th scope="col">Atezo併用 <span class="unit">198例</span></th><th scope="col">対照 <span class="unit">196例</span></th></tr></thead><tbody><tr><th scope="row">Grade 3–4</th><td data-col="Atezo併用&#10;198例"><span>134（<span class="unit">67.7%</span>）</span></td><td data-col="対照&#10;196例"><span>124（<span class="unit">63.3%</span>）</span></td></tr><tr><th scope="row">重篤</th><td data-col="Atezo併用&#10;198例"><span>77</span></td><td data-col="対照&#10;196例"><span>69</span></td></tr><tr><th scope="row">いずれかの薬剤を中止</th><td data-col="Atezo併用&#10;198例"><span>24</span></td><td data-col="対照&#10;196例"><span>6</span></td></tr><tr><th scope="row">Grade 5</th><td data-col="Atezo併用&#10;198例"><span>4</span></td><td data-col="対照&#10;196例"><span>11</span></td></tr><tr><th scope="row">うち治療関連死</th><td data-col="Atezo併用&#10;198例"><span>3</span></td><td data-col="対照&#10;196例"><span>3</span></td></tr></tbody></table></div><p>安全性は投与例での例数。治療関連死を除く各行は因果関係を問わない。治療関連のGrade 3–4に限ると<span class="unit">57.1%</span>対<span class="unit">56.1%</span>だった。</p><h3 class="sec-h3" id="caspian">CASPIAN</h3><p>未治療の<span class="unit">805例</span>を対象とした非盲検第Ⅲ相試験。プラチナ製剤＋ETP（EP）にDurvaを加えると、主要評価項目のOSが有意に延長した。中間解析でのHRは0.73（<span class="unit">95%</span> CI 0.59–0.91）。</p><ul class="points"><li><strong>導入</strong>　第1日にDurva <span class="unit">1,500 mg</span>とCBDCA AUC 5–6またはCDDP <span class="unit">75–80 mg/m²</span>、第1–3日にETP <span class="unit">80–100 mg/m²</span>を投与。3週ごとに4コース行った。</li><li><strong>維持と対照群</strong>　併用群ではDurva <span class="unit">1,500 mg</span>を4週ごとに継続。対照群はEPを最大6コースとし、予防的全脳照射（PCI）を許容した。</li></ul><div class="table-scroll" tabindex="0" role="region" aria-label="CASPIANの有効性"><table class="comp-table d-stack"><thead><tr><th scope="col">評価項目</th><th scope="col">Durva＋EP <span class="unit">268例</span></th><th scope="col">EP <span class="unit">269例</span></th><th scope="col">HR（<span class="unit">95%</span> CI）</th></tr></thead><tbody><tr><th scope="row">OS中央値（3年追跡）</th><td data-col="Durva＋EP&#10;268例"><span><span class="unit">12.9か月</span></span></td><td data-col="EP&#10;269例"><span><span class="unit">10.5か月</span></span></td><td data-col="HR（95% CI）"><span>0.71（0.60–0.86）</span></td></tr><tr><th scope="row">3年生存率</th><td data-col="Durva＋EP&#10;268例"><span><span class="unit">17.6%</span></span></td><td data-col="EP&#10;269例"><span><span class="unit">5.8%</span></span></td><td data-col="HR（95% CI）"><span>—</span></td></tr><tr><th scope="row">PFS中央値（初報）</th><td data-col="Durva＋EP&#10;268例"><span><span class="unit">5.1か月</span></span></td><td data-col="EP&#10;269例"><span><span class="unit">5.4か月</span></span></td><td data-col="HR（95% CI）"><span>0.78（0.65–0.94）</span></td></tr><tr><th scope="row"><span class="unit">12か月</span>無増悪生存率</th><td data-col="Durva＋EP&#10;268例"><span><span class="unit">18%</span></span></td><td data-col="EP&#10;269例"><span><span class="unit">5%</span></span></td><td data-col="HR（95% CI）"><span>—</span></td></tr></tbody></table></div><ul class="points"><li><strong>追跡期間</strong>　OS打ち切り例での追跡期間中央値は初報で<span class="unit">14.2か月</span>、3年追跡で<span class="unit">39.4か月</span>。PFSは正式な検定を行っていない。</li><li><strong>トレメリムマブ併用</strong>　Durva＋トレメリムマブ＋EP群（<span class="unit">268例</span>）とEP群の比較も主要解析の一つ。OSのHRは0.82（<span class="unit">95%</span> CI 0.68–1.00）で、事前規定の有意水準には達しなかった。</li></ul><p>投与例での有害事象を因果関係を問わず例数で示す。初報で治療に関連すると判定された死亡はDurva＋EP群<span class="unit">5例</span>、EP群<span class="unit">2例</span>だった。</p><div class="table-scroll" tabindex="0" role="region" aria-label="CASPIANの安全性、因果関係を問わない例数"><table class="comp-table d-stack"><thead><tr><th scope="col">有害事象</th><th scope="col">Durva＋EP <span class="unit">265例</span></th><th scope="col">EP <span class="unit">266例</span></th></tr></thead><tbody><tr><th scope="row">Grade 3–4（初報）</th><td data-col="Durva＋EP&#10;265例"><span>163（<span class="unit">62%</span>）</span></td><td data-col="EP&#10;266例"><span>166（<span class="unit">62%</span>）</span></td></tr><tr><th scope="row">薬剤中止（初報）</th><td data-col="Durva＋EP&#10;265例"><span>25</span></td><td data-col="EP&#10;266例"><span>25</span></td></tr><tr><th scope="row">重篤（3年追跡）</th><td data-col="Durva＋EP&#10;265例"><span>86</span></td><td data-col="EP&#10;266例"><span>97</span></td></tr><tr><th scope="row">死亡に至った事象（3年追跡）</th><td data-col="Durva＋EP&#10;265例"><span>14</span></td><td data-col="EP&#10;266例"><span>16</span></td></tr></tbody></table></div>
+<h2 class="sec-h2" id="maintenance"><span aria-hidden="true">02</span>維持療法</h2>
+<h3 class="sec-h3" id="imforte">IMforte</h3><p>Atezo＋CBDCA＋ETPを開始した<span class="unit">660例</span>のうち、4コース後に増悪がなく、維持療法の適格条件を満たした<span class="unit">483例</span>を無作為化した非盲検第Ⅲ相試験。PS 0–1が対象で、中枢神経系転移のある患者やその既往例は除外した。</p><p>維持療法の無作為化から追跡期間中央値<span class="unit">15か月</span>で、ルルビネクテジンの追加により主要評価項目のPFS（独立判定、最終解析）とOS（中間解析）がいずれも有意に延長した。導入開始からの生存期間とは起点が異なる。</p><ul class="points"><li><strong>投与法</strong>　両群ともAtezo <span class="unit">1,200 mg</span>を3週ごとに投与。併用群では同日にルルビネクテジン<span class="unit">3.2 mg/m²</span>を投与し、G-CSFによる一次予防を行った。</li></ul><div class="table-scroll" tabindex="0" role="region" aria-label="IMforteの維持療法開始時の無作為化からの有効性"><table class="comp-table d-stack"><thead><tr><th scope="col">評価項目</th><th scope="col">併用 <span class="unit">242例</span></th><th scope="col">Atezo単独 <span class="unit">241例</span></th><th scope="col">HR（<span class="unit">95%</span> CI）</th></tr></thead><tbody><tr><th scope="row">PFS中央値</th><td data-col="併用&#10;242例"><span><span class="unit">5.4か月</span></span></td><td data-col="Atezo単独&#10;241例"><span><span class="unit">2.1か月</span></span></td><td data-col="HR（95% CI）"><span>0.54（0.43–0.67）</span></td></tr><tr><th scope="row">OS中央値</th><td data-col="併用&#10;242例"><span><span class="unit">13.2か月</span></span></td><td data-col="Atezo単独&#10;241例"><span><span class="unit">10.6か月</span></span></td><td data-col="HR（95% CI）"><span>0.73（0.57–0.95）</span></td></tr></tbody></table></div><div class="table-scroll" tabindex="0" role="region" aria-label="IMforteの維持療法中の安全性、例数"><table class="comp-table d-stack"><thead><tr><th scope="col">有害事象</th><th scope="col">併用 <span class="unit">242例</span></th><th scope="col">Atezo単独 <span class="unit">240例</span></th></tr></thead><tbody><tr><th scope="row">Grade 3–4</th><td data-col="併用&#10;242例"><span>92（<span class="unit">38%</span>）</span></td><td data-col="Atezo単独&#10;240例"><span>53（<span class="unit">22%</span>）</span></td></tr><tr><th scope="row">重篤</th><td data-col="併用&#10;242例"><span>75</span></td><td data-col="Atezo単独&#10;240例"><span>41</span></td></tr><tr><th scope="row">いずれかの薬剤を中止</th><td data-col="併用&#10;242例"><span>15</span></td><td data-col="Atezo単独&#10;240例"><span>8</span></td></tr><tr><th scope="row">Grade 5</th><td data-col="併用&#10;242例"><span>12</span></td><td data-col="Atezo単独&#10;240例"><span>6</span></td></tr><tr><th scope="row">うち治療関連死</th><td data-col="併用&#10;242例"><span>2</span></td><td data-col="Atezo単独&#10;240例"><span>1</span></td></tr></tbody></table></div><p>治療関連死以外は因果関係を問わない。併用群で多かったGrade 3–4の事象は貧血（<span class="unit">20例</span>対<span class="unit">2例</span>）、好中球数減少（<span class="unit">18例</span>対<span class="unit">0例</span>）、血小板数減少（<span class="unit">17例</span>対<span class="unit">0例</span>）。併用群の治療関連死は敗血症と発熱性好中球減少症が各<span class="unit">1例</span>だった。</p>
+<h2 class="sec-h2" id="second-line"><span aria-hidden="true">03</span>二次治療以降</h2>
+<p>プラチナ製剤を含む一次治療後に再発したPS 0–1の患者には、肺癌診療ガイドライン2026年版は二次治療以降のタルラタマブを強く推奨している。細胞傷害性抗癌薬の選択肢は初回治療への反応と再発までの期間によって異なる。</p><h3 class="sec-h3" id="dellphi304">DeLLphi-304</h3><ul class="points"><li><strong>二次治療での比較</strong>　<span class="unit">509例</span>をタルラタマブ群（<span class="unit">254例</span>）と化学療法群（<span class="unit">255例</span>）に無作為化した第Ⅲ相試験。対照はノギテカン、ルルビネクテジン、アムルビシンのいずれかで、各薬剤との個別比較ではない。</li><li><strong>OS</strong>　主要評価項目のOSは中間解析で有意に延長した（HR 0.60、<span class="unit">95%</span> CI 0.47–0.77）。追跡期間中央値<span class="unit">23.3か月</span>対<span class="unit">22.8か月</span>の延長追跡では、OS中央値は<span class="unit">13.6か月</span>対<span class="unit">8.4か月</span>（HR 0.62、<span class="unit">95%</span> CI 0.51–0.76）。</li><li><strong>導入時の注意</strong>　サイトカイン放出症候群（CRS）は初回と2回目の投与後に多く、免疫エフェクター細胞関連神経毒性症候群（ICANS）では死亡例も報告された。</li></ul><p><a href="dll3.html#monitor">DLL3各論で投与後の監視を確認する</a></p><p>DeLLphi-304各論　<a href="dll3-304.html#os">OSの延長追跡</a> ／ <a href="dll3-304.html#sub">サブグループ</a> ／ <a href="dll3-304.html#japan">日本人解析</a> ／ <a href="dll3-304.html#safety">安全性</a></p>
+<h2 class="sec-h2" id="rt-pci"><span aria-hidden="true">04</span>予防的全脳照射</h2>
+<p>肺癌診療ガイドライン2026年版では、進展型の初回薬物療法後にPCIを行わないことを強く推奨している。</p><ul class="points"><li><strong>国内第Ⅲ相試験</strong>　プラチナ製剤を含む治療に奏効し、頭部MRIで脳転移のない<span class="unit">224例</span>をPCI群（<span class="unit">113例</span>）と経過観察群（<span class="unit">111例</span>）に割り付けた。両群とも1年目は<span class="unit">3か月</span>ごと、その後は<span class="unit">18か月</span>、<span class="unit">24か月</span>に頭部MRIを行った。</li><li><strong>OS</strong>　追跡期間中央値<span class="unit">11.9か月</span>でOS中央値は<span class="unit">11.6か月</span>対<span class="unit">13.7か月</span>（HR 1.27、<span class="unit">95%</span> CI 0.96–1.68）。定期的にMRIを行う条件下でPCIによるOS延長は示されず、試験は無益性のため早期終了した。</li></ul>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">05</span>参考文献</h2>
+<ol class="refs" id="guidelines"><li>Horn L, Mansfield AS, Szczęsna A, et al. First-Line Atezolizumab plus Chemotherapy in Extensive-Stage Small-Cell Lung Cancer. <em>N Engl J Med. 2018;379:2220–2229.</em> DOI 10.1056/NEJMoa1809064 · PMID 30280641</li>
+<li>Liu SV, Reck M, Mansfield AS, et al. Updated Overall Survival and PD-L1 Subgroup Analysis of Patients With Extensive-Stage Small-Cell Lung Cancer Treated With Atezolizumab, Carboplatin, and Etoposide (IMpower133). <em>J Clin Oncol. 2021;39:619–630.</em> DOI 10.1200/JCO.20.01055 · PMID 33439693</li>
+<li>Paz-Ares L, Dvorkin M, Chen Y, et al. Durvalumab plus platinum–etoposide versus platinum–etoposide in first-line treatment of extensive-stage small-cell lung cancer (CASPIAN): a randomised, controlled, open-label, phase 3 trial. <em>Lancet. 2019;394:1929–1939.</em> DOI 10.1016/S0140-6736(19)32222-6 · PMID 31590988</li>
+<li>Paz-Ares L, Chen Y, Reinmuth N, et al. Durvalumab, with or without tremelimumab, plus platinum-etoposide in first-line treatment of extensive-stage small-cell lung cancer: 3-year overall survival update from CASPIAN. <em>ESMO Open. 2022;7:100408.</em> DOI 10.1016/j.esmoop.2022.100408 · PMID 35279527</li>
+<li>Paz-Ares L, Borghaei H, Liu SV, et al. Efficacy and safety of first-line maintenance therapy with lurbinectedin plus atezolizumab in extensive-stage small-cell lung cancer (IMforte): a randomised, multicentre, open-label, phase 3 trial. <em>Lancet.</em> 2025;405:2129–2143. DOI 10.1016/S0140-6736(25)01011-6 · PMID 40473449</li>
+<li>Mountzios G, Sun L, Cho BC, et al. Tarlatamab in Small-Cell Lung Cancer after Platinum-Based Chemotherapy. <em>N Engl J Med. 2025;393:349–361.</em> DOI 10.1056/NEJMoa2502099 · PMID 40454646</li>
+<li>Rudin CM, Ahn MJ, Schuler M, et al. Extended follow-up of tarlatamab in patients with small-cell lung cancer after platinum-based chemotherapy in the randomized phase 3 DeLLphi-304 study. <em>Ann Oncol. 2026;37:1669–1675.</em> DOI 10.1016/j.annonc.2026.10.095 · PMID 42933636</li>
+<li>Takahashi T, Yamanaka T, Seto T, et al. Prophylactic cranial irradiation versus observation in patients with extensive-disease small-cell lung cancer: a multicentre, randomised, open-label, phase 3 trial. <em>Lancet Oncol. 2017;18:663–671.</em> DOI 10.1016/S1470-2045(17)30230-9 · PMID 28343976</li>
+<li>日本肺癌学会編．肺癌診療ガイドライン2026年版．小細胞肺癌の治療．総論、限局型、進展型、予防的全脳照射、再発．</li></ol><p class="fine">各試験の著者の利益相反については、参考文献に挙げた原著の開示欄を参照。</p><p class="fine">最終更新　2026年12月24日</p><div class="eglinks"><a href="sclc-overview.html">小細胞肺癌総論 →</a><a href="sclc-ld.html">限局型 →</a><a href="about.html">このサイトについて</a></div></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
