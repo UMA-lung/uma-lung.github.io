@@ -83,7 +83,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 @media print{
 .alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
 .alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
-html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.4!important}
 html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
 html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
 html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
@@ -93,7 +93,7 @@ html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!impo
 html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
 h2,h3{break-after:avoid}
 li,tr,.table-scroll,.triage{break-inside:avoid}
-#care,#bile,#refs{break-before:page}
+#hbv,#bile,#refs{break-before:page}
 a{text-decoration:none}
 }
 
@@ -156,7 +156,10 @@ fetch('nav.html').then(response => {
 <tr><th scope="row">G3</th><td data-col="ASTまたはALT">5倍超～20倍以下</td><td data-col="T-Bil">3倍超～10倍以下</td></tr>
 <tr><th scope="row">G4</th><td data-col="ASTまたはALT">20倍超</td><td data-col="T-Bil">10倍超</td></tr>
 </tbody></table></div>
-<p class="fine">治療前から異常な項目はv5.0のベースライン比で判定する。例えばAST・ALTのG1は治療前値の1.5～3倍。ALPは別項目で、正常からの上昇ではG1の上限が2.5倍となる。<sup>[<a href="#r3">3</a>]</sup></p><h2 class="sec-h2" id="care"><span aria-hidden="true">04</span>肝炎の初期治療</h2>
+<p class="fine">治療前から異常な項目はv5.0のベースライン比で判定する。例えばAST・ALTのG1は治療前値の1.5～3倍。ALPは別項目で、正常からの上昇ではG1の上限が2.5倍となる。<sup>[<a href="#r3">3</a>]</sup></p><h3 id="hbv">B型肝炎ウイルス（HBV）再活性化を見落とさない</h3>
+<p>化学療法・免疫抑制療法の前に<strong>HBs抗原、HBc抗体、HBs抗体</strong>を確認する。HBs抗原陽性なら肝臓内科へ相談。抗原陰性でもHBc抗体またはHBs抗体が陽性ならHBV DNAを定量する（ワクチン接種歴が明らかなHBs抗体単独陽性を除く）。<sup>[<a href="#r11">11</a>]</sup></p>
+<p>肝障害の出現時や免疫抑制を強める際は、治療前の結果とHBV DNAの推移を確認する。再活性化が疑わしければ肝臓内科と連携する。<sup>[<a href="#r10">10</a>,<a href="#r11">11</a>]</sup></p>
+<h2 class="sec-h2" id="care"><span aria-hidden="true">04</span>肝炎の初期治療</h2>
 <p><strong>免疫関連肝炎を疑う場合</strong>の対応。感染・胆道閉塞を疑う場合は<a href="#bile">胆管炎の評価</a>を優先する。以下はASCOの介入基準を基本とし、各製剤の中止条件も確認する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r7">7</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">ICIと再評価</th><th scope="col">ステロイド治療（成人）</th></tr></thead><tbody>
 <tr><th scope="row">G1</th><td data-col="ICIと再評価">無症状なら継続可。週1～2回採血</td><td data-col="ステロイド治療（成人）">他の原因を調べ、経過観察。</td></tr>
 <tr><th scope="row">G2</th><td data-col="ICIと再評価">休薬。3日ごとに採血し、肝臓専門医への相談を検討</td><td data-col="ステロイド治療（成人）">ASCOでは3～5日で改善しなければプレドニゾン換算0.5～1 mg/kg/日の経口投与を検討。SITCはG2の時点で同量を推奨。</td></tr>
@@ -186,7 +189,7 @@ fetch('nav.html').then(response => {
 <li id="r7">Holmstroem RB, et al. Prospective study of patients with immune checkpoint inhibitor-induced hepatitis; characterization of liver injury, outcome of therapy, and management of steroid-unresponsive and steroid-dependent hepatitis. J Immunother Cancer. 2026;14:e013861. <a href="https://doi.org/10.1136/jitc-2025-013861">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41786454/">PMID 41786454</a></li>
 <li id="r8">PMDA．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/170050_4291435A2025_1_30">キイトルーダ点滴静注100mg 電子添文（2026年12月第29版）</a></li>
 <li id="r9">PMDA．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450045_4291441A1024_1_26">テセントリク点滴静注 電子添文（2026年12月第16版）</a></li>
-</ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<li id="r10">小野薬品工業株式会社、ブリストル・マイヤーズ スクイブ株式会社．オプジーボ・ヤーボイにおける副作用マネジメントの実際　irAEアトラス．2026年2月版．第10章．</li><li id="r11">日本肝臓学会 肝炎診療ガイドライン作成委員会編．<a href="https://www.jsh.or.jp/lib/files/medical/guidelines/jsh_guidlines/B_v5.pdf">B型肝炎治療ガイドライン 第5版</a>．2026年6月．図8・注1～4．</li></ol><p class="fine">最終更新　2026年12月26日</p></main></div>
 <script>
 document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
 const items=[...document.querySelectorAll('.sidebar .sb-item')];
