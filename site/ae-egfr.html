@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGFR阻害薬とアミバンタマブの支持療法｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+
+@page{size:A4;margin:10mm 11mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+.main .table-scroll,.main table,.main tbody{break-inside:auto!important} .main tr,.main .refs li{break-inside:avoid!important} .main thead{display:table-header-group}
+a{text-decoration:none}
+}
+.main .refs,.main td,.main th{overflow-wrap:anywhere}.main [id]{scroll-margin-top:86px}.main .comp-table th{white-space:normal!important}@media screen and (max-width:650px){html.alt .main table.multi :is(th,td){width:100%!important;text-align:left!important;box-sizing:border-box}html.alt .main .table-scroll table{min-width:0!important}}
+html.alt .main .art-h1{text-wrap:balance;line-height:1.36}
+.main p,.main strong{overflow-wrap:anywhere}
+.main sup{white-space:nowrap}
+.main .refs a{overflow-wrap:anywhere}
+@media screen and (max-width:650px){
+html.alt .main .art-h1{font-size:clamp(22px,6.4vw,28px)!important}
+.main .route a{padding-block:4px}
+html.alt .main table.multi tbody th[scope=row]{background:#e3ede5!important;color:#104e36!important;font-weight:700!important;border-top:2px solid #7f9d8a!important}
+}
+@media print{
+html.alt .main .refs li{line-height:1.36!important;margin-block:4px!important}
+html.alt .main .sec-h2,.main h3{break-after:avoid-page!important}
+html.alt .main p{orphans:2;widows:2}
+html.alt .main :is(p,li,td,th){line-height:1.38!important}
+html.alt .main .comp-table :is(th,td){padding:4px!important}
+html.alt .main .points li{margin-block:3px!important}
+html.alt .main .refs li{line-height:1.3!important;margin:3px 0!important}
+html.alt .main #refs{break-before:auto}
+}
+</style>
+<style>.main :is(h1,h2,h3){line-break:strict;word-break:auto;overflow-wrap:anywhere}.main a[id]{scroll-margin-top:110px}@media print{.main .table-scroll{overflow:visible!important}.main table{width:100%!important;min-width:0!important}}</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#tki">01　内服薬と検査</a><a class="sb-item" href="#irr">02　点滴中の急変</a><a class="sb-item" href="#p-amilaz">03　Ami＋Lazの投与時反応と血栓予防</a><a class="sb-item" href="#adjust">04　皮膚障害と投与スケジュール</a><a class="sb-item" href="#neci">05　ネシツムマブと電解質</a><a class="sb-item" href="#ae-summary">06　試験での有害事象</a><a class="sb-item" href="#refs">07　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a>　/　<a href="ae-targeted.html">分子標的薬</a></div><h1 class="art-h1">EGFR阻害薬とアミバンタマブの支持療法</h1>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>点滴と皮下注では、投与時反応が治まった後の手順が違うよ。投与経路と併用薬を確認して、該当する表を開こう。</p></div></aside><p>EGFRチロシンキナーゼ阻害薬（EGFR-TKI）の開始時には、<a href="ae-skin.html">皮膚・爪のケア</a>と<a href="ae-diarrhea.html">下痢の対処</a>を説明する。新しい咳や呼吸困難は<a href="ae-ild.html">薬剤性肺障害</a>を疑って評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p><p>アミバンタマブ（Ami）点滴のA法はカルボプラチン・ペメトレキセド併用、B法はラゼルチニブ（Laz）併用。B法の血栓予防や用量表をA法に転用しない。<sup>[<a href="#r3">3</a>]</sup></p><nav class="route" aria-label="関連する支持療法"><a href="#tki">内服薬と検査</a><a href="#irr">点滴中の急変</a><a href="#p-amilaz">Ami＋Lazの投与時反応と血栓予防</a><a href="#adjust">皮膚障害と投与スケジュール</a><a href="#neci">ネシツムマブと電解質</a><a href="#ae-summary">試験での有害事象</a></nav></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#tki">01　内服薬と検査</a><a class="sb-item" href="#irr">02　点滴中の急変</a><a class="sb-item" href="#p-amilaz">03　Ami＋Lazの投与時反応と血栓予防</a><a class="sb-item" href="#adjust">04　皮膚障害と投与スケジュール</a><a class="sb-item" href="#neci">05　ネシツムマブと電解質</a><a class="sb-item" href="#ae-summary">06　試験での有害事象</a><a class="sb-item" href="#refs">07　参考文献</a></details>
+<h2 class="sec-h2" id="tki"><span aria-hidden="true">01</span>内服薬と検査</h2>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">薬剤</th><th scope="col">外来での確認</th></tr></thead><tbody><tr><th scope="row">ゲフィチニブ</th><td data-col="外来での確認">AST・ALTの推移と黄疸、呼吸器症状を確認。<sup>[<a href="#r4">4</a>]</sup></td></tr>
+<tr><th scope="row">エルロチニブ</th><td data-col="外来での確認">食事の1時間以上前または食後2時間以降。喫煙や胃酸分泌抑制薬で曝露量が低下しうる。<sup>[<a href="#r5">5</a>]</sup></td></tr>
+<tr><th scope="row">アファチニブ</th><td data-col="外来での確認">食事の1時間以上前または食後3時間以降。下痢と皮疹の持続日数を確認。<sup>[<a href="#r6">6</a>]</sup></td></tr>
+<tr><th scope="row">ダコミチニブ</th><td data-col="外来での確認">重度の下痢と皮膚障害に注意し、排便回数、脱水、日常動作への影響を確認。<sup>[<a href="#r7">7</a>,<a href="#r8">8</a>]</sup></td></tr>
+<tr><th scope="row">オシメルチニブ</th><td data-col="外来での確認">胸部画像、QTc、電解質、心不全症状を確認。<sup>[<a href="#r2">2</a>]</sup></td></tr>
+</tbody></table></div><p>オシメルチニブでQTcが500 msを超えたら休薬し、481 ms未満またはベースラインに回復後に減量再開する。3週間以内に回復しない場合や重篤な不整脈の徴候を伴うQT延長では中止する。<sup>[<a href="#r2">2</a>]</sup></p>
+<h2 class="sec-h2" id="irr"><span aria-hidden="true">02</span>点滴中の急変</h2>
+<p><strong>Infusion reaction（IRR）を疑ったら投与を止め、応援を要請する。</strong>静脈路を確保し、気道、呼吸、循環、意識、血圧、SpO₂を評価する。発疹がなくても急な気道症状や血圧低下に注意する。<sup>[<a href="#r9">9</a>]</sup></p>
+<ul class="points"><li><strong class="urgent" style="color:#982c21">アナフィラキシーを疑う場合</strong>　成人ではアドレナリン（1 mg/mL）0.01 mg/kg、1回最大0.5 mgを大腿前外側に筋注し、必要なら5～15分間隔で反復する。酸素投与、急速輸液などの救命処置を進める。抗ヒスタミン薬やステロイドで筋注を遅らせない。<sup>[<a href="#r9">9</a>]</sup></li>
+<li><strong>再開の判断</strong>　アナフィラキシーや重症例で安易に再開しない。軽症でも完全に回復してから製剤別の再開条件と投与速度を確認する。<sup>[<a href="#r9">9</a>]</sup></li></ul>
+<p>アミバンタマブ点滴では、初回分割投与・前投薬を含む<a href="#ami-irr">IRRの管理</a>を参照。ラゼルチニブ併用時には<a href="#vte">静脈血栓塞栓症の予防・評価</a>も確認する。試験時の手順と現行の国内処方は区別する。</p>
+<h2 class="sec-h2" id="p-amilaz"><span aria-hidden="true">03</span>Ami＋Lazの投与時反応と血栓予防</h2>
+<p>アミバンタマブ（Ami）の点滴と皮下注では、投与時反応（IRR）後の再開条件が異なる。以下はラゼルチニブ（Laz）併用時の国内電子添文に基づく。<sup>[<a href="#r3">3</a>,<a href="#r10">10</a>,<a href="#r11">11</a>]</sup></p>
+<p><a href="#ami-irr">IRR</a>　<a href="#vte">血栓予防</a>　<a href="#dose">皮膚障害・減量</a>　<a href="#ae-summary">試験での頻度</a></p>
+<h3 id="ami-irr">投与中に発熱・呼吸困難・血圧低下が出たら</h3>
+<p><strong>直ちに投与を止め、気道・呼吸・循環を評価する。</strong>アナフィラキシーを疑えば<a href="#irr">救急対応</a>を優先する。以下はIRRの投与変更基準。<sup>[<a href="#r3">3</a>,<a href="#r10">10</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">IRR</th><th scope="col">点滴静注</th><th scope="col">皮下注射</th></tr></thead><tbody>
+<tr><th scope="row">G1・2</th><td data-col="点滴静注">中断し、症状回復後に発現時の50％の速度で再開。G2が再発したら当日の投与終了を検討する。</td><td data-col="皮下注射">中断し、症状改善後に再開する。</td></tr>
+<tr><th scope="row">G3</th><td data-col="点滴静注"><strong>当日は中止。</strong>次回は状態により可否を判断し、速度はG2を参考にする。G3再発で投与中止。</td><td data-col="皮下注射">中断し、症状改善後に再開する。G3再発で投与中止。</td></tr>
+<tr><th scope="row">G4</th><td data-col="点滴静注">投与中止。</td><td data-col="皮下注射">投与中止。</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>点滴の再増速</strong>　再開後30分間症状がなければ中断時の速度まで、その後さらに2時間無症状なら当日の予定最高速度まで上げられる。</li>
+<li><strong>前投薬</strong>　初回の点滴は第1・2日、皮下注は第1日に副腎皮質ステロイド、抗ヒスタミン薬、解熱鎮痛薬を用いる。第8日以降も抗ヒスタミン薬と解熱鎮痛薬を用い、必要に応じてステロイドを加える。</li></ul>
+<p><strong>MARIPOSAの点滴前投薬例</strong>　第1サイクルの第1・2日はデキサメタゾン10 mgまたはメチルプレドニゾロン40 mgを45～60分前に投与した。毎回の前投薬にはジフェンヒドラミン25～50 mgとアセトアミノフェン650～1,000 mgまたは各同等薬を用いた。国内処方では製剤の規格・用法を別途確認する。<sup>[<a href="#r12">12</a>,<a href="#r13">13</a>]</sup></p><h3 id="vte">静脈血栓塞栓症（VTE）</h3>
+<p><strong>点滴・皮下注とも、Laz併用開始から4か月間</strong>、予防にアピキサバン1回2.5 mgを1日2回経口投与する。出血リスクと禁忌を確認する。クレアチニンクリアランス15 mL/分未満では使用できず、他の抗癌治療を検討する。<sup>[<a href="#r3">3</a>,<a href="#r10">10</a>,<a href="#r11">11</a>,<a href="#r12">12</a>]</sup></p>
+<ul class="points"><li><strong>急な呼吸困難・胸痛</strong>　肺塞栓症を緊急評価する。発症後の抗凝固療法には上記の予防量を流用しない。呼吸不全など臨床的に不安定な場合は安定するまで両剤を休薬する。</li>
+<li><strong>抗凝固療法中にVTE再発</strong>　Amiは中止。Lazも中止が原則だが、医師の判断で同量継続も可能。</li>
+<li><strong>間質性肺疾患</strong>　疑いで両剤を休薬、確定で両剤を中止する。<a href="ae-ild.html">新たな肺陰影の鑑別</a></li></ul>
+<h2 class="sec-h2" id="adjust"><span aria-hidden="true">04</span>皮膚障害と投与スケジュール</h2>
+<p><a href="ae-skin.html">部位別の外用薬と抗菌薬</a>を併せて確認する。</p><h3 id="dose">皮膚・爪障害と減量手順</h3>
+<p><strong>重度の水疱性・剥脱性皮膚障害では両剤を中止する。</strong>通常の皮膚・爪障害は以下を目安とする。G2・3でLazの関与が強く疑われなければAmiから減量を検討する。<sup>[<a href="#r3">3</a>,<a href="#r10">10</a>,<a href="#r11">11</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">Grade</th><th scope="col">併用時の対応</th></tr></thead><tbody>
+<tr><th scope="row">G1</th><td>2週間後も改善がなければAmiの減量を検討。</td></tr>
+<tr><th scope="row">G2</th><td>減量を検討し、2週間後に再評価。改善がなければAmiの減量を検討。</td></tr>
+<tr><th scope="row">G3</th><td>両剤休薬。週1回観察し、2週間以内にG2以下なら減量を検討して再開。回復しなければ中止。</td></tr>
+<tr><th scope="row">G4</th><td>Ami中止。Lazは休薬し、G3と同じ頻度・期限で回復を確認し再開の可否を判断。</td></tr>
+</tbody></table></div>
+<h3 id="schedule">減量前の投与日と用量</h3>
+<p>国内B法は4週間を1サイクルとする。以下のAmi量は<strong>体重80 kg未満／80 kg以上</strong>の順に示す。<sup>[<a href="#r3">3</a>,<a href="#r10">10</a>]</sup></p>
+<ul class="points"><li><strong>点滴</strong>　初回は第1日に一律350 mg、第2日に700／1,050 mgに分ける。第8・15・22日と第2サイクル以降の第1・15日は各1,050／1,400 mg。</li>
+<li><strong>皮下注</strong>　第1・8・15・22日は各1,600／2,240 mg。第2サイクル以降は同量を第1・15日に投与するか、第1日のみ3,520／4,640 mgを投与する。</li></ul>
+<p>点滴B法の初回第1日は50 mL/時で開始する。第2日は80 kg未満で50 mL/時、80 kg以上で35 mL/時から開始する。IRRがなければ各日とも開始2時間後に50から75 mL/時、35から50 mL/時へ増速できる。IRR後の再開とは別の手順である。<sup>[<a href="#r3">3</a>]</sup></p><h3>減量の順序（mg）</h3><p>Amiは1回量（皮下注はAmi成分量）、Lazは1日量。各行の右端からさらに減量が必要なら中止する。点滴初回の分割投与量には適用しない。</p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">製剤</th><th scope="col">減量前</th><th scope="col">1段階減量</th><th scope="col">2段階減量</th></tr></thead><tbody>
+<tr><th scope="row">Ami 点滴</th><td data-col="減量前">1,050</td><td data-col="1段階減量">700</td><td data-col="2段階減量">350</td></tr>
+<tr><th scope="row">Ami 点滴</th><td data-col="減量前">1,400</td><td data-col="1段階減量">1,050</td><td data-col="2段階減量">700</td></tr>
+<tr><th scope="row">Ami 皮下</th><td data-col="減量前">1,600</td><td data-col="1段階減量">1,050</td><td data-col="2段階減量">700</td></tr>
+<tr><th scope="row">Ami 皮下</th><td data-col="減量前">2,240</td><td data-col="1段階減量">1,600</td><td data-col="2段階減量">1,050</td></tr>
+<tr><th scope="row">Ami 皮下</th><td data-col="減量前">3,520</td><td data-col="1段階減量">2,400</td><td data-col="2段階減量">1,600</td></tr>
+<tr><th scope="row">Ami 皮下</th><td data-col="減量前">4,640</td><td data-col="1段階減量">3,360</td><td data-col="2段階減量">2,240</td></tr>
+<tr><th scope="row">Laz 内服</th><td data-col="減量前">240</td><td data-col="1段階減量">160</td><td data-col="2段階減量">80</td></tr>
+</tbody></table></div>
+<h2 class="sec-h2" id="neci"><span aria-hidden="true">05</span>ネシツムマブと電解質</h2>
+<p><strong>ポートラーザ（ネシツムマブ）は投与前・投与中・終了後にMg、Ca、K、無機リン（P）を測定する。</strong> 倦怠感、筋けいれん、振戦を訴えたら低Mg血症を疑う。シスプラチン併用時は腎機能、尿量、補液時のMg投与量も確認する。<sup>[<a href="#r14">14</a>]</sup></p>
+<ul class="points"><li><strong>低Mg血症</strong>　電子添文のCTCAE v3.0でGrade 3–4ならGrade 2以下まで休薬し、必要に応じてMgを補充する。低K・低Caの併存も確認する。</li>
+<li><strong>低リン血症など</strong>　低Mg血症の休薬・再開条件を流用しない。<a href="necitumumab.html#sec5">その他の副作用の減量・中止規定</a>を照合する。</li></ul>
+<p><a href="ae-renal.html#electrolytes">Gradeの判定と補充方法</a>　<a href="necitumumab.html#ninja-mg">低Mg血症の発現と回復</a></p><p><a href="ae-renal.html#replace">Mg・リン・K・Caの補充方法</a></p>
+<h2 class="sec-h2" id="ae-summary"><span aria-hidden="true">06</span>試験での有害事象</h2>
+<p>一次治療の<a href="mariposa.html">MARIPOSA</a>最終生存解析では、VTEはAmi点滴＋Laz群40％、オシメルチニブ群11％。既治療例のPALOMA-3では、Laz併用時のIRRはAmi皮下注群13％、点滴群66％だった。対象と比較薬が異なる。<sup>[<a href="#r13">13</a>,<a href="#r15">15</a>]</sup></p>
+<p class="fine">COI　両試験は企業支援を受けている。</p><nav class="route" aria-label="関連する支持療法"><a href="ae-skin.html">皮膚・爪</a><a href="ae-diarrhea.html">下痢・口内炎</a><a href="ae-ild.html">肺障害</a><a href="ae-renal.html">腎・電解質</a></nav>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">07</span>参考文献</h2>
+<ol class="refs"><li id="r1">Califano R, et al. Expert Consensus on the Management of Adverse Events from EGFR Tyrosine Kinase Inhibitors in the UK. Drugs. 2015;75:1335–1348. <a href="https://doi.org/10.1007/s40265-015-0434-6">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/26187773/">PMID 26187773</a></li>
+<li id="r2"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">PMDA．タグリッソ錠 電子添文（2026年12月第10版）</a></li>
+<li id="r3"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291473A1024_1_07">ライブリバント点滴静注 電子添文 第6版</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291013F1051_1_04">PMDA．ゲフィチニブ 電子添文 2023年12月改訂（第1版）</a></li>
+<li id="r5"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4291016F1020_2_01">PMDA．エルロチニブ 電子添文 2025年4月改訂（第6版）</a></li>
+<li id="r6"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/650168_4291030F1020_1_11">PMDA．ジオトリフ 電子添文 2025年7月改訂（第4版）</a></li>
+<li id="r7"><a href="https://www.pmda.go.jp/RMP/www/672212/b5b29f43-9ffd-4a23-ab10-378a25043554/672212_4291056F1025_004RMP.pdf">ファイザー．ビジンプロ錠15 mg・45 mgに係る医薬品リスク管理計画書（2024年7月30日）</a></li>
+<li id="r8">Cárdenas-Fernández D, et al. Management of diarrhea induced by EGFR-TKIs in advanced lung adenocarcinoma. Therapeutic Advances in Medical Oncology. 2023;15:17588359231192396. <a href="https://doi.org/10.1177/17588359231192396">DOI 10.1177/17588359231192396</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37655206/">PMID 37655206</a></li>
+<li id="r9">Barroso A, et al. Management of infusion-related reactions in cancer therapy: strategies and challenges. ESMO Open. 2024;9:102922. <a href="https://doi.org/10.1016/j.esmoop.2024.102922">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38452439/">PMID 38452439</a></li>
+<li id="r10"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291503A1027_1_04">リブロファズ配合皮下注 電子添文 第4版</a></li>
+<li id="r11"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291091F1027_1_03">ラズクルーズ錠 電子添文 第2版</a></li>
+<li id="r12"><a href="https://www.pmda.go.jp/RMP/www/800155/238bf402-f2c5-49dc-a6c2-eab695cbafe1/800155_42910H5F1021_01_002RMPm.pdf">ライブリバント・ラズクルーズ 適正使用ガイド 2026年12月改訂</a></li>
+<li id="r13">Yang JC-H, et al. Overall Survival with Amivantamab-Lazertinib in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2025;393:1681–1693. <a href="https://doi.org/10.1056/NEJMoa2503001">DOI 10.1056/NEJMoa2503001</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40923797/">PMID 40923797</a></li>
+<li id="r14"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291448A1026_1_05">PMDA．ポートラーザ点滴静注液800 mg 電子添文．2026年11月改訂、第3版．</a></li>
+<li id="r15">Leighl NB, et al. Subcutaneous Versus Intravenous Amivantamab, Both in Combination With Lazertinib, in Refractory Epidermal Growth Factor Receptor–Mutated Non–Small Cell Lung Cancer: Primary Results From the Phase III PALOMA-3 Study. J Clin Oncol. 2024;42:3593–3605. <a href="https://doi.org/10.1200/JCO.24.01001">DOI 10.1200/JCO.24.01001</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38857463/">PMID 38857463</a></li>
+</ol><p class="fine">最終更新　2026年12月27日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

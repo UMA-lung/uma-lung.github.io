@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGFR阻害薬の皮膚障害・爪囲炎｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+
+@page{size:A4;margin:10mm 11mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+.main .table-scroll,.main table,.main tbody{break-inside:auto!important} .main tr,.main .refs li{break-inside:avoid!important} .main thead{display:table-header-group}
+a{text-decoration:none}
+}
+.main .refs,.main td,.main th{overflow-wrap:anywhere}.main [id]{scroll-margin-top:86px}.main .comp-table th{white-space:normal!important}@media screen and (max-width:650px){html.alt .main table.multi :is(th,td){width:100%!important;text-align:left!important;box-sizing:border-box}html.alt .main .table-scroll table{min-width:0!important}}
+html.alt .main .art-h1{text-wrap:balance;line-height:1.36}
+.main p,.main strong{overflow-wrap:anywhere}
+.main sup{white-space:nowrap}
+.main .refs a{overflow-wrap:anywhere}
+@media screen and (max-width:650px){
+html.alt .main .art-h1{font-size:clamp(22px,6.4vw,28px)!important}
+.main .route a{padding-block:4px}
+html.alt .main table.multi tbody th[scope=row]{background:#e3ede5!important;color:#104e36!important;font-weight:700!important;border-top:2px solid #7f9d8a!important}
+}
+@media print{
+html.alt .main .refs li{line-height:1.36!important;margin-block:4px!important}
+html.alt .main .sec-h2,.main h3{break-after:avoid-page!important}
+html.alt .main p{orphans:2;widows:2}
+html.alt .main :is(p,li,td,th){line-height:1.38!important}
+html.alt .main .comp-table :is(th,td){padding:4px!important}
+html.alt .main .points li{margin-block:3px!important}
+html.alt .main .refs li{line-height:1.3!important;margin:3px 0!important}
+html.alt .main #refs{break-before:auto}
+}
+</style>
+<style>.main :is(h1,h2,h3){line-break:strict;word-break:auto;overflow-wrap:anywhere}.main a[id]{scroll-margin-top:110px}@media print{.main .table-scroll{overflow:visible!important}.main table{width:100%!important;min-width:0!important}}</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#prevent">01　開始日からのケア</a><a class="sb-item" href="#rash">02　ざ瘡様皮疹と外用薬</a><a class="sb-item" href="#oral">03　抗菌薬の使い分け</a><a class="sb-item" href="#nail">04　爪囲炎と肉芽</a><a class="sb-item" href="#hold">05　原因薬の投与判断</a><a class="sb-item" href="#refs">06　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a>　/　<a href="ae-targeted.html">分子標的薬</a></div><h1 class="art-h1">EGFR阻害薬の皮膚障害・爪囲炎</h1>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>皮疹は広がりだけでなく、痛みで眠れるかも聞こう。爪囲炎は靴が履けるか、箸が持てるかで生活への影響が見えてくるよ。</p></div></aside><p><strong>皮膚痛、水疱、剥離、粘膜びらん、発熱</strong>を伴うときは重症薬疹を疑い、原因薬の中止を含め緊急評価する。<a href="irae-skin.html#scar">重症薬疹の鑑別</a>も参照。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p><p>ざ瘡様皮疹と爪囲炎は別々に重症度を記録する。皮疹が軽くても、手足の痛みで歩行やセルフケアが難しければ介入が必要になる。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>]</sup></p><p class="fine">COI　MARIPOSAは企業支援を受けている。</p><nav class="route" aria-label="関連する支持療法"><a href="#prevent">開始日からのケア</a><a href="#rash">ざ瘡様皮疹と外用薬</a><a href="#oral">抗菌薬の使い分け</a><a href="#nail">爪囲炎と肉芽</a><a href="#hold">原因薬の投与判断</a></nav></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#prevent">01　開始日からのケア</a><a class="sb-item" href="#rash">02　ざ瘡様皮疹と外用薬</a><a class="sb-item" href="#oral">03　抗菌薬の使い分け</a><a class="sb-item" href="#nail">04　爪囲炎と肉芽</a><a class="sb-item" href="#hold">05　原因薬の投与判断</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<h2 class="sec-h2" id="prevent"><span aria-hidden="true">01</span>開始日からのケア</h2>
+<p>熱い湯、強い摩擦や刺激のある洗浄剤を避ける。入浴後はクリームや軟膏で保湿し、乾燥する部位には日中も塗り直す。顔、頸部、手背は帽子やSPF30以上の日焼け止めで遮光する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p><p><strong>Ami投与開始時の予防例</strong>　国内ガイドが紹介するMARIPOSAの予防策では、第1日から8週間、露光部の抗菌薬外用と内服を検討した。内服例はドキシサイクリンまたはミノサイクリン各100 mgを1日1回。試験での予防例で、全EGFR阻害薬の一律の処方ではない。<sup>[<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></p><p>爪を深く切らず、爪周囲にも保湿剤を塗る。水仕事には手袋を使い、趾を圧迫する靴を避ける。亀裂は保護し、赤みや膿が増えたら感染を評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<h2 class="sec-h2" id="rash"><span aria-hidden="true">02</span>ざ瘡様皮疹と外用薬</h2>
+<p>顔、頭皮、胸背部を診察し、丘疹・膿疱の範囲、痛み、そう痒、感染徴候を記録する。以下はアミバンタマブ（Ami）適正使用ガイドに掲載された外用ステロイドの強さの例。<sup>[<a href="#r2">2</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">部位</th><th scope="col">Grade 1</th><th scope="col">Grade 2</th></tr></thead><tbody><tr><th scope="row">頭皮</th><td data-col="Grade 1">strongのローション</td><td data-col="Grade 2">very strongのローション</td></tr>
+<tr><th scope="row">顔・頸部</th><td data-col="Grade 1">mild～strongの軟膏・クリーム</td><td data-col="Grade 2">mild～very strong。強い外用薬の漫然使用を避ける</td></tr>
+<tr><th scope="row">体幹・四肢</th><td data-col="Grade 1">strong～very strong</td><td data-col="Grade 2">very strong～strongest</td></tr>
+</tbody></table></div><p>そう痒には抗ヒスタミン薬の併用を検討する。2週間で改善しない場合やGrade 3以上では皮膚科と連携する。重度の水疱性・剥脱性病変ではAmiとラゼルチニブ（Laz）を中止する。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>,<a href="#r6">6</a>]</sup></p>
+<h2 class="sec-h2" id="oral"><span aria-hidden="true">03</span>抗菌薬の使い分け</h2>
+<p><strong>炎症性皮疹</strong>　Amiのガイドではテトラサイクリン系薬の例としてミノサイクリン100 mg/日が挙げられ、3か月を目安に休薬・間欠投与を検討する。間質性肺炎や肝障害に注意する。<sup>[<a href="#r2">2</a>]</sup></p><p><strong>感染を疑うとき</strong>　膿性滲出、痂皮、急な増悪があれば培養を検討し、原因菌に合わせる。クラリスロマイシンはCYP3A4を強く阻害し、Lazの曝露量が増えるおそれがある。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>,<a href="#r6">6</a>]</sup></p>
+<h2 class="sec-h2" id="nail"><span aria-hidden="true">04</span>爪囲炎と肉芽</h2>
+<p>爪縁の発赤と腫脹、排膿、肉芽を確認する。軽症では保清、保湿、保護を続け、テープで爪郭を爪から離して圧迫を減らす。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p><p>Grade 2では強いステロイド外用や抗菌薬内服を検討する。ガイドの内服例はミノサイクリン（ミノマイシン）100～200 mg/日で、約1週間で継続の要否を見直す。皮疹に対する長期の処方と区別する。<sup>[<a href="#r2">2</a>]</sup></p><p>改善不良、Grade 3、出血を繰り返す肉芽では皮膚科に紹介する。血管拡張性肉芽腫では液体窒素療法や外科的処置も選択肢となる。<sup>[<a href="#r2">2</a>]</sup></p>
+<h2 class="sec-h2" id="hold"><span aria-hidden="true">05</span>原因薬の投与判断</h2>
+<p><a href="ae-egfr.html#dose">Ami＋Lazの休薬・減量表</a>では重症度と改善までの期間を照合する。アファチニブはGrade 2でも7日を超える皮膚障害や忍容できない場合に休薬基準に該当する。<sup>[<a href="#r5">5</a>,<a href="#r6">6</a>,<a href="#r7">7</a>]</sup></p><p class="fine">COI　MARIPOSAは企業支援を受けている。</p><nav class="route" aria-label="関連する支持療法"><a href="ae-egfr.html">EGFR阻害薬</a><a href="ae-diarrhea.html">下痢・口内炎</a><a href="ae-ild.html">肺障害</a></nav>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span>参考文献</h2>
+<ol class="refs"><li id="r1">Califano R, et al. Expert Consensus on the Management of Adverse Events from EGFR Tyrosine Kinase Inhibitors in the UK. Drugs. 2015;75:1335–1348. <a href="https://doi.org/10.1007/s40265-015-0434-6">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/26187773/">PMID 26187773</a></li>
+<li id="r2"><a href="https://www.pmda.go.jp/RMP/www/800155/238bf402-f2c5-49dc-a6c2-eab695cbafe1/800155_42910H5F1021_01_002RMPm.pdf">ライブリバント・ラズクルーズ 適正使用ガイド 2026年12月改訂</a></li>
+<li id="r3">Florez N, et al. Mitigation and management of adverse events associated with amivantamab therapy. The Oncologist. 2025;30:oyaf194. <a href="https://doi.org/10.1093/oncolo/oyaf194">DOI 10.1093/oncolo/oyaf194</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40592737/">PMID 40592737</a></li>
+<li id="r4">Yang JC-H, et al. Overall Survival with Amivantamab-Lazertinib in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2025;393:1681–1693. <a href="https://doi.org/10.1056/NEJMoa2503001">DOI 10.1056/NEJMoa2503001</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40923797/">PMID 40923797</a></li>
+<li id="r5"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291473A1024_1_07">ライブリバント点滴静注 電子添文 第6版</a></li>
+<li id="r6"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291091F1027_1_03">ラズクルーズ錠 電子添文 第2版</a></li>
+<li id="r7"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/650168_4291030F1020_1_11">PMDA．ジオトリフ 電子添文 2025年7月改訂（第4版）</a></li>
+</ol><p class="fine">最終更新　2026年12月27日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
