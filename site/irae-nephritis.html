@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>腎irAE｜急性腎障害・間質性腎炎｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+
+
+
+
+
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+ .main h3{scroll-margin-top:84px;font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+
+
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#grade,#biopsy,#refs{break-before:page}
+a{text-decoration:none}
+}
+
+.main .triage li{border-color:#a1372a}
+.main .triage li strong{color:#93271c}
+@media print{.main .route{display:none}}
+ .main .guide{display:flex;align-items:center;gap:12px;margin:12px 0}
+.guide svg{width:54px;flex:none;height:auto}
+.main table.multi tbody th{width:12%}
+@media(max-width:650px){.main table.multi tbody th{width:100%}}
+@media(min-width:651px){.main table.multi td:first-of-type{width:33%}}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#first">01　初動と相談の目安</a><a class="sb-item" href="#tests">02　併用療法中の鑑別</a><a class="sb-item" href="#grade">03　AKIの病期とCTCAE</a><a class="sb-item" href="#care">04　休薬と初期治療</a><a class="sb-item" href="#biopsy">05　腎生検の判断</a><a class="sb-item" href="#rescue">06　再評価と漸減</a><a class="sb-item" href="#restart">07　ICI再投与</a><a class="sb-item" href="#refs">08　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="irae.html">免疫関連有害事象（irAE）</a></div>
+
+<h1 class="art-h1">腎irAE｜急性腎障害・間質性腎炎</h1>
+<div class="guide"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><p>Crが基準範囲内でも、数日前からどれだけ上がったかを見よう。肺癌の併用療法中なら、脱水や抗癌薬による腎障害も一緒に考えてほしいんだ。</p></div>
+<nav class="route" aria-label="診療時の参照先"><a href="#tests">初診時の検査</a><a href="#care">休薬とステロイド</a><a href="#biopsy">腎生検の判断</a></nav>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#first">01　初動と相談の目安</a><a class="sb-item" href="#tests">02　併用療法中の鑑別</a><a class="sb-item" href="#grade">03　AKIの病期とCTCAE</a><a class="sb-item" href="#care">04　休薬と初期治療</a><a class="sb-item" href="#biopsy">05　腎生検の判断</a><a class="sb-item" href="#rescue">06　再評価と漸減</a><a class="sb-item" href="#restart">07　ICI再投与</a><a class="sb-item" href="#refs">08　参考文献</a></details>
+<h2 class="sec-h2" id="first"><span aria-hidden="true">01</span>初動と相談の目安</h2>
+<p>免疫チェックポイント阻害薬（ICI）投与中に血清クレアチニン（Cr）が上昇したら、<strong>治療前値・直近値・採血日と尿量</strong>を確認する。血圧、脱水・浮腫、呼吸状態を評価し、Cr、尿素窒素、Kを含む電解質、酸塩基平衡を調べる。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></p>
+<ul class="points"><li><strong class="urgent" style="color:#972b20">重度の高K血症、重度のアシドーシス、肺水腫、尿毒症性合併症</strong>　緊急治療を開始し、直ちに腎臓内科と緊急透析を相談する。血清クレアチニン（Cr）の値だけで透析の適応を決めない。<sup>[<a href="#r4">4</a>]</sup></li>
+<li><strong>急性腎障害（AKI）でCrが発症前の2倍以上、またはG2以上の蛋白尿</strong>　ICIを休薬し、速やかに腎臓内科へ相談する。<sup>[<a href="#r2">2</a>]</sup></li>
+<li><strong>軽度のAKI</strong>　SITCはStage 1から原因評価中のICI休薬を推奨する。脱水などを是正しても改善しなければ早めに腎臓内科へ相談する。<sup>[<a href="#r2">2</a>]</sup></li></ul><h2 class="sec-h2" id="tests"><span aria-hidden="true">02</span>併用療法中の鑑別</h2>
+<p>白金製剤＋ペメトレキセド（PEM）＋ペムブロリズマブ（Pembro）では<strong>3剤とも腎障害の原因になりうる</strong>。最終投与日とCrの推移を照らし合わせ、Pembroによる急性尿細管間質性腎炎（ATIN）以外の原因を並行して調べる。<sup>[<a href="#r1">1</a>,<a href="#r5">5</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">着眼点</th><th scope="col">問診・所見</th><th scope="col">初期対応</th></tr></thead><tbody>
+<tr><th scope="row">腎前性</th><td data-col="問診・所見">嘔吐・下痢、摂取不足、低血圧</td><td data-col="初期対応">循環血液量を評価し、不足があれば補液して尿量とCrを再評価する。</td></tr>
+<tr><th scope="row">腎後性</th><td data-col="問診・所見">乏尿、尿閉、腫瘍による尿路閉塞</td><td data-col="初期対応">腎・尿路超音波で水腎症や膀胱の拡張を確認する。</td></tr>
+<tr><th scope="row">薬剤性</th><td data-col="問診・所見">白金製剤、PEM、最近の造影検査</td><td data-col="初期対応">併用抗癌薬の休薬も検討。プロトンポンプ阻害薬、NSAIDs、一部の抗菌薬などATINの原因候補は中止・変更を検討する。</td></tr>
+</tbody></table></div>
+<p><strong>尿定性・尿沈渣・随時尿蛋白／Cr比</strong>を確認する。膿尿があれば尿路感染を鑑別し、血尿に赤血球円柱を伴う場合や高度蛋白尿では糸球体疾患を疑う。尿所見が正常でもATINは否定できない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></p><h2 class="sec-h2" id="grade"><span aria-hidden="true">03</span>AKIの病期とCTCAE</h2>
+<p>成人のKDIGO 2012では、<strong>48時間以内にCrが0.3 mg/dL以上上昇、7日以内に発症前の1.5倍以上に上昇、尿量が0.5 mL/kg/時未満で6時間以上持続</strong>のいずれかでAKIと診断する。Crと尿量のうち重い方で病期を決める。<sup>[<a href="#r4">4</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Stage</th><th scope="col">Crの変化など</th><th scope="col">尿量</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td data-col="Crの変化など">発症前の1.5～1.9倍、または48時間で0.3 mg/dL以上上昇</td><td data-col="尿量">0.5 mL/kg/時未満が6時間以上12時間未満</td></tr>
+<tr><th scope="row">2</th><td data-col="Crの変化など">発症前の2.0～2.9倍</td><td data-col="尿量">0.5 mL/kg/時未満が12時間以上</td></tr>
+<tr><th scope="row">3</th><td data-col="Crの変化など">発症前の3倍以上、4.0 mg/dL以上への上昇、または腎代替療法開始</td><td data-col="尿量">0.3 mL/kg/時未満が24時間以上、または無尿が12時間以上</td></tr>
+</tbody></table></div>
+<h3>有害事象の記録</h3><p>CTCAE v5.0日本語訳JCOG版の「クレアチニン増加」は基準値上限（ULN）の1倍超～1.5倍がG1、1.5倍超～3倍がG2、3倍超～6倍がG3、6倍超がG4。v6.0では治療前値が基準範囲下限未満の場合の条件も確認する。<sup>[<a href="#r3">3</a>]</sup></p>
+<p>両版とも「急性腎障害」にG1・G2はなく、入院を要すればG3、生命を脅かす、または透析を要すればG4。<strong>KDIGOのStage番号をそのままGradeに置き換えない。</strong><sup>[<a href="#r3">3</a>,<a href="#r4">4</a>]</sup></p><h2 class="sec-h2" id="care"><span aria-hidden="true">04</span>休薬と初期治療</h2>
+<p>ASCOの腎毒性に対する介入区分。倍率は治療前Crとの比較。<strong>2倍に達したらG2として休薬・相談</strong>し、原因評価を進める。ステロイド量は成人のプレドニゾン換算。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">区分</th><th scope="col">ASCOの目安</th><th scope="col">初期対応</th></tr></thead><tbody>
+<tr><th scope="row">G1</th><td data-col="ASCOの目安">0.3 mg/dL超の上昇、または1.5～2倍</td><td data-col="初期対応">一時休薬を検討し、脱水・併用薬などの影響を評価。</td></tr>
+<tr><th scope="row">G2</th><td data-col="ASCOの目安">2～3倍</td><td data-col="初期対応">ICI休薬、腎臓内科へ相談。他の原因を除外できれば0.5～1 mg/kg/日を経口投与。</td></tr>
+<tr><th scope="row">G3</th><td data-col="ASCOの目安">3倍超または4.0 mg/dL超、入院を要する場合</td><td data-col="初期対応">入院し腎臓内科と原因を評価。ICIが原因なら永久中止し、1～2 mg/kg/日で治療。</td></tr>
+<tr><th scope="row">G4</th><td data-col="ASCOの目安">生命を脅かす、透析適応、または治療前の6倍相当</td><td data-col="初期対応">緊急入院。透析適応を直ちに判断し、免疫関連ならICIを永久中止。1～2 mg/kg/日を基本に静注を含め専門医と決める。</td></tr>
+</tbody></table></div>
+<p class="fine">ASCOのG1・G2の記載は2倍で重なる。ここではSITCの相談基準も踏まえて対応を示した。急速に悪化する場合は腎生検や投与経路を至急相談する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r6">6</a>]</sup></p><h2 class="sec-h2" id="biopsy"><span aria-hidden="true">05</span>腎生検の判断</h2>
+<p>腎生検を相談するポイントは、<strong>病理結果によってステロイドの必要性や再開できる抗癌薬が変わるか</strong>。特に白金製剤・PEM併用中は、尿細管障害とATINの鑑別が治療選択に影響する。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>]</sup></p>
+<ul class="points"><li><strong>他の原因が十分に考えられる、または糸球体疾患を疑う</strong>　SITCは実施可能なら腎生検を積極的に検討する。高度蛋白尿や活動性尿沈渣があれば治療前に相談する。<sup>[<a href="#r2">2</a>]</sup></li>
+<li><strong>他の原因を除外でき、免疫関連腎炎が強く疑われる</strong>　ASCOは一律に生検を先行させず、速やかにステロイド治療へ進む方針を示す。<sup>[<a href="#r1">1</a>]</sup></li></ul><h2 class="sec-h2" id="rescue"><span aria-hidden="true">06</span>再評価と漸減</h2>
+<p>Cr、尿量、電解質の推移を追う。ASCOではCrを週ごとに確認するが、重症例・増悪例では次の外来を待たずに再評価する。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>]</sup></p>
+<ul class="points"><li><strong>G2で悪化、または1週間で改善しない</strong>　他の原因を再検索し、ICIによる腎炎なら永久中止し、プレドニゾン換算1～2 mg/kg/日に増量する。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>G3で3～5日、G4で2～3日を超えて高値が持続、または途中で悪化</strong>　腎臓内科と診断を見直し、生検の必要性や追加免疫抑制を検討する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li>
+<li><strong>G1以下に改善</strong>　ASCOでは4週間以上かけて漸減する。短期漸減を検討した後ろ向き研究もあるが、一律に短縮する根拠は限られる。<sup>[<a href="#r1">1</a>,<a href="#r7">7</a>]</sup></li></ul><h2 class="sec-h2" id="restart"><span aria-hidden="true">07</span>ICI再投与</h2>
+<p><strong>ペムブロリズマブの国内電子添文</strong>では腎機能障害G2はG1以下に回復するまで休薬。休薬が12週間を超えてもG1以下に戻らない場合、またはG3以上では中止する。GradeはCTCAE v4.0準拠。ほかの製剤は各電子添文で確認する。<sup>[<a href="#r8">8</a>]</sup></p>
+<p>中止条件に該当しないG2では、G1以下への改善後に再燃がなく、プレドニゾン換算10 mg/日以下または終了まで減量できたら、治療効果と再発リスクを患者と話し合う。多癌種の多施設研究でICIを再開した121例中20例（16.5%）にAKIが再発した。肺癌だけの成績ではない。<sup>[<a href="#r1">1</a>,<a href="#r9">9</a>]</sup></p><h2 class="sec-h2" id="refs"><span aria-hidden="true">08</span>参考文献</h2>
+<ol class="refs"><li id="r1">Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update. J Clin Oncol. 2021;39:4073–4126. <a href="https://doi.org/10.1200/JCO.21.01440">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34724392/">PMID 34724392</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35030312/">訂正 J Clin Oncol. 2022;40:315.</a> <a href="https://doi.org/10.1200/JCO.21.02786">訂正DOI</a></li>
+<li id="r2">Brahmer JR, et al. Society for Immunotherapy of Cancer (SITC) clinical practice guideline on immune checkpoint inhibitor-related adverse events. J Immunother Cancer. 2021;9:e002435. <a href="https://doi.org/10.1136/jitc-2021-002435">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34172516/">PMID 34172516</a></li>
+<li id="r3">JCOG．有害事象共通用語規準 日本語訳．<a href="https://jcog.jp/assets/CTCAEv5J_20250901_v28_1.pdf">CTCAE v5.0（2025年9月版）</a> <a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">v6.0（2026年3月版）</a></li>
+<li id="r4"><a href="https://kdigo.org/wp-content/uploads/2016/10/KDIGO-2012-AKI-Guideline-English.pdf">KDIGO Acute Kidney Injury Work Group. KDIGO Clinical Practice Guideline for Acute Kidney Injury. Kidney Int Suppl. 2012;2:1–138.</a></li>
+<li id="r5">Gupta S, et al. Acute kidney injury in patients receiving pembrolizumab combination therapy versus pembrolizumab monotherapy for advanced lung cancer. Kidney Int. 2022;102:930–935. <a href="https://doi.org/10.1016/j.kint.2022.07.019">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35964800/">PMID 35964800</a></li>
+<li id="r6">Javaid MM, et al. Immune checkpoint inhibitor-related acute kidney injury: A diagnostic and therapeutic challenge for nephrologists. World J Nephrol. 2026;15:114239. <a href="https://doi.org/10.5527/wjn.v15.i1.114239">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/41884237/">PMID 41884237</a></li>
+<li id="r7">Gupta S, et al. Shorter versus longer corticosteroid duration and recurrent immune checkpoint inhibitor-associated AKI. J Immunother Cancer. 2022;10:e005646. <a href="https://doi.org/10.1136/jitc-2022-005646">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/36137651/">PMID 36137651</a></li>
+<li id="r8">PMDA．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/170050_4291435A2025_1_30">キイトルーダ点滴静注100mg 電子添文（2026年12月第29版）</a></li>
+<li id="r9">Gupta S, et al. Acute kidney injury in patients treated with immune checkpoint inhibitors. J Immunother Cancer. 2021;9:e003467. <a href="https://doi.org/10.1136/jitc-2021-003467">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34625513/">PMID 34625513</a></li>
+</ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免疫関連下痢・大腸炎｜消化器irAE｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+
+
+
+
+
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+ .main h3{scroll-margin-top:84px;font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+
+
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#care,#restart{break-before:page}
+a{text-decoration:none}
+}
+
+.main .triage li{border-color:#a1372a}
+.main .triage li strong{color:#93271c}
+@media print{.main .route{display:none}}
+ .main .guide{display:flex;align-items:center;gap:12px;margin:12px 0}
+.guide svg{width:54px;flex:none;height:auto}
+.main table.multi tbody th{width:12%}
+@media(max-width:650px){.main table.multi tbody th{width:100%}}
+@media(min-width:651px){.main table.multi td:first-of-type{width:33%}}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#first">01　緊急度の判断</a><a class="sb-item" href="#tests">02　鑑別と検査</a><a class="sb-item" href="#grade">03　下痢と大腸炎のGrade</a><a class="sb-item" href="#care">04　Grade別の初期治療</a><a class="sb-item" href="#rescue">05　改善しないとき</a><a class="sb-item" href="#restart">06　ICI再投与</a><a class="sb-item" href="#refs">07　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="irae.html">免疫関連有害事象（irAE）</a></div>
+
+<h1 class="art-h1">免疫関連下痢・大腸炎</h1>
+<div class="guide"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><p>いつもより排便が2回増えただけでも、血便があれば大腸炎はGrade 2以上だよ。便の回数を聞いたら、腹痛の強さと血便の有無も確かめよう。</p></div>
+<nav class="route" aria-label="診療時の参照先"><a href="#tests">初診時の検査</a><a href="#care">休薬とステロイド</a><a href="#rescue">治療開始72時間後</a></nav>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#first">01　緊急度の判断</a><a class="sb-item" href="#tests">02　鑑別と検査</a><a class="sb-item" href="#grade">03　下痢と大腸炎のGrade</a><a class="sb-item" href="#care">04　Grade別の初期治療</a><a class="sb-item" href="#rescue">05　改善しないとき</a><a class="sb-item" href="#restart">06　ICI再投与</a><a class="sb-item" href="#refs">07　参考文献</a></details>
+<h2 class="sec-h2" id="first"><span aria-hidden="true">01</span>緊急度の判断</h2>
+<p>免疫チェックポイント阻害薬（ICI）の投与中・終了後に下痢が出たら、治療前からの排便回数の増加、腹痛、粘液便・血便、発熱、飲水量を確認し、血圧・脈拍と腹部所見を評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<ul class="points"><li><strong class="urgent" style="color:#982c21">強い腹痛・腹膜刺激症状・腹部膨満</strong>　ICIを見合わせ、穿孔や中毒性巨大結腸を疑えば緊急で腹部CTと外科・消化器内科への相談を進める。内視鏡は避ける。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li>
+<li><strong>脱水・電解質異常</strong>　補液と電解質補正を行い、経口摂取が難しければ入院を検討する。<sup>[<a href="#r1">1</a>]</sup></li></ul>
+<h2 class="sec-h2" id="tests"><span aria-hidden="true">02</span>鑑別と検査</h2>
+<ul class="points"><li><strong>併用薬と血算</strong>　化学療法や下剤、抗菌薬の使用歴を確認。血算・白血球分画、電解質、腎・肝機能、CRPを調べる。化学療法併用中の好中球減少・発熱・腹痛では好中球減少性腸炎も疑い、腹部CTを検討する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li>
+<li><strong>G2以上の便検査</strong>　便培養、<i>Clostridioides difficile</i>検査を行い、必要に応じて寄生虫も検索。便中カルプロテクチンは腸管炎症の評価を補う。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li>
+<li><strong>内視鏡と生検</strong>　腹痛・血便があれば早めに消化器内科へ相談。SITCはG3以上、またはG2が5日以上続く場合に下部消化管内視鏡と生検を推奨する。CTは穿孔などの合併症を探すために使う。感度が十分でなく、CTで異常がなくても腸炎は除外できない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r8">8</a>]</sup></li></ul>
+<h2 class="sec-h2" id="grade"><span aria-hidden="true">03</span>下痢と大腸炎のGrade</h2>
+<p>成人のCTCAE v5.0を抜粋。下痢は<strong>普段より何回増えたか</strong>、大腸炎は<strong>炎症に伴う症状</strong>で別々に評価する。各欄ではいずれかに該当する最も高いGradeを採る。<sup>[<a href="#r3">3</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">下痢（1日あたりの増加）</th><th scope="col">大腸炎</th></tr></thead><tbody>
+<tr><th scope="row">G1</th><td data-col="下痢（1日あたりの増加）">4回未満</td><td data-col="大腸炎">無症状で検査所見のみ。治療不要</td></tr>
+<tr><th scope="row">G2</th><td data-col="下痢（1日あたりの増加）">4～6回、または買い物などの活動を制限</td><td data-col="大腸炎">腹痛、粘液便または血便</td></tr>
+<tr><th scope="row">G3</th><td data-col="下痢（1日あたりの増加）">7回以上、入院が必要、または身の回りの動作を制限</td><td data-col="大腸炎">高度の腹痛または腹膜刺激症状</td></tr>
+<tr><th scope="row">G4</th><td data-col="下痢（1日あたりの増加）">生命を脅かし緊急処置が必要</td><td data-col="大腸炎">生命を脅かし緊急処置が必要</td></tr>
+</tbody></table></div>
+<p class="fine">人工肛門の排泄量増加は軽度・中等度・高度でG1・2・3。v6.0では下痢G1に便の硬さや回数の変化、G3に静脈内治療の必要性が含まれる。使用する版を確認する。<sup>[<a href="#r3">3</a>]</sup></p><h2 class="sec-h2" id="care"><span aria-hidden="true">04</span>Grade別の初期治療</h2>
+<p>以下は免疫関連と判断した場合の対応。感染症と腹部合併症の評価を並行し、<strong>下痢が軽くても大腸炎の症状があればG1の対症療法だけで済ませない。</strong>治療はASCOを基本に、G2の経口投与はESMO、G4の静注はSITCに従う。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r8">8</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">ICIと診療場所</th><th scope="col">初期治療（成人）</th></tr></thead><tbody>
+<tr><th scope="row">G1</th><td data-col="ICIと診療場所">継続可。必要時は一時休薬</td><td data-col="初期治療（成人）">水分を補い、悪化時は再診。ロペラミドは感染を除外し、腹痛・血便などがない下痢だけの場合に短期間検討。</td></tr>
+<tr><th scope="row">G2</th><td data-col="ICIと診療場所">休薬し、消化器内科に相談</td><td data-col="初期治療（成人）">一過性の下痢を除き、経口可能ならプレドニゾン換算1 mg/kg/日を経口投与。</td></tr>
+<tr><th scope="row">G3</th><td data-col="ICIと診療場所">休薬。脱水・電解質異常があれば入院を検討。抗CTLA-4抗体は永久中止を検討</td><td data-col="初期治療（成人）">プレドニゾン換算1～2 mg/kg/日。メチルプレドニゾロン（mPSL）の静注を検討。特に上部消化管炎の合併に注意。</td></tr>
+<tr><th scope="row">G4</th><td data-col="ICIと診療場所">永久中止。緊急入院</td><td data-col="初期治療（成人）">mPSL 1～2 mg/kg/日を静注。循環管理と合併症への対応を並行する。</td></tr>
+</tbody></table></div>
+<h3>改善したら漸減する</h3><p>ASCOではG1以下に改善後、ステロイドを<strong>4～6週間</strong>かけて漸減する。SITCでは改善後4週間以内が目安。減量中に下痢や血便が戻れば、再燃と感染を再評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p><h2 class="sec-h2" id="rescue"><span aria-hidden="true">05</span>改善しないとき</h2>
+<ul class="points"><li><strong>開始後72時間</strong>　便回数、腹痛、血便を再評価する。G2で1段階も改善しない、またはG3以上で症状が続く場合は追加治療を消化器内科と検討する。悪化時は72時間を待たない。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>深い潰瘍や広範な炎症</strong>　内視鏡でこうした所見があれば、早期から追加治療を相談する。後ろ向き研究では追加免疫抑制を要する例が多かった。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>]</sup></li>
+<li><strong>抵抗例・減量困難例</strong>　<i>C. difficile</i>やサイトメガロウイルス（CMV）感染を再検索し、再生検も検討。インフリキシマブ（IFX）またはベドリズマブ（VDZ）の導入前に結核、B型肝炎、HIVを検査する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li></ul>
+<p>IFXとVDZの比較は、両剤を順次使用した例も含む2施設の観察研究であり、優劣は確定できない。国内の適応と施設の使用条件を確認する。<sup>[<a href="#r5">5</a>]</sup></p><h2 class="sec-h2" id="restart"><span aria-hidden="true">06</span>ICI再投与</h2>
+<p>まず製剤ごとの中止条件を確認する。G3後に再投与を検討する場合、SITCの目安は<strong>G1以下または治療前の状態で安定し、プレドニゾン換算10 mg/日未満</strong>。再開後は排便回数・腹痛・血便の変化を追う。<sup>[<a href="#r2">2</a>]</sup></p>
+<h3>ペムブロリズマブの国内電子添文</h3>
+<p>大腸炎・下痢はG2または初回G3でG1以下まで休薬。<strong>12週間を超える休薬後もG1以下に回復しない場合、再発性G3、G4は中止</strong>する。この規定はCTCAE v4.0準拠で、他剤には転用しない。<sup>[<a href="#r6">6</a>]</sup></p>
+<h3>再開後の再発</h3><p>免疫関連下痢・大腸炎の後にICIを再開した多癌種の後ろ向き研究では、<strong>167例中57例（34%）</strong>が再発した。再発例で再開から再発までの中央値は53日。肺癌だけの再発率ではなく、再開できた患者に限った結果である。<sup>[<a href="#r7">7</a>]</sup></p><h2 class="sec-h2" id="refs"><span aria-hidden="true">07</span>参考文献</h2>
+<ol class="refs"><li id="r1">Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update. J Clin Oncol. 2021;39:4073–4126. <a href="https://doi.org/10.1200/JCO.21.01440">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34724392/">PMID 34724392</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35030312/">訂正 J Clin Oncol. 2022;40:315.</a></li>
+<li id="r2">Brahmer JR, et al. Society for Immunotherapy of Cancer (SITC) clinical practice guideline on immune checkpoint inhibitor-related adverse events. J Immunother Cancer. 2021;9:e002435. <a href="https://doi.org/10.1136/jitc-2021-002435">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34172516/">PMID 34172516</a></li>
+<li id="r3">JCOG．有害事象共通用語規準 日本語訳．<a href="https://jcog.jp/assets/CTCAEv5J_20250901_v28_1.pdf">CTCAE v5.0（2025年9月版）</a> <a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">v6.0（2026年3月版）</a></li>
+<li id="r4">Abu-Sbeih H, et al. Importance of endoscopic and histological evaluation in the management of immune checkpoint inhibitor-induced colitis. J Immunother Cancer. 2018;6:95. <a href="https://doi.org/10.1186/s40425-018-0411-1">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/30253811/">PMID 30253811</a></li>
+<li id="r5">Zou F, et al. Efficacy and safety of vedolizumab and infliximab treatment for immune-mediated diarrhea and colitis in patients with cancer: a two-center observational study. J Immunother Cancer. 2021;9:e003277. <a href="https://doi.org/10.1136/jitc-2021-003277">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34789551/">PMID 34789551</a></li>
+<li id="r6">医薬品医療機器総合機構．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/170050_4291435A2025_1_30">キイトルーダ点滴静注100mg 電子添文（2026年12月第29版）</a></li>
+<li id="r7">Abu-Sbeih H, et al. Resumption of Immune Checkpoint Inhibitor Therapy After Immune-Mediated Colitis. J Clin Oncol. 2019;37:2738–2745. <a href="https://doi.org/10.1200/JCO.19.00320">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/31163011/">PMID 31163011</a></li>
+<li id="r8">Haanen J, et al. Management of toxicities from immunotherapy: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. Ann Oncol. 2022;33:1217–1238. <a href="https://doi.org/10.1016/j.annonc.2022.10.001">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/36270461/">PMID 36270461</a></li></ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

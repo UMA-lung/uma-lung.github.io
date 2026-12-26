@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内分泌irAE｜甲状腺・下垂体・副腎・1型糖尿病｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+
+
+
+
+
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+ .main h3{scroll-margin-top:84px;font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+
+
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#thyroid,#adrenal,#diabetes,#restart,#refs{break-before:page}
+a{text-decoration:none}
+}
+
+.main .triage li{border-color:#a1372a}
+.main .triage li strong{color:#93271c}
+@media print{.main .route{display:none}}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#signs">01　初期評価と緊急対応</a><a class="sb-item" href="#thyroid">02　甲状腺機能障害</a><a class="sb-item" href="#adrenal">03　下垂体炎・副腎不全</a><a class="sb-item" href="#diabetes">04　1型糖尿病と劇症型</a><a class="sb-item" href="#restart">05　ICIの継続・休薬・再開</a><a class="sb-item" href="#refs">06　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="irae.html">免疫関連有害事象（irAE）</a></div>
+
+<h1 class="art-h1">内分泌irAE</h1>
+<div class="opening"><p>免疫チェックポイント阻害薬（ICI）の投与中・終了後に、いつもと違う倦怠感や食欲不振、悪心があれば、<strong>血圧・血糖・電解質</strong>を確認する。化学療法による症状と決めつけず、副腎クリーゼと糖尿病性ケトアシドーシス（DKA）を見逃さない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<nav class="route" aria-label="診療時の参照先"><a href="#thyroid">TSHとFT4</a><a href="#adrenal">ACTHとコルチゾール</a><a href="#diabetes">高血糖・ケトン</a><a href="#restart">ICI再開</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#signs">01　初期評価と緊急対応</a><a class="sb-item" href="#thyroid">02　甲状腺機能障害</a><a class="sb-item" href="#adrenal">03　下垂体炎・副腎不全</a><a class="sb-item" href="#diabetes">04　1型糖尿病と劇症型</a><a class="sb-item" href="#restart">05　ICIの継続・休薬・再開</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<h2 class="sec-h2" id="signs"><span aria-hidden="true">01</span>初期評価と緊急対応</h2>
+<ul class="triage"><li><strong>低血圧・嘔吐・意識変容</strong>副腎クリーゼを疑えば、可能な限り治療前に副腎皮質刺激ホルモン（ACTH）とコルチゾールを採血する。結果を待たず<a href="#crisis">ヒドロコルチゾン投与と輸液</a>を開始する。<sup>[<a href="#r2">2</a>]</sup></li><li><strong>口渇・多尿に悪心や腹痛を伴う</strong>血糖、血中ケトン体、血液ガス、電解質を直ちに確認する。<a href="#dka">DKAを疑えば救急対応</a>とし、糖尿病内科へ連絡する。<sup>[<a href="#r3">3</a>,<a href="#r4">4</a>]</sup></li></ul><h3>外来での検査の選び方</h3><div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">症状・所見</th><th scope="col">まず確認すること</th></tr></thead><tbody>
+<tr><th scope="row">倦怠感、食欲低下、低Na血症</th><td data-col="まず確認すること">ACTHとコルチゾールを同時に測定。甲状腺刺激ホルモン（TSH）と遊離サイロキシン（FT4）も確認する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></td></tr>
+<tr><th scope="row">新たな頭痛、視野の異常</th><td data-col="まず確認すること">下垂体炎や下垂体転移を考え、ACTH・コルチゾールを含む下垂体機能評価とMRIを急ぐ。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></td></tr>
+<tr><th scope="row">動悸、発汗、体重減少</th><td data-col="まず確認すること">TSH・FT4を測り、甲状腺中毒症を疑えば遊離トリヨードサイロニン（FT3）を追加する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></td></tr>
+<tr><th scope="row">急な高血糖</th><td data-col="まず確認すること">制吐薬としてのステロイド使用歴を確認する。インスリン分泌の低下を見逃さないよう、血糖と同時にCペプチドを測る。<sup>[<a href="#r5">5</a>,<a href="#r6">6</a>]</sup></td></tr>
+</tbody></table></div>
+<p><strong>投与前と治療中。</strong> 欧州内分泌学会（ESE）は朝8～9時にTSH・FT4、コルチゾール、血糖、Na・K・Caを測定し、4～6週ごとに再評価することを提案している。血糖は日本糖尿病学会の勧告に沿って投与開始前と開始後の来院ごとに測り、当日中に結果を確認する。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>]</sup></p>
+
+<h2 class="sec-h2" id="thyroid"><span aria-hidden="true">02</span>甲状腺機能障害</h2>
+<p>TSHとFT4は組み合わせて読む。特に<strong>FT4が低いのにTSHが上昇していない</strong>ときは、甲状腺ホルモン補充の前に副腎機能を確認する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">TSH／FT4</th><th scope="col">疑う病態</th><th scope="col">次の対応</th></tr></thead><tbody>
+<tr><th scope="row">低値／高値</th><td data-col="疑う病態">甲状腺中毒症</td><td data-col="次の対応">破壊性甲状腺炎とバセドウ病を鑑別。症状が強い、または遷延する場合はTSH受容体抗体を測定し、専門科に相談する。</td></tr>
+<tr><th scope="row">高値／低値</th><td data-col="疑う病態">原発性甲状腺機能低下症</td><td data-col="次の対応">ESEはFT4が基準下限未満でTSHが<span class="unit">10 mIU/L</span>を超える場合にレボチロキシン補充を提案する。</td></tr>
+<tr><th scope="row">軽度高値／正常</th><td data-col="疑う病態">潜在性甲状腺機能低下症</td><td data-col="次の対応">TSH <span class="unit">4～10 mIU/L</span>でFT4が正常なら一律に補充せず、症状と検査値の推移を確認する。</td></tr>
+<tr><th scope="row">低値～正常／低値</th><td data-col="疑う病態">中枢性甲状腺機能低下症の可能性</td><td data-col="次の対応">ACTH・コルチゾールを確認し、下垂体機能低下を評価する。重症疾患や薬剤による影響も考える。</td></tr>
+</tbody></table></div>
+<p>表は日本内分泌学会とESEの診療指針に基づく。検査値だけでICIの休薬を決めず、症状と<a href="#restart">製剤別の規定</a>を確認する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<h3>甲状腺中毒症から機能低下への移行</h3><ul class="points"><li><strong>破壊性甲状腺炎</strong>　一過性の甲状腺中毒症から機能低下に移行しうる。動悸などには禁忌を確認してβ遮断薬を検討する。破壊性甲状腺炎に抗甲状腺薬は通常用いない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li><li><strong>再検の時期</strong>　軽症では治療せず経過をみることもできる。初期はTSH・FT4を3～6週ごとに再検し、症状や変化の速さに応じて間隔を調整する。<sup>[<a href="#r2">2</a>]</sup></li><li><strong>中枢性の場合</strong>　副腎不全を伴えばヒドロコルチゾンを先に補充する。レボチロキシン開始後の調整にはTSHではなくFT4を用いる。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li></ul>
+
+<h2 class="sec-h2" id="adrenal"><span aria-hidden="true">03</span>下垂体炎・副腎不全</h2>
+<h3 id="crisis">副腎クリーゼを疑うとき</h3><p><strong>低血圧、強い倦怠感、嘔吐、低血糖、意識障害</strong>があれば緊急評価する。採血で治療を遅らせず、救急部門・内分泌内科と連携する。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>]</sup></p>
+<p>成人の初期対応として、ESEは<strong>ヒドロコルチゾン<span class="unit">100 mg</span>を静注または筋注し、以後<span class="unit">50 mg</span>を6時間ごと</strong>に投与するとともに、輸液による循環管理を行うとしている。安定期の補充量とは区別する。<sup>[<a href="#r2">2</a>]</sup></p>
+<h3>コルチゾール低値をどう読むか</h3><div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">同時採血のACTH</th><th scope="col">評価と次の検査</th></tr></thead><tbody>
+<tr><th scope="row">高値</th><td data-col="評価と次の検査">原発性副腎不全を疑う。Na・Kを確認し、副腎転移なども含めて副腎画像を評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></td></tr>
+<tr><th scope="row">低値または不相応に正常</th><td data-col="評価と次の検査">続発性副腎不全を疑う。ACTH単独欠損、他の下垂体ホルモン低下、外因性ステロイドの影響を調べる。<sup>[<a href="#r1">1</a>,<a href="#r5">5</a>]</sup></td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>肺癌治療中の注意</strong>　制吐目的のデキサメタゾンなどでACTH・コルチゾールが抑制されうる。採血時刻、最終投与日、用量を確認し、単回の低値で原因を決めない。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>]</sup></li><li><strong>MRIの限界</strong>　下垂体腫大がなくてもACTH単独欠損は否定できない。頭痛や視覚症状があれば圧迫病変や転移の評価も進める。<sup>[<a href="#r2">2</a>,<a href="#r7">7</a>]</sup></li></ul>
+<h3>安定後の補充と高用量ステロイドの区別</h3><p>ACTH欠損を確認した成人では、ESEはヒドロコルチゾン計<span class="unit">15～25 mg/日</span>を2～3回に分ける補充法を示している。発熱時の増量や嘔吐で内服できない場合の対応を退院前に説明する。<sup>[<a href="#r2">2</a>]</sup></p><p><strong>原発性副腎不全</strong>で鉱質コルチコイド補充を要する場合、ASCO訂正版のG2でのフルドロコルチゾン開始量は0.05～0.1 mg/日。下垂体障害による続発性副腎不全では通常必要ない。<sup>[<a href="#r2">2</a>,<a href="#r13">13</a>]</sup></p>
+<p>視交叉圧迫などを除き、下垂体機能の回復を目的とした高用量ステロイドは通常用いない。単施設無作為化試験CORTICIでは20例中18例が8週の治療を完了し、高用量群8例、補充群10例のいずれにも副腎機能の回復を認めなかった。小規模な試験であり、クリーゼの緊急治療とは目的が異なる。<sup>[<a href="#r2">2</a>,<a href="#r8">8</a>]</sup></p>
+
+<h2 class="sec-h2" id="diabetes"><span aria-hidden="true">04</span>1型糖尿病と劇症型</h2>
+<p>口渇、多飲、多尿があれば次の予約を待たず連絡するよう伝える。日本糖尿病学会は、<strong>高血糖症状がある、空腹時血糖<span class="unit">126 mg/dL</span>以上、随時血糖<span class="unit">200 mg/dL</span>以上</strong>のいずれかで速やかに専門医に相談するよう勧めている。これは相談の目安で、劇症型の診断基準ではない。<sup>[<a href="#r3">3</a>]</sup></p>
+<h3 id="dka">まずDKAの有無を確認する</h3><ul class="points"><li><strong>緊急検査</strong>　血糖、血中βヒドロキシ酪酸（測れない場合は尿ケトン）、静脈血ガス、重炭酸、Na・K、腎機能を確認する。SGLT2阻害薬の使用中は著明な高血糖がなくてもDKAを考える。<sup>[<a href="#r4">4</a>,<a href="#r6">6</a>,<a href="#r9">9</a>]</sup></li><li><strong>初期対応</strong>　DKAを疑えば入院下で輸液、電解質補正、インスリン治療を行う。国際合意ではKが<span class="unit">3.5 mmol/L</span>未満ならK補充を先行し、<span class="unit">3.5 mmol/L</span>を超えるまでインスリン開始を待つ。<sup>[<a href="#r4">4</a>,<a href="#r9">9</a>]</sup></li><li><strong>病型の評価</strong>　血糖と同時にCペプチド、HbA1c、膵島関連自己抗体を調べる。1型糖尿病を強く疑えば、抗体結果を待たず当日から治療する。高用量ステロイドでの改善は期待できず、高血糖を悪化させうる。<sup>[<a href="#r3">3</a>,<a href="#r6">6</a>]</sup></li></ul>
+<h3>劇症1型糖尿病の診断</h3><p>日本糖尿病学会の2012年基準では以下の3項目をすべて満たす。急速に発症するため、HbA1cが高くないことを安心材料にしない。<sup>[<a href="#r10">10</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">項目</th><th scope="col">確認する条件</th></tr></thead><tbody>
+<tr><th scope="row">経過</th><td data-col="確認する条件">糖尿病症状の出現から約1週間以内にケトーシスまたはケトアシドーシスに至る。</td></tr>
+<tr><th scope="row">初診時</th><td data-col="確認する条件">随時血糖<span class="unit">288 mg/dL</span>以上かつHbA1c（NGSP）8.7%未満。発症前から耐糖能異常がある場合はHbA1cの条件が当てはまらないことがある。</td></tr>
+<tr><th scope="row">発症時の分泌能</th><td data-col="確認する条件">尿中Cペプチド<span class="unit">10 μg/日</span>未満、または、次の2条件をともに満たす。①空腹時血清Cペプチド<span class="unit">0.3 ng/mL</span>未満、②グルカゴン負荷後または食後2時間の血清Cペプチド<span class="unit">0.5 ng/mL</span>未満。</td></tr>
+</tbody></table></div>
+<p>抗PD-1抗体投与後の国内調査では1型糖尿病22例中11例が劇症型の基準を満たした。ICI関連1型糖尿病の全例が劇症型とは限らない。<sup>[<a href="#r11">11</a>]</sup></p>
+
+<h2 class="sec-h2" id="restart"><span aria-hidden="true">05</span>ICIの継続・休薬・再開</h2>
+<p>副腎クリーゼやDKAなど急性期にはICIを見合わせ、全身状態の安定を優先する。ホルモン補充やインスリンで安定すれば治療継続を検討できるが、<strong>製剤ごとの中止規定を先に確認する。</strong><sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r12">12</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">病態</th><th scope="col">次回投与前に確認すること</th></tr></thead><tbody>
+<tr><th scope="row">甲状腺機能障害</th><td data-col="次回投与前に確認すること">動悸などの症状とTSH・FT4の推移、機能低下への移行、副腎不全の合併を確認する。</td></tr>
+<tr><th scope="row">下垂体炎・副腎不全</th><td data-col="次回投与前に確認すること">血圧と電解質が安定し、必要な補充薬を内服できるか、体調不良時の対応を理解しているか確認する。</td></tr>
+<tr><th scope="row">1型糖尿病</th><td data-col="次回投与前に確認すること">DKAの改善、血糖の安定、インスリンの投与方法と自己測定の体制を糖尿病内科と確認する。</td></tr>
+</tbody></table></div>
+<h3>国内電子添文で異なる点</h3><p>例として点滴静注3製剤の規定を示す。Gradeは各電子添文の採用版に従い、他の薬剤や他の内分泌障害に転用しない。<sup>[<a href="#r12">12</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">薬剤</th><th scope="col">対象と休薬・中止条件</th></tr></thead><tbody>
+<tr><th scope="row">ペムブロリズマブ</th><td data-col="対象と休薬・中止条件">Grade 2以上の下垂体炎、Grade 3以上の甲状腺機能障害・高血糖、1型糖尿病などではGrade 1以下に回復するまで休薬。休薬が12週を超えても回復しない場合は中止を検討する。</td></tr>
+<tr><th scope="row">アテゾリズマブ</th><td data-col="対象と休薬・中止条件">初回Grade 2・3の下垂体炎または下垂体機能低下症ではGrade 1以下まで休薬。12週を超えてもGrade 1以下に回復しない場合は中止。Grade 4または再発時は中止する。</td></tr>
+<tr><th scope="row">デュルバルマブ</th><td data-col="対象と休薬・中止条件">Grade 2～4の甲状腺機能亢進症、副腎機能不全、下垂体機能低下症では症状が安定するまで休薬する。</td></tr>
+</tbody></table></div>
+
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span>参考文献</h2>
+<ol class="refs"><li id="r1"><a href="https://www.jstage.jst.go.jp/article/endocrine/94/S.November/94_1/_article/-char/ja">日本内分泌学会．免疫チェックポイント阻害薬による内分泌障害の診療ガイドライン．日本内分泌学会雑誌．2018;94 Suppl November:1–11.</a></li><li id="r2">Husebye ES, et al. Endocrine-related adverse conditions in patients receiving immune checkpoint inhibition: an ESE clinical practice guideline. Eur J Endocrinol. 2022;187:G1–G21. <a href="https://doi.org/10.1530/EJE-22-0689">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/36149449/">PMID 36149449</a></li>
+<li id="r3"><a href="https://www.jds.or.jp/uploads/files/recommendation/nivolumab.pdf">日本糖尿病学会．免疫チェックポイント阻害薬使用患者における1型糖尿病の発症に関するRecommendation．2016年5月18日．</a></li><li id="r4">Umpierrez GE, et al. Hyperglycaemic crises in adults with diabetes: a consensus report. Diabetologia. 2024;67:1455–1479. <a href="https://doi.org/10.1007/s00125-024-06183-8">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/38907161/">PMID 38907161</a></li>
+<li id="r5">Zhu L, et al. Consensus-based disease definitions for endocrine immune-related adverse events of immune checkpoint inhibitors. J Immunother Cancer. 2025;13:e011865. <a href="https://doi.org/10.1136/jitc-2025-011865">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/41093625/">PMID 41093625</a></li>
+<li id="r6">Wu L, et al. Hyperglycemia in patients treated with immune checkpoint inhibitors: key clinical challenges and multidisciplinary consensus recommendations. J Immunother Cancer. 2025;13:e011271. <a href="https://doi.org/10.1136/jitc-2024-011271">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/40484647/">PMID 40484647</a></li>
+<li id="r7">Kobayashi T, et al. Pituitary dysfunction induced by immune checkpoint inhibitors is associated with better overall survival in both malignant melanoma and non-small cell lung carcinoma: a prospective study. J Immunother Cancer. 2020;8:e000779. <a href="https://doi.org/10.1136/jitc-2020-000779">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/32606047/">PMID 32606047</a></li>
+<li id="r8">Theiler-Schwetz V, et al. High-dose glucocorticoid treatment vs. glucocorticoid replacement in immune checkpoint inhibitor associated hypophysitis (CORTICI): an open, randomised controlled trial. Ann Med. 2025;57:2453829. <a href="https://doi.org/10.1080/07853890.2025.2453829">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/39862267/">PMID 39862267</a></li>
+<li id="r9"><a href="https://www.jds.or.jp/uploads/files/publications/gl2024/20.pdf">日本糖尿病学会編．糖尿病診療ガイドライン2024．第20章 糖尿病における急性代謝失調・シックデイ（感染症を含む）．</a></li><li id="r10"><a href="https://www.jstage.jst.go.jp/article/tonyobyo/55/10/55_815/_article/-char/ja/">今川彰久ほか．1型糖尿病調査研究委員会報告―劇症1型糖尿病の新しい診断基準（2012）．糖尿病．2012;55:815–820.</a></li><li id="r11"><a href="https://www.jstage.jst.go.jp/article/tonyobyo/62/1/62_37/_article/-char/ja/">馬殿恵ほか．抗PD-1抗体投与後に発症する1型糖尿病の特徴および臨床経過に関する調査報告．糖尿病．2019;62:37–46.</a></li><li id="r12">医薬品医療機器総合機構（PMDA）電子添文．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/170050_4291435A2025_1_30">キイトルーダ 2026年12月第29版</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450045_4291441A1024_1_26">テセントリク 2026年12月第16版</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291443A1023_1_17">イミフィンジ 2026年9月第15版</a></li><li id="r13">Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update. J Clin Oncol. 2021;39:4073–4126. <a href="https://doi.org/10.1200/JCO.21.01440">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34724392/">PMID 34724392</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35030312/">訂正 J Clin Oncol. 2022;40:315.</a> <a href="https://doi.org/10.1200/JCO.21.02786">訂正DOI</a></li></ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

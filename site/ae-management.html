@@ -4,11 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>副作用管理（AE Management）— LungAtlas</title>
-<!--
-  要確認リスト（このファイル内で未確定の項目）
-  1. PALOMA-3 PMID: DOI 10.1200/JCO.24.01001 は確認済み。PMIDはscrapsで別途対応予定。
-  2. SC版（リブロファズ®）でのVTE予防抗凝固の扱い（IV版同様アピキサバン推奨か）。
--->
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
@@ -230,11 +226,24 @@ body {
   .sec-h2, .sec-h3 { flex-direction: column; align-items: flex-start; gap: 4px; }
   .sec-h2::before { display: none; }
 }
+.ae-guide{margin:14px 0 22px}.ae-guide div{display:flex;gap:6px 18px;flex-wrap:wrap;border-top:1px solid #cedbd4;padding:10px 0;line-height:1.65}.ae-guide strong{min-width:10em}.ae-guide a,.main p a{color:#0d5c3a;text-underline-offset:3px}.main h2{scroll-margin-top:80px}@media(max-width:700px){.ae-guide strong{width:100%}.main{min-width:0}}
+.main .src-badge{white-space:normal;overflow-wrap:anywhere;max-width:100%;min-width:0}
+.layout{justify-content:center}
+.main{min-width:0}
+@media print{
+@page{size:A4;margin:13mm}
+#nav-placeholder,.footer{display:none!important}
+.layout,.main{display:block!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+.data-table{font-size:9pt!important;min-width:0!important}
+.data-table th,.data-table td{white-space:normal!important;overflow-wrap:anywhere;padding:4px!important}
+tr,.ae-guide div{break-inside:avoid}
+h2,h3{break-after:avoid}
+}
 </style>
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
-</head>
+<style>#p-amilaz{font-size:14px;line-height:1.75;overflow-wrap:anywhere}#p-amilaz p,#p-amilaz ul{margin-bottom:12px}#p-amilaz ul,#p-amilaz ol{padding-left:1.4em}#p-amilaz th{white-space:normal}#p-amilaz tr,#p-amilaz li{break-inside:avoid}#p-amilaz h2,#p-amilaz h3{break-after:avoid}@media(max-width:540px){#p-amilaz :is(th,td){padding:6px 4px}#p-amilaz tbody th{white-space:nowrap}}</style><style>.main .ref-item{border:none;border-bottom:1px solid var(--border);border-radius:0;margin:0;padding:8px 0 8px 36px}.main .ref-item:before{left:4px;top:8px}.ref-item .src-badge{display:none}@media print{.main .ref-item{font-size:9pt;line-height:1.45}.ref-item .ref-title{display:none}.ref-item div{display:inline}.ref-item a{overflow-wrap:anywhere}}</style><style>@media print{#p-amilaz table{break-inside:avoid}#dose~h3+P{break-after:avoid}}</style></head>
 <body>
 
 <div id="nav-placeholder"></div>
@@ -257,490 +266,59 @@ fetch('/lungatlas/nav.html')
 
     <!-- パンくず -->
     <div class="crumb"><a href="/lungatlas/index.html#ae">副作用・合併症</a> › <span>副作用管理</span></div>
-    <div class="updated">2026年6月更新</div>
-
-    <h1 class="art-h1">副作用管理（Adverse Event Management）</h1>
-
-    <p class="lead">
-      従来の細胞傷害性化学療法に伴う有害事象は成書に詳しい。本ページは、新規治療に特有の有害事象——免疫関連有害事象（irAE）、抗体製剤の注入関連反応（IRR）、分子標的薬（TKI）特有の毒性——を中心に整理する。
-    </p>
-
-    <!-- COI注記 -->
-    <div class="note-box" style="font-size:12px;margin-bottom:10px">
-      <strong>COI：</strong>主要データはJanssen Research and Development（Johnson &amp; Johnson）スポンサー試験由来。管理プロトコルはMARIPOSAプロトコル文書（v4/v5）に基づく。
-    </div>
-
-    <!-- 出典バッジ凡例 -->
-    <p style="font-size:11px;color:var(--text3);margin-bottom:22px">
-      <span class="src-badge src-paper" style="margin-left:0">論文由来</span> = 原著論文（PMID記載）に基づく数値・記述 ／
-      <span class="src-badge src-protocol">プロトコル由来 v4/v5</span> = MARIPOSAプロトコル（v4/v5）に基づく管理手順 ／
-      <span class="src-badge src-jp">日本国内情報</span> = 学会ステートメント・添付文書・PMDA由来
-    </p>
-
-    <!-- タブバー -->
-    <div class="tabs">
-      <button class="tab active" id="tab-amilaz" onclick="sw('amilaz', this)">アミバンタマブ＋ラゼルチニブ</button>
-      <!-- 将来レジメン追加: <button class="tab" id="tab-xxx" onclick="sw('xxx', this)">...</button> -->
-    </div>
-
-    <!-- ===== パネル：アミラゼ ===== -->
-    <div class="panel active" id="p-amilaz">
-
-      <!-- レジメン概要バー -->
-      <div class="regimen-bar">
-        <dl>
-          <dt>対象</dt>
-          <dd>未治療 EGFR exon19del / L858R 進行NSCLC</dd>
-          <dt>レジメン</dt>
-          <dd>アミバンタマブ（ライブリバント®）＋ラゼルチニブ（ラズクルーズ®）</dd>
-          <dt>根拠試験</dt>
-          <dd>MARIPOSA（PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38924756/" target="_blank" rel="noopener">38924756</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/40923797/" target="_blank" rel="noopener">40923797</a>）</dd>
-          <dt>国内承認</dt>
-          <dd>IV版 2025年3月 ／ SC版（リブロファズ®）2025年12月22日承認・2026年3月18日発売</dd>
-          <dt>表記方針</dt>
-          <dd>数値はOS最終解析を主表記、主要解析時の値は併記</dd>
-        </dl>
-      </div>
-
-      <!-- ─────── セクション1：有害事象サマリー ─────── -->
-      <h2 class="sec-h2" id="ae-summary">
-        有害事象サマリー
-        <span class="src-badge src-paper">論文由来（PMID 38924756 / 40923797）</span>
-      </h2>
-
-      <h3 class="sec-h3">主な有害事象（ami+laz群、全Grade）</h3>
-      <p class="tbl-caption">出典：MARIPOSA主要解析（PMID 38924756）。VTEのみOS最終解析（PMID 40923797）。</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>有害事象</th><th>発生率</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>爪囲炎</td><td>68%</td></tr>
-          <tr><td>注入関連反応（IRR）</td><td>63%</td></tr>
-          <tr><td>皮疹</td><td>62%</td></tr>
-          <tr><td>低アルブミン血症</td><td>48%</td></tr>
-          <tr><td>VTE</td><td>40%（OS最終解析時）</td></tr>
-          <tr><td>ALT上昇</td><td>36%</td></tr>
-          <tr><td>末梢性浮腫</td><td>36%</td></tr>
-          <tr><td>口内炎</td><td>29%</td></tr>
-          <tr><td>便秘</td><td>29%</td></tr>
-          <tr><td>下痢</td><td>29%</td></tr>
-          <tr><td>ざ瘡様皮膚炎</td><td>29%</td></tr>
-          <tr><td>ILD/肺臓炎</td><td>3%（Grade 3以上: 1%）</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">Grade 3以上・治療中止</h3>
-      <p class="tbl-caption">出典：MARIPOSA主要解析（PMID 38924756）/ OS最終解析（PMID 40923797）。</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>指標</th><th>ami+laz群</th><th>osi群</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Grade 3以上（主要解析時）</td><td>75%</td><td>43%</td></tr>
-          <tr><td>Grade 3以上（OS最終解析時）</td><td>80%</td><td>52%</td></tr>
-          <tr><td>全薬剤中止（TRAE）</td><td>10%</td><td>3%</td></tr>
-          <tr><td>いずれかの薬剤中止</td><td>35%</td><td>14%</td></tr>
-          <tr><td>用量減量率</td><td>59%</td><td>5%</td></tr>
-          <tr><td>TRAE Grade 5（治療関連死）</td><td>4件（1%）</td><td>2件（&lt;1%）</td></tr>
-        </tbody>
-      </table>
-
-      <div class="jump-row">
-        <a class="jump-link" href="#vte">↓ VTE管理へ</a>
-        <a class="jump-link" href="#irr">↓ IRR管理へ</a>
-      </div>
-
-      <!-- ─────── セクション2：VTE ─────── -->
-      <h2 class="sec-h2" id="vte">VTE（静脈血栓塞栓症）</h2>
-
-      <div class="warn-box">
-        <strong>VTE発生率 40%（vs オシメルチニブ群 11%）。</strong> Grade 3以上 10%。発症中央値は治療開始84日で、62%が最初の4ヶ月以内に集中する。治療開始直後からのモニタリングが重要。
-        <div style="margin-top:6px">
-          <span class="src-badge src-paper" style="margin-left:0">PMID 40923797</span>
-        </div>
-      </div>
-
-      <h3 class="sec-h3">発生率</h3>
-      <p class="tbl-caption">出典：MARIPOSA主要解析（PMID 38924756）/ OS最終解析（PMID 40923797）。</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>指標</th><th>ami+laz群</th><th>osi群</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>全Grade（主要解析時）</td><td>37%</td><td>9%</td></tr>
-          <tr><td>全Grade（OS最終解析時）</td><td>40%</td><td>11%</td></tr>
-          <tr><td>Grade 3以上</td><td>10%</td><td>記載なし</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">
-        VTEの内訳
-        <span class="src-badge src-paper">論文由来（PMID 40923797 / 38924756）</span>
-      </h3>
-      <p class="tbl-caption">OS最終解析 本文Table 2（PMID 40923797, p.1690）= Any Grade PT別、発生率15%以上のみ記載。主要解析時の値は主要解析（PMID 38924756）付録由来。</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>種別</th><th>OS最終解析（本文Table 2）</th><th>主要解析時</th><th>Grade≥3（OS解析）</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>肺塞栓症（PE）</td><td>19%</td><td>17%</td><td>9%</td></tr>
-          <tr><td>深部静脈血栓症（DVT）</td><td>16%</td><td>14%</td><td>3%</td></tr>
-          <tr><td>四肢静脈血栓症</td><td>記載なし（&lt;15%でリスト外）</td><td>4%</td><td>－</td></tr>
-          <tr><td>血栓症</td><td>同上</td><td>2%</td><td>－</td></tr>
-          <tr><td>静脈血栓症</td><td>同上</td><td>2%</td><td>－</td></tr>
-          <tr><td>表在静脈血栓症</td><td>同上</td><td>1%</td><td>－</td></tr>
-          <tr><td>血栓性静脈炎</td><td>同上</td><td>1%</td><td>－</td></tr>
-          <tr><td>肺梗塞</td><td>同上</td><td>&lt;1%</td><td>－</td></tr>
-        </tbody>
-      </table>
-      <p class="tbl-note">OS最終解析本文Table 2は発生率15%以上のPTのみ掲載のため、PE・DVT以外の内訳はOS論文本文に数値記載なし。四肢静脈血栓症以下は主要解析（PMID 38924756）付録由来。14%→16%、17%→19%の上昇はデータカット延長（2023/8/11→2024/12/4）による累積発生率上昇（母集団N=421は同一）。</p>
-
-      <h3 class="sec-h3">発症時期・リスク因子</h3>
-      <div class="note-box">
-        <ul style="padding-left:1.2em;line-height:1.9">
-          <li>中央値84日（範囲6〜777日）、62%が最初の4ヶ月以内に集中。</li>
-          <li>リスク因子：腫瘍奏効との関連が以前の解析で特定。</li>
-          <li>推定機序：迅速な腫瘍細胞死による一過性の凝固亢進の可能性と推測されている（原著に確定的な記載なし）。<!-- 推測。原著に確定的記載なし --></li>
-        </ul>
-      </div>
-
-      <h3 class="sec-h3">
-        予防的抗凝固療法（海外プロトコル）
-        <span class="src-badge src-protocol">プロトコル由来 v4/v5</span>
-      </h3>
-      <div class="info-box">
-        <p style="margin-bottom:8px"><strong>対象：</strong>ami+laz療法を受ける全患者</p>
-        <p style="margin-bottom:8px"><strong>期間：</strong>治療開始から最初の4ヶ月間</p>
-        <p style="margin-bottom:8px"><strong>薬剤：</strong>地域GLに従ったDOACまたはLMWH（DOAC例：アピキサバン、リバーロキサバン）。ビタミンK拮抗薬は薬物相互作用のため非推奨。</p>
-        <p><strong>参考GL：</strong>がん関連VTE ASCO GL 2023（PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37075273/" target="_blank" rel="noopener" style="color:var(--blue-dark);font-family:var(--mono);font-size:11.5px">37075273</a>）</p>
-      </div>
-
-      <h3 class="sec-h3">
-        日本における予防的抗凝固療法（保険適用）
-        <span class="src-badge src-jp">日本国内情報</span>
-      </h3>
-      <div class="info-box" style="background:#eef4fd;border-left-color:#2d5fb5">
-        <p style="margin-bottom:8px"><strong>薬剤・用量：</strong>アピキサバン 2.5mg 1日2回</p>
-        <p style="margin-bottom:8px"><strong>期間：</strong>併用療法開始から4ヶ月間</p>
-        <p style="margin-bottom:8px"><strong>保険適用：</strong>2025年3月27日付で厚生労働省保険局医療課により承認</p>
-        <p style="margin-bottom:12px">
-          <strong>合同ステートメント：</strong>日本臨床腫瘍学会・日本腫瘍循環器学会・日本循環器学会・日本肺癌学会・日本癌治療学会・日本血栓止血学会・日本静脈学会の7学会が2025年12月8日発出
-          （<a href="https://www.jsmo.or.jp/wp/wp-content/uploads/ee30e148c8b4bead39977162d71a83d1.pdf" target="_blank" rel="noopener" style="color:var(--blue-dark)">ステートメントPDF</a>）
-        </p>
-        <p style="margin-bottom:6px;font-weight:600;font-size:12px">日本人での注意点</p>
-        <ul style="padding-left:1.2em;line-height:1.9;font-size:12px">
-          <li>活動性悪性腫瘍症例では日本人でアピキサバン血中濃度が高くなることが知られるが、2.5mg 1日2回投与の出血リスクは審査報告書で評価されている。</li>
-          <li><strong>腎機能障害：</strong>CLcr 15mL/min未満には投与しない。CLcr 15〜50mL/minでは出血リスク増大のおそれ。</li>
-          <li>アピキサバンが投与できない場合は、ラゼルチニブとの併用投与を避け他の治療選択肢を考慮（添付文書）。</li>
-          <li>本ステートメントは診療ガイドラインではなく、診療判断は最新の添付文書に基づき各医療機関・担当医の裁量と責任で行う。</li>
-        </ul>
-      </div>
-
-      <h3 class="sec-h3">推奨と実態の乖離</h3>
-      <div class="warn-box">
-        予防推奨はプロトコル改訂第3版（2022年8月）で導入されたが、導入時点で大半の患者はすでに高リスクの最初の4ヶ月を経過していた。<strong>最初のVTE発症時に抗凝固療法を受けていたのは ami+laz群のわずか1%</strong>、ベースラインで抗凝固療法中だったのは5%のみ。
-        <div style="margin-top:8px;font-size:11px">
-          出典：<span class="src-badge src-paper" style="margin-left:0">PMID 40923797</span>
-          ＋ <span class="src-badge src-protocol" style="margin-left:0">プロトコル v4/v5</span>
-        </div>
-      </div>
-
-      <h3 class="sec-h3">
-        VTE発症後の対応
-        <span class="src-badge src-protocol">プロトコル由来 v4/v5（NCT04487080 p.60/p.72/p.120-121）</span>
-      </h3>
-      <table class="data-table">
-        <thead>
-          <tr><th>状況</th><th>対応</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>臨床的に安定</td><td>治験薬継続、抗凝固療法を開始</td></tr>
-          <tr><td>臨床的不安定（呼吸不全・心機能不全等）</td><td>回復まで休薬</td></tr>
-          <tr><td>VTE発症による用量減量</td><td>不要（用量調整規定なし）</td></tr>
-          <tr><td>適切な抗凝固療法継続中にVTE再発</td><td>併用療法を永久中止（医師判断でいずれか単剤継続は許容）</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">
-        抗凝固療法中の転帰
-        <span class="src-badge src-paper">論文由来（PMID 40923797）</span>
-      </h3>
-      <div class="note-box">
-        出血イベント発生率：<strong>8%</strong> ／ VTE再発率：<strong>2%</strong>
-      </div>
-
-      <!-- ─────── セクション3：IRR ─────── -->
-      <h2 class="sec-h2" id="irr">IRR（注入関連反応 / Infusion-Related Reaction）</h2>
-
-      <div class="warn-box">
-        <strong>IRR発生率 63〜65%。初回投与（C1D1）に90%が集中。</strong> Grade 3以上 6%、IRRによる治療中止 5%。C2以降は0.1%以下と極めて稀。
-        <div style="margin-top:6px">
-          <span class="src-badge src-paper" style="margin-left:0">PMID 38924756 / 40923797</span>
-        </div>
-      </div>
-
-      <h3 class="sec-h3">
-        発生率
-        <span class="src-badge src-paper">論文由来</span>
-      </h3>
-      <table class="data-table">
-        <thead>
-          <tr><th>指標</th><th>ami+laz群</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>全Grade（主要解析時）</td><td>63%</td></tr>
-          <tr><td>全Grade（OS最終解析時）</td><td>65%</td></tr>
-          <tr><td>Grade 3以上</td><td>6%</td></tr>
-          <tr><td>IRRによる治療中止</td><td>5%</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">発症タイミング</h3>
-      <div class="note-box">
-        <p style="margin-bottom:6px;font-size:11px;opacity:.8">出典：MARIPOSA OS最終解析（PMID 40923797）＋ CHRYSALIS（PMID 36868177）</p>
-        <ul style="padding-left:1.2em;line-height:1.9">
-          <li>C1D1に<strong>90%が集中</strong></li>
-          <li>C1D2での発生：3.4〜4%</li>
-          <li>C2以降の発生：<strong>0.1%以下</strong>（極めて稀）</li>
-        </ul>
-      </div>
-
-      <h3 class="sec-h3">
-        初回2日間分割投与（split first dose）
-        <span class="src-badge src-protocol">プロトコル由来 v4/v5</span>
-      </h3>
-      <div class="info-box">
-        <p style="margin-bottom:8px">
-          <strong>1050mgレジメンの例：</strong>1日目 350mgを低速投与、2日目に残量 700mg。
-        </p>
-        <p><strong>根拠：</strong>IRRの発生率・重症度を最小化。2日目以降の忍容性が向上。</p>
-        <!-- 注: 1050mg未満/以上の体重別split doseは原著に例示なし。1400mgレジメンへの一般化はしない。減量段階は用量調整セクション参照 -->
-      </div>
-
-      <h3 class="sec-h3">
-        前投薬レジメン
-        <span class="src-badge src-protocol">プロトコル由来 v4 p.44 Table5 / v5 p.57 Table5</span>
-        <span class="src-badge src-paper">JADPRO 2024 PMC11409773</span>
-      </h3>
-      <table class="data-table">
-        <thead>
-          <tr><th>薬剤</th><th>用量</th><th>タイミング</th><th>必須回</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>デキサメタゾン</td>
-            <td>10mg IV または経口</td>
-            <td>投与45〜60分前</td>
-            <td>C1D1・C1D2は必須。C1D8以降は任意</td>
-          </tr>
-          <tr>
-            <td>抗ヒスタミン薬（ジフェンヒドラミン等）</td>
-            <td>25〜50mg</td>
-            <td>IV:15〜30分前 / 経口:30〜60分前</td>
-            <td>全投与回で必須</td>
-          </tr>
-          <tr>
-            <td>解熱鎮痛薬（アセトアミノフェン等）</td>
-            <td>650〜1000mg</td>
-            <td>IV:15〜30分前 / 経口:30〜60分前</td>
-            <td>全投与回で必須</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">
-        IRR Grade別対応
-        <span class="src-badge src-protocol">プロトコル由来 v4 p.50-51 Table11 / v5 p.64-65 Table11</span>
-        <span class="src-badge src-paper">CHRYSALIS PMID 36868177 ＋ JADPRO PMC11409773</span>
-      </h3>
-      <table class="data-table">
-        <thead>
-          <tr><th>Grade</th><th>対応</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>Grade 1</strong></td><td>投与中断を検討。症状消失後、中断前の50%の速度で再開</td></tr>
-          <tr><td><strong>Grade 2</strong></td><td>投与中断。輸液・抗ヒスタミン薬を投与。症状消失後、50%の速度で再開</td></tr>
-          <tr><td><strong>Grade 3</strong></td><td>投与中止。再発時は永久中止</td></tr>
-          <tr><td><strong>Grade 4</strong></td><td>直ちに投与中止。永久中止（再投与不可）</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">IRR後の再投与</h3>
-      <div class="note-box">
-        <ul style="padding-left:1.2em;line-height:1.9">
-          <li><strong>Grade 1〜3：</strong>症状がGrade 1以下に回復後、再開可。IRR発生時点の速度の50%から開始し、30分間無症状なら徐々に増速。</li>
-          <li><strong>Grade 4：</strong>再投与不可。</li>
-        </ul>
-      </div>
-
-      <h3 class="sec-h3">
-        皮下注製剤（SC amivantamab）でのIRR
-        <span class="src-badge src-paper">論文由来 PALOMA-3 doi:10.1200/JCO.24.01001</span>
-      </h3>
-      <div class="info-box">
-        <ul style="padding-left:1.2em;line-height:1.9">
-          <li>IRR発生率：IV群66% → <strong>SC群13%</strong>と大幅低下。</li>
-          <li>皮膚毒性（皮疹・爪囲炎等）の発生率は製剤変更で変わらない。</li>
-        </ul>
-        <!-- PMID要確認: scrapsで別途対応予定 -->
-      </div>
-
-      <h3 class="sec-h3">
-        日本における承認状況（リブロファズ®配合皮下注）
-        <span class="src-badge src-jp">日本国内情報</span>
-      </h3>
-      <div class="info-box" style="background:#eef4fd;border-left-color:#2d5fb5">
-        <p style="margin-bottom:8px"><strong>製品名：</strong>リブロファズ配合皮下注（アミバンタマブ／ボルヒアルロニダーゼ アルファ）</p>
-        <p style="margin-bottom:8px"><strong>承認：</strong>2025年12月22日 ／ <strong>薬価収載・発売：</strong>2026年3月18日</p>
-        <p style="margin-bottom:8px">
-          <strong>適応：</strong>
-          ①EGFR遺伝子エクソン20挿入変異陽性、
-          ②EGFR遺伝子変異陽性の切除不能な進行・再発NSCLC
-        </p>
-        <p style="margin-bottom:8px">
-          <strong>MARIPOSAレジメン（common変異1次治療）での位置づけ：</strong>
-          ②に対しB法（ラゼルチニブ併用、4週間1サイクル、エクソン20挿入を除く）で使用可
-        </p>
-        <p style="margin-bottom:8px">
-          <strong>承認根拠：</strong>PALOMA-3（NCT05388669）/ PALOMA-2（NCT05498428）
-        </p>
-        <p>1バイアル(10mL)中アミバンタマブ1600mg／ボルヒアルロニダーゼ アルファ20000U含有</p>
-        <!-- 要確認: SC版でのVTE予防抗凝固の扱い（IV版同様アピキサバン推奨か） -->
-      </div>
-
-      <!-- ─────── セクション4：用量調整基準 ─────── -->
-      <h2 class="sec-h2" id="dose">
-        用量調整基準
-        <span class="src-badge src-protocol">プロトコル由来 v4/v5</span>
-      </h2>
-
-      <h3 class="sec-h3">アミバンタマブ減量段階</h3>
-      <p class="tbl-caption">出典：MARIPOSAプロトコル v4（p.48 Table9）/ v5（p.62 Table9）</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>段階</th><th>体重 &lt;80kg</th><th>体重 ≥80kg</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>通常用量</td><td>1050mg</td><td>1400mg</td></tr>
-          <tr><td>第1減量</td><td>700mg</td><td>1050mg</td></tr>
-          <tr><td>第2減量</td><td>700mg（固定）</td><td>1050mg（固定）</td></tr>
-          <tr><td>第3減量</td><td>350mg</td><td>700mg</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">ラゼルチニブ減量段階</h3>
-      <p class="tbl-caption">出典：MARIPOSAプロトコル v4（p.48 Table9）/ v5（p.62 Table9）</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>段階</th><th>用量</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>通常用量</td><td>240mg/日</td></tr>
-          <tr><td>第1減量</td><td>160mg/日</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">皮膚毒性による用量調整</h3>
-      <p class="tbl-caption">出典：MARIPOSAプロトコル v4/v5</p>
-      <table class="data-table">
-        <thead>
-          <tr><th>Grade</th><th>対応</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Grade 1〜2</td><td>原則継続。Grade 2が2週間改善しない場合は減量を検討</td></tr>
-          <tr><td>Grade 3〜4</td><td>Grade 2以下に改善するまで休薬後、1段階低い用量で再開</td></tr>
-          <tr><td>Grade 4発疹またはTEN等</td><td>アミバンタマブを永久中止</td></tr>
-        </tbody>
-      </table>
-
-      <h3 class="sec-h3">VTE・IRRによる用量調整</h3>
-      <div class="note-box">
-        <ul style="padding-left:1.2em;line-height:1.9">
-          <li><strong>VTE発症：</strong>用量減量不要（臨床的不安定時のみ休薬）。</li>
-          <li><strong>IRR発症：</strong>薬剤自体の用量減量規定なし（投与速度の調整で管理）。</li>
-        </ul>
-      </div>
-
-      <!-- ─────── セクション5：出典一覧 ─────── -->
-      <h2 class="sec-h2">出典</h2>
-      <ol class="ref-list">
-        <li class="ref-item">
-          <span class="ref-title">MARIPOSA主要解析</span>
-          <span class="src-badge src-paper">論文由来</span>
-          <div>Cho BC, et al. N Engl J Med. 2024;391(16):1486-1498.</div>
-          <div class="ref-links">
-            PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/38924756/" target="_blank" rel="noopener">38924756</a>
-            <span class="ref-sep">·</span>
-            <a href="https://doi.org/10.1056/NEJMoa2403614" target="_blank" rel="noopener">doi:10.1056/NEJMoa2403614</a>
-          </div>
-        </li>
-        <li class="ref-item">
-          <span class="ref-title">MARIPOSA OS最終解析</span>
-          <span class="src-badge src-paper">論文由来</span>
-          <div>Yang JC-H, et al. N Engl J Med. 2025;393(17):1681-1693.</div>
-          <div class="ref-links">
-            PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/40923797/" target="_blank" rel="noopener">40923797</a>
-            <span class="ref-sep">·</span>
-            <a href="https://doi.org/10.1056/NEJMoa2503001" target="_blank" rel="noopener">doi:10.1056/NEJMoa2503001</a>
-          </div>
-        </li>
-        <li class="ref-item">
-          <span class="ref-title">MARIPOSAプロトコル v4/v5</span>
-          <span class="src-badge src-protocol">プロトコル由来</span>
-          <div>NCT04487080.（IRR前投薬・Grade別対応・減量段階・VTE用量調整の一次出典）</div>
-        </li>
-        <li class="ref-item">
-          <span class="ref-title">CHRYSALIS IRR管理</span>
-          <span class="src-badge src-paper">論文由来</span>
-          <div>Park K, et al. Lung Cancer. 2023;178:166-171.</div>
-          <div class="ref-links">
-            PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/36868177/" target="_blank" rel="noopener">36868177</a>
-            <span class="ref-sep">·</span>
-            <a href="https://doi.org/10.1016/j.lungcan.2023.02.008" target="_blank" rel="noopener">doi:10.1016/j.lungcan.2023.02.008</a>
-          </div>
-        </li>
-        <li class="ref-item">
-          <span class="ref-title">IRR実践ガイド（JADPRO 2024）</span>
-          <span class="src-badge src-paper">論文由来</span>
-          <div>Dougherty L, et al. J Adv Pract Oncol. 2024;15(4).</div>
-          <div class="ref-links">
-            <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11409773/" target="_blank" rel="noopener">PMC11409773</a>
-          </div>
-        </li>
-        <li class="ref-item">
-          <span class="ref-title">がん関連VTE ASCO GL 2023</span>
-          <span class="src-badge src-paper">論文由来</span>
-          <div>Key NS, et al. J Clin Oncol. 2023;41(16):3063-3071.</div>
-          <div class="ref-links">
-            PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/37075273/" target="_blank" rel="noopener">37075273</a>
-            <span class="ref-sep">·</span>
-            <a href="https://doi.org/10.1200/JCO.23.00294" target="_blank" rel="noopener">doi:10.1200/JCO.23.00294</a>
-          </div>
-        </li>
-        <li class="ref-item">
-          <span class="ref-title">PALOMA-3（SC amivantamab）</span>
-          <span class="src-badge src-paper">論文由来</span>
-          <div>J Clin Oncol. 2024;42(30):3593-3605.<!-- PMID要確認 --></div>
-          <div class="ref-links">
-            <a href="https://doi.org/10.1200/JCO.24.01001" target="_blank" rel="noopener">doi:10.1200/JCO.24.01001</a>
-            <span class="ref-sep">·</span>
-            NCT05388669
-          </div>
-        </li>
-        <li class="ref-item">
-          <span class="ref-title">7学会合同ステートメント（日本・VTE予防）</span>
-          <span class="src-badge src-jp">日本国内情報</span>
-          <div>日本臨床腫瘍学会ほか6学会. 2025年12月8日.</div>
-          <div class="ref-links">
-            <a href="https://www.jsmo.or.jp/wp/wp-content/uploads/ee30e148c8b4bead39977162d71a83d1.pdf" target="_blank" rel="noopener">ステートメントPDF（jsmo.or.jp）</a>
-          </div>
-        </li>
-      </ol>
-
-    </div><!-- /p-amilaz -->
-
-  </main>
+    <h1 class="art-h1">肺癌薬物療法の副作用管理</h1>
+    <p class="lead">最終投与日、レジメン、症状の発現時刻を確認する。併用療法では、同じ症状でも薬剤によって休薬や再開の条件が異なる。</p>
+    <nav class="ae-guide" aria-label="症状別の初期対応">
+      <div><strong>緊急対応</strong><a href="ae-chemotherapy.html#fn">発熱・好中球減少</a><a href="ae-targeted.html#irr">点滴中の急変</a><a href="ae-targeted.html#lung">新しい息切れ・肺陰影</a><a href="ae-targeted.html#crs">CRS・ICANS</a></div>
+      <div><strong><a href="ae-chemotherapy.html">化学療法・支持療法</a></strong><a href="ae-chemotherapy.html#marrow">骨髄抑制</a><a href="ae-chemotherapy.html#nausea">制吐療法</a><a href="ae-chemotherapy.html#cipn">しびれ</a><a href="ae-chemotherapy.html#kidney">腎障害</a></div>
+      <div><strong><a href="ae-targeted.html">標的薬・抗体薬</a></strong><a href="ae-targeted.html#egfr">EGFR阻害薬</a><a href="ae-targeted.html#bev">ベバシズマブ</a><a href="ae-targeted.html#lung">ADC関連ILD</a><a href="#vte">アミバンタマブ関連VTE</a></div>
+      <div><strong><a href="irae.html">免疫関連有害事象</a></strong><a href="irae.html#organs">臓器別の初動</a><a href="irae-steroids.html">ステロイドと感染予防</a><a href="irae-steroids.html#taper">ICI再投与</a></div>
+    </nav>
+    <h2 class="sec-h2">アミバンタマブ＋ラゼルチニブ</h2>
+<div id="p-amilaz">
+<p>アミバンタマブ（Ami）の点滴と皮下注では、投与時反応（IRR）後の再開条件が異なる。以下はラゼルチニブ（Laz）併用時の国内電子添文に基づく。<sup>[1–3]</sup></p>
+<p><a href="#irr">IRR</a>　<a href="#vte">血栓予防</a>　<a href="#dose">皮膚障害・減量</a>　<a href="#ae-summary">試験での頻度</a></p>
+<h2 class="sec-h2" id="irr">投与中に発熱・呼吸困難・血圧低下が出たら</h2>
+<p><strong>直ちに投与を止め、気道・呼吸・循環を評価する。</strong>アナフィラキシーを疑えば<a href="ae-targeted.html#irr">救急対応</a>を優先する。以下はIRRの投与変更基準。<sup>[1,2]</sup></p>
+<table class="data-table"><thead><tr><th scope="col">IRR</th><th scope="col">点滴静注</th><th scope="col">皮下注射</th></tr></thead><tbody>
+<tr><th scope="row">G1・2</th><td>中断し、症状回復後に発現時の50％の速度で再開。G2が再発したら当日の投与終了を検討する。</td><td>中断し、症状改善後に再開する。</td></tr>
+<tr><th scope="row">G3</th><td><strong>当日は中止。</strong>次回は状態により可否を判断し、速度はG2を参考にする。G3再発で投与中止。</td><td>中断し、症状改善後に再開する。G3再発で投与中止。</td></tr>
+<tr><th scope="row">G4</th><td>投与中止。</td><td>投与中止。</td></tr>
+</tbody></table>
+<ul class="points"><li><strong>点滴の再増速</strong>　再開後30分間症状がなければ中断時の速度まで、その後さらに2時間無症状なら当日の予定最高速度まで上げられる。</li>
+<li><strong>前投薬</strong>　初回の点滴は第1・2日、皮下注は第1日に副腎皮質ステロイド、抗ヒスタミン薬、解熱鎮痛薬を用いる。第8日以降も抗ヒスタミン薬と解熱鎮痛薬を用い、必要に応じてステロイドを加える。</li></ul>
+<h2 class="sec-h2" id="vte">静脈血栓塞栓症（VTE）</h2>
+<p><strong>点滴・皮下注とも、Laz併用開始から4か月間</strong>、予防にアピキサバン1回2.5 mgを1日2回経口投与する。出血リスクと禁忌を確認する。クレアチニンクリアランス15 mL/分未満では使用できず、他の抗癌治療を検討する。<sup>[1–4]</sup></p>
+<ul class="points"><li><strong>急な呼吸困難・胸痛</strong>　肺塞栓症を緊急評価する。発症後の抗凝固療法には上記の予防量を流用しない。呼吸不全など臨床的に不安定な場合は安定するまで両剤を休薬する。</li>
+<li><strong>抗凝固療法中にVTE再発</strong>　Amiは中止。Lazも中止が原則だが、医師の判断で同量継続も可能。</li>
+<li><strong>間質性肺疾患</strong>　疑いで両剤を休薬、確定で両剤を中止する。<a href="ae-targeted.html#lung">新たな肺陰影の鑑別</a></li></ul>
+<h2 class="sec-h2" id="dose">皮膚・爪障害と減量手順</h2>
+<p><strong>重度の水疱性・剥脱性皮膚障害では両剤を中止する。</strong>通常の皮膚・爪障害は以下を目安とする。G2・3でLazの関与が強く疑われなければAmiから減量を検討する。<sup>[1–3]</sup></p>
+<table class="data-table"><thead><tr><th scope="col">Grade</th><th scope="col">併用時の対応</th></tr></thead><tbody>
+<tr><th scope="row">G1</th><td>2週間後も改善がなければAmiの減量を検討。</td></tr>
+<tr><th scope="row">G2</th><td>減量を検討し、2週間後に再評価。改善がなければAmiの減量を検討。</td></tr>
+<tr><th scope="row">G3</th><td>両剤休薬。週1回観察し、2週間以内にG2以下なら減量を検討して再開。回復しなければ中止。</td></tr>
+<tr><th scope="row">G4</th><td>Ami中止。Lazは休薬し、G3と同じ頻度・期限で回復を確認し再開の可否を判断。</td></tr>
+</tbody></table>
+<h3 class="sec-h3">減量前の投与日と用量</h3>
+<p>国内B法は4週間を1サイクルとする。以下のAmi量は<strong>体重80 kg未満／80 kg以上</strong>の順に示す。<sup>[1,2]</sup></p>
+<ul class="points"><li><strong>点滴</strong>　初回は第1日に一律350 mg、第2日に700／1,050 mgに分ける。第8・15・22日と第2サイクル以降の第1・15日は各1,050／1,400 mg。</li>
+<li><strong>皮下注</strong>　第1・8・15・22日は各1,600／2,240 mg。第2サイクル以降は同量を第1・15日に投与するか、第1日のみ3,520／4,640 mgを投与する。</li></ul>
+<h3 class="sec-h3">減量の順序（mg）</h3><p>Amiは1回量（皮下注はAmi成分量）、Lazは1日量。各行の右端からさらに減量が必要なら中止する。点滴初回の分割投与量には適用しない。</p>
+<table class="data-table"><thead><tr><th scope="col">製剤</th><th scope="col">減量前</th><th scope="col">1段階減量</th><th scope="col">2段階減量</th></tr></thead><tbody>
+<tr><th scope="row">Ami 点滴</th><td>1,050</td><td>700</td><td>350</td></tr>
+<tr><th scope="row">Ami 点滴</th><td>1,400</td><td>1,050</td><td>700</td></tr>
+<tr><th scope="row">Ami 皮下</th><td>1,600</td><td>1,050</td><td>700</td></tr>
+<tr><th scope="row">Ami 皮下</th><td>2,240</td><td>1,600</td><td>1,050</td></tr>
+<tr><th scope="row">Ami 皮下</th><td>3,520</td><td>2,400</td><td>1,600</td></tr>
+<tr><th scope="row">Ami 皮下</th><td>4,640</td><td>3,360</td><td>2,240</td></tr>
+<tr><th scope="row">Laz 内服</th><td>240</td><td>160</td><td>80</td></tr>
+</tbody></table>
+<h2 class="sec-h2" id="ae-summary">試験での有害事象</h2>
+<p>一次治療の<a href="mariposa.html">MARIPOSA</a>最終生存解析では、VTEはAmi点滴＋Laz群40％、オシメルチニブ群11％。既治療例のPALOMA-3では、Laz併用時のIRRはAmi皮下注群13％、点滴群66％だった。対象と比較薬が異なる。<sup>[5,6]</sup></p>
+<p class="fine">COI　両試験は企業支援を受けている。</p>
+<h2 class="sec-h2">参考文献</h2><ol class="ref-list"><li class="ref-item"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291473A1024_1_07">ライブリバント点滴静注 電子添文 第6版</a></li><li class="ref-item"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291503A1027_1_04">リブロファズ配合皮下注 電子添文 第4版</a></li><li class="ref-item"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/800155_4291091F1027_1_03">ラズクルーズ錠 電子添文 第2版</a></li><li class="ref-item"><a href="https://www.pmda.go.jp/RMP/www/800155/238bf402-f2c5-49dc-a6c2-eab695cbafe1/800155_42910H5F1021_01_002RMPm.pdf">ライブリバント・ラズクルーズ 適正使用ガイド 2026年12月改訂</a></li><li class="ref-item">Yang JC-H, et al. Overall Survival with Amivantamab-Lazertinib in EGFR-Mutated Advanced NSCLC. N Engl J Med. 2025;393:1681–1693. <a href="https://doi.org/10.1056/NEJMoa2503001">DOI 10.1056/NEJMoa2503001</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40923797/">PMID 40923797</a></li><li class="ref-item">Leighl NB, et al. Subcutaneous Versus Intravenous Amivantamab, Both in Combination With Lazertinib, in Refractory Epidermal Growth Factor Receptor–Mutated Non–Small Cell Lung Cancer: Primary Results From the Phase III PALOMA-3 Study. J Clin Oncol. 2024;42:3593–3605. <a href="https://doi.org/10.1200/JCO.24.01001">DOI 10.1200/JCO.24.01001</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38857463/">PMID 38857463</a></li></ol></div>
+  <p class="fine">最終更新　2026年12月26日</p></main>
 </div><!-- /layout -->
 
 <footer class="footer">
@@ -748,14 +326,7 @@ fetch('/lungatlas/nav.html')
   <span>Built on trials, not textbooks. — lungatlas.io</span>
 </footer>
 
-<script>
-function sw(id, btn) {
-  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
-  document.getElementById('p-' + id).classList.add('active');
-  document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-}
-</script>
+
 
 </body>
 </html>

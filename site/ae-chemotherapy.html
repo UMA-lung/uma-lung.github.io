@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化学療法の副作用と支持療法｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+
+
+
+
+
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+ .main h3{scroll-margin-top:84px;font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+
+
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#nausea,#refs{break-before:page}
+a{text-decoration:none}
+}
+
+.main .triage li{border-color:#a1372a}
+.main .triage li strong{color:#93271c}
+@media print{.main .route{display:none}}
+ .main .guide{display:flex;align-items:center;gap:12px;margin:12px 0}
+.guide svg{width:54px;flex:none;height:auto}
+.main table.multi tbody th{width:12%}
+@media(max-width:650px){.main table.multi tbody th{width:100%}}
+@media(min-width:651px){.main table.multi td:first-of-type{width:33%}}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#fn">01　発熱と好中球減少</a><a class="sb-item" href="#marrow">02　血球減少と次コース</a><a class="sb-item" href="#nausea">03　制吐療法</a><a class="sb-item" href="#cipn">04　末梢神経障害</a><a class="sb-item" href="#kidney">05　腎機能の悪化</a><a class="sb-item" href="#refs">06　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a></div>
+
+<h1 class="art-h1">化学療法の副作用と支持療法</h1>
+<div class="guide"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><p>発熱の連絡を受けたら、最後に抗癌薬を投与した日と今の全身状態を確かめよう。好中球が減る時期の悪寒やぐったりした様子も見逃せないよ。</p></div>
+<nav class="route" aria-label="診療時の参照先"><a href="#marrow">血球減少と次コース</a><a href="#nausea">制吐療法</a><a href="#cipn">末梢神経障害</a></nav>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#fn">01　発熱と好中球減少</a><a class="sb-item" href="#marrow">02　血球減少と次コース</a><a class="sb-item" href="#nausea">03　制吐療法</a><a class="sb-item" href="#cipn">04　末梢神経障害</a><a class="sb-item" href="#kidney">05　腎機能の悪化</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<h2 class="sec-h2" id="fn"><span aria-hidden="true">01</span>発熱と好中球減少</h2>
+<p>化学療法後の発熱、悪寒、意識変容や血圧低下では<strong>発熱性好中球減少症（FN）と敗血症</strong>を疑い、直ちに診察する。好中球数が分からない電話相談でも、次の定期採血まで待たせない。<sup>[<a href="#r1">1</a>]</sup></p>
+<ul class="points"><li><strong>到着時</strong>　血圧・脈拍・呼吸数・SpO₂・意識状態を評価する。呼吸・循環不全があれば蘇生と集中治療部門への連絡を並行する。</li>
+<li><strong>抗菌薬開始前</strong>　血算・分画、腎肝機能、電解質、乳酸を確認する。血液培養2セットを別部位から採取し、中心静脈カテーテルがあれば少なくとも1セットはそこから採る。肺、口腔、皮膚、カテーテル、腹部を診察する。</li>
+<li><strong>受診から1時間以内を目標</strong>　FNを疑えば培養結果を待たず、抗緑膿菌活性をもつβラクタム薬を静注する。例はピペラシリン・タゾバクタム、セフェピム。アレルギー、腎機能、耐性菌歴、院内感受性を確認する。<sup>[<a href="#r1">1</a>]</sup></li></ul>
+<p>低血圧、低酸素、肺炎、腹痛や臓器障害があれば入院管理する。腹痛と下痢があれば好中球減少性腸炎を疑い、腹部CTを検討する。ICI併用時は<a href="irae-colitis.html#tests">免疫関連大腸炎との鑑別</a>も必要になる。<sup>[<a href="#r1">1</a>]</sup></p><h2 class="sec-h2" id="marrow"><span aria-hidden="true">02</span>血球減少と次コース</h2>
+<p>好中球数は実測値と、今後さらに低下する見込みを確認する。前コースの最低値・回復日、FNの有無、出血・貧血症状を記録し、再投与日はレジメンごとの血算・臓器機能基準で決める。</p>
+<ul class="points"><li><strong>一次予防</strong>　SEOMではFN発症リスクが20%を超える場合に顆粒球コロニー刺激因子（G-CSF）を推奨し、10～20%では年齢、併存疾患、臓器機能などで個別化する。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>FN後</strong>　治療目的と減量・延期による影響を検討し、用量強度を維持する必要があれば次コースのG-CSF二次予防を検討する。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>血小板だけの急減や溶血、回復の遅れ</strong>　感染や薬剤、骨髄浸潤を見直す。ICI併用時は<a href="irae-hematology.html#tests">血液irAEの検査</a>も進める。</li></ul><h2 class="sec-h2" id="nausea"><span aria-hidden="true">03</span>制吐療法</h2>
+<p>単日投与の例。MASCC/ESMO 2023年更新版に沿い、投与当日の急性期と翌日以降の遅発期を分けて処方する。多日投与は別の予防計画を用いる。<sup>[<a href="#r2">2</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">例</th><th scope="col">投与前</th><th scope="col">翌日以降</th></tr></thead><tbody>
+<tr><th scope="row">シスプラチン</th><td data-col="投与前">5-HT₃受容体拮抗薬＋NK₁受容体拮抗薬＋デキサメタゾン＋オランザピン。</td><td data-col="翌日以降">2～4日目にデキサメタゾンとオランザピン。初日に経口アプレピタントを使った場合は2・3日目も継続。</td></tr>
+<tr><th scope="row">カルボプラチン<br>国内 AUC 4以上<br>MASCC/ESMO AUC 5以上</th><td data-col="投与前">5-HT₃受容体拮抗薬＋NK₁受容体拮抗薬＋デキサメタゾン。</td><td data-col="翌日以降">デキサメタゾンの定期継続は原則不要。経口アプレピタントを初日に使った場合は2・3日目も継続。</td></tr>
+</tbody></table></div>
+<p>カルボプラチンの3剤併用は、日本癌治療学会の指針ではAUC 4以上が対象となる。翌日以降の記載はMASCC/ESMOに基づく。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>]</sup></p><p><strong>オランザピンと糖尿病</strong>　国内の制吐目的では、糖尿病または既往のある患者には有益性が危険性を上回る場合に限る。投与前から投与中は毎日頻回に血糖を測定し、終了後も安定まで監視できる緊急対応体制が必要となる。<sup>[<a href="#r4">4</a>]</sup></p><p>突出性悪心・嘔吐には予防で使用しなかった作用機序の薬剤を検討し、嘔吐した日、食事量、救済薬の効果を次コースに反映する。<sup>[<a href="#r2">2</a>]</sup></p><h2 class="sec-h2" id="cipn"><span aria-hidden="true">04</span>末梢神経障害</h2>
+<p>タキサン・白金製剤では毎回、しびれ、痛み、ボタン掛け、箸の操作、歩行と転倒を確認する。機能障害が進めば次回投与前に延期・減量・変更を検討する。痛みを伴う化学療法誘発性末梢神経障害（CIPN）ではデュロキセチンが選択肢となる。無痛性のしびれへの効果とは区別する。<sup>[<a href="#r3">3</a>]</sup></p>
+<p>急な脱力、嚥下困難、左右差があれば、単純な蓄積毒性として扱わない。ICI併用時は<a href="irae-neurology.html#gbs">進行性の神経障害</a>を評価する。</p><h2 class="sec-h2" id="kidney"><span aria-hidden="true">05</span>腎機能の悪化</h2>
+<p>白金製剤・ペメトレキセド投与中にCrが上がったら、尿量、摂取量、脱水、電解質、造影歴、併用薬を確認する。<a href="irae-nephritis.html#grade">AKIの病期</a>と薬剤ごとの投与可能な腎機能の基準を分けて判断する。ICI併用時の<a href="irae-nephritis.html#tests">鑑別と尿検査</a>も参照。</p><h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span>参考文献</h2>
+<ol class="refs"><li id="r1">Carmona-Bayonas A, et al. SEOM clinical practice guideline: management and prevention of febrile neutropenia in adults with solid tumors (2018). Clin Transl Oncol. 2019;21:75–86. <a href="https://doi.org/10.1007/s12094-018-1983-4">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/30470991/">PMID 30470991</a></li>
+<li id="r2">Herrstedt J, et al. 2023 MASCC and ESMO guideline update for the prevention of chemotherapy- and radiotherapy-induced nausea and vomiting. ESMO Open. 2024;9:102195. <a href="https://doi.org/10.1016/j.esmoop.2023.102195">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38458657/">PMID 38458657</a></li>
+<li id="r3">Kanzawa-Lee G, Knoerl R. What do the data say about chemotherapy-induced peripheral neuropathy assessment and management? Asia Pac J Oncol Nurs. 2023;10:100170. <a href="https://doi.org/10.1016/j.apjon.2022.100170">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/36593974/">PMID 36593974</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/672173_1179044F1088_2_04">PMDA．オランザピン錠「アメル」電子添文．警告1.3（制吐目的の使用）</a></li>
+<li id="r5">Iihara H, et al. 2023 Japan Society of clinical oncology clinical practice guidelines update for antiemesis. Int J Clin Oncol. 2024;29:873–888. <a href="https://doi.org/10.1007/s10147-024-02535-x">DOI 10.1007/s10147-024-02535-x</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38753042/">PMID 38753042</a></li></ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

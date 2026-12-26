@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免疫チェックポイント阻害薬による肺臓炎｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@media screen and (max-width:650px){
+.main table.dose tr{display:grid;grid-template-columns:repeat(3,1fr)}
+.main table.dose tbody th{grid-column:1/-1;width:100%}
+.main table.dose td{text-align:center}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#ct,#steroid,#resistance,#restart,#context,#refs{break-before:page}
+a{text-decoration:none}
+}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#triage">01　初期評価と緊急性</a><a class="sb-item" href="#tests">02　鑑別診断と検査</a><a class="sb-item" href="#ct">03　胸部CTと放射線肺臓炎</a><a class="sb-item" href="#grade">04　GradeとICIの扱い</a><a class="sb-item" href="#steroid">05　ステロイド治療と漸減</a><a class="sb-item" href="#resistance">06　治療抵抗性と再燃</a><a class="sb-item" href="#restart">07　ICI再投与</a><a class="sb-item" href="#context">08　肺癌治療との関係</a><a class="sb-item" href="#onset">09　発症頻度と時期</a><a class="sb-item" href="#refs">10　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="irae.html">免疫関連有害事象（irAE）</a></div>
+<h1 class="art-h1">免疫チェックポイント阻害薬による肺臓炎</h1>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>新しい肺陰影を見つけたら、まず酸素が必要かどうかを確かめよう。放射線治療後なら、照射野と陰影の広がりを重ねてみるのも大切だよ。</p></div></aside>
+<p>免疫チェックポイント阻害薬（ICI）による肺臓炎では、<strong>呼吸状態から緊急度を判断し、感染症や腫瘍進行の評価を並行する。</strong> 無症状の画像異常から呼吸不全まで幅があり、CTだけで原因を確定できない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r3">3</a>]</sup></p>
+<p>米国臨床腫瘍学会（ASCO）はGrade 2でICIを休薬し、Grade 3・4では永久中止とする。改善後の再開には、初回の重症度に加え、薬剤ごとの中止条件と再燃歴を確認する。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>]</sup></p>
+<nav class="route" aria-label="診療時の参照先"><a href="#grade">Grade別対応</a><a href="#steroid">初期量と漸減</a><a href="#resistance">改善しないとき</a><a href="#restart">再投与条件</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#triage">01　初期評価と緊急性</a><a class="sb-item" href="#tests">02　鑑別診断と検査</a><a class="sb-item" href="#ct">03　胸部CTと放射線肺臓炎</a><a class="sb-item" href="#grade">04　GradeとICIの扱い</a><a class="sb-item" href="#steroid">05　ステロイド治療と漸減</a><a class="sb-item" href="#resistance">06　治療抵抗性と再燃</a><a class="sb-item" href="#restart">07　ICI再投与</a><a class="sb-item" href="#context">08　肺癌治療との関係</a><a class="sb-item" href="#onset">09　発症頻度と時期</a><a class="sb-item" href="#refs">10　参考文献</a></details>
+<h2 class="sec-h2" id="triage"><span aria-hidden="true">01</span>初期評価と緊急性</h2>
+<p>咳嗽、息切れ、発熱、胸痛の出現時は、安静時SpO₂と酸素需要を治療前と比較する。無症状でも定期CTで新たな陰影があれば評価を始める。<sup>[<a href="#r1">1</a>,<a href="#r3">3</a>,<a href="#r5">5</a>]</sup></p>
+<ul class="triage"><li><strong class="urgent">酸素投与が必要・呼吸状態が急速に悪化</strong>ICI投与を止め、入院下で酸素化を確保する。緊急の呼吸管理が必要なら集中治療部門へ連絡し、呼吸器内科・感染症科と治療を進める。<sup>[<a href="#r1">1</a>,<a href="#r3">3</a>,<a href="#r4">4</a>]</sup></li><li><strong>新たな酸素需要がない</strong>症状と日常生活動作（ADL）の変化を確認し、胸部CTを治療前・直近と比較する。無症状でも陰影が拡大すれば再評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li></ul>
+<h2 class="sec-h2" id="tests"><span aria-hidden="true">02</span>鑑別診断と検査</h2>
+<ul class="points"><li><strong>問診と画像</strong>　ICI開始日と最終投与日、併用薬、胸部放射線治療の時期・照射野、既存の間質性肺疾患（ILD）を確認する。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>,<a href="#r5">5</a>]</sup></li><li><strong>感染症</strong>　発熱や免疫抑制歴を確認し、病像に応じて呼吸器ウイルス検査、喀痰・血液培養などを行う。感染症が残る場合は経験的抗菌薬を検討する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r5">5</a>]</sup></li><li><strong>ほかの原因</strong>　腫瘍進行、他薬による肺障害、心原性肺水腫を鑑別する。肺血栓塞栓症を疑う場合は造影CTを検討する。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>]</sup></li></ul>
+<p><strong>気管支鏡をいつ行うか。</strong> Grade 2以上で感染や腫瘍浸潤の鑑別が必要な場合は、呼吸状態が許せば気管支肺胞洗浄（BAL）を検討する。非小細胞肺癌（NSCLC）の報告でBALを施行した10例全例にリンパ球比率20%超を認めたが、選択された少数例であり、確定診断の閾値にはできない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r6">6</a>]</sup></p>
+
+<h2 class="sec-h2" id="ct"><span aria-hidden="true">03</span>胸部CTと放射線肺臓炎</h2>
+<p>すりガラス影や浸潤影の分布を肺葉ごとに確認する。器質化肺炎（OP）、過敏性肺炎、急性間質性肺炎などの画像パターンと、照射野との位置関係を分けて記載する。<sup>[<a href="#r2">2</a>,<a href="#r7">7</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">肺臓炎発症例のCT所見</th><th scope="col">ICI後（23例）</th><th scope="col">胸部照射後（29例）</th><th scope="col">両治療後（30例）</th></tr></thead><tbody>
+<tr><th scope="row">両側性</th><td data-col="ICI後（23例）">15例（65%）</td><td data-col="胸部照射後（29例）">8例（28%）</td><td data-col="両治療後（30例）">14例（47%）</td></tr>
+<tr><th scope="row">3肺葉以上</th><td data-col="ICI後（23例）">15例</td><td data-col="胸部照射後（29例）">13例</td><td data-col="両治療後（30例）">11例</td></tr>
+<tr><th scope="row">境界明瞭</th><td data-col="ICI後（23例）">4例（17%）</td><td data-col="胸部照射後（29例）">17例（59%）</td><td data-col="両治療後（30例）">12例（40%）</td></tr>
+</tbody></table></div>
+<p>Chenらの82例の比較。3肺葉以上は原著の肺葉数別の例数を合算した。割合は<strong>各群で肺臓炎を発症した患者に占める頻度</strong>。両治療後には片側性・両側性ともにみられ、照射野に一致するかどうかだけでは原因を分けられない。<sup>[<a href="#r7">7</a>]</sup></p>
+
+<h2 class="sec-h2" id="grade"><span aria-hidden="true">04</span>GradeとICIの扱い</h2>
+<p>有害事象共通用語規準（CTCAE）の成人の重症度と、ASCOの介入基準を分けて示す。ASCOが参照する病変の肺葉数や面積はCTCAEのGrade定義には含めない。<sup>[<a href="#r1">1</a>,<a href="#r8">8</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">CTCAEの要点</th><th scope="col">ASCOの対応・再評価</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td data-col="CTCAEの要点">無症状。検査所見のみで治療不要</td><td data-col="ASCOの対応・再評価">休薬または厳密な観察下で継続。週ごとに診察・SpO₂、3～4週後に画像再検。症状出現時は前倒し。改善がなければGrade 2に準じる。</td></tr>
+<tr><th scope="row">2</th><td data-col="CTCAEの要点">症状があり治療を要する。買い物など手段的ADLを制限</td><td data-col="ASCOの対応・再評価">Grade 1以下への改善まで休薬。ステロイド開始後48～72時間で臨床的改善がなければGrade 3に準じる。</td></tr>
+<tr><th scope="row">3</th><td data-col="CTCAEの要点">高度の症状。身の回りのADLを制限し酸素投与が必要</td><td data-col="ASCOの対応・再評価">ICI永久中止。入院、ステロイド静注。48時間で改善しなければ追加免疫抑制を検討。</td></tr>
+<tr><th scope="row">4</th><td data-col="CTCAEの要点">生命を脅かし緊急処置が必要</td><td data-col="ASCOの対応・再評価">ICI永久中止。緊急呼吸管理とGrade 3に準じた薬物治療。</td></tr>
+<tr><th scope="row">5</th><td data-col="CTCAEの要点">死亡</td><td data-col="ASCOの対応・再評価">転帰として記録する。</td></tr>
+</tbody></table></div>
+<p>国内4剤の警告では、異常を認めた場合に投与を中止し適切な処置を行う。Grade 1の継続や改善後の再開を一律に適用せず、<a href="#restart">製品別の規定</a>を確認する。<sup>[<a href="#r4">4</a>]</sup></p>
+
+<h2 class="sec-h2" id="steroid"><span aria-hidden="true">05</span>ステロイド治療と漸減</h2>
+<p>プレドニゾロン（PSL）、メチルプレドニゾロン（mPSL）、プレドニゾンは原文の薬剤名で示す。ASCO、欧州臨床腫瘍学会（ESMO）、米国がん免疫療法学会（SITC）の肺臓炎に対する記載を比較した。<sup>[<a href="#r1">1</a>–<a href="#r3">3</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">学会</th><th scope="col">Grade 2の初期量</th><th scope="col">Grade 3・4の初期量</th><th scope="col">漸減期間</th></tr></thead><tbody>
+<tr><th scope="row">ASCO</th><td data-col="Grade 2の初期量">プレドニゾン <span class="unit">1～2 mg/kg/日</span></td><td data-col="Grade 3・4の初期量">mPSL静注 <span class="unit">1～2 mg/kg/日</span></td><td data-col="漸減期間">4～6週</td></tr>
+<tr><th scope="row">ESMO</th><td data-col="Grade 2の初期量">PSL相当 <span class="unit">1 mg/kg/日</span></td><td data-col="Grade 3・4の初期量">mPSL静注相当 <span class="unit">1～2 mg/kg/日</span></td><td data-col="漸減期間">Grade 2は4～6週、Grade 3以上は6～8週以上</td></tr>
+<tr><th scope="row">SITC</th><td data-col="Grade 2の初期量">プレドニゾン相当 <span class="unit">1～2 mg/kg/日</span></td><td data-col="Grade 3・4の初期量">mPSL静注相当 <span class="unit">1～2 mg/kg/日</span></td><td data-col="漸減期間">4～6週</td></tr>
+</tbody></table></div>
+<h3>軽症例で3週に短縮できるか</h3><p>FujimotoらはGrade 1～2で安静時室内気SpO₂ 93%以上の106例を無作為化した。Grade 1では陰影が広い場合や経過観察で改善が乏しい場合など、全身ステロイドの適応がある患者の登録を促した。胸部照射例は終了から3か月を超えた患者が対象だった。<sup>[<a href="#r9">9</a>]</sup></p>
+<p><strong>8週時点の治療成功は3週群34/51例（66.7%）、6週群46/54例（85.2%）</strong>。肺臓炎でなかった1例を除く105例で、室内気安静時SpO₂ 90%以上を維持し、悪化による増量・延長がないことを成功とした。<sup>[<a href="#r9">9</a>]</sup></p>
+<p>差は−18.5ポイント（80% CI −29.0～−7.9）。非劣性マージン−16ポイントに対し、<strong>3週群の非劣性は示されなかった</strong>（P＝0.621）。6週群の優越性の検討は探索的。Grade 3以上の有害事象は順に12%、24%だった。<sup>[<a href="#r9">9</a>]</sup></p>
+<h3>体重<span class="unit">60 kg</span>でのPSL日量の例</h3><p>Fujimotoらの体重<span class="unit">50～70 kg</span>の用量区分と、Karayamaらの単群第Ⅱ相試験で<span class="unit">60 mg/日</span>から開始した場合を比較する。<strong>同じ6週間でも初回量を維持する期間が違う。</strong> 各試験の計画量であり、全例に共通する処方ではない。<sup>[<a href="#r9">9</a>,<a href="#r10">10</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi dose"><thead><tr><th scope="col">試験・群</th><th scope="col">第1週</th><th scope="col">第2週</th><th scope="col">第3週</th><th scope="col">第4週</th><th scope="col">第5週</th><th scope="col">第6週</th></tr></thead><tbody>
+<tr><th scope="row">Fujimoto 3週</th><td data-col="第1週"><span class="unit">60 mg</span></td><td data-col="第2週"><span class="unit">30 mg</span></td><td data-col="第3週"><span class="unit">10 mg</span></td><td data-col="第4週">終了</td><td data-col="第5週">—</td><td data-col="第6週">—</td></tr>
+<tr><th scope="row">Fujimoto 6週</th><td data-col="第1週"><span class="unit">60 mg</span></td><td data-col="第2週"><span class="unit">40 mg</span></td><td data-col="第3週"><span class="unit">30 mg</span></td><td data-col="第4週"><span class="unit">20 mg</span></td><td data-col="第5週"><span class="unit">10 mg</span></td><td data-col="第6週"><span class="unit">5 mg</span></td></tr>
+<tr><th scope="row">Karayama 6週</th><td data-col="第1週"><span class="unit">60 mg</span></td><td data-col="第2週"><span class="unit">60 mg</span></td><td data-col="第3週"><span class="unit">40 mg</span></td><td data-col="第4週"><span class="unit">30 mg</span></td><td data-col="第5週"><span class="unit">10 mg</span></td><td data-col="第6週"><span class="unit">5 mg</span></td></tr>
+</tbody></table></div>
+<p>KarayamaらはGrade 2以上56例で経口PSL <span class="unit">1 mg/kg/日</span>（開始時<span class="unit">40～60 mg/日</span>）を2週間、その後は症状、画像、呼吸機能、血液検査をみながら漸減した。重症例で必要な場合は先にmPSLを静注した。6週の肺臓炎制御率は91.1%（95% CI 80.7～96.1）。上の8週治療成功率とは評価項目が異なる。<sup>[<a href="#r10">10</a>]</sup></p>
+
+<h2 class="sec-h2" id="resistance"><span aria-hidden="true">06</span>治療抵抗性と再燃</h2>
+<ul class="points"><li><strong>初期不応</strong>　Grade 3・4ではASCOは静注開始48時間、ESMOとSITCは高用量治療開始72時間を改善がない場合の治療強化の目安とする。生命を脅かす場合は時間の経過を待たず専門科と追加治療を検討する。<sup>[<a href="#r1">1</a>–<a href="#r3">3</a>]</sup></li><li><strong>改善後の再悪化</strong>　漸減中・終了後の再燃と、ICI再投与後の再発を区別する。増量前には免疫抑制中の感染症や腫瘍進行の可能性を再評価する。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>,<a href="#r11">11</a>,<a href="#r12">12</a>]</sup></li></ul>
+<h3>追加免疫抑制療法</h3><p>呼吸器内科・感染症科と病態を再検討する。下表はSITCの候補の一部で、記載順に優先順位はない。国内の承認範囲や感染リスクを個別に確認する。<sup>[<a href="#r3">3</a>,<a href="#r13">13</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">薬剤</th><th scope="col">SITCの記載</th></tr></thead><tbody>
+<tr><th scope="row">ミコフェノール酸モフェチル</th><td data-col="SITCの記載">1回1～1.<span class="unit">5 g</span>を1日2回。減量は呼吸器専門医と相談。</td></tr>
+<tr><th scope="row">免疫グロブリン静注</th><td data-col="SITCの記載"><strong>総量<span class="unit">2 g/kg</span></strong>を2～5日に分割。</td></tr>
+<tr><th scope="row">インフリキシマブ</th><td data-col="SITCの記載"><span class="unit">5 mg/kg</span>を1回。必要に応じ14日後に再投与。</td></tr>
+</tbody></table></div>
+<p>Beattieらの後ろ向き研究では初期不応12例と初期反応後の再悪化14例を含み、追加治療後に改善が持続したのは10/26例（38%）だった。病態と重症度が異なり、薬剤間の優劣は判断できない。<sup>[<a href="#r12">12</a>,<a href="#r13">13</a>]</sup></p>
+<h3>再燃を意識する背景</h3><p>Karayamaらの同一集団の追跡解析で、再燃は22/56例（39.3%）。OPパターンとICI開始から発症まで100日以上が再燃に関連した。これらの患者で漸減期間を延ばす効果は、この解析では検証されていない。<sup>[<a href="#r11">11</a>]</sup></p>
+
+<h2 class="sec-h2" id="restart"><span aria-hidden="true">07</span>ICI再投与</h2>
+<p>Grade 1で休薬した場合、ASCOは画像改善・消失で再開を検討する。初回Grade 2では、ESMOとSITCは<strong>症状が完全に消失した後</strong>に個別に再投与を検討し、再開後は診察の間隔を短くする。Grade 3・4はASCOでは永久中止となる。<sup>[<a href="#r1">1</a>–<a href="#r3">3</a>]</sup></p>
+<h3>国内電子添文の休薬・中止条件</h3><p>以下は点滴静注製剤の間質性肺疾患に関する記載。Grade 1以下への改善だけで再開を決めない。各製剤が参照するCTCAEの版にも注意する。<sup>[<a href="#r4">4</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">製剤・CTCAE</th><th scope="col">初回Grade 2</th><th scope="col">中止条件など</th></tr></thead><tbody>
+<tr><th scope="row">ペムブロリズマブ（v4.0）</th><td data-col="初回Grade 2">Grade 1以下まで休薬</td><td data-col="中止条件など">再発性Grade 2、Grade 3以上、または休薬が12週を超えてもGrade 1以下に回復しない場合。副作用治療のステロイドを12週以内にPSL換算<span class="unit">10 mg/日</span>以下に減量できない場合も中止。</td></tr>
+<tr><th scope="row">アテゾリズマブ（v5.0）</th><td data-col="初回Grade 2">Grade 1以下まで休薬</td><td data-col="中止条件など">Grade 3以上または再発性。休薬が12週を超えてもGrade 1以下に回復しない場合も中止。</td></tr>
+<tr><th scope="row">デュルバルマブ（v4.03）</th><td data-col="初回Grade 2">Grade 1以下まで休薬</td><td data-col="中止条件など">Grade 3・4で中止。</td></tr>
+</tbody></table></div>
+<p>ニボルマブでは、異常を認めた場合に投与を中止し、副腎皮質ホルモン剤の投与など適切な処置を行う。他剤の12週という条件を転用しない。<sup>[<a href="#r4">4</a>]</sup></p>
+<h3>肺癌での再発リスク</h3><p>Linらが進行肺癌107例を検討した多施設後ろ向き研究では、ICIを再開または継続した45例中9例（20.0%）で肺臓炎が再発し、再発時Grade 5が3例あった。45例には休薬後に再開した35例のほか、初回Grade 1で休薬せず継続した10例を含む。<strong>20%は休薬後の再開例だけの再発率ではない。</strong><sup>[<a href="#r14">14</a>]</sup></p>
+
+<h2 class="sec-h2" id="context"><span aria-hidden="true">08</span>肺癌治療との関係</h2>
+<h3>胸部照射後の地固め療法</h3><p>切除不能Ⅲ期NSCLCに対する同時化学放射線療法後のPACIFIC試験では、<strong>肺臓炎と放射線肺臓炎を合わせて</strong>評価した。追跡期間中央値25.2か月の探索的解析で、Grade 2以上はデュルバルマブ群94/475例（19.8%）、プラセボ群33/234例（14.1%）。Grade 3以上はそれぞれ4.6%、4.7%だった。<sup>[<a href="#r15">15</a>]</sup></p>
+<p>この発症割合をICI単独による肺臓炎の頻度として説明することはできない。発症時は照射線量分布と治療前後のCTを並べ、<a href="#ct">陰影の分布と境界</a>を確認する。<sup>[<a href="#r7">7</a>,<a href="#r15">15</a>]</sup></p>
+<h3>既存肺疾患とほかの薬剤</h3><p>既存の間質性陰影があれば、新たに出現した陰影と区別する。併用薬や直前の治療薬による肺障害も考え、投与日と症状・画像の推移を時系列で整理する。<a href="adc.html#safety">抗体薬物複合体（ADC）のILDとその他の有害事象</a>も参照。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>,<a href="#r5">5</a>]</sup></p>
+
+<h2 class="sec-h2" id="onset"><span aria-hidden="true">09</span>発症頻度と時期</h2>
+<p>SITCがまとめた複数のがん種の報告では、肺臓炎の発症割合は次のとおり。異なる試験を含む集計であり、肺癌だけの直接比較ではない。<sup>[<a href="#r3">3</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">ICIの種類</th><th scope="col">全Grade</th><th scope="col">Grade 3以上</th></tr></thead><tbody>
+<tr><th scope="row">抗PD-1抗体または抗PD-L1抗体</th><td data-col="全Grade">4%</td><td data-col="Grade 3以上">1%</td></tr>
+<tr><th scope="row">ICI同士の併用</th><td data-col="全Grade">7%</td><td data-col="Grade 3以上">2%</td></tr>
+</tbody></table></div>
+<p>発症までの中央値を約3か月とした報告がある一方、初回投与から数日で発症することもある。投与開始からの期間だけでは除外できない。ICIを再投与しなくても、ステロイド漸減中や終了後に再燃しうる。<sup>[<a href="#r3">3</a>,<a href="#r5">5</a>,<a href="#r11">11</a>]</sup></p>
+
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">10</span>参考文献</h2>
+<ol class="refs"><li id="r1">Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update. J Clin Oncol. 2021;39:4073–4126. <a href="https://doi.org/10.1200/JCO.21.01440">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/34724392/">PMID 34724392</a> Erratum. J Clin Oncol. 2022;40:315. <a href="https://doi.org/10.1200/JCO.21.02786">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/35030312/">PMID 35030312</a></li><li id="r2">Haanen J, et al. Management of toxicities from immunotherapy: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up. Ann Oncol. 2022;33:1217–1238. <a href="https://doi.org/10.1016/j.annonc.2022.10.001">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/36270461/">PMID 36270461</a></li>
+<li id="r3">Brahmer JR, et al. Society for Immunotherapy of Cancer (SITC) clinical practice guideline on immune checkpoint inhibitor-related adverse events. J Immunother Cancer. 2021;9:e002435. <a href="https://doi.org/10.1136/jitc-2021-002435">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/34172516/">PMID 34172516</a></li>
+<li id="r4">医薬品医療機器総合機構（PMDA）電子添文。<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/170050_4291435A2025_1_30">キイトルーダ 2026年12月第29版</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450045_4291441A1024_1_26">テセントリク 2026年12月第16版</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291443A1023_1_17">イミフィンジ 2026年9月第15版</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/180188_4291427A1024_1_76">オプジーボ 2026年9月第30版</a></li><li id="r5">Li C, et al. Immune Checkpoint Inhibitor-associated Pneumonitis: A Narrative Review. West J Emerg Med. 2025;26:210–218. <a href="https://doi.org/10.5811/westjem.20305">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/40145913/">PMID 40145913</a></li>
+<li id="r6">Nishiyama O, et al. Clinical implications of bronchoscopy for immune checkpoint inhibitor-related pneumonitis in patients with non-small cell lung cancer. BMC Pulm Med. 2021;21:155. <a href="https://doi.org/10.1186/s12890-021-01523-5">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/33964920/">PMID 33964920</a></li>
+<li id="r7">Chen X, et al. Radiation Versus Immune Checkpoint Inhibitor Associated Pneumonitis: Distinct Radiologic Morphologies. Oncologist. 2021;26:e1822–e1832. <a href="https://doi.org/10.1002/onco.13900">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/34251728/">PMID 34251728</a></li>
+<li id="r8">日本臨床腫瘍研究グループ．有害事象共通用語規準 日本語訳JCOG版．<a href="https://jcog.jp/assets/CTCAEv5J_20250901_v28_1.pdf">v5.0 2025年9月1日版</a>、<a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">v6.0 2026年3月1日版</a></li><li id="r9">Fujimoto D, et al. Three versus six weeks of corticosteroids for mild immune-related pneumonitis: a randomized trial. Am J Respir Crit Care Med. 2026;212:2482–2492. <a href="https://doi.org/10.1093/ajrccm/aamag349">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/42398004/">PMID 42398004</a></li>
+<li id="r10">Karayama M, et al. Six-week oral prednisolone therapy for immune-related pneumonitis: a single-arm phase II study. J Immunother Cancer. 2023;11:e007056. <a href="https://doi.org/10.1136/jitc-2023-007056">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/37500182/">PMID 37500182</a></li>
+<li id="r11">Karayama M, et al. Risk factors for relapse of immune-related pneumonitis after 6-week oral prednisolone therapy: a follow-up analysis of a phase II study. BMC Pulm Med. 2024;24:495. <a href="https://doi.org/10.1186/s12890-024-03284-3">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/39379903/">PMID 39379903</a></li>
+<li id="r12">Beattie J, et al. Success and failure of additional immune modulators in steroid-refractory/resistant pneumonitis related to immune checkpoint blockade. J Immunother Cancer. 2021;9:e001884. <a href="https://doi.org/10.1136/jitc-2020-001884">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/33568350/">PMID 33568350</a></li>
+<li id="r13">Daetwyler E, et al. Corticosteroid-resistant immune-related adverse events: a systematic review. J Immunother Cancer. 2024;12:e007409. <a href="https://doi.org/10.1136/jitc-2023-007409">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/38233099/">PMID 38233099</a></li>
+<li id="r14">Lin X, et al. Safety and efficacy of immunotherapy rechallenge following checkpoint inhibitor-related pneumonitis in advanced lung cancer patients: a retrospective multi-center cohort study. Transl Lung Cancer Res. 2022;11:2289–2305. <a href="https://doi.org/10.21037/tlcr-22-732">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/36519018/">PMID 36519018</a></li>
+<li id="r15">Vansteenkiste JF, et al. Symptomatic Pneumonitis With Durvalumab After Concurrent Chemoradiotherapy in Unresectable Stage III NSCLC. JTO Clin Res Rep. 2024;5:100638. <a href="https://doi.org/10.1016/j.jtocrr.2024.100638">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/38455595/">PMID 38455595</a></li>
+</ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

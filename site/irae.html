@@ -1,14 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>免疫関連有害事象（irAE）— LungAtlas</title>
-<!--
-  ステータス: DRAFT（未公開）
-  vault: vault/concepts/irae.md
-  pending: ASCO 2025改訂版 / クラス別全grade一次出典
--->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
@@ -76,17 +71,7 @@ body {
 }
 .updated::before { content: '↻'; font-size: 12px; }
 
-/* DRAFT BANNER */
-.draft-banner {
-  background: var(--amber-light);
-  border: 1px solid #e8c87a;
-  border-radius: var(--radius);
-  padding: 10px 16px;
-  font-size: 12px;
-  color: var(--amber-dark);
-  margin-bottom: 18px;
-  font-weight: 500;
-}
+
 
 /* HEADINGS */
 .art-h1 { font-size: 22px; font-weight: 600; line-height: 1.2; margin-bottom: 10px; }
@@ -227,8 +212,19 @@ sup { font-size: 10px; color: var(--green-dark); font-family: var(--mono); }
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
 <style>.main a.moa-link{display:inline-block;margin:4px 0 14px;padding:5px 10px;border-left:2px solid #64977a;color:#0d5c3a;background:#eef5ee;font-size:14px;scroll-margin-top:85px}.moa-link:target{outline:2px solid #64977a}</style>
-</head>
+<style>.sidebar .sb-item{display:block}
+:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) {scroll-margin-top:80px}
+:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) .points {padding-left:1.3em;margin:10px 0}
+:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) .points li {margin:5px 0;line-height:1.7}
+:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) strong,:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) a,:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) li::marker {color:#11553c}
+:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) a {text-decoration:underline;text-underline-offset:3px}
+:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) nav {display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid var(--border);padding-top:10px;font-size:14px}
+:is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) nav a {padding:3px 0}
+@page {size:A4;margin:12mm}
+@media print {.alt .layout>.main{padding-bottom:0}.footer{padding:4px 0} :is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) {break-inside:avoid} :is(#p-pneumo,#p-cardio,#p-neuro,#p-musculo,#p-endo,#p-colitis,#p-hepatitis,#p-renal,#p-skin,#p-other) nav {display:none}}
+</style><style>@media print{.main .panel{display:block!important}.main button.tab{display:none!important}.main h2,.main h3{break-after:avoid}.ref-item,tr{break-inside:avoid}}</style><style>.main .ref-item{border:none;border-bottom:1px solid var(--border);border-radius:0;margin:0;padding:8px 0 8px 36px}.main .ref-item:before{left:4px;top:8px}.ref-item .src-badge{display:none}@media print{.main .ref-item{font-size:9pt;line-height:1.45}.ref-item .ref-title{display:none}.ref-item div{display:inline}.ref-item a{overflow-wrap:anywhere}}</style></head>
 <body>
 
 <div id="nav-placeholder"></div>
@@ -247,28 +243,17 @@ fetch('/lungatlas/nav.html')
 </script>
 
 <div class="layout">
-  <main class="main">
+  <aside class="sidebar" style="position:sticky;align-self:flex-start"><div class="sb-head">このページの内容</div><a class="sb-item" href="#mechanism">1. irAEとは・機序</a><a class="sb-item" href="#epidemiology">2. 疫学・頻度</a><a class="sb-item" href="#timing">3. 発症時期</a><a class="sb-item" href="#grade-management">4. Grade別対応の原則</a><a class="sb-item" href="#organs">5. 臓器別irAE</a><a class="sb-item" href="#clinical-notes">6. 特記事項（肺癌臨床向け）</a><a class="sb-item" href="#japan">7. 日本での注記</a><a class="sb-item" href="#coi">8. COI注記</a><a class="sb-item" href="#references">参考文献</a></aside><main class="main">
 
     <div class="crumb"><a href="/lungatlas/index.html#ae">副作用・合併症</a> › <span>免疫関連有害事象（irAE）</span></div>
-    <div class="updated">2026年7月 ドラフト</div>
 
-    <div class="draft-banner">⚠ このページはドラフト版です。監修・公開承認前のため、臨床判断に使用しないでください。</div>
+    <p class="fine">医療者向けの学習資料です。個々の投与判断では使用製剤の最新の電子添文と院内手順を確認してください。</p>
 
     <h1 class="art-h1">免疫関連有害事象（irAE）</h1>
 
-    <p class="lead">
-      免疫チェックポイント阻害薬（ICI）に特有の炎症性有害事象（irAE）は、多臓器にわたり発症時期が不定で、ICI中止後も遅発しうる。本ページは、ICI全般（抗PD-1/PD-L1/CTLA-4）のirAEについて疫学・Grade別管理原則・臓器別対応を整理する。肺癌領域でのICIに対応。
-    </p>
+    <p class="lead opening">
+      免疫チェックポイント阻害薬（ICI）の投与中・終了後に新たな症状があれば、感染や原病進行と並行して免疫関連有害事象（irAE）を評価する。<strong>胸痛、呼吸困難、急速な筋力低下、意識障害ではGradeの確定を待たずに緊急評価する。</strong>　<a href="#organs">臓器別の初期対応へ</a></p><details class="mobile-toc toc"><summary>このページの内容</summary><a class="sb-item" href="#mechanism">1. irAEとは・機序</a><a class="sb-item" href="#epidemiology">2. 疫学・頻度</a><a class="sb-item" href="#timing">3. 発症時期</a><a class="sb-item" href="#grade-management">4. Grade別対応の原則</a><a class="sb-item" href="#organs">5. 臓器別irAE</a><a class="sb-item" href="#clinical-notes">6. 特記事項（肺癌臨床向け）</a><a class="sb-item" href="#japan">7. 日本での注記</a><a class="sb-item" href="#coi">8. COI注記</a><a class="sb-item" href="#references">参考文献</a></details>
 
-    <!-- ページ内ナビゲーション -->
-    <div class="jump-row">
-      <a class="jump-link" href="#mechanism">機序</a>
-      <a class="jump-link" href="#epidemiology">疫学・頻度</a>
-      <a class="jump-link" href="#grade-management">Grade管理</a>
-      <a class="jump-link" href="#organs">臓器別</a>
-      <a class="jump-link" href="#clinical-notes">特記事項</a>
-      <a class="jump-link" href="#references">出典</a>
-    </div>
 
     <!-- ===================== 1. 機序 ===================== -->
     <h2 class="sec-h2" id="mechanism">1. irAEとは・機序</h2>
@@ -278,40 +263,12 @@ fetch('/lungatlas/nav.html')
       ICIは免疫寛容を解除して抗腫瘍免疫を高めるが、その結果として自己反応性T細胞の活性化などにより多臓器に炎症性の有害事象を生じうる。これをirAE（immune-related adverse event）と呼ぶ。<sup>[1,2,8]</sup>
     </p>
 
-    <div class="note-box">
-      <strong>従来の化学療法AEとの主な違い：</strong>
-      <ul style="padding-left:1.2em;line-height:1.9;margin-top:6px">
-        <li>多臓器にわたる（消化管・肺・肝・内分泌・皮膚・神経など）</li>
-        <li>発症時期が遅く・不定（数週〜数か月後）</li>
-        <li>ICI中止後も遅発・遷延しうる（数か月後の発症例あり）</li>
-        <li>副腎皮質ステロイド等の免疫抑制が治療の基本</li>
-      </ul>
-    </div>
-
-    <div class="warn-box">irAEマネジメントの推奨の多くは観察研究・専門家合意に基づく（エビデンスの質は中〜低）。<sup>[1,2]</sup></div>
-
-    <!-- ===================== 2. 疫学 ===================== -->
     <h2 class="sec-h2" id="epidemiology">2. 疫学・頻度</h2>
-
-    <ul style="font-size:13.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-      <li><strong>全irAE（any grade）：</strong>実臨床で約40%、高grade（≥G3）約20%。<sup>[11]</sup></li>
-      <li><strong>単剤 vs 併用（any grade）：</strong>単剤 約30.5% / 併用 約45.7%。<sup>[11]</sup></li>
-      <li><strong>併用（PD-1/PD-L1＋CTLA-4）詳細：</strong>any grade 約88% / ≥G3 約41%。<sup>[9]</sup></li>
-      <li><strong>クラス別の傾向：</strong>頻度・重症度は 抗CTLA-4 ＞ 抗PD-1 ≈ 抗PD-L1。大腸炎・下垂体炎・皮疹は抗CTLA-4で相対的に多く、肺臓炎・甲状腺機能低下・関節痛は抗PD-1/PD-L1で多い傾向。<sup>[8,2]</sup></li>
-      <li><strong>致死的毒性（クラス別・稀）：</strong>抗PD-1 約0.36% / 抗PD-L1 約0.38% / 抗CTLA-4 約1.08% / 併用 約1.23%。irAE中で致死率が最も高いのは心筋炎。<sup>[7]</sup></li>
-    </ul>
-    <p class="tbl-note">いずれもプール推定値で、がん種・レジメン・用量により変動する。</p>
-
-    <!-- ===================== 3. 発症時期 ===================== -->
-    <h2 class="sec-h2" id="timing">3. 発症時期</h2>
-
-    <p style="font-size:13.5px;color:var(--text2);line-height:1.75;margin-bottom:14px">
-      おおむね皮膚→消化管/肝→内分泌→肺・腎の順で発症が遅くなる傾向があるが、個人差が大きく、ICI中止後数か月での遅発例もある。<sup>[2]</sup>
-    </p>
-    <div class="info-box">薬剤別の発症時期の詳細は「AE発症時期」ページ（ae-timing.html）を参照（近日公開予定）。</div>
-
-    <!-- ===================== 4. Grade管理の原則 ===================== -->
-    <h2 class="sec-h2" id="grade-management">4. Grade別マネジメントの原則（CTCAE v5.0）</h2>
+<p>抗PD-1抗体と抗CTLA-4抗体の併用では、単剤より重症irAEが多い。細胞傷害性抗癌薬との併用では、下痢や血球減少の原因を投与歴・経過から鑑別する。<sup>[1,3]</sup></p>
+<h2 class="sec-h2" id="timing">3. 発症時期</h2>
+<p>心筋炎などは初回投与後早期にも発症する。最終投与から数か月経過してもirAEは否定できない。受診時には使用薬、初回・最終投与日、過去のirAEと免疫抑制薬の減量歴を確認する。<sup>[1,3,6]</sup></p>
+<h2 class="sec-h2" id="grade-management">4. Grade別対応の原則</h2>
+    <p>有害事象共通用語規準（CTCAE）のGrade（G）は、症状や検査値から重症度を示す。<strong>同じGradeでも臓器によって対応は異なる。</strong> 下表は治療の目安で、内分泌障害では不足ホルモンの補充を優先する。休薬・中止は臓器別の推奨と製剤の電子添文を優先する。<a href="irae-steroids.html">ステロイド治療と再評価</a>　<a href="irae-steroids.html#prevention">感染予防</a>　<a href="irae-steroids.html#taper">漸減とICI再投与</a></p>
 
     <div class="table-scroll">
       <table class="data-table">
@@ -326,21 +283,21 @@ fetch('/lungatlas/nav.html')
         <tbody>
           <tr>
             <td><strong>G1</strong></td>
-            <td>原則継続（経過観察・厳重モニタ）</td>
+            <td>多くは継続し、症状と検査値を追う</td>
             <td>通常不要</td>
-            <td>神経・血液・心毒性は低gradeでも慎重に</td>
+            <td>神経・血液・心臓の異常はG1でも継続を前提にせず、臓器別に判断</td>
           </tr>
           <tr>
             <td><strong>G2</strong></td>
-            <td>休薬し ≤G1 で再開を検討</td>
-            <td>PSL 0.5–1 mg/kg/day を考慮</td>
+            <td>多くは休薬。G1以下で再開を検討</td>
+            <td>必要時にプレドニゾン換算0.5～1 mg/kg/日を検討</td>
             <td>臓器により対応差</td>
           </tr>
           <tr>
             <td><strong>G3</strong></td>
-            <td>休薬（多くは中止方向）＋高用量ステロイド開始</td>
-            <td>PSL/mPSL 1–2 mg/kg/day</td>
-            <td>4–6週以上かけ漸減。48–72hで反応なければ追加免疫抑制</td>
+            <td>休薬。臓器によっては永久中止</td>
+            <td>プレドニゾン換算1～2 mg/kg/日が目安。臓器別に薬剤・経路を選ぶ</td>
+            <td>4–6週以上かけ漸減。追加免疫抑制の時期は臓器別に判断</td>
           </tr>
           <tr>
             <td><strong>G4</strong></td>
@@ -350,9 +307,9 @@ fetch('/lungatlas/nav.html')
           </tr>
           <tr>
             <td><strong>特例</strong></td>
-            <td>心筋炎・重症神経障害は低gradeでも中止方向</td>
+            <td>心筋炎・重症神経障害を疑えば直ちに休薬・専門科相談</td>
             <td>—</td>
-            <td>overlap症候群に注意</td>
+            <td>心筋炎・筋炎・重症筋無力症の重複を評価</td>
           </tr>
         </tbody>
       </table>
@@ -362,230 +319,174 @@ fetch('/lungatlas/nav.html')
     <!-- ===================== 5. 臓器別 ===================== -->
     <h2 class="sec-h2" id="organs">5. 臓器別irAE</h2>
 
-    <div class="tabs" role="tablist">
+    <div class="tabs" role="tablist" aria-label="臓器別の初期対応">
       <button class="tab active" onclick="swOrgan('pneumo', this)" role="tab">① 肺臓炎</button>
       <button class="tab" onclick="swOrgan('cardio', this)" role="tab">② 心筋炎</button>
       <button class="tab" onclick="swOrgan('colitis', this)" role="tab">③ 大腸炎</button>
-      <button class="tab" onclick="swOrgan('hepatitis', this)" role="tab">④ 肝</button>
+      <button class="tab" onclick="swOrgan('hepatitis', this)" role="tab">④ 肝胆道系</button>
       <button class="tab" onclick="swOrgan('endo', this)" role="tab">⑤ 内分泌</button>
       <button class="tab" onclick="swOrgan('skin', this)" role="tab">⑥ 皮膚</button>
       <button class="tab" onclick="swOrgan('neuro', this)" role="tab">⑦ 神経</button>
       <button class="tab" onclick="swOrgan('renal', this)" role="tab">⑧ 腎</button>
       <button class="tab" onclick="swOrgan('musculo', this)" role="tab">⑨ 筋・関節</button>
-      <button class="tab" onclick="swOrgan('other', this)" role="tab">⑩ その他</button>
+      <button class="tab" onclick="swOrgan('other', this)" role="tab">⑩ 血液・眼・膵</button>
     </div>
 
     <!-- ① 肺臓炎 -->
     <div class="panel active" id="p-pneumo">
-      <div class="warn-box"><strong>肺癌領域で最も重要なirAE。</strong>既存間質性肺疾患・胸部放射線歴（PACIFIC試験後のdurvalumab等）があるNSCLC症例では特に注意。</div>
-
-      <h3 class="sec-h3">頻度<sup>[5,1]</sup></h3>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead><tr><th>設定</th><th>全grade</th><th>≥G3</th></tr></thead>
-          <tbody>
-            <tr><td>抗PD-1 単剤（全がん種）</td><td>約2.7%</td><td>約0.8%</td></tr>
-            <tr><td>NSCLC での抗PD-1</td><td>約4.1%</td><td>約1.8%</td></tr>
-            <tr><td>PD-1/L1＋CTLA-4 併用</td><td>約10%</td><td>—</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tbl-note">PD-1 &gt; PD-L1 の傾向。PACIFIC後durvalumabはNSCLCで標準的に使用され放射線歴あり。</p>
-
-      <h3 class="sec-h3">リスク因子</h3>
-      <ul style="font-size:12.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-        <li>既存間質性肺疾患/肺線維症</li>
-        <li>胸部放射線歴（例：CRT後のdurvalumab地固め）</li>
-        <li>COPD・喫煙</li>
-        <li>EGFR-TKIとの併用/近接使用</li>
+      <h3 class="sec-h3"><a href="irae-pneumonitis.html">ICIによる肺臓炎の各論</a></h3>
+      <p>新たな咳・息切れや肺陰影があれば、<strong>SpO₂と酸素需要の変化</strong>を確認する。胸部CTを治療前と比較し、感染症、腫瘍進行、放射線肺臓炎を鑑別する。<sup>[1,2]</sup></p>
+      <ul class="points">
+        <li><strong>Grade 1</strong>　無症状でも週ごとに診察し、SpO₂を確認する。画像再検は3～4週後を目安とし、症状が出れば早める。</li>
+        <li><strong>Grade 2</strong>　ICIを休薬し、ステロイド治療を開始する。48～72時間で臨床的改善がなければGrade 3に準じる。</li>
+        <li><strong>Grade 3・4</strong>　ICIを永久中止し、入院下でステロイドを静注する。呼吸不全には緊急対応し、48時間で改善がなければ追加免疫抑制を検討する。</li>
       </ul>
-
-      <h3 class="sec-h3">臨床像・診断</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">呼吸困難・乾性咳嗽・発熱・低酸素。無症候の画像異常もある（下肺優位が多い）。原発巣進行・感染・放射線肺臓炎との鑑別が必須。</p>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">胸部CT（すりガラス影、器質化肺炎/NSIP/過敏性肺臓炎/びまん性肺胞傷害の各パターン）、感染除外（培養、必要時BAL）。</p>
-
-      <h3 class="sec-h3">Grade別対応<sup>[1,2]</sup></h3>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead><tr><th>Grade</th><th>対応</th></tr></thead>
-          <tbody>
-            <tr><td>G1</td><td>休薬±経過観察、1–2週後に再評価</td></tr>
-            <tr><td>G2</td><td>休薬＋PSL/mPSL 1–2 mg/kg/day（ASCO・NCCN）。ESMOは1 mg/kg/day。感染除外を並行実施</td></tr>
-            <tr><td>G3–4</td><td>入院、mPSL 1–2 mg/kg/day（ASCO・ESMO・NCCN 一致）、ICI休薬〜恒久中止。48–72hで改善なければinfliximab/MMF/IVIG追加。ステロイドは4–6週以上かけ漸減</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="tbl-note">Grade別対応はASCOに基づく。<sup>[1]</sup> 休薬・中止・再開の条件は各薬剤の電子添文で確認する。</p>
+      <nav aria-label="肺臓炎の各論を項目別に読む">
+        <a href="irae-pneumonitis.html#ct">CTでの鑑別</a>
+        <a href="irae-pneumonitis.html#grade">Grade判定</a>
+        <a href="irae-pneumonitis.html#steroid">ステロイドの用量・漸減</a>
+        <a href="irae-pneumonitis.html#resistance">治療抵抗性・再燃</a>
+        <a href="irae-pneumonitis.html#restart">薬剤別の中止条件・再投与</a>
+      </nav>
     </div>
 
     <!-- ② 心筋炎 -->
     <div class="panel" id="p-cardio">
-      <div class="warn-box"><strong>頻度は低いが致死率はirAE中で最高（約25–50%）。</strong>疑った時点で即座にICI中止・入院・心電図モニタが必要。<sup>[6,7]</sup></div>
-
-      <h3 class="sec-h3">頻度・発症<sup>[6]</sup></h3>
-      <ul style="font-size:12.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-        <li>頻度：0.04–1.14%（報告により変動）。PD-1/L1＋CTLA-4 併用で高い</li>
-        <li>発症中央値：約34日（81%が3か月以内。1–2回投与後でも生じうる）</li>
-        <li>overlap：筋炎・重症筋無力症（MG）と重複しうる→呼吸筋不全に注意</li>
+      <h3 class="sec-h3"><a href="irae-myocarditis-overlap.html">心筋炎・筋炎・重症筋無力症（MG）の各論</a></h3>
+      <p><strong>心筋炎を疑えばICIを休薬し、直ちに循環器内科へ相談する。</strong> 入院下で心電図を連続監視し、心筋炎の可能性が高ければ速やかにステロイド治療を開始する。<sup>[1,3]</sup></p>
+      <ul class="points">
+        <li><strong>初期評価</strong>　胸痛・動悸・失神や新たな不整脈があれば、12誘導心電図、心筋トロポニン、心エコーを確認する。左室駆出率が正常でも除外できない。<sup>[1,6]</sup></li>
+        <li><strong>重複の確認</strong>　筋力低下、眼瞼下垂、嚥下障害の有無を確認し、CKを測定する。<sup>[3]</sup></li>
       </ul>
-
-      <h3 class="sec-h3">診断<sup>[6,1,2]</sup></h3>
-      <ul style="font-size:12.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-        <li>トロポニン：最も鋭敏（Mahmoodコホートで感度94%）</li>
-        <li>ECG、心エコー（LVEF正常でも否定不可）、心臓MRI</li>
-        <li>必要時：心筋生検</li>
-      </ul>
-
-      <h3 class="sec-h3">対応<sup>[1,2,6]</sup></h3>
-      <div class="info-box">
-        <ol style="padding-left:1.2em;line-height:1.9">
-          <li>疑い/確定時は即ICI中止・入院・持続心電図モニタ</li>
-          <li>高用量ステロイドを早期開始（ガイドライン間で戦略差あり）：
-            <ul style="padding-left:1.2em;margin-top:4px;line-height:1.9">
-              <li><strong>NCCN 1.2026：</strong>Grade 1（トロポニン上昇のみ）でも24時間以内に PSL/mPSL 1–2 mg/kg/day 開始を考慮。Grade≥2はPSL 1–2 mg/kg/day、不応でmPSL 1 g/day</li>
-              <li><strong>ASCO 2021：</strong>PSL 1–2 mg/kg/day、不応でmPSL 1 g/day パルス</li>
-              <li><strong>ESMO 2022：</strong>mPSL 500–1000 mg/day×3日 パルスを先行 → 改善後 PSL 1 mg/kg/day（最大80 mg）</li>
-            </ul>
-          </li>
-          <li>反応不良：abatacept / ATG / infliximab / IVIG / MMF 等を追加</li>
-          <li>≥G2 で恒久中止（3GL一致）</li>
-        </ol>
-      </div>
+      <nav aria-label="心筋炎・筋炎・MGの各論">
+        <a href="irae-myocarditis-overlap.html#tests">初期検査と相談先</a>
+        <a href="irae-myocarditis-overlap.html#therapy">ステロイド治療</a>
+        <a href="irae-myocarditis-overlap.html#restart">ICI中止と再投与</a>
+      </nav>
     </div>
 
     <!-- ③ 大腸炎 -->
     <div class="panel" id="p-colitis">
-      <div class="note-box">抗CTLA-4（ipilimumab）で相対的に高頻度。抗PD-1/PD-L1 単剤では頻度は低い。<sup>[1,2]</sup></div>
-
-      <h3 class="sec-h3">臨床像・診断</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">下痢・腹痛・血便・粘液便。重症例では腸管穿孔リスクあり。</p>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">便培養・<em>C. difficile</em>除外、CRP、必要時に下部消化管内視鏡＋生検、腹部CT。</p>
-
-      <h3 class="sec-h3">対応<sup>[1,2]</sup></h3>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead><tr><th>Grade</th><th>対応</th></tr></thead>
-          <tbody>
-            <tr><td>G1</td><td>対症療法（止瀉薬等）、ICI継続可</td></tr>
-            <tr><td>G2</td><td>休薬＋PSL 1 mg/kg/day（ASCO・NCCN）</td></tr>
-            <tr><td>G3–4</td><td>休薬〜恒久中止＋mPSL 1–2 mg/kg/day。G4は恒久中止（NCCN）／CTLA-4阻害薬は恒久中止を検討（ASCO）</td></tr>
-            <tr><td>ステロイド抵抗性</td><td>infliximab 5 mg/kg（第一選択）、代替にvedolizumab</td></tr>
-            <tr><td>重症（穿孔・中毒性巨大結腸）</td><td>外科コンサルト</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3 class="sec-h3"><a href="irae-colitis.html">免疫関連下痢・大腸炎の各論</a></h3>
+      <p>治療前からの排便回数の増加と、腹痛・粘液便・血便を分けて確認する。<strong>便回数の増加が少なくても、血便があれば大腸炎はG2以上</strong>と評価する。<a href="irae-colitis.html#grade">下痢と大腸炎のGrade分類</a></p>
+      <ul class="points">
+        <li><strong>強い腹痛・腹膜刺激症状</strong>　穿孔や中毒性巨大結腸を疑えば、ICIを見合わせ、緊急で腹部CTを行い、外科・消化器内科に相談する。内視鏡は避ける。</li>
+        <li><strong>感染の鑑別</strong>　G2以上では便培養と<i>C. difficile</i>検査を行う。止瀉薬は感染を除外し、腹痛・血便などがない下痢に限って短期間検討する。</li>
+        <li><strong>ICIの扱い</strong>　G2・G3は休薬し、消化器内科とステロイド治療を検討する。G4は永久中止し、緊急入院とする。<sup>[1]</sup></li>
+      </ul>
+      <nav aria-label="免疫関連下痢・大腸炎の各論を項目別に読む">
+        <a href="irae-colitis.html#tests">検査と内視鏡の適応</a>
+        <a href="irae-colitis.html#care">Grade別治療と漸減</a>
+        <a href="irae-colitis.html#rescue">改善しないとき</a>
+        <a href="irae-colitis.html#restart">ICI再投与</a>
+      </nav>
     </div>
 
     <!-- ④ 肝 -->
     <div class="panel" id="p-hepatitis">
-      <h3 class="sec-h3">臨床像・診断</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">多くは無症候のトランスアミナーゼ上昇。ビリルビン上昇は重症所見。AST/ALT/ALP/T-Bilをモニタリング。</p>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">ウイルス性・薬剤性・自己免疫性・胆道閉塞・肝転移を鑑別除外。画像（腹部CT/US）。</p>
-
-      <h3 class="sec-h3">対応<sup>[1,2]</sup></h3>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead><tr><th>Grade</th><th>対応</th></tr></thead>
-          <tbody>
-            <tr><td>G1</td><td>経過観察（ICIは継続可）</td></tr>
-            <tr><td>G2</td><td>休薬＋PSL 0.5–1 mg/kg/day</td></tr>
-            <tr><td>G3–4</td><td>mPSL 1–2 mg/kg/day。ステロイド抵抗性はMMF（※infliximabは肝毒性のため回避）</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <h3 class="sec-h3"><a href="irae-hepatobiliary.html">肝胆道系irAEの各論｜肝障害・胆管炎</a></h3>
+      <p>AST・ALT、ALP・γ-GTPの推移に加え、<strong>総ビリルビン、PT-INR、意識状態</strong>を確認する。意識変容や凝固障害から肝不全を疑えば、ICIを見合わせ、緊急入院のうえ消化器内科へ連絡する。</p>
+      <ul class="points">
+        <li><strong>発熱に黄疸や右上腹部痛を伴う場合</strong>　<a href="irae-hepatobiliary.html#bile">急性胆管炎</a>を疑い、腹部超音波やCTで胆道閉塞を調べる。感染・閉塞への対応を優先し、速やかに消化器内科へ相談する。</li>
+        <li><strong>AST・ALT優位の上昇</strong>　ウイルス性肝炎、併用薬、肝転移の増悪を鑑別する。筋痛や筋力低下があればCKを測定し、筋炎も疑う。</li>
+        <li><strong>免疫関連肝炎のG2</strong>　ICIを休薬する。ステロイドはASCOでは3～5日で改善しなければ開始を検討し、SITCではG2の時点で開始を推奨する。<sup>[1,3]</sup></li>
+      </ul>
+      <nav aria-label="肝胆道系irAEの各論を項目別に読む">
+        <a href="irae-hepatobiliary.html#grade">検査値のGrade判定</a>
+        <a href="irae-hepatobiliary.html#care">初期治療と製剤別の中止条件</a>
+        <a href="irae-hepatobiliary.html#rescue">改善不十分・再燃時の対応</a>
+        <a href="irae-hepatobiliary.html#restart">ICI再投与</a>
+      </nav>
     </div>
 
     <!-- ⑤ 内分泌 -->
     <div class="panel" id="p-endo">
-      <div class="note-box"><strong>原則（ASCO・ESMO・NCCN 3者共通）：</strong>ホルモン補充で管理可能な内分泌障害はICI継続/再開が可能（G4でも例外扱い）。高用量ステロイドは原則不要で、内分泌補充が主体（下垂体炎の腫瘤効果等の特殊例を除く）。<sup>[1,2,10]</sup></div>
-
-      <h3 class="sec-h3">甲状腺機能異常（内分泌irAEで最多）</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">甲状腺炎による一過性中毒症の後、機能低下へ移行しうる。多くはICI継続可、甲状腺ホルモン補充で管理。TSH/FT4の定期モニタリング。</p>
-
-      <h3 class="sec-h3">下垂体炎</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">抗CTLA-4/併用で多い。頭痛・倦怠感・複数のホルモン軸低下。ACTH–コルチゾール軸低下は生命に関わる（副腎クリーゼ予防が急務）。下垂体MRIが有用。</p>
-
-      <h3 class="sec-h3">副腎不全</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">副腎クリーゼに注意。ストレス時の補充量増量の患者教育も重要。</p>
-
-      <h3 class="sec-h3">1型糖尿病（劇症含む）</h3>
-      <div class="warn-box">DKA（糖尿病性ケトアシドーシス）で発症しうる緊急事態。ICI投与中の血糖モニタリングが必要。インスリン導入。</div>
+      <h3 class="sec-h3"><a href="irae-endocrine.html">内分泌irAEの各論</a></h3>
+      <p>強い倦怠感や悪心があれば、まず<strong>血圧・血糖・電解質</strong>を確認する。副腎クリーゼや糖尿病性ケトアシドーシス（DKA）を疑えば、ICIを見合わせて緊急対応する。</p>
+      <ul class="points">
+        <li><strong>下垂体炎・副腎不全</strong>　ACTHとコルチゾールを同時に測定する。低血圧や嘔吐を伴い<a href="irae-endocrine.html#crisis">副腎クリーゼ</a>を疑う場合は、結果を待たずヒドロコルチゾン投与と輸液を開始する。</li>
+        <li><strong>1型糖尿病（劇症型を含む）</strong>　口渇・多尿に悪心や腹痛を伴えば、血糖に加えてケトン体と血液ガスを調べ、<a href="irae-endocrine.html#dka">DKAの有無</a>を確認する。</li>
+        <li><strong>甲状腺機能障害</strong>　TSHとFT4を併せて評価する。副腎不全を合併していれば、甲状腺ホルモンより先にヒドロコルチゾンを補充する。</li>
+      </ul>
+      <nav aria-label="内分泌irAEの各論を項目別に読む">
+        <a href="irae-endocrine.html#thyroid">TSHとFT4の読み方</a>
+        <a href="irae-endocrine.html#adrenal">下垂体炎と副腎不全</a>
+        <a href="irae-endocrine.html#diabetes">劇症1型糖尿病の診断</a>
+        <a href="irae-endocrine.html#restart">製剤別の休薬・再開条件</a>
+      </nav>
     </div>
 
     <!-- ⑥ 皮膚 -->
     <div class="panel" id="p-skin">
-      <div class="note-box">皮膚irAEは最も早期・高頻度に出現する。多くは軽症で対処可能だが、重症型は緊急対応を要する。<sup>[1,2]</sup></div>
-
-      <h3 class="sec-h3">臨床像</h3>
-      <ul style="font-size:12.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-        <li>斑状丘疹状発疹・掻痒・白斑（抗PD-1で多い）</li>
-        <li>重症型（稀だが緊急）：SJS/TEN・DRESS・水疱性類天疱瘡</li>
+      <h3 class="sec-h3"><a href="irae-skin.html">皮膚irAEの各論｜皮膚障害・重症薬疹</a></h3>
+      <p>皮疹が狭い範囲でも、<strong>皮膚痛・水疱・びらん・粘膜病変</strong>があればICIを見合わせ、直ちに皮膚科へ相談する。眼・口腔・陰部も診察し、SJS/TENを疑えば入院と眼科の早期診察を手配する。<sup>[1,3]</sup></p>
+      <ul class="points">
+        <li><strong>発熱・顔面浮腫を伴う広範な紅斑</strong>　<a href="irae-skin.html#scar">薬剤性過敏症症候群（DIHS）やDRESS</a>を疑い、被疑薬を中止する。好酸球、肝・腎機能を確認し、皮膚科へ緊急相談する。</li>
+        <li><strong>強いそう痒が続く場合</strong>　水疱がなくても<a href="irae-skin.html#rescue">水疱性類天疱瘡</a>を考える。</li>
+        <li><strong>通常の炎症性皮疹</strong>　ASCOのG1ではICIを継続し、保湿・ステロイド外用で対応する。G2では休薬を検討し、週ごとに再評価する。悪化時は次の受診日を待たない。<sup>[1]</sup></li>
       </ul>
-
-      <h3 class="sec-h3">対応</h3>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead><tr><th>重症度</th><th>対応</th></tr></thead>
-          <tbody>
-            <tr><td>軽症（G1–2）</td><td>外用ステロイド＋抗ヒスタミン薬</td></tr>
-            <tr><td>G3以上</td><td>ICI休薬〜中止＋全身ステロイド＋皮膚科連携</td></tr>
-            <tr><td>SJS/TEN/DRESS</td><td>即ICI中止・入院・皮膚科緊急コンサルト</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <nav aria-label="皮膚irAEの各論を項目別に読む">
+        <a href="irae-skin.html#grade">CTCAE v5.0とv6.0の違い</a>
+        <a href="irae-skin.html#care">Grade別の初期治療</a>
+        <a href="irae-skin.html#restart">休薬と再投与</a>
+      </nav>
     </div>
 
     <!-- ⑦ 神経 -->
     <div class="panel" id="p-neuro">
-      <div class="warn-box"><strong>頻度は低いが重篤。</strong>重症筋無力症（MG）は心筋炎・筋炎とoverlapし呼吸筋不全のリスクがある。<sup>[1,2]</sup></div>
+      <h3 class="sec-h3">重症筋無力症（MG）</h3>
+      <p>眼瞼下垂、複視、嚥下障害があればICIを休薬し、脳神経内科へ速やかに相談する。筋炎・心筋炎の重複も考え、CK、心筋トロポニン、心電図を確認する。<sup>[1,3]</sup></p>
+      <p><strong>SpO₂が保たれていても呼吸筋障害は除外できない。</strong> 弱い咳や急速に進む息切れがあれば、集中治療部門にも直ちに連絡する。</p>
+      <nav aria-label="心筋炎・筋炎・MGの各論">
+        <a href="irae-myocarditis-overlap.html#overlap">筋炎との鑑別・呼吸筋の評価</a>
+        <a href="irae-myocarditis-overlap.html#therapy">IVIG・血漿交換</a>
+      </nav>
 
-      <h3 class="sec-h3">病態</h3>
-      <ul style="font-size:12.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-        <li>重症筋無力症（MG）</li>
-        <li>Guillain-Barré症候群</li>
-        <li>脳炎（自己抗体陽性例を含む）</li>
-        <li>無菌性髄膜炎</li>
-        <li>末梢神経障害</li>
-      </ul>
-
-      <h3 class="sec-h3">対応</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">≥G2 で休薬〜中止、ステロイド投与。重症例はIVIG/血漿交換。神経内科コンサルト必須。MG疑いでは筋電図・抗AChR抗体・トロポニン（心筋炎overlap）を確認。</p>
+      <h3 class="sec-h3"><a href="irae-neurology.html">脳炎・髄膜炎・末梢神経障害</a></h3>
+      <p>意識変容、けいれん、急速な脱力はICIを見合わせて緊急評価する。脳神経内科へ連絡し、感染、脳転移、髄膜播種、脊髄圧迫も検索する。<sup>[1,3]</sup></p>
+      <nav aria-label="神経irAEの各論"><a href="irae-neurology.html#cns">意識変容と頭痛</a><a href="irae-neurology.html#gbs">Guillain–Barré症候群</a><a href="irae-neurology.html#peripheral">しびれの鑑別</a></nav>
     </div>
 
     <!-- ⑧ 腎 -->
     <div class="panel" id="p-renal">
-      <h3 class="sec-h3">病態・診断</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">急性間質性腎炎が主な病態。Cr上昇で発見されることが多い。PPI/NSAIDの併用が交絡因子となりうる（薬剤性AINとの鑑別）。</p>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">腎前性/閉塞性/他薬剤を除外。腎生検を考慮（確定診断に有用）。</p>
-
-      <h3 class="sec-h3">対応<sup>[1,2]</sup></h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">G2以上でPSL 0.5–1 mg/kg/day（ASCO・NCCN。NCCNは1週不応で1–2 mg/kg/dayへ増量）。ESMOは1 mg/kg/day。原因薬剤（PPI等）の中止も検討。腎臓内科連携。</p>
+      <h3 class="sec-h3"><a href="irae-nephritis.html">腎irAEの各論｜急性腎障害・間質性腎炎</a></h3>
+      <p>血清クレアチニン（Cr）が上昇したら、発症前からの変化と尿量を確認する。<strong>重度の高K血症、重度のアシドーシス、肺水腫</strong>があれば緊急治療を開始し、直ちに腎臓内科と透析の必要性を相談する。</p>
+      <ul class="points">
+        <li><strong>初期検査</strong>　電解質、尿定性・尿沈渣、随時尿蛋白／Cr比を確認する。尿所見が正常でも急性尿細管間質性腎炎は否定できない。<sup>[3]</sup></li>
+        <li><strong>鑑別</strong>　脱水・尿路閉塞を調べ、<a href="irae-nephritis.html#tests">併用抗癌薬や他の薬剤による腎障害</a>も考える。</li>
+        <li><strong>休薬と相談</strong>　SITCは急性腎障害（AKI）のStage 1から原因評価中のICI休薬を推奨する。Crが発症前の2倍以上、またはG2以上の蛋白尿があれば速やかに腎臓内科へ相談する。<sup>[3]</sup></li>
+      </ul>
+      <nav aria-label="腎irAEの各論を項目別に読む">
+        <a href="irae-nephritis.html#grade">AKIの病期とCTCAE</a>
+        <a href="irae-nephritis.html#care">休薬とステロイド治療</a>
+        <a href="irae-nephritis.html#biopsy">腎生検の判断</a>
+        <a href="irae-nephritis.html#restart">ICI再投与</a>
+      </nav>
     </div>
 
     <!-- ⑨ 筋・関節 -->
     <div class="panel" id="p-musculo">
-      <div class="warn-box">筋炎は心筋炎・重症筋無力症（MG）とのoverlapに注意。発症時はCK・トロポニン・抗AChR抗体を同時に確認する。<sup>[1,2]</sup></div>
+      <h3 class="sec-h3">筋炎</h3>
+      <p>筋痛や近位筋の脱力に加え、首を支えにくい、飲み込みにくいといった症状にも注意する。<strong>CKが正常でも筋炎は除外できない。</strong></p>
+      <p>筋炎を疑えばICIをいったん休薬し、心電図・心筋トロポニンで心筋炎を、眼症状や嚥下・呼吸機能の評価でMGの重複を調べる。<sup>[1,3]</sup></p>
+      <nav aria-label="心筋炎・筋炎・MGの各論">
+        <a href="irae-myocarditis-overlap.html#tests">筋力・呼吸機能の確認</a>
+        <a href="irae-myocarditis-overlap.html#overlap">筋炎とMGの鑑別</a>
+        <a href="irae-myocarditis-overlap.html#therapy">重症筋炎の治療</a>
+      </nav>
 
-      <h3 class="sec-h3">病態・対応</h3>
-      <ul style="font-size:12.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-        <li>関節炎（大小関節）：NSAIDs〜ステロイド、リウマチ科連携</li>
-        <li>筋痛/筋炎：CKが上昇。重症でステロイド投与</li>
-      </ul>
+      <h3 class="sec-h3"><a href="irae-joint-eye-pancreas.html#joint">関節炎・リウマチ性多発筋痛症様症状</a></h3>
+      <p>腫れ、朝のこわばり、日常動作への影響を確認する。発熱を伴う単関節炎では感染を除外し、G2以上または症状が続く場合はリウマチ科へ相談する。<sup>[1,3]</sup></p>
     </div>
 
-    <!-- ⑩ その他 -->
+    <!-- ⑩ 血液・眼・膵 -->
     <div class="panel" id="p-other">
-      <h3 class="sec-h3">血液毒性</h3>
-      <ul style="font-size:12.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
-        <li>免疫性血小板減少（ITP）</li>
-        <li>自己免疫性溶血性貧血（AIHA）</li>
-        <li>無顆粒球症（稀）</li>
-      </ul>
-
-      <h3 class="sec-h3">眼</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">ぶどう膜炎。眼科コンサルトが必要。</p>
-
-      <h3 class="sec-h3">膵</h3>
-      <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:10px">無症候のリパーゼ/アミラーゼ上昇が多く、臨床的膵炎は稀。症状がなければ経過観察可（臓器によっては値のみで休薬しない）。<sup>[1,2]</sup></p>
+      <h3 class="sec-h3"><a href="irae-hematology.html">血液irAEの各論</a></h3>
+      <p>出血・溶血・発熱を確認し、急な血球減少は血液内科へ相談する。発熱と好中球減少があれば<a href="ae-chemotherapy.html#fn">FNの緊急対応</a>を優先する。</p>
+      <nav aria-label="血液irAEの各論"><a href="irae-hematology.html#tests">ITP・溶血性貧血・好中球減少</a><a href="irae-hematology.html#urgent">汎血球減少・持続熱</a></nav>
+      <ul class="points"><li><a href="irae-joint-eye-pancreas.html#eye">眼症状</a>　視力低下、眼痛、羞明は眼科へ至急相談する。診察前のステロイド点眼は避ける。</li>
+      <li><a href="irae-joint-eye-pancreas.html#pancreas">膵酵素上昇</a>　腹痛・嘔吐と画像を確認する。無症状の酵素上昇のみで膵炎と判断しない。<sup>[3]</sup></li></ul>
     </div>
 
     <!-- ===================== 6. 特記事項（肺癌） ===================== -->
@@ -594,34 +495,19 @@ fetch('/lungatlas/nav.html')
     <ul style="font-size:13.5px;color:var(--text2);padding-left:1.4em;line-height:1.9;margin-bottom:14px">
       <li><strong>肺臓炎の鑑別：</strong>原発巣進行・感染・放射線肺臓炎との区別が難しい。PACIFIC後のdurvalumabでは胸部放射線歴があり要注意。</li>
       <li><strong>overlap症候群（心筋炎＋筋炎＋MG）：</strong>発症時は3病態を評価する。呼吸筋不全に注意。</li>
-      <li><strong>irAEと有効性：</strong>irAE発現例で予後良好とする報告があるが、リードタイムバイアス等の交絡があり因果は確立していない。irAEを効果の代替指標として扱わない。</li>
-      <li><strong>ステロイドと有効性：</strong>irAE治療目的の短期ステロイドが有効性を大きく損なうという明確なエビデンスは限定的。ベースラインでの高用量ステロイド（PSL≧10 mg相当）を要する状態は予後不良と関連する報告があるが交絡に注意。</li>
-      <li><strong>再投与（rechallenge）：</strong>irAE軽快後の再開は可能な場合があるが、再燃・新規irAEのリスクがある。心筋炎・重症神経障害・G4等では原則行わない。個別判断。</li>
-      <li><strong>ベースライン自己免疫疾患：</strong>増悪リスクを評価し慎重に導入する。</li>
-    </ul>
-
-    <div class="info-box">各臓器の詳細は関連ページ（ae-timing.html 等、近日公開）へリンク予定。</div>
-
-    <!-- ===================== 7. 日本での注記 ===================== -->
-    <h2 class="sec-h2" id="japan">7. 日本での注記</h2>
-
-    <div class="info-box" style="background:#eef4fd;border-left-color:#2d5fb5">
-      <p style="margin-bottom:8px"><strong>国内承認ICI（肺癌領域）：</strong>nivolumab・pembrolizumab（抗PD-1）、atezolizumab・durvalumab（抗PD-L1）、ipilimumab（抗CTLA-4、併用）。tremelimumabは一部併用で承認（肺癌への適用は添付文書で確認）。</p>
-      <p style="margin-bottom:8px"><strong>参照GL：</strong>日本臨床腫瘍学会「がん免疫療法ガイドライン 第3版」（2023）<sup>[4]</sup>、日本肺癌学会「肺癌診療ガイドライン 2024年版」。</p>
-      <p><strong>遅発への注意：</strong>irAEはICI中止後も数か月後に遅発しうる。治療終了後の継続フォローと患者への注意喚起が必要。</p>
-    </div>
-
-    <!-- ===================== 8. COI ===================== -->
-    <h2 class="sec-h2" id="coi">8. COI注記</h2>
+      <li><strong>再投与</strong>　再燃と別臓器のirAEの可能性を説明する。<a href="irae-steroids.html#taper">再開前に確認する条件</a></li></ul>
+<h2 class="sec-h2" id="japan">7. 日本での注記</h2>
+<p>製剤・併用療法ごとに国内電子添文の休薬・中止基準を確認する。特に肝障害では肝腫瘍の有無と投与前値を確認する。<a href="irae-hepatobiliary.html">肝障害の評価と投与判断</a></p>
+<h2 class="sec-h2" id="coi">8. COI注記</h2>
     <p style="font-size:12.5px;color:var(--text2);line-height:1.75;margin-bottom:14px">ICIの承認試験の多くは製薬企業がスポンサーである。本ページは横断的リファレンスであり、特定薬剤・レジメンの優劣は論じない。</p>
 
     <!-- ===================== 出典 ===================== -->
-    <h2 class="sec-h2" id="references">出典</h2>
+    <h2 class="sec-h2" id="references">参考文献</h2>
     <ol class="ref-list">
       <li class="ref-item">
         <span class="ref-title">ASCO GL 2021 irAE管理</span>
         <span class="src-badge src-paper">論文由来</span>
-        <div>Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy. <em>J Clin Oncol.</em> 2021;39(36):4073-4126. Erratum: JCO 2022;40(3):315, PMID 35030312.</div>
+        <div>Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy. <em>J Clin Oncol.</em> 2021;39(36):4073-4126. Erratum: JCO 2022;40(3):315, <a href="https://pubmed.ncbi.nlm.nih.gov/35030312/">PMID 35030312</a> <a href="https://doi.org/10.1200/JCO.21.02786">訂正DOI</a>.</div>
         <div class="ref-links">
           PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/34724392/" target="_blank" rel="noopener">34724392</a>
           <span class="ref-sep">·</span>
@@ -691,35 +577,9 @@ fetch('/lungatlas/nav.html')
           <a href="https://doi.org/10.1038/s41571-019-0218-0" target="_blank" rel="noopener">doi:10.1038/s41571-019-0218-0</a>
         </div>
       </li>
-      <li class="ref-item">
-        <span class="ref-title">Xu 2019（PD-1/L1＋CTLA-4 併用毒性メタ解析）</span>
-        <span class="src-badge src-paper">論文由来</span>
-        <div>Xu C, et al. Comparative safety of immune checkpoint inhibitors in cancer: systematic review and network meta-analysis. <em>BMC Cancer.</em> 2019.</div>
-        <div class="ref-links">
-          PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/31182049/" target="_blank" rel="noopener">31182049</a>
-        </div>
-      </li>
-      <li class="ref-item">
-        <span class="ref-title">NCCN GL — Management of Immune Checkpoint Inhibitor-Related Toxicities</span>
-        <span class="src-badge src-protocol">GLドキュメント</span>
-        <div>NCCN Clinical Practice Guidelines in Oncology — Management of Immune Checkpoint Inhibitor-Related Toxicities, Version 1.2026（2025-10-23）.</div>
-        <div class="ref-links">
-          <a href="https://www.nccn.org/guidelines/category_1" target="_blank" rel="noopener">nccn.org/guidelines/category_1</a>
-        </div>
-        <div style="margin-top:4px;font-size:11px;color:var(--text3)">臨床版 Version 1.2026 の用量をASCO/ESMOとクロスチェック済み。本文の用量比較の一次根拠として使用。</div>
-      </li>
-      <li class="ref-item">
-        <span class="ref-title">Jayathilaka 2024（irAE 実臨床頻度）</span>
-        <span class="src-badge src-paper">論文由来</span>
-        <div>Jayathilaka B, et al. Incidence and survival outcomes of immune-related adverse events (irAEs) in patients with cancer treated with immune checkpoint inhibitors. <em>Br J Cancer.</em> 2024;132(1):51-57. Correction: Br J Cancer 132(1):137, PMID 39658607.</div>
-        <div class="ref-links">
-          PMID: <a href="https://pubmed.ncbi.nlm.nih.gov/39489880/" target="_blank" rel="noopener">39489880</a>
-          <span class="ref-sep">·</span>
-          <a href="https://doi.org/10.1038/s41416-024-02887-1" target="_blank" rel="noopener">doi:10.1038/s41416-024-02887-1</a>
-        </div>
-      </li>
-    </ol>
+      </ol>
 
+    <p class="fine">最終更新　2026年12月26日</p>
   </main>
 </div><!-- /layout -->
 
@@ -734,7 +594,28 @@ function swOrgan(id, btn) {
   document.getElementById('p-' + id).classList.add('active');
   document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
   if (btn) btn.classList.add('active');
+  organTabs.forEach(function(t) {
+    t.setAttribute('aria-selected', String(t === btn));
+    t.tabIndex = t === btn ? 0 : -1;
+  });
 }
+const organTabs = Array.from(document.querySelectorAll('.tabs button.tab'));
+organTabs.forEach(function(t, i) {
+  const panel = document.querySelectorAll('.main .panel')[i];
+  t.id = 'tab-' + panel.id;
+  t.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', t.id);
+  t.addEventListener('keydown', function(e) {
+    const index = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:organTabs.length-1}[e.key];
+    if (typeof index !== 'number') return;
+    e.preventDefault();
+    const next = organTabs[(index + organTabs.length) % organTabs.length];
+    next.focus();
+    next.click();
+  });
+});
+swOrgan('pneumo', organTabs[0]);
 </script>
 
 </body>

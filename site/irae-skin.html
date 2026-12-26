@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>皮膚irAE｜皮膚障害・重症薬疹｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+
+
+
+
+
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+ .main h3{scroll-margin-top:84px;font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+
+
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#grade,#scar,#refs{break-before:page}
+a{text-decoration:none}
+}
+
+.main .triage li{border-color:#a1372a}
+.main .triage li strong{color:#93271c}
+@media print{.main .route{display:none}}
+ .main .guide{display:flex;align-items:center;gap:12px;margin:12px 0}
+.guide svg{width:54px;flex:none;height:auto}
+.main table.multi tbody th{width:12%}
+@media(max-width:650px){.main table.multi tbody th{width:100%}}
+@media(min-width:651px){.main table.multi td:first-of-type{width:33%}}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#first">01　緊急所見と相談先</a><a class="sb-item" href="#tests">02　皮疹の見方と検査</a><a class="sb-item" href="#grade">03　皮疹のGrade</a><a class="sb-item" href="#care">04　通常の皮疹の治療</a><a class="sb-item" href="#scar">05　重症薬疹の鑑別</a><a class="sb-item" href="#rescue">06　水疱性類天疱瘡</a><a class="sb-item" href="#restart">07　休薬と再投与</a><a class="sb-item" href="#refs">08　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="irae.html">免疫関連有害事象（irAE）</a></div>
+
+<h1 class="art-h1">皮膚irAE｜皮膚障害・重症薬疹</h1>
+<div class="guide"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><p>皮疹が狭い範囲でも、皮膚の痛みや水疱があれば要注意だよ。目の充血や口の中のびらんも、最初に確かめよう。</p></div>
+<nav class="route" aria-label="診療時の参照先"><a href="#tests">初診時の検査</a><a href="#care">休薬とステロイド</a><a href="#scar">重症薬疹の鑑別</a></nav>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#first">01　緊急所見と相談先</a><a class="sb-item" href="#tests">02　皮疹の見方と検査</a><a class="sb-item" href="#grade">03　皮疹のGrade</a><a class="sb-item" href="#care">04　通常の皮疹の治療</a><a class="sb-item" href="#scar">05　重症薬疹の鑑別</a><a class="sb-item" href="#rescue">06　水疱性類天疱瘡</a><a class="sb-item" href="#restart">07　休薬と再投与</a><a class="sb-item" href="#refs">08　参考文献</a></details>
+<h2 class="sec-h2" id="first"><span aria-hidden="true">01</span>緊急所見と相談先</h2>
+<p>免疫チェックポイント阻害薬（ICI）投与中・終了後の皮疹では、まず全身の皮膚と<strong>眼・口腔・陰部の粘膜</strong>を診る。発熱、皮膚の痛み、急速な拡大がないか聞く。重症薬疹を疑えば体表面積（BSA）の計算より緊急対応を優先する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<ul class="triage"><li><strong>皮膚痛、水疱、びらん、表皮剝離</strong>ICIを見合わせ、直ちに皮膚科へ相談する。粘膜病変を伴う場合は特にSJS/TENを疑い、入院対応と眼科の早期診察を手配する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></li>
+<li><strong>発熱、顔面浮腫、広範な紅斑</strong>薬剤性過敏症症候群（DIHS）を疑い、好酸球と肝・腎機能を確認する。臓器障害があれば被疑薬を中止し、緊急入院を含め皮膚科と対応する。<sup>[<a href="#r1">1</a>,<a href="#r5">5</a>]</sup></li></ul>
+<p>水疱を伴う皮疹は診断が難しい。国際多施設研究でも、当初は表皮壊死症とされた例の一部が専門家の再評価で別の病型に分類された。病型の確定を待たずに相談する。<sup>[<a href="#r6">6</a>]</sup></p><h2 class="sec-h2" id="tests"><span aria-hidden="true">02</span>皮疹の見方と検査</h2>
+<ul class="points"><li><strong>経過</strong>　ICIの最終投与日と、抗菌薬を含む併用薬の開始日・変更日を確認する。感染症、他剤による薬疹、既存の皮膚疾患の増悪を鑑別する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li>
+<li><strong>診察</strong>　分布、BSA、そう痒・疼痛、睡眠や日常生活への影響を記録する。経過を追うには本人の同意を得て診療用の写真を残す。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li>
+<li><strong>検査</strong>　血算・白血球分画、AST・ALT、ビリルビン、Crを確認する。重症薬疹が疑わしければ尿検査も行い、発熱時は感染の評価と血液培養を検討する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li></ul><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">病型</th><th scope="col">見分ける手掛かり</th><th scope="col">確認すること</th></tr></thead><tbody>
+<tr><th scope="row">斑状丘疹状</th><td data-col="見分ける手掛かり">紅斑と小さな丘疹が混在</td><td data-col="確認すること">初期は重症薬疹でも似た外観をとる。疼痛や粘膜症状の出現に注意。</td></tr>
+<tr><th scope="row">湿疹型</th><td data-col="見分ける手掛かり">乾燥、落屑、そう痒</td><td data-col="確認すること">強いそう痒が続く場合は水疱性類天疱瘡も考える。</td></tr>
+<tr><th scope="row">苔癬型</th><td data-col="見分ける手掛かり">平らに盛り上がる紫紅色の丘疹</td><td data-col="確認すること">口腔病変やびらんの有無。</td></tr>
+<tr><th scope="row">乾癬型</th><td data-col="見分ける手掛かり">境界明瞭な紅斑に鱗屑を伴う</td><td data-col="確認すること">乾癬の既往と治療前からの変化。<sup>[<a href="#r7">7</a>]</sup></td></tr>
+</tbody></table></div>
+<h2 class="sec-h2" id="grade"><span aria-hidden="true">03</span>皮疹のGrade</h2>
+<p><strong>斑状丘疹状皮疹</strong>に限ったCTCAEの比較。該当する最も高いGradeを採る。そう痒だけの患者や水疱性疾患、重症薬疹にはこの表を使わない。<sup>[<a href="#r3">3</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">v5.0</th><th scope="col">v6.0</th></tr></thead><tbody>
+<tr><th scope="row">G1</th><td data-col="v5.0">BSA 10%未満。症状の有無は問わない。</td><td data-col="v6.0">無症状。</td></tr>
+<tr><th scope="row">G2</th><td data-col="v5.0">BSA 10～30%、または30%超でも無症状～軽症。買い物など身の回り以外の活動を制限する場合も該当。</td><td data-col="v6.0">軽度の症状。</td></tr>
+<tr><th scope="row">G3</th><td data-col="v5.0">BSA 30%超で中等度以上の症状、または更衣・入浴など身の回りの動作を制限。</td><td data-col="v6.0">BSA 50%超、または中等度以上の症状。</td></tr>
+<tr><th scope="row">G4</th><td data-col="v5.0">この項目では設定なし。</td><td data-col="v6.0">生命を脅かし、緊急処置が必要。</td></tr>
+</tbody></table></div>
+<p>例えばBSA 15%で無症状、日常生活に制限のない斑状丘疹状皮疹は、v5.0でG2、v6.0でG1となる。<sup>[<a href="#r3">3</a>]</sup></p><h2 class="sec-h2" id="care"><span aria-hidden="true">04</span>通常の皮疹の治療</h2>
+<p>重症薬疹や水疱性疾患を疑う所見がない場合の<strong>ASCO 2021の炎症性皮疹への対応</strong>。G1～3は上表のv5.0に近い区分で、v6.0の番号をそのまま当てはめない。全身投与量は成人の目安。<sup>[<a href="#r1">1</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">区分</th><th scope="col">ICIと再評価</th><th scope="col">治療</th></tr></thead><tbody>
+<tr><th scope="row">G1</th><td data-col="ICIと再評価">継続可。悪化時は再診。</td><td data-col="治療">保湿と刺激の回避。必要に応じ弱～中等度のステロイド外用。</td></tr>
+<tr><th scope="row">G2</th><td data-col="ICIと再評価">休薬を検討し、週ごとに再評価。4週間改善しなければG3として対応。</td><td data-col="治療">保湿、中等度～強いステロイド外用、抗ヒスタミン薬内服。必要時はプレドニゾン換算0.5～1 mg/kg/日の内服を検討し、4週間かけて漸減。</td></tr>
+<tr><th scope="row">G3</th><td data-col="ICIと再評価">休薬し、皮膚科へ相談。</td><td data-col="治療">強いステロイド外用と抗ヒスタミン薬内服に加え、プレドニゾン換算1 mg/kg/日を内服し、4週間以上かけて漸減。</td></tr>
+<tr><th scope="row">G4相当</th><td data-col="ICIと再評価">入院や緊急処置が必要な場合。直ちに休薬し皮膚科へ緊急相談。</td><td data-col="治療">重症薬疹を再評価。メチルプレドニゾロン換算1～2 mg/kg/日を静注し、改善後は緩徐に漸減。</td></tr>
+</tbody></table></div>
+<p class="fine">外用薬の強さはASCOの表現に基づく。国内の5段階分類に機械的に置き換えず、顔面・間擦部など部位ごとの選択は皮膚科に相談する。悪化や新たな粘膜症状があれば、次の評価日を待たずに診察する。<sup>[<a href="#r1">1</a>]</sup></p><h2 class="sec-h2" id="scar"><span aria-hidden="true">05</span>重症薬疹の鑑別</h2>
+<p>スティーヴンス・ジョンソン症候群（SJS）と中毒性表皮壊死症（TEN）では、皮膚と粘膜の障害が急速に進むことがある。重症薬疹が疑わしければ<strong>ICIと他の被疑薬を中止し、皮膚科へ緊急相談</strong>する。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">着眼点</th><th scope="col">SJS/TEN</th><th scope="col">DIHS／DRESS</th></tr></thead><tbody>
+<tr><th scope="row">皮膚</th><td data-col="SJS/TEN">発熱、皮膚痛、暗赤色の紅斑、水疱、表皮剝離。</td><td data-col="DIHS／DRESS">発熱、広範な紅斑、顔面浮腫、リンパ節腫脹。</td></tr>
+<tr><th scope="row">診察・検査</th><td data-col="SJS/TEN">眼痛・充血、口唇や口腔のびらん、排尿痛を確認。早期に眼科にも相談。</td><td data-col="DIHS／DRESS">好酸球増多、異型リンパ球、肝・腎障害を検索。中止後も症状や検査値を追う。</td></tr>
+<tr><th scope="row">初期対応</th><td data-col="SJS/TEN">入院し、皮膚・粘膜の保護、体液管理、感染対策を行う。</td><td data-col="DIHS／DRESS">障害臓器と重症度を確認し、皮膚科と臓器別の専門科で治療する。</td></tr>
+</tbody></table></div>
+<p>DRESS（好酸球増多と全身症状を伴う薬疹）は、ヘルペスウイルスの再活性化を診断要件とせず、DIHSより広い範囲の薬疹を含む。国内の典型DIHSの診断にはヒトヘルペスウイルス6（HHV-6）の再活性化が含まれるが、非典型例もあり、結果を待って初動を遅らせない。<sup>[<a href="#r5">5</a>]</sup></p><h2 class="sec-h2" id="rescue"><span aria-hidden="true">06</span>水疱性類天疱瘡</h2>
+<p><strong>強いそう痒や蕁麻疹様・湿疹様の発疹</strong>が続く場合は、水疱出現前でも水疱性類天疱瘡を考える。緊満性水疱やびらんがあればICIを休薬し、皮膚科に皮膚生検、蛍光抗体直接法、血清抗BP180抗体の測定を相談する。<sup>[<a href="#r2">2</a>,<a href="#r7">7</a>,<a href="#r8">8</a>]</sup></p><h2 class="sec-h2" id="restart"><span aria-hidden="true">07</span>休薬と再投与</h2>
+<ul class="points"><li><strong>通常の皮疹</strong>　G3からG1以下に改善し、プレドニゾン換算10 mg/日未満に減量できた一部の症例では、皮膚科と再開を検討する。再燃時は感染や病型を再評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li>
+<li><strong>重症薬疹</strong>　SJS/TENやDIHS/DRESSの原因と判断した薬剤の再投与は原則避ける。通常の皮疹の再開条件は使わない。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></li>
+<li><strong>デュルバルマブの国内電子添文（CTCAE v4.03）</strong>　皮膚障害G2が1週間以上続く場合またはG3ではG1以下まで休薬。G4またはSJS/TENでは投与を中止する。他剤は各製剤の規定を確認する。<sup>[<a href="#r9">9</a>]</sup></li></ul><h2 class="sec-h2" id="refs"><span aria-hidden="true">08</span>参考文献</h2>
+<ol class="refs"><li id="r1">Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update. J Clin Oncol. 2021;39:4073–4126. <a href="https://doi.org/10.1200/JCO.21.01440">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34724392/">PMID 34724392</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35030312/">訂正 J Clin Oncol. 2022;40:315.</a> <a href="https://doi.org/10.1200/JCO.21.02786">訂正DOI</a></li>
+<li id="r2">Brahmer JR, et al. Society for Immunotherapy of Cancer (SITC) clinical practice guideline on immune checkpoint inhibitor-related adverse events. J Immunother Cancer. 2021;9:e002435. <a href="https://doi.org/10.1136/jitc-2021-002435">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34172516/">PMID 34172516</a></li>
+<li id="r3">JCOG．有害事象共通用語規準 日本語訳．<a href="https://jcog.jp/assets/CTCAEv5J_20250901_v28_1.pdf">CTCAE v5.0（2025年9月版）</a> <a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">v6.0（2026年3月版）</a></li>
+<li id="r4">日本皮膚科学会．重症多形滲出性紅斑・スティーヴンス・ジョンソン症候群・中毒性表皮壊死症診療ガイドライン．日皮会誌．<a href="https://www.jstage.jst.go.jp/article/dermatol/126/9/126_1637/_article/-char/ja">2016;126:1637–1685.</a> <a href="https://www.jstage.jst.go.jp/article/dermatol/135/4/135_701/_article/-char/ja">補遺 2025;135:701–714.</a> <a href="https://www.jstage.jst.go.jp/article/dermatol/135/13/135_2567/_article/-char/ja">追記 2025;135:2567–2568.</a></li>
+<li id="r5"><a href="https://www.jstage.jst.go.jp/article/dermatol/134/3/134_559/_article/-char/ja">日本皮膚科学会．薬剤性過敏症症候群診療ガイドライン2023．日皮会誌．2024;134:559–580.</a></li>
+<li id="r6">Ingen-Housz-Oro S, et al. Severe blistering eruptions induced by immune checkpoint inhibitors: a multicentre international study of 32 cases. Melanoma Res. 2022;32:205–210. <a href="https://doi.org/10.1097/CMR.0000000000000819">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35377864/">PMID 35377864</a></li>
+<li id="r7">Chen CH, Yu HS, Yu S. Cutaneous Adverse Events Associated with Immune Checkpoint Inhibitors: A Review Article. Curr Oncol. 2022;29:2871–2886. <a href="https://doi.org/10.3390/curroncol29040234">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35448208/">PMID 35448208</a></li>
+<li id="r8">日本皮膚科学会．類天疱瘡（後天性表皮水疱症を含む）診療ガイドライン．日皮会誌．<a href="https://www.jstage.jst.go.jp/article/dermatol/127/7/127_1483/_article/-char/ja">2017;127:1483–1521.</a> <a href="https://www.jstage.jst.go.jp/article/dermatol/133/2/133_189/_article/-char/ja">補遺版 2023;133:189–193.</a></li>
+<li id="r9">PMDA．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291443A1023_1_17">イミフィンジ点滴静注 電子添文（2026年9月第15版）</a></li>
+</ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

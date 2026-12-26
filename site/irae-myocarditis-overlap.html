@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICI関連心筋炎・筋炎・重症筋無力症｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+
+
+
+
+
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+
+
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#overlap,#therapy,#refs{break-before:page}
+a{text-decoration:none}
+}
+
+.main .triage li:first-child{border-color:#a1372a}
+.main .triage li:first-child strong{color:#93271c}
+@media print{.main .route{display:none}}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#signs">01　いつ疑うか</a><a class="sb-item" href="#tests">02　初期検査と相談</a><a class="sb-item" href="#overlap">03　鑑別と重複の見極め</a><a class="sb-item" href="#therapy">04　治療開始と重症例</a><a class="sb-item" href="#restart">05　ICI中止と再投与</a><a class="sb-item" href="#refs">06　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="irae.html">免疫関連有害事象（irAE）</a></div>
+<h1 class="art-h1">ICI関連心筋炎・筋炎・重症筋無力症</h1>
+<div class="opening"><p>免疫チェックポイント阻害薬（ICI）の投与後に<strong>まぶたが下がる、首を支えられない、飲み込みにくい</strong>と訴えたら、筋炎と重症筋無力症（MG）を疑う。胸痛がなくても、重複する心筋炎を心電図とトロポニンで評価する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<p><strong>SpO₂が保たれていても呼吸筋障害は除外できない。</strong> クレアチンキナーゼ（CK）が正常でも、眼球運動や嚥下に関わる筋の障害がありうる。<sup>[<a href="#r1">1</a>,<a href="#r3">3</a>]</sup></p>
+<nav class="route" aria-label="診療時の参照先"><a href="#tests">初診時の検査</a><a href="#therapy">初期治療</a><a href="#restart">ICIの再開条件</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#signs">01　いつ疑うか</a><a class="sb-item" href="#tests">02　初期検査と相談</a><a class="sb-item" href="#overlap">03　鑑別と重複の見極め</a><a class="sb-item" href="#therapy">04　治療開始と重症例</a><a class="sb-item" href="#restart">05　ICI中止と再投与</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<h2 class="sec-h2" id="signs"><span aria-hidden="true">01</span>いつ疑うか</h2>
+<p>いずれかを疑ったらICIの投与をいったん見合わせ、呼吸と循環を同時に確認する。3病態すべての診断が揃うのを待たず、症状に応じて相談する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></p>
+<ul class="triage"><li><strong>嚥下障害、弱い咳、急速に進む息切れ</strong>呼吸筋の筋力低下や誤嚥を疑う。脳神経内科と集中治療部門に直ちに連絡し、気道確保や換気補助の必要性を評価する。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>]</sup></li><li><strong>胸痛、動悸、失神、新たな伝導障害</strong>心筋炎を疑えば入院下で心電図を連続監視し、循環器内科へ直ちに相談する。循環不安定や房室ブロックでは冠疾患集中治療室（CCU）と連携する。<sup>[<a href="#r2">2</a>,<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></li></ul>
+<h2 class="sec-h2" id="tests"><span aria-hidden="true">02</span>初期検査と相談</h2>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">評価する部位</th><th scope="col">最初に確認すること</th></tr></thead><tbody>
+<tr><th scope="row">心臓</th><td data-col="最初に確認すること">12誘導心電図、心筋トロポニン、BNP、心エコー。治療前と比較し、急性冠症候群なども並行して評価する。<sup>[<a href="#r2">2</a>,<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></td></tr>
+<tr><th scope="row">骨格筋</th><td data-col="最初に確認すること">CK、アルドラーゼ、AST・ALTを測定する。頸部の屈曲、上肢の挙上、椅子からの立ち上がりで筋力を確認する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></td></tr>
+<tr><th scope="row">眼・嚥下</th><td data-col="最初に確認すること">複視、眼瞼下垂、声の変化、むせ、反復動作での悪化を確認する。抗アセチルコリン受容体（AChR）抗体を提出し、陰性でも評価を続ける。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>,<a href="#r6">6</a>]</sup></td></tr>
+<tr><th scope="row">呼吸筋</th><td data-col="最初に確認すること">努力性肺活量（FVC）と最大吸気陰圧（NIF）を測り、経時変化を追う。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></td></tr>
+</tbody></table></div>
+
+<h2 class="sec-h2" id="overlap"><span aria-hidden="true">03</span>鑑別と重複の見極め</h2>
+<p>心筋炎・筋炎・MGが重なる病態は<strong>Triple M症候群</strong>とも呼ばれる。肺癌診療では、息切れを肺病変だけで説明できるか、眼症状をMGだけで説明できるかが判断の分かれ目になる。<sup>[<a href="#r1">1</a>,<a href="#r7">7</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">疑う病態</th><th scope="col">手がかり</th><th scope="col">見逃しやすい点</th></tr></thead><tbody>
+<tr><th scope="row">心筋炎</th><td data-col="手がかり">新たな不整脈、伝導障害、トロポニン上昇</td><td data-col="見逃しやすい点">左室駆出率（LVEF）が正常でも除外できない。疑いが続けば循環器内科と心臓MRI・心筋生検を検討する。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>,<a href="#r8">8</a>]</sup></td></tr>
+<tr><th scope="row">筋炎</th><td data-col="手がかり">近位筋や頸部の筋力低下、筋痛、CK上昇</td><td data-col="見逃しやすい点">眼瞼下垂、複視、嚥下障害が前景に立つことがある。CK正常例もある。<sup>[<a href="#r3">3</a>,<a href="#r7">7</a>]</sup></td></tr>
+<tr><th scope="row">MG</th><td data-col="手がかり">反復で悪化し休息で軽くなる筋力低下、眼症状、構音・嚥下障害</td><td data-col="見逃しやすい点">抗AChR抗体だけで確定・除外しない。反復刺激試験や筋電図などを脳神経内科と検討する。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>,<a href="#r6">6</a>,<a href="#r7">7</a>]</sup></td></tr>
+</tbody></table></div>
+<h3>息切れがあるのに胸部CTで説明できないとき</h3><p>呼吸筋が弱ると、酸素飽和度の低下が遅れて現れる。横になると苦しい、声が弱くなる、痰を出せないといった変化を聞き取り、胸部CTと並行して換気を評価する。肺陰影があれば<a href="irae-pneumonitis.html#tests">肺臓炎や感染症の鑑別</a>も進める。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>]</sup></p>
+<p>Carrらの重複症候群の実践ガイドでは、入院時から改善するまで少なくとも4～6時間ごとにFVCを含む呼吸評価を行う。悪化時は次の測定時刻を待たずに集中治療部門に相談する。<sup>[<a href="#r1">1</a>]</sup></p>
+<h3>検査結果をどう読むか</h3><ul class="points"><li><strong>心エコーが正常でも</strong>　Mahmoodらの心筋炎35例ではトロポニン上昇は94%、LVEFが正常だった患者は51%。心筋炎と診断された集団での割合で、一般の検査感度を示す値ではない。<sup>[<a href="#r8">8</a>]</sup></li><li><strong>眼症状が目立つ場合</strong>　Plompらの多施設後ろ向き研究では、MGを疑う症状の背景に筋炎がある例が示された。筋障害と神経筋接合部障害の両面から評価する。<sup>[<a href="#r7">7</a>]</sup></li></ul>
+
+<h2 class="sec-h2" id="therapy"><span aria-hidden="true">04</span>治療開始と重症例</h2>
+<p>心筋炎の可能性が高い場合は速やかにステロイド治療を開始する。嚥下・呼吸筋障害を伴う場合は、循環器内科と脳神経内科が並行して心臓の監視と呼吸管理、追加治療の必要性を判断する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">病態</th><th scope="col">治療開始時の要点</th></tr></thead><tbody>
+<tr><th scope="row">心筋炎</th><td data-col="治療開始時の要点">米国がん免疫療法学会（SITC）は、診断の可能性が高い段階でメチルプレドニゾロン（mPSL）<span class="unit">1,000 mg/日</span>相当を静注し、3～5日間を目安にトロポニンの正常化を確認する。24時間以内に反応がなければ追加免疫抑制を検討する。<sup>[<a href="#r2">2</a>]</sup></td></tr>
+<tr><th scope="row">重症筋炎</th><td data-col="治療開始時の要点">移動を著しく制限する筋力低下、嚥下障害、呼吸筋障害を伴うGrade 3では、SITCはmPSL静注や免疫グロブリン静注療法（IVIG）、血漿交換を考慮する。心筋障害があれば心筋炎の対応も同時に進める。<sup>[<a href="#r2">2</a>]</sup></td></tr>
+<tr><th scope="row">MG・クリーゼ</th><td data-col="治療開始時の要点">Grade 3・4では入院し、頻回の呼吸評価と集中治療の必要性を判断する。SITCはステロイドに加え、IVIG（総量<span class="unit">2 g/kg</span>、<span class="unit">0.4 g/kg/日</span>を5日間）または血漿交換を検討する。<sup>[<a href="#r2">2</a>,<a href="#r6">6</a>]</sup></td></tr>
+</tbody></table></div>
+<p><strong>心筋炎の初期量には学会間で差がある。</strong> 米国臨床腫瘍学会（ASCO）はGrade 2以上で24時間以内にプレドニゾン換算<span class="unit">1～2 mg/kg/日</span>の開始を考慮する。SITCの初期パルス療法と区別し、施設の緊急対応手順を循環器内科と確認する。<sup>[<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></p>
+
+<h2 class="sec-h2" id="restart"><span aria-hidden="true">05</span>ICI中止と再投与</h2>
+<ul class="points"><li><strong>心筋炎</strong>　ASCOは無症候のGrade 1トロポニン上昇でも休薬し、6時間後に再検する。正常化またはICIとの関連が否定的な場合に再開を検討し、Grade 2以上では中止する。心筋炎を疑う場合は再検を待たず入院評価を進める。<sup>[<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></li><li><strong>筋炎</strong>　SITCはGrade 3で休薬し、免疫抑制療法を終了してGrade 1以下に改善するまで再開しない。心筋障害を伴えば永久中止とする。<sup>[<a href="#r2">2</a>]</sup></li><li><strong>MG</strong>　ASCOはGrade 2で休薬し、症状消失かつステロイド漸減終了後に限り再開を検討する。Grade 3・4では永久中止。心筋炎合併時にはMGの改善だけで再開を決めない。<sup>[<a href="#r2">2</a>,<a href="#r4">4</a>]</sup></li></ul>
+<p>国内電子添文では、デュルバルマブは心筋炎・MGのGrade 2～4、アテゾリズマブは心筋炎のGrade 2以上で中止する。実際の投与判断では使用製剤と併用薬の規定を確認する。<sup>[<a href="#r9">9</a>]</sup></p>
+
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span>参考文献</h2>
+<ol class="refs"><li id="r1">Carr AS, et al. Cross-specialty Triple M syndrome clinical practice guide: immune checkpoint inhibitor associated myasthenia-myositis-myocarditis overlap syndrome. BMJ Oncol. 2026;5:e001365. <a href="https://doi.org/10.1136/bmjonc-2026-001365">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/43061422/">PMID 43061422</a></li>
+<li id="r2">Brahmer JR, et al. Society for Immunotherapy of Cancer (SITC) clinical practice guideline on immune checkpoint inhibitor-related adverse events. J Immunother Cancer. 2021;9:e002435. <a href="https://doi.org/10.1136/jitc-2021-002435">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/34172516/">PMID 34172516</a></li>
+<li id="r3">Shelly S, et al. Immune checkpoint inhibitor-associated myopathy: a clinicoseropathologically distinct myopathy. Brain Commun. 2020;2:fcaa181. <a href="https://doi.org/10.1093/braincomms/fcaa181">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/33305263/">PMID 33305263</a></li>
+<li id="r4">Schneider BJ, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update. J Clin Oncol. 2021;39:4073–4126. <a href="https://doi.org/10.1200/JCO.21.01440">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/34724392/">PMID 34724392</a> Erratum. J Clin Oncol. 2022;40:315. <a href="https://doi.org/10.1200/JCO.21.02786">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/35030312/">PMID 35030312</a></li><li id="r5">日本循環器学会．<a href="https://www.j-circ.or.jp/cms/wp-content/uploads/2023/03/JCS2023_nagai.pdf">2023年改訂版 心筋炎の診断・治療に関するガイドライン</a>．2023．</li><li id="r6">日本神経学会監修．<a href="https://www.neurology-jp.org/guidelinem/pdf/mg_2022">重症筋無力症／ランバート・イートン筋無力症候群診療ガイドライン2022</a>．南江堂，2022．</li><li id="r7">Plomp L, et al. Features of myositis and myasthenia gravis in patients treated with immune checkpoint inhibitors: a multicentric, retrospective cohort study. Lancet Reg Health Eur. 2025;50:101192. <a href="https://doi.org/10.1016/j.lanepe.2024.101192">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/39896961/">PMID 39896961</a></li>
+<li id="r8">Mahmood SS, et al. Myocarditis in Patients Treated With Immune Checkpoint Inhibitors. J Am Coll Cardiol. 2018;71:1755–1764. <a href="https://doi.org/10.1016/j.jacc.2018.02.037">DOI</a><a href="https://pubmed.ncbi.nlm.nih.gov/29567210/">PMID 29567210</a></li>
+<li id="r9">医薬品医療機器総合機構（PMDA）電子添文．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291443A1023_1_17">イミフィンジ 2026年9月第15版</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450045_4291441A1024_1_26">テセントリク 2026年12月第16版</a></li></ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

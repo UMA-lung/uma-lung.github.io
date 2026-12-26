@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分子標的薬・ADC・二重特異性抗体の副作用｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+
+
+
+
+
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+ .main h3{scroll-margin-top:84px;font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+
+
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+#crs,#egfr{break-before:page}
+a{text-decoration:none}
+}
+
+.main .triage li{border-color:#a1372a}
+.main .triage li strong{color:#93271c}
+@media print{.main .route{display:none}}
+ .main .guide{display:flex;align-items:center;gap:12px;margin:12px 0}
+.guide svg{width:54px;flex:none;height:auto}
+.main table.multi tbody th{width:12%}
+@media(max-width:650px){.main table.multi tbody th{width:100%}}
+@media(min-width:651px){.main table.multi td:first-of-type{width:33%}}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#irr">01　点滴中の急変</a><a class="sb-item" href="#lung">02　薬剤性肺障害</a><a class="sb-item" href="#crs">03　タルラタマブ</a><a class="sb-item" href="#bev">04　ベバシズマブ</a><a class="sb-item" href="#egfr">05　EGFR阻害薬</a><a class="sb-item" href="#refs">06　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a></div>
+
+<h1 class="art-h1">分子標的薬・ADC・二重特異性抗体の副作用</h1>
+<div class="guide"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><p>点滴中の息苦しさと、帰宅後に進む息切れでは急ぐ対応が違うよ。どの薬をいつ投与したか、最初の症状が出た時刻と一緒に確認しよう。</p></div>
+<nav class="route" aria-label="診療時の参照先"><a href="#lung">薬剤性肺障害</a><a href="#crs">タルラタマブ</a><a href="#bev">ベバシズマブ</a></nav>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#irr">01　点滴中の急変</a><a class="sb-item" href="#lung">02　薬剤性肺障害</a><a class="sb-item" href="#crs">03　タルラタマブ</a><a class="sb-item" href="#bev">04　ベバシズマブ</a><a class="sb-item" href="#egfr">05　EGFR阻害薬</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<h2 class="sec-h2" id="irr"><span aria-hidden="true">01</span>点滴中の急変</h2>
+<p><strong>注入関連反応（IRR）を疑ったら投与を止め、応援を要請する。</strong>静脈路を確保し、気道、呼吸、循環、意識、血圧、SpO₂を評価する。発疹がなくても急な気道症状や血圧低下に注意する。<sup>[<a href="#r1">1</a>]</sup></p>
+<ul class="points"><li><strong class="urgent" style="color:#982c21">アナフィラキシーを疑う場合</strong>　成人ではアドレナリン（1 mg/mL）0.01 mg/kg、1回最大0.5 mgを大腿前外側に筋注し、必要なら5～15分間隔で反復する。酸素投与、急速輸液などの救命処置を進める。抗ヒスタミン薬やステロイドで筋注を遅らせない。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>再開の判断</strong>　アナフィラキシーや重症例で安易に再開しない。軽症でも完全に回復してから製剤別の再開条件と投与速度を確認する。<sup>[<a href="#r1">1</a>]</sup></li></ul>
+<p>アミバンタマブ点滴では、初回分割投与・前投薬を含む<a href="ae-management.html#irr">IRRの管理</a>を参照。ラゼルチニブ併用時には<a href="ae-management.html#vte">静脈血栓塞栓症の予防・評価</a>も確認する。試験時の手順と現行の国内処方は区別する。</p><h2 class="sec-h2" id="lung"><span aria-hidden="true">02</span>薬剤性肺障害</h2>
+<p>新しい乾性咳嗽、息切れ、発熱、SpO₂低下、新規肺陰影があれば投与を見合わせ、酸素化と胸部CTを評価する。感染、肺塞栓、心不全、癌の進行、放射線肺臓炎も鑑別する。<a href="irae-pneumonitis.html">免疫関連肺臓炎</a>の再投与基準を別の薬に流用しない。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">薬剤</th><th scope="col">見逃さない所見</th><th scope="col">国内電子添文での対応</th></tr></thead><tbody>
+<tr><th scope="row">オシメルチニブ</th><td data-col="見逃さない所見">咳、呼吸困難、発熱。胸部照射歴も確認。</td><td data-col="国内電子添文での対応">間質性肺疾患（ILD）や放射線肺臓炎の異常所見があれば投与を中止し、ステロイド治療などを行う。<sup>[<a href="#r2">2</a>]</sup></td></tr>
+<tr><th scope="row">トラスツズマブ デルクステカン（T-DXd）</th><td data-col="見逃さない所見">抗体薬物複合体（ADC）。症状がない新規陰影も評価。</td><td data-col="国内電子添文での対応">ILDはG1でも中止し原則再開しない。全所見消失後、有益性が危険性を大きく上回る場合のみ1段階減量再開可。再発またはG2以上は中止。<sup>[<a href="#r3">3</a>]</sup></td></tr>
+</tbody></table></div>
+<p><a href="adc-destiny-lung02.html#safety">DESTINY-Lung02の安全性成績</a>。他のADCには各製剤の規定を使う。</p><h2 class="sec-h2" id="crs"><span aria-hidden="true">03</span>タルラタマブ</h2>
+<p>DLL3とCD3を標的とする二重特異性抗体タルラタマブでは、投与後の発熱と神経症状を別々に評価する。特に初回・増量時は観察体制、帰宅後の付き添い、緊急連絡先とトシリズマブの準備を投与前に確認する。<sup>[<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></p>
+<h3>サイトカイン放出症候群（CRS）</h3>
+<p>発熱・悪寒があれば血圧と酸素需要を確認し、敗血症や<a href="ae-chemotherapy.html#fn">FN</a>も同時に検索する。低血圧や低酸素を伴えば輸液・酸素投与を開始し、重症度に応じトシリズマブやステロイドを検討する。昇圧薬や高流量酸素が必要なら集中治療部門と連携する。<sup>[<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></p>
+<h3>免疫エフェクター細胞関連神経毒性症候群（ICANS）</h3>
+<p>失語、見当識の変化、書字困難、傾眠、けいれんに注意する。見当識・物品呼称・指示動作・書字・注意力を評価するICEスコアに加え、覚醒度、けいれん、運動障害、脳浮腫も評価する。脳神経内科と連携し、重症度に応じてステロイド投与と集中管理を進める。<sup>[<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">CRS</th><th scope="col">ICANS</th></tr></thead><tbody>
+<tr><th scope="row">G1・2</th><td data-col="CRS">回復まで休薬。</td><td data-col="ICANS">回復まで休薬。</td></tr>
+<tr><th scope="row">G3</th><td data-col="CRS">回復まで休薬。G3再発で中止。</td><td data-col="ICANS">回復まで休薬。1週間以内にG1以下に改善しない場合、またはG3再発で中止。</td></tr>
+<tr><th scope="row">G4</th><td data-col="CRS">投与中止。</td><td data-col="ICANS">投与中止。</td></tr>
+</tbody></table></div>
+<p>国内電子添文に基づく投与判断。休薬期間に応じた再導入手順も確認する。<sup>[<a href="#r4">4</a>]</sup>　<a href="dll3.html#safety">タルラタマブの安全性成績</a></p><h2 class="sec-h2" id="bev"><span aria-hidden="true">04</span>ベバシズマブ</h2>
+<p><strong>ベバシズマブ（BEV）投与中の喀血</strong>では投与を中止し、気道・呼吸・循環を評価する。肺出血後は再投与しない。鮮血2.5 mL以上の喀出歴は禁忌であり、出血時にその量まで待つ意味ではない。投与前と治療中は血圧と尿蛋白を確認し、突然の強い腹痛では消化管穿孔も疑う。<sup>[<a href="#r6">6</a>]</sup></p><h2 class="sec-h2" id="egfr"><span aria-hidden="true">05</span>EGFR阻害薬</h2>
+<p>EGFRチロシンキナーゼ阻害薬（EGFR-TKI）の皮膚症状と下痢は、食事・睡眠・歩行・服薬への影響を聞き、悪化する前に介入する。以下は一般的な支持療法で、減量・中止条件は製剤ごとに異なる。<sup>[<a href="#r7">7</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">症状</th><th scope="col">確認すること</th><th scope="col">初動</th></tr></thead><tbody>
+<tr><th scope="row">ざ瘡様皮疹</th><td data-col="確認すること">顔・頭部・体幹の丘疹、膿疱、疼痛、感染徴候</td><td data-col="初動">低刺激の洗浄、保湿、遮光。炎症が強ければ外用治療やテトラサイクリン系薬の適否を皮膚科と相談。</td></tr>
+<tr><th scope="row">爪囲炎</th><td data-col="確認すること">歩行、靴の着脱、家事への影響、排膿</td><td data-col="初動">圧迫・摩擦や深爪を避ける。感染を疑えば培養を検討し、肉芽や疼痛が強ければ皮膚科へ。</td></tr>
+<tr><th scope="row">下痢</th><td data-col="確認すること">治療前からの便回数増加、飲水量、尿量、発熱・血便</td><td data-col="初動">水分・電解質を補い、軽症で感染や炎症を疑わない場合はロペラミドを検討。遷延・高度の下痢や脱水では休薬と補液を検討。</td></tr>
+</tbody></table></div>
+<p>皮膚痛・粘膜びらん、水疱、発熱を伴う場合は通常のざ瘡様皮疹として扱わない。ICI投与歴がある場合は<a href="irae-skin.html#scar">重症薬疹の鑑別</a>や<a href="irae-colitis.html#tests">下痢の初期検査</a>も参照する。</p><h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span>参考文献</h2>
+<ol class="refs"><li id="r1">Barroso A, et al. Management of infusion-related reactions in cancer therapy: strategies and challenges. ESMO Open. 2024;9:102922. <a href="https://doi.org/10.1016/j.esmoop.2024.102922">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38452439/">PMID 38452439</a></li>
+<li id="r2"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">PMDA．タグリッソ錠 電子添文（2026年12月第10版）</a></li>
+<li id="r3"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_4291452D1029_1_13">PMDA．エンハーツ点滴静注用 電子添文（2026年9月第14版）</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/112292_4291477D1029_1_04">PMDA．イムデトラ点滴静注用 電子添文（2026年5月第6版）</a></li>
+<li id="r5"><a href="https://www.pmda.go.jp/RMP/www/112292/f08f1ac3-7067-4024-9aaf-d4432db7fddd/112292_42914G2D1026_01_004RMPm.pdf">イムデトラ適正使用ガイド（PMDA）</a></li>
+<li id="r6"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450045_4291413A1022_1_27">PMDA．アバスチン点滴静注用 電子添文（2026年6月第7版）</a></li>
+<li id="r7">Califano R, et al. Expert Consensus on the Management of Adverse Events from EGFR Tyrosine Kinase Inhibitors in the UK. Drugs. 2015;75:1335–1348. <a href="https://doi.org/10.1007/s40265-015-0434-6">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/26187773/">PMID 26187773</a></li>
+</ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
