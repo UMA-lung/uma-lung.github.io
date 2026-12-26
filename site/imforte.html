@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMforte｜進展型小細胞肺癌 — LungAtlas</title>
+
+
+
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+.main figure{margin:20px 0}.main figcaption,.plotnote{font-size:13px;color:var(--text3);line-height:1.7}
+.mech{display:grid;grid-template-columns:1fr 1fr;gap:1em;text-align:center;align-items:start;margin-bottom:12px}
+.mech>div{padding:12px 6px;border-block:1px solid var(--border);font-size:14px}
+.mech b,.arm b{display:block;color:var(--green-dark)}
+.mech svg{width:100%;grid-column:1/-1;max-height:180px}
+.arm{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;font-size:14px}
+.arm>div{padding:8px 12px;border-left:3px solid var(--green-mid);background:var(--green-pale)}
+.arm>div+div{border-color:#906437;background:var(--surface2)}
+.arm small{display:block;font-size:13px}
+.flow{text-align:center;padding:9px 0;font-weight:600;color:var(--green-dark)}
+.design{border-bottom:1px solid var(--border);padding-bottom:12px}
+.main .forest{margin:12px 0 16px;border-block:1px solid var(--border)}
+.forest summary{padding:11px 2px;font-weight:600}
+.forest table{width:100%;border-collapse:collapse;font:13px/1.55 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.forest td,.forest th{padding:7px 4px;border-bottom:1px solid var(--border);text-align:left}
+.forest tbody th{font-weight:500}.forest tbody tr:hover{background:var(--green-pale)}
+.forest td:last-child{white-space:nowrap}.forest td:nth-child(3){width:33%;padding:0 5px}
+.mark{display:block;position:relative;height:35px;background:linear-gradient(to right,transparent calc(80% - .5px),#837b68 calc(80% - .5px),#837b68 calc(80% + .5px),transparent calc(80% + .5px))}
+.mark b{position:absolute;height:2px;background:var(--green-mid);top:17px}.mark i{position:absolute;top:14px;width:8px;height:8px;background:var(--green-dark);transform:translateX(-50%)}
+.axis{display:block;position:relative;height:18px;font-size:11px}.axis span{position:absolute;transform:translateX(-50%)}
+.forest .all{background:var(--surface2);font-weight:600}.forest caption{text-align:left;padding:4px 0 8px}
+.main .forest .table-scroll{margin:0 0 10px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tools button{padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--green-mid);background:transparent;color:var(--green-dark);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--green-dark);color:white}
+.forest tr[hidden]{display:none}.alt .sidebar .sb-item{padding-block:7px}
+@media(max-width:650px){.forest table{min-width:570px}.arm{gap:5px}.arm>div{padding:7px;font-size:13px}.flow{font-size:14px}.mech{gap:6px}.mech>div{font-size:13px}}
+@media print{.tools{display:none}.forest tr[hidden]{display:table-row}.forest tr,.design{break-inside:avoid}}
+ .tools[hidden]{display:none}</style><style>
+.main .series-links{display:flex;flex-wrap:wrap;column-gap:1.25em;row-gap:.4em;padding:12px 0;border-block:1px solid var(--border);margin:20px 0;font-size:14px}
+.series-links [aria-current]{font-weight:600;color:var(--green-dark)}
+.main .series-links a,.main .jump a{display:inline-block;text-underline-offset:4px}
+.main .jump{margin:12px 0 24px}
+.main .jump a{margin-right:1.3em}
+.main .sec-h3{scroll-margin-top:85px}
+@media print{.series-links,.jump{display:none!important}.table-scroll{overflow:visible!important}}
+</style><style>
+.main .lung-intro{background:#eff6ef;border-left:3px solid #81ab91;margin:0 0 18px;color:#233d32;break-inside:avoid}
+.main .lung-intro summary{display:flex;align-items:center;gap:12px;list-style:none;padding:11px 18px 11px 14px;font-size:16px;line-height:1.5;font-weight:650}
+.lung-intro summary::-webkit-details-marker{display:none}
+.lung-intro summary::after{content:"";flex:none;width:8px;height:8px;margin-left:auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.lung-intro[open] summary::after{transform:rotate(225deg) translate(-1px,-1px)}
+.lung-intro summary:hover{background:#e6f0e7}
+.lung-intro svg{width:44px;height:auto;flex:none}
+.lung-intro small{display:block;color:#48684f;font-size:12px;font-weight:500;letter-spacing:.05em}
+.main .lung-intro .lung-answer{padding:0 22px 15px 70px}
+.main .lung-intro .lung-answer p{margin:0}
+.lung-intro .lung-answer strong{display:block;margin-top:10px;color:var(--green-dark)}
+@media(max-width:600px){.main .lung-intro .lung-answer{padding:0 14px 14px}.main .lung-intro summary{gap:9px;padding:11px 14px;font-size:15px}.lung-intro svg{width:36px}}
+@media print{.main .lung-intro{display:none}}
+</style><style>
+
+.main .routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;border-bottom:1px solid var(--border);margin:15px 0}
+.main .routes a{position:relative;text-decoration:none;padding:13px 22px 13px 2px;border-top:1px solid var(--border);line-height:1.6}
+.main .routes a::after{content:'↓';position:absolute;right:5px;top:14px;color:var(--green-mid)}
+.main .routes span{display:block;font-size:13px;color:#465d52}
+.main .routes a:hover strong{text-decoration:underline}
+.main .routes a:hover{background:#eff6ef}
+.main .art-h1{overflow-wrap:anywhere}
+.main .comp-table{min-width:520px}
+.main .table-scroll{margin:15px 0;overflow-x:auto}
+.main .refs{word-break:normal}
+@media(max-width:680px){.main .routes{grid-template-columns:1fr}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.main .comp-table{min-width:0}.main .routes a::after{display:none}}
+</style><style>
+.main .comp-table{min-width:0!important;width:100%;overflow-wrap:anywhere}
+.main .comp-table :is(th,td){white-space:normal!important;line-height:1.6}
+.main .comp-table th[scope=row]{text-align:left}
+.main .d-note{border-left:3px solid #327455;padding:6px 14px;margin:16px 0;background:#eef4ec;color:#203f31}
+@media(max-width:700px){
+.main .comp-table{font-size:13px!important;table-layout:fixed}
+.main .comp-table :is(th,td){padding:7px 4px!important;font-size:inherit!important;width:auto!important}
+.main .table-scroll:has(.comp-table){overflow:visible!important}
+.main .comp-table.d-stack,.main .d-stack tbody,.main .d-stack tr,.main .d-stack caption{display:block;width:100%}
+.main .d-stack thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.main .d-stack th[scope=row]{display:block;background:#e6efe6;color:#164b33}
+.main .d-stack td{display:grid;grid-template-columns:42% minmax(0,1fr);gap:6px;text-align:right}
+.main .d-stack td:before{content:attr(data-col);text-align:left;color:#40584b}
+}
+@media print{.d-line,.main tr{break-inside:avoid}.main .table-scroll{overflow:visible}}
+</style><style>.main .eglinks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.main .eglinks a{border:1px solid #acc6b5;padding:9px 13px;border-radius:7px;background:#f3f8f3;color:#155436;text-decoration:none}.main .eglinks a:hover{background:#dfefe3}.main .axis{display:block;position:relative;height:22px;background:linear-gradient(90deg,#eff6f1 74.8%,#698476 74.8% 75.2%,#f7f3ec 75.2%)}.axis b,.axis i{position:absolute;background:#116043;height:3px;top:10px}.axis i{width:11px;height:11px;top:6px;transform:translateX(-50%)}.main .fine,.main .refs{overflow-wrap:anywhere}</style><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main .methods summary{cursor:pointer;font-weight:600}
+.main .methods{margin:1em 0}
+.main .refs li{overflow-wrap:anywhere}
+@media(max-width:600px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.main .lung-note .speech:before{display:none}.main .table-scroll{overflow:visible}}
+</style>
+<style>@media(max-width:600px){.main .comp-table.d-stack td[data-col]::before{white-space:pre-line!important;word-break:normal!important;overflow-wrap:normal!important}}</style>
+<style>
+.main .unit{white-space:nowrap}.main .d-stack td>span{min-width:0}.main h2,.main h3{scroll-margin-top:70px;break-after:avoid}
+@media print{.alt .main .toc,.alt .sidebar{display:none!important}.main ul.points>li,.main .refs li{break-inside:avoid}.alt .main :is(p,li){font-size:10pt!important;line-height:1.6!important}.alt .main ol.refs li,.alt .main ol.refs li *{font-size:9.5pt!important;line-height:1.5!important;margin-block:3px!important}.alt .main .eglinks{display:none!important}.main .sec-h2{margin-top:18px!important}}
+</style><style>
+.main .refs li{overflow-wrap:anywhere}.main .d-stack td>span{min-width:0}
+@media print{.alt .main .points li{margin:3px 0!important}.main .sec-h3{margin-top:14px!important}.main .refs{break-inside:avoid}.main .table-scroll{break-inside:avoid}.alt .main :is(p,li){font-size:9.6pt!important;line-height:1.45!important}}
+</style><style>@media print{.main .refs{break-inside:avoid}.main .fine{break-before:avoid}}</style><style>@media print{#efficacy,.main h3.sec-h3{break-before:page}}</style></head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　維持療法の対象と投与法</a><a class="sb-item" href="#efficacy">02　PFSと奏効</a><a class="sb-item" href="#os">03　OS</a><a class="sb-item" href="#safety">04　安全性と骨髄抑制</a><a class="sb-item" href="#refs">05　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › <a href="sclc-overview.html">小細胞肺癌</a> › <a href="sclc-ed.html">進展型</a></div>
+<h1 class="art-h1">IMforte</h1>
+<div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>導入療法後に増悪のない患者で、維持療法に<span class="unit">ルルビネクテジン</span>を加える意義を調べたんだ。<span class="unit">アテゾリズマブ</span>単独より無増悪生存期間が延びた一方で、骨髄抑制が増えたよ。</p></div></aside>
+<p>未治療の進展型小細胞肺癌で、<span class="unit">アテゾリズマブ</span>（Atezo）＋<span class="unit">カルボプラチン</span>（CBDCA）＋<span class="unit">エトポシド</span>（ETP）を<span class="unit">4コース</span>終えて増悪のない<span class="unit">PS 0–1</span>の<span class="unit">483例</span>を対象とした非盲検第Ⅲ相試験。維持療法として<span class="unit">ルルビネクテジン</span>＋AtezoとAtezo単独を比較した。</p><p>維持療法の無作為化から追跡期間中央値<span class="unit">15か月</span>で、主要評価項目のPFSは有意に延長し、中央値は併用群<span class="unit">5.4か月</span>、単独群<span class="unit">2.1か月</span>（HR 0.54、<span class="unit">95%</span> CI <span class="unit">0.43–0.67</span>）。OSは中間解析で有意に延長した（HR 0.73、<span class="unit">95%</span> CI <span class="unit">0.57–0.95</span>）。その後の更新解析ではHR 0.81（<span class="unit">95%</span> CI <span class="unit">0.65–1.01</span>）だった。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　維持療法の対象と投与法</a><a class="sb-item" href="#efficacy">02　PFSと奏効</a><a class="sb-item" href="#os">03　OS</a><a class="sb-item" href="#safety">04　安全性と骨髄抑制</a><a class="sb-item" href="#refs">05　参考文献</a></details>
+<h2 class="sec-h2" id="design"><span aria-hidden="true">01</span>維持療法の対象と投与法</h2>
+<p>導入期に<span class="unit">660例</span>が登録され、<span class="unit">653例</span>が投与を受けた。<span class="unit">4コース</span>を完了した<span class="unit">571例</span>のうち、維持期の適格条件を満たした<span class="unit">483例</span>（導入登録例の<span class="unit">73%</span>）を無作為化した。</p><ul class="points"><li><strong>導入療法</strong>　<span class="unit">第1日</span>にAtezo <span class="unit">1,200 mg</span>、CBDCA AUC 5、第1–3日にETP <span class="unit">100 mg/m²</span>を投与する3週ごとのレジメンが推奨された。</li><li><strong>維持期の適格条件</strong>　担当医判定で奏効または安定を維持し、<span class="unit">PS 0–1</span>であること。中枢神経系転移のある患者やその既往例を除外し、導入後に胸部地固め照射を受けた患者も対象外とした。</li><li><strong>維持療法</strong>　両群とも3週ごとの<span class="unit">第1日</span>にAtezo <span class="unit">1,200 mg</span>を投与。併用群では同日に<span class="unit">ルルビネクテジン</span><span class="unit">3.2 mg/m²</span>を追加し、禁忌がなければG-CSFによる一次予防を行った。</li><li><strong>減量規定</strong>　<span class="unit">ルルビネクテジン</span>は<span class="unit">2.6 mg/m²</span>、次いで<span class="unit">2.0 mg/m²</span>まで減量できた。再増量とAtezoの用量変更は認めなかった。</li></ul><p><span class="unit">ルルビネクテジン</span>は、2026年6月の製造販売承認申請の公表時点では、国内で小細胞肺癌の一次維持療法として未承認だった。</p><p>OSとPFSの起点は維持療法の無作為化時である。一次治療開始前に無作為化した<a href="impower133.html">IMpower133</a>の生存期間とは直接比較できない。</p>
+<h2 class="sec-h2" id="efficacy"><span aria-hidden="true">02</span>PFSと奏効</h2>
+<p>主要評価項目の一つである独立判定のPFSは、最終解析で有意に延長した（P＜0.0001）。</p><div class="table-scroll" tabindex="0" role="region" aria-label="維持期の独立判定によるPFSと奏効"><table class="comp-table d-stack"><thead><tr><th scope="col">評価項目</th><th scope="col">併用 <span class="unit">242例</span></th><th scope="col">Atezo単独 <span class="unit">241例</span></th></tr></thead><tbody><tr><th scope="row">PFS中央値</th><td data-col="併用&#10;242例"><span><span class="unit">5.4か月</span></span></td><td data-col="Atezo単独&#10;241例"><span><span class="unit">2.1か月</span></span></td></tr><tr><th scope="row">測定可能病変のある患者</th><td data-col="併用&#10;242例"><span><span class="unit">175例</span></span></td><td data-col="Atezo単独&#10;241例"><span><span class="unit">182例</span></span></td></tr><tr><th scope="row">うち確認奏効例</th><td data-col="併用&#10;242例"><span><span class="unit">34例</span>（<span class="unit">19%</span>）</span></td><td data-col="Atezo単独&#10;241例"><span><span class="unit">19例</span>（<span class="unit">10%</span>）</span></td></tr></tbody></table></div><p>奏効率の分母は、維持期の開始時に測定可能病変があった患者に限られる。</p>
+<h2 class="sec-h2" id="os"><span aria-hidden="true">03</span>OS</h2>
+<p>もう一つの主要評価項目であるOSは、中間解析で事前規定の有意水準を満たした（P＝0.017、両側有意水準<span class="unit">3.13%</span>）。</p><div class="table-scroll" tabindex="0" role="region" aria-label="維持期からのOSの解析時点別比較"><table class="comp-table d-stack"><thead><tr><th scope="col">OS中央値</th><th scope="col">併用 <span class="unit">242例</span></th><th scope="col">Atezo単独 <span class="unit">241例</span></th><th scope="col">HR（<span class="unit">95%</span> CI）</th></tr></thead><tbody><tr><th scope="row">中間解析</th><td data-col="併用&#10;242例"><span><span class="unit">13.2か月</span></span></td><td data-col="Atezo単独&#10;241例"><span><span class="unit">10.6か月</span></span></td><td data-col="HR（95% CI）"><span>0.73（<span class="unit">0.57–0.95</span>）</span></td></tr><tr><th scope="row">更新解析</th><td data-col="併用&#10;242例"><span><span class="unit">13.90か月</span></span></td><td data-col="Atezo単独&#10;241例"><span><span class="unit">11.14か月</span></span></td><td data-col="HR（95% CI）"><span>0.81（<span class="unit">0.65–1.01</span>）</span></td></tr></tbody></table></div><p>欧州の共同臨床評価報告書によると、更新解析でのOSの追跡期間中央値は併用群<span class="unit">21.6か月</span>、単独群<span class="unit">19.8か月</span>で、死亡はそれぞれ<span class="unit">159例</span>、<span class="unit">169例</span>だった。更新時の<span class="unit">95%</span> CIは1をまたいだ。中間解析で既に有意差が示されており、更新解析では正式な再検定を行っていない。</p>
+<h2 class="sec-h2" id="safety"><span aria-hidden="true">04</span>安全性と骨髄抑制</h2>
+<p>維持療法を受けた患者を対象に、因果関係を問わず集計した。欧州の共同臨床評価報告書に基づく更新値を示す。</p><div class="table-scroll" tabindex="0" role="region" aria-label="維持療法の安全性、更新解析"><table class="comp-table d-stack"><thead><tr><th scope="col">有害事象</th><th scope="col">併用 <span class="unit">242例</span></th><th scope="col">Atezo単独 <span class="unit">240例</span></th></tr></thead><tbody><tr><th scope="row"><span class="unit">Grade 3以上</span></th><td data-col="併用&#10;242例"><span>112（<span class="unit">46.3%</span>）</span></td><td data-col="Atezo単独&#10;240例"><span>65（<span class="unit">27.1%</span>）</span></td></tr><tr><th scope="row">重篤</th><td data-col="併用&#10;242例"><span>83（<span class="unit">34.3%</span>）</span></td><td data-col="Atezo単独&#10;240例"><span>43（<span class="unit">17.9%</span>）</span></td></tr><tr><th scope="row">有害事象による治療中止</th><td data-col="併用&#10;242例"><span>17（<span class="unit">7.0%</span>）</span></td><td data-col="Atezo単独&#10;240例"><span>10（<span class="unit">4.2%</span>）</span></td></tr><tr><th scope="row"><span class="unit">Grade 5</span></th><td data-col="併用&#10;242例"><span>12（<span class="unit">5.0%</span>）</span></td><td data-col="Atezo単独&#10;240例"><span>6（<span class="unit">2.5%</span>）</span></td></tr></tbody></table></div><h3 class="sec-h3">骨髄抑制と治療関連死</h3><p>原著の解析時点で<span class="unit">Grade 3–4</span>の有害事象は併用群<span class="unit">92例</span>（<span class="unit">38%</span>）、単独群<span class="unit">53例</span>（<span class="unit">22%</span>）。上表の<span class="unit">Grade 3以上</span>とは集計時点も対象のGradeも異なる。</p><div class="table-scroll" tabindex="0" role="region" aria-label="原著におけるGrade 3–4の血液毒性"><table class="comp-table d-stack"><thead><tr><th scope="col"><span class="unit">Grade 3–4</span></th><th scope="col">併用 <span class="unit">242例</span></th><th scope="col">Atezo単独 <span class="unit">240例</span></th></tr></thead><tbody><tr><th scope="row">貧血</th><td data-col="併用&#10;242例"><span><span class="unit">20例</span></span></td><td data-col="Atezo単独&#10;240例"><span><span class="unit">2例</span></span></td></tr><tr><th scope="row">好中球数減少</th><td data-col="併用&#10;242例"><span><span class="unit">18例</span></span></td><td data-col="Atezo単独&#10;240例"><span><span class="unit">0例</span></span></td></tr><tr><th scope="row">血小板数減少</th><td data-col="併用&#10;242例"><span><span class="unit">17例</span></span></td><td data-col="Atezo単独&#10;240例"><span><span class="unit">0例</span></span></td></tr></tbody></table></div><p>原著で治療との関連ありと判定された死亡は、併用群で敗血症と発熱性好中球減少症が各<span class="unit">1例</span>、単独群で敗血症が<span class="unit">1例</span>だった。</p>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">05</span>参考文献</h2>
+<ol class="refs"><li>Paz-Ares L, Borghaei H, Liu SV, et al. Efficacy and safety of first-line maintenance therapy with lurbinectedin plus atezolizumab in extensive-stage small-cell lung cancer (IMforte): a randomised, multicentre, open-label, phase 3 trial. <em>Lancet.</em> 2025;405:2129–2143. DOI 10.1016/S0140-6736(25)01011-6 · PMID 40473449</li>
+<li>Member State Coordination Group on Health Technology Assessment. Joint Clinical Assessment Report: Lurbinectedin. Version 1.0. 22 June 2026.</li>
+<li>PharmaMar. PharmaMar’s partner, Merck, has submitted a New Drug Application in Japan for Zepzelca® (lurbinectedin) regarding first line maintenance therapy in small cell lung cancer. 23 June 2026.</li></ol><p class="fine">著者の利益相反については各原著の開示欄を参照。</p><p class="fine">最終更新　2026年12月26日</p><div class="eglinks"><a href="sclc-ed.html">進展型小細胞肺癌の治療へ</a><a href="sclc-overview.html">小細胞肺癌総論へ</a></div></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
