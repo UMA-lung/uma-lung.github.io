@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>胸部3D解剖アトラス｜肺と縦隔 — LungAtlas</title>
+<title>両肺の肺門と縦隔｜胸部3D解剖アトラス — LungAtlas</title>
 <meta name="description" content="両肺の気管支と縦隔の大血管・神経を、回転や拡大、表示切替で観察できる教育用3D模式図。右上葉の立体解剖も詳しく確認できます。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+
+
+
 <link rel="stylesheet" href="mobile.css">
 <style>
 :root{--ink:#1a302a;--green-dark:#183e30;--rule:#d3d8ce;--cream:#f7f3e9;--night:#102632;--dim:#a8bdc5;--milk:#f3f6f4;--mint:#b6edda;--font:Inter,"Hiragino Sans","Yu Gothic",sans-serif}
@@ -29,7 +29,6 @@ h1{font:600 clamp(24px,3vw,34px)/1.35 "Noto Serif JP","Hiragino Mincho ProN","Yu
 .brand small{margin-left:6px;padding-left:16px;border-left:1px solid #49616b}
 button{font:500 13px var(--font);border-radius:8px;color:#f2f7f6;cursor:pointer;padding:8px 12px;border:1px solid #ffffff30;background:#1b3745;min-height:36px}
 button:hover{background:#305160}button:focus-visible,input:focus-visible{outline:2px solid #9cebd6;outline-offset:2px}
-#reset{color:#153c35;background:#cceee2}
 .panel{display:grid;grid-template-columns:minmax(0,1fr) 267px}
 #view{isolation:isolate;position:relative;overflow:hidden;height:clamp(560px,68vh,850px);background:radial-gradient(ellipse at 48% 44%,#254556 0%,#172f3e 51%,#091a26 100%)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -37,10 +36,10 @@ canvas:active{cursor:grabbing}
 #busy{position:absolute;top:45%;width:100%;text-align:center;color:#cbdce3;pointer-events:none}
 .tag{position:absolute;pointer-events:none;white-space:nowrap;font:500 12px var(--font);letter-spacing:.05em;color:#d3e6ed;transform:translate(-50%,-50%);text-shadow:0 1px 3px #082032}
 .tag b{color:#b6edda;margin-right:6px;font:600 12px monospace}
-#hint{position:absolute;transform:translate(-50%,-100%);pointer-events:none;border:1px solid #ffffff45;border-radius:7px;padding:5px 9px;white-space:nowrap;font-size:12px;background:#071a26ed}
+#hint{z-index:4;position:absolute;transform:translate(-50%,-100%);pointer-events:none;border:1px solid #ffffff45;border-radius:7px;padding:5px 9px;white-space:nowrap;font-size:12px;background:#071a26ed}
 
 aside{background:#0e222e;border-left:1px solid #ffffff18;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.layers{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 12px;padding:10px 0;border-bottom:1px solid #ffffff20}.layers label:nth-child(4){color:#ffcb53}.layers label:nth-child(5){color:#fff2ab}.layers label:nth-child(6){color:#ffad5f}.layers label:last-child{color:#a7e3ec}.layers label{cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px}.layers input{accent-color:#a3e6d7;width:16px;height:16px;margin:0}
+.layers{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 12px;padding:10px 0;border-bottom:1px solid #ffffff20}.layers label:has(#nerves){color:#ffcb53}.layers label:has(#esophagus){color:#ecb898}.layers label:last-child{color:#a7e3ec}.layers label{cursor:pointer;display:flex;align-items:center;gap:6px;font-size:14px}.layers input{accent-color:#a3e6d7;width:16px;height:16px;margin:0}
  #read{min-height:69px;border-bottom:1px solid #ffffff1f;padding-bottom:12px}
 #read strong{font-size:16px;font-weight:600;display:block;color:var(--mint);line-height:1.45}
 #trail{font-size:12px;color:#bad0d8;margin-top:4px;line-height:1.6;overflow-wrap:anywhere}
@@ -58,13 +57,12 @@ aside{background:#0e222e;border-left:1px solid #ffffff18;padding:18px;display:fl
 .bottom label{display:flex;align-items:center;gap:12px;color:#e3eeee}
 input[type=range]{accent-color:#a7e2d0;width:clamp(120px,18vw,260px);cursor:pointer;margin:0}
 #amount{width:37px;font:12px monospace;color:var(--mint)}
-.detail-link{display:flex;align-items:center;gap:12px;padding:16px 20px;margin:18px 0;background:#fdfaf2;border:1px solid var(--rule);border-radius:12px;color:var(--green-dark);text-decoration:none}
-.detail-link:hover,.detail-link:focus-visible{border-color:var(--green-dark)}
-.detail-link small{display:block;color:#52655e;font-size:13px}
-.detail-link b{margin-left:auto;font-size:20px}
+.notes a{color:var(--green-dark);text-underline-offset:3px}
+.notes .links{display:flex;flex-wrap:wrap;gap:5px 18px}
+.notes strong{color:#294d43}
 .credit{font-size:12px;color:#52655e;margin:10px 0}
 .notes{font-size:13px;color:#52655e;margin-top:16px}
-.notes summary{cursor:pointer;font-weight:600;color:#315849}
+.notes li{margin:3px 0}
 .notes p{margin:7px 0} .notes ul{margin:5px 0;padding-left:20px}
 @media(max-width:890px){
  .panel{grid-template-columns:1fr}aside{padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border:0;border-top:1px solid #ffffff18}
@@ -79,7 +77,59 @@ input[type=range]{accent-color:#a7e2d0;width:clamp(120px,18vw,260px);cursor:poin
  .row button{min-height:34px}.row{align-items:baseline}.row>div{gap:3px}.row>span{width:24px}.row button{min-width:26px;padding:6px 3px}.tag{font-size:11px}.tag b{margin-right:3px}
 }
 </style>
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","orbit":"https://unpkg.com/three@0.160.0/examples/jsm/controls/OrbitControls.js"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/atlas-3d/three.module.js","orbit":"./assets/atlas-3d/OrbitControls.js"}}</script>
+<style>
+#nodeOptions:not([hidden]){display:contents}
+#nodeOptions[hidden]{display:none}
+.nodebar,.cluster{display:flex;gap:9px 15px;align-items:center;flex-wrap:wrap}
+.nodebar{background:#132e3e;padding:12px 18px;justify-content:flex-start;gap:9px 24px;font-size:14px}
+.cluster label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.nodebar input{width:16px;height:16px;margin:0;accent-color:#bce2e1}
+.nodebar .red{color:#ffa79b}.red input{accent-color:#fa968c}.nodebar .blue{color:#92d9fa}.blue input{accent-color:#62c9ef}.nodebar .lymph{color:#e4e0dd}.nodebar .fat{color:#f6d3a0}.fat input{accent-color:#f3ca8c}
+.nodebar select{font:inherit;max-width:100%;border:1px solid #658290;color:#fff;background:#1c4051;border-radius:6px;padding:6px;outline-offset:3px}
+.nodeFilter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}.nodeFilter [hidden]{display:none!important}#lnNumber{max-width:min(163px,100%)}.layers label:has(#domeOn){color:#f5b69b}
+
+#anchor{position:absolute;transform:translate(-50%,-50%);pointer-events:none;z-index:2;font:bold 12px monospace;color:#bbffdf;white-space:nowrap;line-height:1;text-shadow:0 1px 3px #071a23}
+#anchor::after{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;border:1.5px dashed #98ffdc;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 4px #091d2a}
+#anchor{padding-bottom:45px}
+@media(max-width:680px){.cluster{gap:9px;font-size:13px}.nodebar{padding:10px 12px}}
+</style><style>.side-switch{display:flex;gap:4px;margin-right:6px}.side-switch label{display:flex;align-items:center;gap:6px;border-radius:7px;cursor:pointer;border:1px solid #55747a;padding:6px 10px;font-size:14px}.side-switch label:has(:checked){background:#c6eee0;color:#15362f}.side-switch input{width:15px;height:15px;margin:0;accent-color:#176859}.stage button:disabled,.stage select:disabled{opacity:.38;cursor:default}@media(max-width:680px){.side-switch{width:100%}.side-switch label{flex:1;justify-content:center}}</style><style>
+.bar{flex-wrap:wrap;gap:8px}
+.ctrl{flex-wrap:wrap}
+.side-switch label{min-height:36px;box-sizing:border-box}
+#view{height:clamp(465px,calc(100dvh - 230px),850px)}
+.panel aside{justify-content:flex-start}
+.side[hidden]{display:none}
+@media(max-width:890px){
+ .stage{display:flex;flex-direction:column;scroll-margin-top:54px}
+ .panel{display:contents}
+ #view{order:1;height:clamp(315px,min(96vw,100dvh - 255px),625px)}
+
+ aside{order:3}
+ .bottom{order:2}
+ aside:has(.side[hidden]) .side:not([hidden]){grid-column:1/-1}
+}
+@media(max-width:680px){.ctrl{width:100%;gap:5px}.side-switch{flex:1;margin-right:2px;width:auto}.side-switch label{padding:5px;font-size:13px;white-space:nowrap}.ctrl button{flex:1;white-space:nowrap}.bar{padding:9px 10px}}
+@media(max-width:440px){.ctrl .side-switch{flex-basis:100%}.bar{gap:4px}}
+@media(min-width:891px){#view{height:clamp(452px,calc(100dvh - 222px),850px)}}
+</style><style>#zoneCanvas{position:absolute;inset:0;z-index:1;pointer-events:none}
+#zoneCanvas[hidden],#zoneNote[hidden]{display:none}
+#zoneNote{position:absolute;bottom:14px;left:14px;max-width:min(455px,calc(100% - 28px));box-sizing:border-box;pointer-events:none;z-index:3;border:1px solid #789baa77;border-left:3px solid var(--tint);border-radius:9px;background:#081f2ef2;color:#f4f8fe;padding:10px 14px;font-size:13px;line-height:1.55;box-shadow:0 3px 12px #051d2b35}
+#zoneTitle{font-weight:700;color:var(--tint);font-size:14px}
+#zoneLegend{font-size:11px;color:#c0d4db;margin-left:14px;white-space:nowrap}
+#zoneText{margin-top:3px}
+#view #anchor{color:white;padding-bottom:42px;text-shadow:0 1px 4px #031821,0 0 2px #031821}
+#anchor::after{border:1.5px solid #fff;box-shadow:0 0 3px #071f2c,inset 0 0 3px #071f2c}
+#view.guided #anchor{font-size:0}
+.zoneSwitch{color:#a4f2de}
+@media(max-width:650px){#zoneNote{bottom:7px;left:7px;padding:6px 9px;font-size:11px;max-width:calc(100% - 14px)}#zoneTitle{font-size:12px}#zoneLegend{font-size:10px;margin-left:7px}}</style>
+<style>.foldBadge{position:absolute;z-index:2;pointer-events:none;font:600 12px system-ui;color:#f2fffa;background:#0a2533ee;line-height:1.55;border:1px solid #a1dace;border-radius:5px;padding:1px 7px}
+.foldBadge:before{content:"";position:absolute;top:50%;width:clamp(22px,4.7vw,68px);border-top:1px solid #c1f4e6;filter:drop-shadow(0 1px 1px #052632)}
+.patientR{transform:translate(clamp(22px,4.7vw,68px),-50%)}.patientR:before{right:100%}
+.patientL{transform:translate(calc(-100% - clamp(22px,4.7vw,68px)),-50%)}.patientL:before{left:100%}
+
+</style>
+<style>.info{margin:16px 0}.info>summary{cursor:pointer;color:var(--green-dark);padding:10px 0;font-weight:600}.stage:focus-within canvas:focus-visible{outline:2px solid #9cebd6;outline-offset:-3px}@media(max-width:680px){.bar{flex-wrap:nowrap}.bar .ctrl{width:auto}.side-switch{margin:0}.side-switch label{padding-inline:9px}.bar .brand{font-size:17px}}</style>
 </head>
 <body>
 <div id="nav-placeholder"></div>
@@ -92,7 +142,7 @@ if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(
 <main>
 <header class="head"><div><div class="crumb"><a href="index.html#anatomy">胸腔内解剖</a>　/　肺と縦隔</div><h1>胸部3D解剖アトラス</h1></div>
 <a href="astra-iab-fixed.html">右上葉の立体解剖へ　→</a></header>
-<section class="stage" aria-label="両肺・気管支・縦隔胸膜・心嚢・大血管・食道・神経の立体モデル">
+<section class="stage" id="right" aria-label="両肺・気管支・縦隔胸膜・心嚢・大血管・食道・神経・横隔膜の立体モデル">
 <div class="bar"><div class="brand"><svg viewBox="0 0 42 34" width="36" height="31" aria-hidden="true">
       <path d="M21 3v10l-7 6m7-6 7 6" stroke="#9cd2c2" fill="none" stroke-width="3" stroke-linecap="round"/>
       <path d="M15 7C9 8 3 19 3 27Q3 33 11 30L16 28Q19 27 18 20L18 11Q18 6 15 7" fill="#f09a92"/>
@@ -100,38 +150,40 @@ if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(
       <circle cx="13" cy="21" r="1.6" fill="#133843"/><circle cx="29" cy="21" r="1.6" fill="#133843"/>
       <path d="M18 23q3 4 6 0" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/>
     </svg> 肺と縦隔 <small>THORAX</small></div><div class="ctrl">
-<button id="reset">全体に戻す</button></div></div>
-<div class="panel"><div id="view">
+<div class="side-switch" role="group" aria-label="左右の肺"><label><input id="showR" type="checkbox" checked>右肺</label><label><input id="showL" type="checkbox" checked>左肺</label></div></div></div>
+<div class="nodebar">
+<div class="cluster"><label class="red"><input id="paOn" type="checkbox" checked>肺動脈</label><label class="blue"><input id="pvOn" type="checkbox" checked>肺静脈・左房</label><label><input id="airwayOn" type="checkbox" checked>気管支</label></div>
+<div class="cluster"><label class="lymph"><input type="checkbox" id="nodesOn" aria-controls="nodeOptions">リンパ節</label><div id="nodeOptions" hidden><label class="zoneSwitch"><input type="checkbox" id="guideOn" checked>領域ガイド</label><label class="fat"><input type="checkbox" id="fatOn" checked>周囲脂肪</label><div class="nodeFilter" role="group" aria-label="リンパ節の表示対象"><select id="lnSide" aria-label="リンパ節の左右"><option value="">左右</option><option value="R">右</option><option value="L">左</option></select><select id="lnArea" aria-label="リンパ節の部位"><option value="">全部位</option><option value="M">縦隔</option><option value="H">肺門・肺内</option></select><select id="lnNumber" aria-label="リンパ節の番号" hidden></select></div></div></div>
+</div><div class="panel"><div id="view">
 <div id="busy">肺と縦隔を描画しています…</div><div class="tag" id="R"><b>R</b>右肺</div><div class="tag" id="L"><b>L</b>左肺</div>
-<div id="hint" hidden></div>
+<canvas id="zoneCanvas" hidden aria-hidden="true"></canvas><div id="zoneNote" hidden aria-live="polite"><strong id="zoneTitle"></strong><span id="zoneLegend"></span><div id="zoneText"></div></div>
+<div id="anchor" hidden></div><div id="hint" hidden></div>
 </div>
-<aside aria-label="縦隔の表示と気管支の選択"><div class="layers"><label><input type="checkbox" id="sac" checked>心嚢</label><label><input type="checkbox" id="vessels" checked>大血管</label><label><input type="checkbox" id="esophagus" checked>食道</label><label><input type="checkbox" id="vagus" checked>迷走神経</label><label><input type="checkbox" id="phrenic" checked>横隔神経</label><label><input type="checkbox" id="recurrent" checked>反回神経</label><label><input type="checkbox" id="ductus" checked>ボタロー靱帯</label><label><input type="checkbox" id="pleura" checked>縦隔胸膜</label></div><div id="read"  aria-live="polite"><strong id="focusName">肺と縦隔を観察する</strong><div id="trail">構造を選ぶと名称を、区域支を選ぶと亜区域支を表示します。</div><div id="subs" class="row" hidden></div></div>
-<div class="side" id="right"><div class="side-title">右肺<small class="micro">RIGHT</small></div></div>
-<div class="side" id="left"><div class="side-title">左肺<small class="micro">LEFT</small></div></div>
+<aside aria-label="縦隔の表示と気管支の選択"><div class="layers"><label><input type="checkbox" id="sac" checked>心嚢</label><label><input type="checkbox" id="vessels" checked>大血管</label><label><input type="checkbox" id="esophagus" checked>食道</label><label title="迷走神経・横隔神経・反回神経"><input type="checkbox" id="nerves" checked>神経</label><label><input type="checkbox" id="domeOn">横隔膜</label><label><input type="checkbox" id="pleura" checked>縦隔胸膜</label><label><input type="checkbox" id="ligamentOn" checked>肺靱帯</label></div><div id="read"  aria-live="polite"><strong id="focusName">肺と縦隔を観察する</strong><div id="trail">構造を選ぶと名称を、区域支を選ぶと亜区域支を表示します。</div><div id="subs" class="row" hidden></div></div>
+<div class="side" id="rightSegments"><div class="side-title">右肺<small class="micro">RIGHT</small></div></div>
+<div class="side" id="leftSegments"><div class="side-title">左肺<small class="micro">LEFT</small></div></div>
 <button id="clear">選択を解除</button></aside></div>
 <div class="bottom"><label>肺の濃さ<input type="range" min="0" max="100" value="30" id="opacity"><output id="amount">30%</output></label><span>ドラッグで回転　·　スクロールまたはピンチで拡大　·　右ドラッグで移動</span></div>
 </section>
 <p class="credit">この3DモデルはAstraを使って生成しました。教育用の模式図で、手術計画には使用できません。</p>
-<a class="detail-link" href="astra-iab-fixed.html"><span><strong>右上葉の立体解剖</strong><small>区域気管支・肺動脈・上肺静脈の位置関係を、肺尖・中心静脈型（Iab型）のモデルで見る</small></span><b aria-hidden="true">→</b></a>
-<a class="detail-link" href="pericardium.html"><span><strong>心嚢内の解剖</strong><small>心嚢を開き、大血管と心膜反転部、心膜横洞・心膜斜洞の位置関係を3Dで見る</small></span><b aria-hidden="true">→</b></a>
+<details class="info"><summary>使い方と主な参考文献</summary>
 <div class="notes">
-<p>教育用の模式モデルです。左右の主気管支、肺葉支、区域支、亜区域支を示しています。選択時の淡い金色は、葉間裂と末梢枝の位置から推定した肺表面の目安です。実際の区域間面・亜区域間面は示していません。縦隔の各構造のチェックを外し、肺の濃さをゼロにすると気管支だけを観察できます。</p>
-<details><summary>表示範囲と参考文献</summary>
-<p>心嚢は大血管の根元を包む外形を示し、縦隔胸膜は左右の半透明の面で表現しました。肺静脈の間で心嚢の後面にくぼみを設けています。心膜の反転部や肺門での胸膜の折り返しは模式的です。</p><p>大動脈と弓部の3分枝、上下大静脈、左右腕頭静脈、奇静脈、肺動脈幹と左右肺動脈、左右の上下肺静脈を示しています。血管は胸郭入口・肺門・横隔膜付近で省略しています。胸壁、横隔膜、心臓内部は表示していません。</p>
-<p>左腕頭静脈は大動脈弓から出る動脈の前を横切り、右腕頭静脈と合流して上大静脈になります。左右の内頸静脈は腕頭静脈に続く部分を示しています。左右の鎖骨下動脈は、肺尖の内側から上方へ向かい、第1肋骨の方向へ弧を描く部分まで示しています。鎖骨下静脈、第1肋骨、斜角筋は省略しています。肺尖の形状と動脈との間隔は模式的です（Netter 図版55・219–221・232）。</p>
-<p>食道と左右の迷走神経・横隔神経は胸部の主な走行を示します。神経は見やすい太さにし、食道神経叢は代表的な経路に簡略化しました。右反回神経は右鎖骨下動脈の下を回ります。左反回神経は左迷走神経から分かれ、ボタロー靱帯の背側で大動脈弓の下を回り、気管食道溝に沿って上行します（Netter 図版220・232・252）。ボタロー靱帯（動脈管索）は、左右に分岐した直後の左肺動脈上面と、左鎖骨下動脈が分岐したすぐ先の大動脈峡部下面を結ぶように描いています。付着部の広がりと角度は模式的です。神経の細枝は省略しています。肺動脈は赤、肺静脈は青で表示します。</p>
-
-
-
-
-
-<p>右上葉支はB1・B2・B3の三分岐、左上葉支は上区支と舌区支に分かれる型を採用しました。左肺底は『気管支鏡テキスト』の表記に合わせてB8・B9・B10で示しています。個々の分岐には変異があります。</p>
-<p>実際のCTを再構成したものではありません。径、長さ、角度、葉間裂の位置と末梢の小枝は模式的です。気管支の外面を示しており、内腔の観察や手術計画には使用できません。</p>
-<ul><li>荒井他嘉司・塩沢正俊『肺切除術―局所解剖と手術手技―』改訂新版、朝倉書店、1992年。図51、55、56、92</li><li>浅村尚生『浅村・呼吸器外科手術』金原出版、2011年。肺門・縦隔リンパ節清掃術、図7</li><li>Patterson GA et al., eds. Pearson’s Thoracic &amp; Esophageal Surgery. 3rd ed. Churchill Livingstone/Elsevier, 2008. Figs. 35-8, 35-9, 74-2, 121-1, 127-1.</li><li>栗本典昭・森田克彦『末梢病変を捉える 気管支鏡“枝読み”術』医学書院、ISBN 978-4-260-02072-5。気管支外観図・気管支の命名法・CT画像での枝読み</li><li>日本呼吸器内視鏡学会 編『気管支鏡テキスト』第3版、医学書院、ISBN 978-4-260-03653-5。気道の解剖と正常気管支鏡所見（図Ⅲ-1-1、8、9）</li><li>Netter FH. Netter Atlas of Human Anatomy: Classic Regional Approach. 8th ed. Elsevier, 2023. Plates 55, 57, 214, 219–221, 223–226, 231, 232 (Heart: Anterior Exposure), 236, 249, 251–254</li><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538140/">Anatomy, Thorax, Heart Aorta</a>（StatPearls）</li></ul></details>
-<p>最終更新　2026年12月17日（ボタロー靱帯の肺動脈側を保ち、大動脈側を中枢に寄せた試作。左右の腕頭静脈・内頸静脈と上大静脈の合流部を調整。左迷走神経と左反回神経の走行を修正。弓部3分枝の起始部とボタロー靱帯の大動脈側付着部を再調整。肺動脈分岐部と靱帯の肺動脈側付着部、胸郭入口の鎖骨下動脈と神経の走行を修正。肺尖の前面と鎖骨下動脈の弧を調整）</p></div>
+<p>構造を選ぶと名称が表示されます。リンパ節をオンにすると、左右・部位・番号で絞り込めます。</p>
+<p>肺区域の色とリンパ節の破線は位置の目安です。模型を選んで Home キーを押すと正面に戻ります。</p>
+<p class="links"><a href="astra-iab-fixed.html">右上葉の立体解剖</a><a href="pericardium.html">心嚢内の解剖</a></p>
+<p><strong>主な参考文献</strong></p>
+<ul>
+<li>荒井他嘉司・塩沢正俊『肺切除術―局所解剖と手術手技―』改訂新版、朝倉書店、1992年。</li>
+<li>安部美幸著、杉尾賢二監修『ベクトル視点でやさしく読み解く 呼吸器外科手術解剖イラスト』南江堂、2023年。</li>
+<li>日本肺癌学会編『肺癌取扱い規約』第9版、表1・図11e、16、18、20–24。</li>
+<li>Netter FH. <cite>Netter Atlas of Human Anatomy: Classic Regional Approach.</cite> 8th ed. Elsevier, 2023.</li>
+</ul>
+<p>最終更新　2026年12月26日</p></div></details>
 </main>
 <script>setTimeout(()=>{const b=document.getElementById('busy');if(!b.hidden)b.textContent='モデルを読み込めませんでした。WebGLと通信環境をご確認ください。'},18000)</script>
 <script type="module">
+import {fittedWall,atrialDistance} from './assets/atlas-3d/wall.js';
+
 import * as THREE from 'three';
 import {OrbitControls} from 'orbit';
 // 向きは患者基準。右 -X、頭側 +Y、腹側 +Z。長さ・径・座標は描画用の模式値。
@@ -147,43 +199,51 @@ const smooth=THREE.MathUtils.smoothstep;
 function branch(id,parent,title,r0,r1,points,group='',bands=0){
  const prev=byId.get(parent),pts=points.map(a=>V(...a));
  if(prev)pts.unshift(prev.cl.at(-1).clone());
- const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');
- const length=curve.getLength(), cl=curve.getSpacedPoints(Math.max(5,Math.ceil(length/.145)));
+ const basal=group==='RL'&&pts.length===4;
+ const curve=basal?new THREE.CubicBezierCurve3(...pts):new THREE.CatmullRomCurve3(pts,false,'centripetal');
+ const length=curve.getLength(), cl=curve.getSpacedPoints(Math.max(5,Math.ceil(length/(basal ? .042 : id.startsWith('L') ? .055 : .145))));
+ if(id.startsWith('L')) {
+  // 分岐点を除く中心線をならす。端を固定し、親子の接続を保つ。
+  for(let pass=0;pass<6;pass++){
+   const prev=cl.slice();
+   for(let j=1;j<cl.length-1;j++)cl[j]=prev[j].clone().multiplyScalar(.5).addScaledVector(prev[j-1],.25).addScaledVector(prev[j+1],.25);
+  }
+ }
  const rs=cl.map((_,i)=>THREE.MathUtils.lerp(r0,r1,i/(cl.length-1)));
  const path={id,title,prev,group,cl,rs,bands,length,index:paths.length};
  byId.set(id,path);paths.push(path);
  return path;
 }
+// 横断の基準は上葉支分岐、左右主気管支と肺動脈。数値は模型の座標であり実測距離ではない。
 // 気管支幹を連続する経路として指定し、子枝は親の終点を必ず共有する。
 branch('T','','気管',.51,.46,[[.03,5.6,.27],[.02,3.9,.21],[-.04,1.85,.1],[-.04,0,0]],'',16);
-branch('R','T','右主気管支',.393,.354,[[-.30,-.42,-.065],[-.595,-.94,-.115]],'',5);
+branch('R','T','右主気管支',.393,.354,[[-.30,-.42,-.091],[-.59,-1.005,-.18]],'',5);
 branch('RI','R','中間気管支幹',.331,.285,[[-.96,-1.53,-.255],[-1.43,-2.29,-.46]],'',6);
-branch('RU','R','右上葉支',.268,.218,[[-1.12,-.85,-.14],[-1.74,-.75,-.21]],'RU',3);
+branch('RU','R','右上葉支',.268,.218,[[-1.12,-.935,-.14],[-1.74,-.81,-.21]],'RU',3);
 branch('RM','RI','右中葉支',.211,.169,[[-1.72,-2.50,.07],[-2.08,-2.73,.88]],'RM');
-branch('RL','RI','右下葉支',.264,.241,[[-1.56,-2.51,-.62]],'RL',1);
-branch('Rbase','RL','右底幹',.221,.201,[[-1.83,-2.97,-.71],[-2.05,-3.38,-.72]],'RL');
-branch('Rbase2','Rbase','右底幹',.194,.184,[[-2.32,-3.81,-.72]],'RL');
-branch('R910','Rbase2','右 B9＋10',.16,.135,[[-2.54,-4.16,-.92],[-2.76,-4.55,-1.18]],'RL');
-branch('L','T','左主気管支',.354,.31,[[.55,-.66,-.13],[1.21,-1.22,-.29],[1.88,-1.68,-.44]],'',10);
-branch('LU','L','左上葉支',.254,.212,[[2.18,-1.49,-.03],[2.46,-1.28,.34]],'LU',2);
-branch('Lsup','LU','左上区支',.192,.172,[[2.48,-.83,.38],[2.53,-.47,.40]],'LU');
+branch('RL','RI','右下葉支',.264,.241,[[-1.545,-2.47,-0.6]],'RL',1);
+branch('Rbase','RL','右底幹',.221,.201,[[-1.63,-2.68,-0.681],[-1.75,-2.98,-0.665],[-1.846,-3.18,-0.688]],'RL');
+branch('Rbase2','Rbase','右底幹',.194,.184,[[-1.905,-3.293,-0.69],[-1.933,-3.417,-0.706],[-1.989,-3.535,-0.772]],'RL');
+branch('R910','Rbase2','右 B9＋10',.16,.135,[[-2.078,-3.715,-0.881],[-2.214,-3.887,-1.102],[-2.312,-4.106,-1.263]],'RL');
+branch('L','T','左主気管支',.354,.31,[[.495,-.64,-.212],[1.106,-1.155,-.364],[1.765,-1.605,-.412]],'',10);
+branch('LU','L','左上葉支',.254,.212,[[2.095,-1.50,-.062],[2.405,-1.28,.276]],'LU',2);
+branch('Lsup','LU','左上区支',.192,.172,[[2.46,-.83,.34],[2.53,-.47,.40]],'LU');
 branch('Lling','LU','左舌区支',.175,.148,[[2.81,-1.68,.97],[3.15,-2.10,1.56]],'LU');
-branch('LL','L','左下葉支',.26,.224,[[2.03,-2.01,-.68],[2.13,-2.37,-.81]],'LL',3);
-branch('Lbase','LL','左底幹',.211,.185,[[2.31,-3.01,-.88],[2.48,-3.64,-.84]],'LL');
-branch('L910','Lbase','左 B9＋10',.159,.138,[[2.65,-4.09,-1.06],[2.76,-4.47,-1.33]],'LL');
+branch('LL','L','左下葉支',.26,.224,[[1.97,-2.01,-.665],[2.13,-2.37,-.81]],'LL',3);
+branch('Lbase','LL','左底幹',.211,.185,[[2.347,-2.828,-.843],[2.493,-3.253,-.813]],'LL');
+branch('L910','Lbase','左 B9＋10',.159,.138,[[2.623,-3.639,-1.133],[2.72,-4.039,-1.393]],'LL');
 // 区域支とその先。小枝は方向を読み取るための模式的延長で、個人の末梢分岐を再現しない。
-// 亜区域支は図Ⅲ-1-8および枝読み術 p.11 の例。さらに末梢の分岐は模式的。
+// 亜区域支は図Ⅲ-1-8および『末梢病変を捉える 気管支鏡“枝読み”術』の「気管支外観図」の例。さらに末梢の分岐は模式的。
 const peripheral={
  'RB3-1':[-2.09,-.19,2.49], 'LB8-1':[2.17,-5.83,.09],
  'RB1-0':[-1.69,2.67,-1.1], 'RB1-1':[-3.42,2.12,.54],
  'RB2-1':[-3.85,.71,-1.78], 'RB3-0':[-3.58,-.15,2.48],
  'RB4-0':[-4.62,-2.10,1.93], 'RB5-1':[-2.82,-3.91,2.95],
- 'RB6-1':[-3.65,-2.42,-2.83], 'RB8-0':[-4.03,-5.46,1.33],
- 'RB9-1':[-5.28,-5.91,-1.49],'RB10-0':[-1.79,-6.37,-2.64],
+ 'RB6-1':[-3.65,-2.42,-2.83], 
  'LB1+2-0':[1.72,2.46,.34], 'LB1+2-1':[3.70,1.85,-.91],
  'LB1+2-2':[3.80,1.01,-1.60],'LB3-2':[2.37,.37,2.27],
  'LB5-0':[2.91,-3.90,3.17],'LB6-1':[3.79,-2.28,-2.96],
- 'LB8-0':[4.39,-5.43,1.33],'LB9-0':[5.28,-5.63,-.24],
+ 'LB8-0':[4.46,-5.43,1.33],'LB9-0':[5.28,-5.63,-.24],
  'LB10-0':[1.76,-6.39,-2.99]
 };
 function seg(parent,num,mid,end,tips){
@@ -191,11 +251,11 @@ function seg(parent,num,mid,end,tips){
  const label=side==='L'&&num===4?'上舌':side==='L'&&num===5?'下舌':names[code];
  // 亜区域支の起点を区域支の中心線に沿って近位へ。末梢端は固定。
  const guide=new THREE.CatmullRomCurve3([byId.get(parent).cl.at(-1),V(...mid),V(...end)]);
- const tight=['RB1','RB8','RB10'].includes(key);mid=guide.getPointAt(.37).toArray();end=guide.getPointAt(tight ? .80 : .72).toArray();
+ const tight=key==='RB1';mid=guide.getPointAt(.37).toArray();end=guide.getPointAt(tight ? .80 : .72).toArray();
  const p=branch(key,parent,code+' '+label+'区域支',(num===6||num==='1+2') ? .162 : .146,.103,[mid,end],g);
  p.segment=key;
  tips.forEach((tip,i)=>{
-  const order=({RB5:'ba',LB5:'ba',RB10:'cba',LB10:'cba'})[key]||'abc';
+  const order=({RB5:'ba',LB5:'ba',LB10:'cba'})[key]||'abc';
   const subCode=code+order[i];
   const v=V(...tip),o=p.cl.at(-1),d=v.clone().sub(o);
   const a=o.clone().addScaledVector(d,peripheral[key+'-'+i] ? .25 : .43).addScaledVector(o.clone().sub(V(...mid)).normalize(),.10);
@@ -216,19 +276,46 @@ seg('RU',2,[-2.34,-.54,-.92],[-2.82,-.31,-1.65],[[-2.95,.93,-2.49],[-4.05,.02,-2
 seg('RU',3,[-2.29,-.90,.66],[-2.70,-1.05,1.45],[[-4.25,-.78,2.06],[-2.84,-1.41,2.89]]);
 seg('RM',4,[-2.90,-2.72,1.46],[-3.55,-2.70,1.96],[[-4.70,-2.49,2.22],[-4.24,-3.17,2.87]]);
 seg('RM',5,[-2.04,-2.98,1.72],[-2.05,-3.20,2.38],[[-1.61,-3.64,3.13],[-2.83,-3.28,3.31]]);
-seg('RL',6,[-1.84,-2.34,-1.54],[-2.40,-1.96,-2.37],[[-2.61,-1.08,-3.18],[-3.39,-1.78,-3.14],[-2.70,-2.82,-3.53]]);
-seg('Rbase',7,[-1.59,-3.96,-.67],[-1.34,-4.54,-.50],[[-1.54,-5.71,.14],[-1.21,-5.68,-1.39]]);
-seg('Rbase2',8,[-2.63,-4.43,.19],[-2.97,-5.05,.96],[[-3.90,-5.90,1.89],[-2.64,-5.54,2.35]]);
-seg('R910',9,[-3.51,-4.94,-1.07],[-4.15,-5.29,-.75],[[-5.04,-5.88,.31],[-4.80,-6.51,-1.52]]);
-seg('R910',10,[-2.76,-5.14,-1.85],[-2.68,-5.81,-2.32],[[-2.37,-6.85,-3.06],[-3.06,-6.97,-2.75],[-3.32,-6.15,-3.57]]);
+seg('RL',6,[-1.8,-2.382,-1.508],[-2.241,-2.133,-2.342],[[-2.61,-1.08,-3.18],[-3.39,-1.78,-3.14],[-2.70,-2.82,-3.53]]);
+// 右底区。親枝の終点から2個の制御点を経て末梢へ向かう三次ベジェ曲線。
+const basalBronchi={
+ 'RB7':[[-1.667,-3.516,-0.53],[-1.453,-3.762,-0.45],[-1.458,-4.09,-0.401]],
+ 'RB7a':[[-1.451,-4.494,-0.281],[-1.499,-4.889,-0.037],[-1.435,-5.288,0.229]],
+ 'RB7b':[[-1.404,-4.48,-0.616],[-1.205,-4.986,-0.973],[-1.13,-5.502,-1.28]],
+ 'RB8':[[-2.217,-3.72,-0.442],[-2.515,-3.761,0.114],[-2.981,-3.869,0.632]],
+ 'RB8a':[[-3.27,-3.966,0.96],[-3.533,-4.117,1.132],[-3.849,-4.253,1.34]],
+ 'RB8a-0':[[-4.25,-4.392,1.552],[-4.68,-4.501,1.77],[-4.976,-4.694,1.94]],
+ 'RB8a-1':[[-4.106,-4.491,1.444],[-4.106,-4.959,1.614],[-4.381,-5.287,1.711]],
+ 'RB8b':[[-3.143,-4.176,1.123],[-3.105,-4.817,1.835],[-3.158,-5.227,2.29]],
+ 'RB9':[[-2.59,-4.332,-1.286],[-2.973,-4.552,-1.072],[-3.478,-4.818,-0.944]],
+ 'RB9a':[[-3.994,-4.971,-0.667],[-4.51,-5.01,-0.224],[-4.967,-5.104,0.241]],
+ 'RB9b':[[-3.772,-5.033,-0.971],[-3.971,-5.384,-1.059],[-4.165,-5.659,-1.241]],
+ 'RB9b-0':[[-4.345,-5.92,-1.413],[-4.533,-6.322,-1.51],[-4.729,-6.601,-1.592]],
+ 'RB9b-1':[[-4.464,-5.817,-1.331],[-4.925,-5.947,-1.401],[-5.28,-6.04,-1.472]],
+ 'RB10':[[-2.433,-4.409,-1.508],[-2.457,-4.811,-1.922],[-2.522,-5.167,-2.088]],
+ 'RB10c':[[-2.493,-5.473,-2.308],[-2.351,-5.753,-2.492],[-2.328,-6.02,-2.553]],
+ 'RB10c-0':[[-2.292,-6.315,-2.639],[-2.307,-6.576,-2.804],[-2.326,-6.81,-2.912]],
+ 'RB10c-1':[[-2.19,-6.226,-2.582],[-1.996,-6.427,-2.614],[-1.817,-6.59,-2.612]],
+ 'RB10b':[[-2.59,-5.626,-2.195],[-2.994,-6.257,-2.53],[-3.2,-6.9,-2.7]],
+ 'RB10a':[[-2.822,-5.526,-2.582],[-3.083,-5.898,-3.139],[-3.354,-6.202,-3.602]]
+};
+for(const [id,points] of Object.entries(basalBronchi)){
+ const [,key,part,twig]=id.match(/^(RB(?:10|[789]))([abc]?)(-\d)?$/);
+ const parent=twig?key+part:part?key:{RB7:'Rbase',RB8:'Rbase2',RB9:'R910',RB10:'R910'}[key];
+ const r=twig?[.062,.038]:part?[.092,basalBronchi[id+'-0'] ? .072 : .052]:[.15,.112];
+ const label=part?(key.slice(1)+part+' 亜区域支'):(key.slice(1)+' '+names[key.slice(1)]+'区域支');
+ const p=branch(id,parent,label,r[0],r[1],points,'RL');
+ p.segment=key;
+ if(part)p.sub=key+part;
+}
 seg('Lsup','1+2',[2.68,.14,-.02],[2.80,.73,-.46],[[2.29,2.86,-.41],[3.29,2.31,-.95],[3.18,.50,-2.46]]);
 seg('Lsup',3,[2.94,-.28,1.03],[3.32,-.29,1.55],[[4.19,-.81,2.08],[2.95,-.87,2.91],[2.87,.98,2.09]]);
 seg('Lling',4,[3.56,-1.95,1.97],[3.89,-1.87,2.27],[[4.76,-1.43,2.38],[4.21,-2.19,3.04]]);
 seg('Lling',5,[3.27,-2.73,2.12],[3.36,-3.12,2.48],[[3.52,-4.12,3.08],[4.20,-3.66,2.94]]);
 seg('LL',6,[2.41,-2.13,-1.71],[2.74,-1.95,-2.41],[[2.59,-.94,-3.23],[3.65,-1.54,-3.04],[2.81,-2.89,-3.5]]);
-seg('Lbase',8,[2.78,-4.31,.01],[3.15,-5.08,.92],[[4.01,-5.98,1.71],[2.94,-5.96,2.24]]);
-seg('L910',9,[3.48,-4.89,-1.21],[4.05,-5.31,-.87],[[4.94,-6.07,.07],[4.50,-6.70,-1.66]]);
-seg('L910',10,[2.66,-5.14,-2.01],[2.54,-5.83,-2.5],[[1.92,-6.95,-2.6],[2.95,-7.14,-2.73],[3.25,-6.34,-3.52]]);
+seg('Lbase',8,[2.887,-3.701,.004],[3.346,-4.126,.949],[[4.01,-5.733,1.71],[2.94,-5.706,2.24]]);
+seg('L910',9,[3.451,-4.53,-1.195],[4.067,-4.984,-.906],[[4.94,-5.806,.07],[4.50,-6.636,-1.66]]);
+seg('L910',10,[2.692,-4.621,-2.009],[2.58,-5.51,-2.506],[[1.92,-6.95,-2.6],[2.95,-7.14,-2.73],[3.25,-6.162,-3.52]]);
 
 // 下葉支の膜様部は B6 分岐付近まで。左上葉入口では背側の壁を緩やかに丸める。
 function wall(id,u){
@@ -240,9 +327,16 @@ function wall(id,u){
 }
 
 // 近接する枝の距離場を起始部でのみ滑らかに接続する。背側の膜様部は等値面自体を平坦化。
-function skin(paths,vessel=false){
- const step=vessel?.052:.027,box=new THREE.Box3();
+const trachealDepth=.69;
+// 初期の連続生成中だけ作業領域を共用。各メッシュの断面番号は独立させる。
+const sliceCapacity=3*1024*1024;
+let startupSlices=new Float32Array(sliceCapacity);
+function skin(paths,vessel=false,withAtrium=false){
+ const atrial=vessel&&withAtrium;
+ const lungVessel=atrial||vessel&&[3,4,5].includes(paths[0].family);
+ const step=lungVessel?(paths[0].family===3 ? .026 : .027):vessel?.052:.027,box=new THREE.Box3();
  for(const p of paths)for(const v of p.cl)box.expandByPoint(v);
+ if(atrial)box.expandByPoint(V(-1.23,-4.05,-.76)).expandByPoint(V(1.66,-1.6,1.02));
  box.expandByScalar(1.06);
  const [nx,ny,nz]=box.getSize(V()).toArray().map(v=>Math.ceil(v/step)+1);
  const origin=box.min,plane=nx*ny,grid=p=>p.clone().sub(origin).divideScalar(step);
@@ -252,11 +346,16 @@ function skin(paths,vessel=false){
  const branches=paths.map(path=>{
    // 上大静脈系で中心線の端点を共有する合流部は、切断面を作らずにつなぐ。
    const lastIndex=path.cl.length-1;
-   const cutEnds=vessel?[0,lastIndex].filter(j=>path.family!==1||
+   const cutEnds=atrial?[]:lungVessel?(path.title==="肺動脈幹"?[0]:[]):vessel?[0,lastIndex].filter(j=>path.family!==1||
      !paths.some(q=>q!==path&&(q.cl[0].distanceToSquared(path.cl[j])<1e-10||q.cl.at(-1).distanceToSquared(path.cl[j])<1e-10))):[];
    const slices=Array.from({length:nz},()=>[]),start=grid(path.cl[0]);
-   const width=Math.min(.212,path.rs[0]*.72);
-   const limit=path.id==='T'?.69:.54, membranous=path.bands>0||/^[LR]base$/.test(path.id);
+   const width=Math.min(.212,path.rs[0]*(path.group==="RL"||path.group==="LL"||path.group==="LU" ? .90 : .72));
+   // 同じ起点で複数の枝を合成するときの膨らみを抑える。
+   const fork=path.group==='RL'||path.group==='LL'||path.group==='LU'||path.left||(lungVessel&&path.peripheral&&(path.family===5||path.family===7||/^(?:左)?A(?:[6-9]|10)/.test(path.title)));
+   const radius2=path.rs[0]**2;
+   const blendWidth=atrial&&!path.peripheral ? .218 : !lungVessel ? .14 : path.title==='左A6'||path.title==='左A1+2c' ? .221 : path.left ? Math.min(.173,path.rs[0]*.91) :
+     path.family===5||path.family===7||/^(?:左)?A(?:8|9|10)/.test(path.title) ? Math.min(.161,path.rs[0]*.82) : Math.min(.108,path.rs[0]*.59);
+   const limit=path.id==='T'?trachealDepth:.54, membranous=path.bands>0||/^[LR]base$/.test(path.id);
    for(let i=0;i<path.cl.length-1;i++){
      const a=grid(path.cl[i]),b=grid(path.cl[i+1]),d=b.clone().sub(a);
      const r=path.rs[i],dr=path.rs[i+1]-r, inv=1/d.lengthSq();
@@ -274,11 +373,49 @@ function skin(paths,vessel=false){
        const k=hash(x,y,z);if(!bins.has(k))bins.set(k,[]);bins.get(k).push(seg);
      }
    }
-   return {slices,start,width,limit,membranous,path,cutEnds};
+   return {slices,start,width,limit,membranous,path,cutEnds,fork,radius2,blendWidth};
  });
+ // 距離場の再走査では未補正の断面を復元する。値が1の区間は記録しない。
+ // 作業領域に収まらない断面は従来の計算に戻す。補正は各走査で別に適用。
+ const slicesBuffer=startupSlices??new Float32Array(sliceCapacity);
+ const ranges=new Int32Array(nz*2).fill(-1);
+ let cursor=0,full=false;
  function fill(z,base){
+  const slot=z*2,offset=ranges[slot];
+  if(offset>=0){
+   field.fill(1,base,base+plane);
+   for(let j=offset;j<ranges[slot+1];){
+    const start=slicesBuffer[j++],end=slicesBuffer[j++];
+    for(let k=start;k<end;k++)field[base+k]=slicesBuffer[j++];
+   }
+   return;
+  }
+  computeSlice(z,base);
+  if(full||plane>16777216)return;
+  const first=cursor;
+  for(let i=0;i<plane;){
+   if(field[base+i]===1){i++;continue}
+   const start=i;
+   while(i<plane&&field[base+i]!==1)i++;
+   if(cursor+2+i-start>slicesBuffer.length){full=true;return}
+   slicesBuffer[cursor++]=start;slicesBuffer[cursor++]=i;
+   for(let k=start;k<i;k++)slicesBuffer[cursor++]=field[base+k];
+  }
+  ranges[slot]=first;ranges[slot+1]=cursor;
+ }
+ function computeSlice(z,base){
   field.fill(1,base,base+plane);
-  for(const {slices,start,width,limit,membranous,path,cutEnds} of branches){
+  if(atrial&&Math.abs(origin.z+step*z-.14)<1.16){
+   for(let j=0;j<ny;j++){
+    const y=origin.y+j*step;
+    if(Math.abs(y+2.86)>1.43)continue;
+    for(let i=0;i<nx;i++){
+     const x=origin.x+i*step;
+     if(Math.abs(x-.22)<1.65)field[base+j*nx+i]=atrialDistance(x,y,origin.z+step*z);
+    }
+   }
+  }
+  for(const {slices,start,width,limit,membranous,path,cutEnds,fork,radius2,blendWidth} of branches){
    let count=0;
    for(const {a,d,r,dr,inv,lo,hi,back,i} of slices[z]){
     const dz=z-a.z;
@@ -312,7 +449,8 @@ function skin(paths,vessel=false){
      if(path.id==='T')field[base+k]=Math.max(b,(y-start.y)*step);
      else{
        const dist2=step*step*((x-start.x)**2+(y-start.y)**2+(z-start.z)**2);
-       const w=vessel?.14:width*(1-smooth(dist2,(width*2.6)**2,(width*4.5)**2));
+       const blend=vessel?blendWidth:width*(1-smooth(dist2,(width*2.6)**2,(width*4.5)**2));
+       const w=fork?blend*(.42+.58*smooth(dist2/radius2,.5,4.6)):blend;
        field[base+k]=Math.min(a,b)-(w>0?Math.max(0,w-Math.abs(a-b))**2/(4*w):0);
      }
    }
@@ -408,7 +546,50 @@ function skin(paths,vessel=false){
 
  const geo=new THREE.BufferGeometry();
  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(idx);geo.computeVertexNormals();
- if(vessel)return geo;
+ // 細い枝の格子に起因する光沢の段差を緩和。位置・選択用の属性は変えない。
+ if(!vessel||lungVessel){
+   const normals=geo.attributes.normal.array;
+   // 左葉間部は分岐の曲面に沿って法線を補間し、光沢の折れを減らす。
+   const leftPA=lungVessel&&paths[0].family===3;
+   for(let pass=0;pass<(leftPA?8:3);pass++){
+   sum.fill(0);
+   for(let i=0;i<idx.length;i++){
+     const a=3*idx[i],b=3*idx[i%3===2?i-2:i+1];
+     for(let j=0;j<3;j++)sum[a+j]+=normals[b+j]-normals[a+j];
+   }
+   for(let i=0;i<degree.length;i++){
+    const j=i*3;
+    if(pass!==0&&pos[j]<=1.52)continue;
+    let gain=.59;
+    if(pass>=3){
+      const d=Math.hypot(pos[j]-2.63,pos[j+1]+1.41,pos[j+2]+1.06);
+      if(d>=2.16)continue;
+      gain*=1-smooth(d,1.36,2.16);
+    }
+    for(let k=j;k<j+3;k++)normals[k]+=gain*sum[k]/degree[i];
+   }
+   geo.normalizeNormals();
+   }
+ }
+ if(vessel){
+  if(lungVessel){
+    const owners=new Uint16Array(pos.length/3);
+    for(let j=0;j<pos.length;j+=3){
+     const x=(pos[j]-origin.x)/step,y=(pos[j+1]-origin.y)/step,z=(pos[j+2]-origin.z)/step;
+     let gap=atrial?atrialDistance(pos[j],pos[j+1],pos[j+2]):Infinity;
+     if(atrial)owners[j/3]=65535;
+     for(const {a,d,r,dr,inv,path} of bins.get(hash(x>>3,y>>3,z>>3))||[]){
+      const dx=x-a.x,dy=y-a.y,dz=z-a.z;
+      const t=Math.min(1,Math.max(0,(dx*d.x+dy*d.y+dz*d.z)*inv));
+      const sd=step*Math.hypot(dx-t*d.x,dy-t*d.y,dz-t*d.z)-r-t*dr;
+      if(sd<gap){gap=sd;owners[j/3]=path.index}
+     }
+    }
+    geo.userData.owners=owners;
+    geo.setAttribute('area',new THREE.BufferAttribute(new Float32Array(owners.length),1));
+  }
+  return geo;
+ }
  const info=[], details=[], aNorm=geo.attributes.normal;
  for(let j=0;j<pos.length;j+=3){
    const x=(pos[j]-origin.x)/step,y=(pos[j+1]-origin.y)/step,z=(pos[j+2]-origin.z)/step;
@@ -445,6 +626,67 @@ function skin(paths,vessel=false){
 }
 
 // 断面の内縁、外縁、背側縁、腹側縁を補間。胸膜面と横隔膜面は同じ外周を共有。
+
+
+// +x は患者左、+y は頭側、+z は腹側。胸腔面を肺底と共有する。
+function domeY(x,z){
+ const r=Math.abs(x),sq=x=>x*x;
+ const right=Math.exp(-sq((x+3.07)/1.55)),left=Math.exp(-sq((x-3.25)/1.51));
+ const central=Math.exp(-sq((x-.72)/1.45)-sq((z-1.85)/1.4));
+ return -6.30-.18*Math.tanh(x/1.55)+.175*right+.07*left-.069*z*z+.167*z
+   -smooth(-z,.58,2.03)*(.16+.332*Math.exp(-sq((x+.66)/.99)))
+   -.115*sq(Math.max(0,r-3.04))+.034*central;
+}
+function muscularSheet(){
+ const xyz=[],rgb=[],faces=[],lut=new Map(),rim=new Map();
+ // 楕円を各管の中心と走行に合わせ、外縁・三つの開口部とも上下をつなぐ。
+ const holes=[[-18,0,.49,.485], [13,-12,.474,.51], [10,-38,.468,.458]];
+ const fibre=new THREE.Color(0xb96957),sinew=new THREE.Color(0xe5c6a1),tint=new THREE.Color();
+ function vertex(i,j){
+  const key=i+300*j;
+  if(lut.has(key))return lut.get(key);
+  let x=i/20,z=j/20;
+  for(const [a,b,r,s] of holes){
+   const u=i-a,v=j-b,d=Math.max(Math.abs(u),Math.abs(v));
+   if(d>=13)continue;
+   const k=(13-d)/4,h=Math.hypot(u,v);
+   x=a/20+k*u/h*r+(1-k)*u/d*.65;z=b/20+k*v/h*s+(1-k)*v/d*.65;
+  }
+  const t=Math.max(Math.abs(i)/134,Math.abs(j)/96);
+  if(t>.28){
+   const q=Math.pow(Math.abs(i/134)**2.92+Math.abs(j/96)**2.92,1/2.92);
+   const k=1+(t/q-1)*smooth(t,.28,1);
+   x*=k;z*=k;
+   // 前方を絞り、後方の正中に浅い切れ込みを設ける。
+   x*=1-.085*smooth(z,.15,4.8)*smooth(t,.58,1);
+   z+=1.63*Math.exp(-((x/1.60)**2))*smooth(-z,2.68,5.36);
+  }
+  const y=domeY(x,z),id=xyz.length/3;
+  lut.set(key,id);
+  const wing=Math.hypot((Math.abs(x)-2.18)/1.55,(z-.4)/2.19);
+  const centre=Math.hypot((x-.37)/2.39,(z-1.43)/1.85);
+  const angle=Math.atan2(z-.41,x*.76);
+  const line=.055*Math.sin(68*angle+1.2*Math.sin(3*z)+x)+.031*Math.sin(124*angle-.78*x+z);
+  const tendon=1-smooth(Math.min(wing,centre)+line,.64,1.09);
+  const shade=.92+.071*Math.sin(x*4-z*.9)+line*(1-.72*tendon);
+  tint.copy(fibre).lerp(sinew,tendon).multiplyScalar(shade);
+  xyz.push(x,y,z,x,y-.071-.043*(1-tendon),z);
+  rgb.push(tint.r,tint.g,tint.b,tint.r*.88,tint.g*.88,tint.b*.88);
+  return id;
+ }
+ function edge(a,b){if(!rim.delete(b*200000+a))rim.set(a*200000+b,[a,b])}
+ for(let i=-134;i<134;i++)for(let j=-96;j<96;j++){
+  if(holes.some(([a,b])=>Math.max(Math.abs(i+.5-a),Math.abs(j+.5-b))<9))continue;
+  const a=vertex(i,j),b=vertex(i,j+1),c=vertex(i+1,j+1),d=vertex(i+1,j);
+  faces.push(a,b,c,a,c,d,a+1,c+1,b+1,a+1,d+1,c+1);
+  edge(a,b);edge(b,c);edge(c,d);edge(d,a);
+ }
+ for(const [a,b] of rim.values())faces.push(b,a,a+1,b,a+1,b+1);
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(xyz,3));
+ g.setAttribute('color',new THREE.Float32BufferAttribute(rgb,3));
+ g.setIndex(faces);g.computeVertexNormals();return g;
+}
 
 const outline=[
  [4.23,2.25,2.25,-.63,-.63],
@@ -517,17 +759,27 @@ function pleura(side){
 
 const $=id=>document.getElementById(id),view=$('view');
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.25,130);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,stencil:true,powerPreference:'high-performance'});
 renderer.setClearColor(0,0);renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));
 view.prepend(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.minDistance=3;controls.maxDistance=85;controls.zoomSpeed=.85;
 const size=new THREE.Vector2(),depth=new THREE.WebGLRenderTarget(1,1);
 depth.depthTexture=new THREE.DepthTexture(1,1,THREE.UnsignedIntType);
-const uniforms={zBuffer:{value:depth.depthTexture},pixels:{value:size},clipPlanes:{value:new THREE.Vector2(camera.near,camera.far)},lens:{value:1},focus:{value:0},density:{value:.30}};
+const uniforms={nodeZones:{value:[new THREE.Vector4(0,0,0,0),new THREE.Vector4(0,0,0,0)]},nodeLightMix:{value:0},zBuffer:{value:depth.depthTexture},pixels:{value:size},clipPlanes:{value:new THREE.Vector2(camera.near,camera.far)},lens:{value:1},focus:{value:0},density:{value:.30}};
 const shared=`
  varying vec3 point,eye,norm;
- uniform float density,focus;
+ uniform float density,focus,nodeLightMix;
+ uniform vec4 nodeZones[2];
+ vec3 localLight(vec3 rgb){
+   if(nodeLightMix<=0.)return rgb;
+   float glow=0.;
+   for(int i=0;i<2;i++){
+     vec4 z=nodeZones[i];
+     if(z.w>0.)glow=max(glow,1.-smoothstep(.14,1.,length(point-z.xyz)*z.w));
+   }
+   return mix(rgb,vec3(1.,.91,.60),.43*glow*nodeLightMix);
+ }
  uniform sampler2D zBuffer;
  uniform vec2 pixels,clipPlanes;
  uniform float lens;
@@ -565,6 +817,22 @@ const shared=`
     float highlight(vec3 n,vec3 v,vec3 l,float gloss){
       return pow(max(0.,dot(n,normalize(v+l))),gloss);
     }
+    // 既存の粒状模様と接触陰影を再利用し、鏡面反射だけに微細な傾きを加える。
+    vec3 finishTissue(vec3 rgb,vec3 under,vec3 n,vec3 v,float grain,float ao,float strength,float sheen,float strong){
+      vec3 lamp=normalize(vec3(-.25,.31,1.));
+      float film=clamp(dot(n,v),0.,1.);
+      float keyLight=max(0.,dot(n,lamp));
+      vec3 du=dFdx(eye),dv=dFdy(eye),ts=cross(dv,n),bt=cross(n,du);
+      float denom=dot(du,ts);
+      vec3 micro=(ts*dFdx(grain)+bt*dFdy(grain))*sign(denom)/max(1.e-8,abs(denom));
+      vec3 wet=normalize(n-strength*micro*mix(.48,1.,strong));
+      float lobe=highlight(wet,v,lamp,58.)*.34+highlight(wet,v,lamp,230.)*.87;
+      vec3 soft=under*(.41+.67*keyLight+.10*grain)+under*vec3(.16,.05,.04)*(1.-film);
+      soft*=mix(vec3(.43,.29,.30),vec3(1.),ao);
+      rgb=mix(rgb,soft,mix(.19,.64,strong));
+      rgb+=sheen*vec3(1.,.96,.91)*(mix(.34,.71,strong)*lobe+.07*pow(1.-film,3.));
+      return rgb*mix(1.,1.06-.19*dot(eye.xy,eye.xy)/max(.01,eye.z*eye.z*.18),strong);
+    }
 
 `;
 const vertex=`
@@ -593,7 +861,7 @@ const airwayShader=shared+`
  varying vec4 ridges;
  varying float emphasis;
  void main(){
-   
+
    vec3 v=normalize(-eye),n=normalize(norm),p=point;
    float ao=contact(n);
    float facing=clamp(dot(n,v),0.,1.);
@@ -621,6 +889,8 @@ const airwayShader=shared+`
    lit*=mix(vec3(.28,.16,.18),vec3(1.),ao);
    lit*=.87+.13*smoothstep(.08,.38,facing);
    lit*=.98+.055*clamp(p.z,-2.,2.);
+   vec3 tissue=finishTissue(lit,mix(pale,vec3(.94,.58,.53),.18),n,v,(b-.5)*.63+(c-.5)*.37,ao,.0012,.56,1.);
+   lit=mix(tissue,lit,emphasis);
    if(p.y>5.585){
       vec2 d=(p.xz-vec2(.03,.27))/.51;
       float r=max(length(d),-d.y/.69);
@@ -628,7 +898,7 @@ const airwayShader=shared+`
    }
    lit=mix(lit,lit*vec3(.49,.61,.68),focus*(1.-emphasis));
    lit+=vec3(.09,.046,.002)*emphasis;
-   gl_FragColor=vec4(lit,1.);
+   gl_FragColor=vec4(localLight(lit),1.);
  }`;
 const lungShader=shared+`
  uniform float side;
@@ -670,33 +940,85 @@ const tree=new THREE.Mesh(geometry,new THREE.ShaderMaterial({uniforms,vertexShad
 scene.add(tree);
 const depthMat=new THREE.ShaderMaterial({uniforms,vertexShader:vertex,fragmentShader:'varying vec3 point;void main(){gl_FragColor=vec4(1.);} '});
 
-// 座標・径は模式値。分枝型や心膜反転部の細部は要確認。
+// 座標・径は表示用の模式値。
 const lines=[];
+// 制御点指定の枝は、親との接点と末梢の位置を動かさずに補間する。
+const curvedBasalVessels=new Set(["総肺底静脈","V8+9","V8","V8a","V8b","V9","V9a","V9b","V10","V10a","V10b","V10c","V7","V6","V6b+c","V6b","V6c","A8","A9+10","A9","A10","A8a","A8b","A9a","A9b","A10a","A10b","A10c"]);
 function tube(family,title,r,end,points){
- const curve=new THREE.CatmullRomCurve3(points.map(p=>V(...p)));
- const cl=curve.getSpacedPoints(Math.ceil(curve.getLength()/.135));
- lines.push({id:'v'+lines.length,index:lines.length,cl,rs:cl.map((p,i)=>r+(end-r)*i/(cl.length-1)),family,title});
+ const basal=points.length===4&&(curvedBasalVessels.has(title)||title==='左下肺静脈'||title==='左上肺静脈');
+ const control=points.map(p=>V(...p));
+ const curve=basal?new THREE.CubicBezierCurve3(...control):new THREE.CatmullRomCurve3(control);
+ const cl=curve.getSpacedPoints(Math.ceil(curve.getLength()/(basal ? .038 : [6,7].includes(family)||title==='左肺動脈' ? .049 : .135)));
+ if(!basal&&(family===3||[4,5,6,7].includes(family))){
+  const passes=[6,7].includes(family)||title==="左肺動脈"?12:/^V[0-9]+[abct]$/.test(title)?2:title==='A7'?7:family===3?4:5;
+  for(let n=0;n<passes;n++){
+   const old=cl.map(v=>v.clone());
+   for(let j=1;j<cl.length-1;j++)cl[j].multiplyScalar(.5).addScaledVector(old[j-1],.25).addScaledVector(old[j+1],.25);
+  }
+ }
+ // 肺門側の接線を引き継ぎ、葉間部の曲線へ接続する。
+ if(title==="左肺動脈"){
+  const i=cl.findIndex(v=>v.z<-.24);
+  const start=cl[i],p=start.clone().addScaledVector(cl[i+1].clone().sub(cl[i-1]).normalize(),0.735);
+  const turn=new THREE.CubicBezierCurve3(start,p,V(2.226,-1.21,-.732),V(2.534,-1.81,-.742));
+  cl.splice(i,cl.length-i,...turn.getSpacedPoints(cl.length-1-i));
+  // 左主気管支を越える弧を内下方へ寄せ、起始部・葉間部の接線を保つ。
+  for(const v of cl){
+   const f=smooth(-v.z,-.10,.49)*(1-smooth(-v.y,.79,1.28));
+   v.x-=.078*f;v.y-=.062*f;
+  }
+  // 分岐点から左A3の手前だけを持ち上げ、葉間部への接線は維持する。
+  const root=cl[0];
+  for(const v of cl){
+   const t=Math.min(1,v.distanceTo(root)/.88);
+   v.y+=(.138*6.75+.033*16*t)*t*(1-t)*(1-t);
+  }
+ }
+ // 弓頂から峡部を滑らかにつなぎ、動脈管索の付着部付近で高さの変化を小さくする。
+ if(title==='大動脈'){
+  const center=V(1,.78,.49);
+  for(const v of cl){
+   const u=Math.min(1,v.distanceTo(center)/1.81);
+   const a=Math.min(1,Math.hypot(v.x-1.18,v.y-.755,v.z+.03)/1.04);
+   v.y+=.072*(1-a*a)**3-.109*(1-u*u)**3;
+   // 弓の下縁を頭側へ移し、上行部と下行部へ滑らかにつなぐ。
+   const crest=Math.exp(-(((v.z+.29)/.82)**2));
+   v.y+=.238*crest*smooth(v.x,.23,1.05)*smooth(v.y,-.03,.54);
+  }
+ }
+ if(title==='左反回神経'){
+  const ease=THREE.MathUtils.smoothstep;
+  for(const v of cl)v.y-=.054*ease(v.x,.48,.99)*(1-ease(v.y,.24,cl[0].y));
+ }
+ // 合流部の径を保ち、末梢に向けて連続的に細くする。座標・径は描画用の模式値。
+ const rs=cl.map((p,i)=>{
+  const t=i/(cl.length-1);
+  if(family!==4&&family!==5)return r+(end-r)*t;
+  const u=t*(.36+.64*t);
+  return r+(end-r)*u;
+ });
+ lines.push({id:'v'+lines.length,index:lines.length,cl,rs,family,title});
 }
 // 上行、弓部、下行を一続きにする。
-tube(0,'大動脈',.565,.405,[[-.12,-2.86,1.54],[-.33,-1.6,1.68],[-.32,-.24,1.51],[.14,.48,1.23],[.94,.78,.61],[1.22,.755,-.16],[1.24,.48,-.93],[1.12,-.23,-1.51],[1.02,-1.26,-1.71],[.87,-3.68,-1.97],[.46,-7.35,-1.88]]);
+tube(0,'大動脈',.565,.405,[[-.12,-2.86,1.54],[-.33,-1.6,1.68],[-.32,-.24,1.51],[.14,.48,1.23],[.94,.78,.61],[1.22,.755,-.16],[1.24,.48,-.93],[1.075,-.23,-1.495],[.887,-1.34,-1.662],[.837,-3.68,-1.962],[.46,-7.35,-1.88]]);
 tube(0,'腕頭動脈',.27,.234,[[-.062,.271,1.356],[-.413,1.09,1.032],[-.719,1.597,.833],[-.964,2.015,.623]]);
 tube(0,'左総頸動脈',.186,.167,[[.327,.596,1.112],[.272,1.356,.977],[.544,2.47,.662],[.73,4.95,.38]]);
 tube(0,'左鎖骨下動脈',.217,.18,[[.731,.742,.816],[.807,1.348,.786],[1.103,1.894,.34],[1.266,2.44,.064],[1.401,2.938,.102],[1.672,3.256,.457],[2.246,3.334,.979],[3.114,3.086,1.22],[3.927,2.613,1.427]]);
 tube(1,'上大静脈',.39,.44,[[-1.207,.556,1.515],[-1.30,.06,1.445],[-1.38,-1.02,1.39],[-1.28,-2.98,1.46]]);
 tube(1,'右腕頭静脈',.31,.26,[[-1.207,.556,1.515],[-1.353,1.18,1.457],[-1.438,1.794,1.356]]);
 tube(1,'左腕頭静脈',.312,.266,[[-1.207,.556,1.515],[-.775,1.004,1.746],[-.145,1.348,1.835],[.544,1.503,1.611],[1.03,1.651,1.329],[1.205,1.781,1.204]]);
-tube(1,'奇静脈・奇静脈弓',.21,.145,[[-1.285,.16,1.456],[-1.32,.44,.52],[-1.22,.42,-.52],[-1.09,-.48,-1.42],[-.85,-2.2,-1.95],[-.61,-7.18,-2.11]]);
+tube(1,'奇静脈・奇静脈弓',.21,.145,[[-1.285,.16,1.456],[-1.32,.44,.52],[-1.22,.42,-.52],[-.883,-.39,-1.277],[-.40,-1.31,-1.60],[-.324,-2.66,-1.759],[-.358,-4.25,-1.965],[-.61,-7.18,-2.11]]);
 tube(1,'右内頸静脈',.249,.222,[[-1.438,1.794,1.356],[-1.514,2.96,1.225],[-1.602,4.39,1.112]]);
 tube(1,'左内頸静脈',.249,.222,[[1.205,1.781,1.204],[1.252,2.033,1.112],[1.274,2.94,.948],[1.315,4.39,.74]]);
 tube(2,'下大静脈',.43,.41,[[-.84,-4.66,.28],[-.91,-5.84,.08],[-.88,-7.08,-.1]]);
-tube(3,'肺動脈幹',.535,.414,[[.84,-3.18,2.13],[1.04,-2.03,1.84],[.996,-1.04,1.243],[.895,-.681,.952],[.805,-.49,.712]]);
-tube(3,'右肺動脈',.376,.292,[[.805,-.49,.712],[.397,-.589,.715],[-.18,-.8,.698],[-1.12,-1.18,.56],[-1.91,-1.58,.21],[-2.18,-1.83,-.14]]);
-tube(3,'左肺動脈',.376,.293,[[.805,-.49,.712],[1.154,-.399,.427],[1.442,-.387,.035],[1.69,-.49,-.43],[1.91,-.91,-.83],[2.09,-1.58,-1.24]]);
-tube(4,'右上肺静脈',.29,.21,[[-.42,-3.44,.51],[-1.21,-2.65,.49],[-1.92,-2.04,.82]]);
-tube(5,'右下肺静脈',.272,.205,[[-.37,-3.91,.01],[-1.04,-3.58,-.32],[-1.57,-3.26,-.94]]);
-tube(6,'左上肺静脈',.28,.21,[[.92,-3.29,.68],[1.74,-2.59,.84],[2.41,-2.04,.52]]);
-tube(7,'左下肺静脈',.27,.205,[[.82,-3.99,-.04],[1.54,-3.57,-.51],[2.02,-3.32,-1.13]]);
-// 心嚢を高さごとの楕円で近似。心腔、心筋、冠動脈は省略。
+tube(3,'肺動脈幹',0.535,0.414,[[0.84,-3.18,2.13],[1.04,-2.03,1.84],[0.99,-1.34,1.31],[0.925,-0.998,0.988],[0.805,-0.872,0.712]]);
+tube(3,'右肺動脈',0.401,0.327,[[0.805,-0.872,0.712],[0.38,-1.003,0.74],[-0.22,-1.12,0.704],[-0.86,-1.183,0.665],[-1.3,-1.226,0.54],[-1.7,-1.359,0.357],[-2.025,-1.615,0.156],[-2.15,-1.885,0.044]]);
+tube(3,'左肺動脈',0.38,0.305,[[0.805,-0.872,0.712],[1.129,-0.68,0.542],[1.488,-0.534,0.135],[1.833,-0.682,-0.38],[2.099,-0.922,-0.856],[2.37,-1.25,-1.161],[2.615,-1.746,-1.224]]);
+tube(4,'右上肺静脈',0.412,0.268,[[-0.34,-2.38,0.284],[-0.71,-2.27,0.44],[-1.15,-2.164,0.524],[-1.61,-2.067,0.657],[-2.04,-1.877,1.005]]);
+tube(5,'右下肺静脈',0.438,0.332,[[-0.385,-3.235,-0.016],[-0.728,-3.215,-0.246],[-1.113,-3.29,-0.823],[-1.49,-3.408,-1.278]]);
+tube(6,'左上肺静脈',0.384,0.284,[[0.868,-2.095,0.254],[1.302,-1.714,.185],[1.617,-1.435,.271],[1.862,-1.143,.499]]);
+tube(7,'左下肺静脈',0.4,0.286,[[0.84,-2.87,-0.244],[1.147,-2.865,-0.32],[1.476,-2.812,-0.475],[1.69,-2.725,-0.698]]);
+// 心嚢を高さごとの楕円で近似。左房の外面は別途形成し、心筋の厚さと冠動脈は省略。
 const sacCurve=new THREE.CatmullRomCurve3([
  [0,.29,1.43],[.66,.12,1.46],[1.13,-.19,1.45],[1.61,-1.02,1.45],[1.78,-1.84,1.51],[1.89,-2.91,1.52],[2.18,-4.14,1.67],[2.20,-5.38,2.09],[2.04,-6.03,1.98],[1.52,-6.26,1.59],[0,-6.32,1.56]
 ].map(p=>V(...p)));
@@ -719,23 +1041,61 @@ function sacGeometry(){
 }
 
 // 右 -X、頭側 +Y、腹側 +Z。径は視認性優先の模式値。
-tube(9,'食道',.34,.36,[[.12,5.38,-.63],[.11,3.25,-.69],[.02,1.48,-.79],[-.09,.04,-.87],[-.16,-1.67,-.97],[-.1,-3.28,-1.08],[.09,-4.88,-1.15],[.45,-6.06,-.86],[.94,-7.23,-.24]]);
+tube(9,'食道',.34,.36,[[.12,5.38,-.63],[.11,3.25,-.69],[.02,1.48,-.79],[-.066,.345,-.855],[.042,-.29,-.91],[.196,-1.29,-.977],[.06,-2.47,-1.062],[-.069,-3.35,-1.089],[.09,-4.88,-1.15],[.45,-6.06,-.86],[.94,-7.23,-.24]]);
 tube(10,'右迷走神経',.052,.052,[[-1.27,5.18,.54],[-1.275,3.704,.634],[-1.259,2.656,.765],[-1.291,2.059,.837],[-1.246,1.675,.629],[-1.022,1.418,.128],[-.86,.66,-.44],[-.82,-.18,-.78],[-.82,-.76,-.93],[-.73,-1.87,-1.2],[-.52,-2.86,-1.19],[-.42,-3.79,-1.27],[-.11,-4.71,-1.49],[.25,-5.8,-1.32],[.73,-7.08,-.75]]);
 tube(11,'左迷走神経',.052,.052,[[1.11,4.67,.25],[1.05,3.25,.33],[1.307,2.06,.602],[1.517,1.27,.66],[1.626,.84,.678],[1.74,.48,.214],[1.82,.23,-.315],[1.83,.02,-.90],[1.73,-.59,-1.39],[1.64,-1.44,-1.58],[1.41,-2.32,-1.44],[.96,-2.88,-1.19],[.36,-3.55,-.99],[.23,-4.17,-.81],[.22,-4.86,-.78],[.52,-6.03,-.48],[.93,-7.08,.11]]);
-function rimRoute(side){
- const result=[];
- for(let j=0;j<sacRings.length;j+=3){
-  const {x,y,z,rx,rz}=sacRings[j];
-  if(y> -2.96||y< -6.04)continue;
-  const angle=side<0?.38-.92*smooth(-y,3,6.2):.53-.28*smooth(-y,3,6.2);
-  const dx=side*(rx+.112)*Math.cos(angle);
-  result.push([x+dx,y,z+(rz+.112)*Math.sin(angle)+.22*dx]);
- }
- return result;
-}
-tube(12,'右横隔神経',.056,.056,[[-1.932,4.57,1.01],[-1.889,3.42,1.117],[-1.868,2.662,.893],[-1.793,2.15,.718],[-1.94,1.64,.976],[-1.91,1.14,1.28],[-1.87,.33,1.46],[-1.91,-1.31,1.61],[-1.97,-2.31,1.57],...rimRoute(-1),[-1.42,-6.51,.68]]);
-tube(13,'左横隔神経',.056,.056,[[1.738,4.59,.959],[1.734,3.416,.969],[1.633,2.888,.736],[1.549,2.55,.659],[1.626,1.83,.764],[1.86,1.39,.925],[1.63,1.02,1.14],[1.48,.42,1.22],[1.74,-.9,1.50],[1.92,-2.13,2.26],...rimRoute(1),[2.73,-6.53,2.17]]);
+// 心嚢外面と周囲の血管の形に沿って調整した横隔神経の中心線。
+tube(12,'右横隔神経',.056,.056,[
+ [-1.98,4.57,1.05],[-1.975,4.438,1.052],[-1.971,4.306,1.053],[-1.965,4.173,1.055],
+ [-1.958,4.041,1.058],[-1.95,3.909,1.06],[-1.939,3.777,1.063],[-1.925,3.646,1.067],
+ [-1.908,3.514,1.072],[-1.891,3.382,1.074],[-1.879,3.25,1.068],[-1.876,3.119,1.05],
+ [-1.877,2.99,1.028],[-1.877,2.861,1.009],[-1.876,2.731,0.997],[-1.873,2.602,0.99],
+ [-1.87,2.472,0.989],[-1.867,2.342,0.995],[-1.864,2.213,1.006],[-1.861,2.084,1.022],
+ [-1.859,1.956,1.043],[-1.857,1.828,1.068],[-1.856,1.7,1.096],[-1.855,1.573,1.126],
+ [-1.854,1.446,1.158],[-1.854,1.318,1.19],[-1.853,1.191,1.223],[-1.853,1.063,1.255],
+ [-1.854,0.935,1.286],[-1.854,0.807,1.316],[-1.855,0.678,1.344],[-1.856,0.549,1.371],
+ [-1.858,0.419,1.395],[-1.859,0.29,1.417],[-1.861,0.159,1.436],[-1.863,0.028,1.453],
+ [-1.866,-0.103,1.467],[-1.869,-0.234,1.479],[-1.872,-0.365,1.489],[-1.876,-0.497,1.497],
+ [-1.881,-0.629,1.504],[-1.887,-0.76,1.51],[-1.893,-0.892,1.515],[-1.898,-1.024,1.519],
+ [-1.901,-1.155,1.523],[-1.901,-1.287,1.526],[-1.898,-1.419,1.528],[-1.895,-1.551,1.527],
+ [-1.893,-1.683,1.523],[-1.891,-1.817,1.517],[-1.888,-1.95,1.51],[-1.884,-2.083,1.505],
+ [-1.879,-2.216,1.5],[-1.873,-2.348,1.495],[-1.867,-2.48,1.491],[-1.861,-2.613,1.485],
+ [-1.855,-2.745,1.48],[-1.849,-2.876,1.473],[-1.842,-3.008,1.465],[-1.835,-3.14,1.456],
+ [-1.835,-3.271,1.444],[-1.844,-3.402,1.43],[-1.858,-3.532,1.413],[-1.868,-3.661,1.394],
+ [-1.867,-3.791,1.375],[-1.857,-3.92,1.355],[-1.842,-4.048,1.334],[-1.823,-4.176,1.31],
+ [-1.801,-4.302,1.286],[-1.775,-4.427,1.259],[-1.746,-4.551,1.232],[-1.715,-4.673,1.203],
+ [-1.681,-4.794,1.174],[-1.643,-4.913,1.146],[-1.603,-5.03,1.119],[-1.566,-5.148,1.089],
+ [-1.537,-5.27,1.055],[-1.516,-5.398,1.013],[-1.499,-5.529,0.968],[-1.481,-5.659,0.923],
+ [-1.46,-5.788,0.88],[-1.438,-5.916,0.839],[-1.414,-6.043,0.798],[-1.39,-6.169,0.759],
+ [-1.365,-6.294,0.719],[-1.34,-6.42,0.68]]);
+tube(13,'左横隔神経',.056,.056,[
+ [1.79,4.59,0.97],[1.785,4.456,0.968],[1.781,4.323,0.966],[1.776,4.189,0.964],
+ [1.77,4.056,0.961],[1.765,3.922,0.958],[1.758,3.789,0.955],[1.751,3.656,0.951],
+ [1.744,3.523,0.946],[1.737,3.39,0.939],[1.732,3.257,0.929],[1.729,3.124,0.917],
+ [1.727,2.991,0.906],[1.725,2.859,0.897],[1.723,2.726,0.89],[1.722,2.593,0.887],
+ [1.722,2.461,0.888],[1.722,2.329,0.893],[1.722,2.196,0.902],[1.721,2.065,0.915],
+ [1.72,1.934,0.931],[1.719,1.803,0.952],[1.715,1.672,0.975],[1.71,1.542,1.001],
+ [1.702,1.413,1.03],[1.693,1.283,1.059],[1.682,1.154,1.091],[1.67,1.026,1.122],
+ [1.656,0.897,1.155],[1.643,0.768,1.187],[1.628,0.639,1.219],[1.614,0.51,1.251],
+ [1.601,0.38,1.282],[1.588,0.251,1.312],[1.577,0.12,1.341],[1.567,-0.011,1.37],
+ [1.56,-0.142,1.397],[1.554,-0.274,1.423],[1.549,-0.407,1.449],[1.545,-0.542,1.473],
+ [1.541,-0.678,1.496],[1.535,-0.815,1.519],[1.533,-0.952,1.544],[1.54,-1.082,1.573],
+ [1.561,-1.207,1.609],[1.589,-1.327,1.648],[1.619,-1.448,1.688],[1.645,-1.57,1.729],
+ [1.665,-1.693,1.769],[1.678,-1.818,1.811],[1.685,-1.944,1.852],[1.687,-2.07,1.894],
+ [1.685,-2.196,1.937],[1.688,-2.322,1.981],[1.705,-2.446,2.026],[1.739,-2.564,2.075],
+ [1.789,-2.675,2.127],[1.85,-2.781,2.182],[1.914,-2.886,2.236],[1.977,-2.994,2.289],
+ [2.039,-3.106,2.338],[2.097,-3.224,2.383],[2.149,-3.347,2.423],[2.194,-3.476,2.456],
+ [2.231,-3.608,2.482],[2.261,-3.744,2.501],[2.285,-3.88,2.515],[2.308,-4.017,2.525],
+ [2.331,-4.152,2.534],[2.354,-4.288,2.54],[2.376,-4.423,2.543],[2.396,-4.559,2.543],
+ [2.414,-4.694,2.54],[2.428,-4.83,2.533],[2.44,-4.965,2.521],[2.447,-5.1,2.506],
+ [2.45,-5.234,2.487],[2.449,-5.367,2.464],[2.442,-5.5,2.438],[2.429,-5.63,2.407],
+ [2.406,-5.758,2.372],[2.377,-5.883,2.333],[2.344,-6.007,2.293],[2.311,-6.131,2.252],
+ [2.279,-6.255,2.211],[2.247,-6.38,2.17]]);
 // 食道表面に沿わせる。線の太さは表示用。
+for(const ph of lines.filter(l=>l.family===12||l.family===13)){
+ const tip=ph.cl.at(-1),delta=domeY(tip.x,tip.z)+.015-tip.y;
+ for(const q of ph.cl)q.y+=delta*smooth(-q.y,5.35,-tip.y);
+}
 const eso=lines.find(l=>l.family===9);
 for(const nerve of lines.filter(l=>l.family===10||l.family===11)){
  for(const p of nerve.cl){
@@ -762,24 +1122,202 @@ tube(14,'右反回神経',.044,.041,[vagalOrigin(10,2.14),[-1.349,1.868,.719],[-
 tube(15,'左反回神経',.044,.041,[vagalOrigin(11,.86),[1.556,.573,.716],[1.441,.335,.493],[1.294,.169,.298],[1.09,.137,.227],[.808,.176,.172],[.572,.303,.032],[.482,.659,-.248],[.435,1.42,-.324],[.417,2.48,-.31],[.446,3.93,-.27],[.465,5.37,-.237]]);
 
 
-tube(16,'ボタロー靱帯（動脈管索）',.099,.087,[[1.197,-.155,.39],[1.164,-.02,.418],[1.075,.146,.49],[.993,.266,.515],[.973,.39,.512]]);
-// 右上葉の詳細モデルと血管の配色を統一。
-const pa=[192/255,57/255,43/255],pv=[28/255,158/255,203/255];
-const vagus=[1.,.74,.16],phrenic=[1.,.94,.53];
-const palettes=[[.91,.30,.245],[.29,.56,.79],[.29,.56,.79],pa,pv,pv,pv,pv,[.93,.855,.747],[.82,.445,.455],vagus,vagus,phrenic,phrenic,[1.,.55,.12],[1.,.55,.12],[.96,.88,.70]];
+tube(16,'ボタロー靱帯（動脈管索）',.105,.105,[[1.114,-.245,.557],[1.1,-.119,.551],[1.049,.016,.535],[.999,.186,.52],[.977,.343,.512]]);
+// A案の血管・神経とB案の心嚢。
+const pa=[.77,.27,.23],pv=[.22,.55,.72];
+const vagus=[1.,.83,.43],phrenic=[1.,.85,.48];
+const palettes=[[.85,.34,.30],[.37,.54,.71],[.37,.54,.71],pa,pv,pv,pv,pv,[.89,.72,.56],[.82,.445,.455],vagus,vagus,phrenic,phrenic,vagus,vagus,[.96,.88,.70]];
+// 肺切除術 図1・2・14・15・55・56、呼吸器外科手術解剖イラスト 右肺手術の基本解剖 a・b
+// 分岐点の共有は接続を表す。方向・距離・径は描画用の模式値。
+const rightBranches=[
+ ['A1+3','右肺動脈',0.236,0.18,[[-1.48,-1.23,0.5],[-1.65,-1.02,0.74],[-1.89,-0.93,0.89]]],
+ ['A1','A1+3',.139,.065,[[-1.84,-.42,.67],[-1.94,.35,.3],[-2.10,1.23,.01],[-2.28,1.91,-.16]]],
+ ['A3','A1+3',.131,.062,[[-2.14,-1.12,1.13],[-2.53,-1.31,1.48],[-3.05,-1.36,1.92],[-3.69,-1.12,2.16]]],
+ ['A2','右肺動脈',.127,.062,[[-1.67,-1.60,.34],[-1.78,-1.41,-.05],[-2.02,-1.09,-.64],[-2.54,-.78,-1.42],[-3.2,-.38,-2.01]]],
+ ['葉間肺動脈','右肺動脈',0.304,0.232,[[-2.227,-2.251,-0.13],[-2.252,-2.726,-0.276],[-2.392,-3.228,-0.536]]],
+ ['A4+5','葉間肺動脈',.15,.115,[[-2.28,-2.09,-.12],[-2.35,-2.19,.36],[-2.29,-2.34,.91]]],
+ ['A4','A4+5',.102,.055,[[-2.97,-2.38,1.45],[-3.66,-2.44,1.96],[-4.14,-2.39,2.13]]],
+ ['A5','A4+5',.095,.051,[[-2.28,-2.62,1.54],[-2.30,-2.91,2.33],[-2.09,-3.18,2.91]]],
+ ['A6','葉間肺動脈',0.163,0.116,[[-2.25,-2.225,-0.13],[-2.362,-2.272,-0.72],[-2.384,-2.308,-1.232],[-2.45,-2.22,-1.775]]],
+ ['A6a','A6',0.087,0.041,[[-2.415,-1.955,-2.078],[-2.365,-1.44,-2.468],[-2.37,-1.116,-2.78]]],
+ ['A6b','A6',0.095,0.044,[[-2.792,-2.077,-2.082],[-3.23,-1.947,-2.45],[-3.743,-1.905,-2.72]]],
+ ['A6c','A6',0.079,0.041,[[-2.564,-2.467,-2.075],[-2.611,-2.63,-2.576],[-2.606,-2.764,-3.09]]],
+ ['A7','葉間肺動脈',0.1,0.046,[[-2.26,-2.816,-0.33],[-2.067,-3.215,-0.23],[-1.91,-3.91,-0.17],[-1.809,-4.54,-0.102],[-1.727,-5.16,0.083]]],
+ ['A8','葉間肺動脈',0.151,0.108,[[-2.716,-3.391,-0.314],[-3.181,-3.549,0.412],[-3.538,-3.73,0.831]]],
+ ['A8a','A8',0.096,0.046,[[-3.933,-3.746,1.154],[-4.326,-3.814,1.543],[-4.735,-3.889,1.816]]],
+ ['A8b','A8',0.086,0.042,[[-3.673,-3.86,1.311],[-3.505,-4.447,1.864],[-3.432,-5.221,2.18]]],
+ // 右底区では葉間部から背側へ回り、A10がB10の外側に沿うように制御点を置く。
+ ['A9+10','葉間肺動脈',0.216,0.182,[[-2.478,-3.463,-0.765],[-2.543,-3.611,-1.21],[-2.58,-3.846,-1.518]]],
+ ['A9','A9+10',0.144,0.105,[[-2.839,-4.223,-1.69],[-3.31,-4.594,-1.498],[-3.63,-4.984,-1.39]]],
+ ['A9a','A9',0.09,0.046,[[-4.052,-5.117,-1.175],[-4.629,-5.205,-0.631],[-5.033,-5.59,-0.24]]],
+ ['A9b','A9',0.089,0.043,[[-3.946,-5.24,-1.484],[-4.409,-5.799,-1.706],[-4.691,-6.423,-1.854]]],
+ ['A10','A9+10',0.159,0.113,[[-2.626,-4.159,-1.876],[-2.593,-4.586,-2.162],[-2.638,-4.954,-2.48]]],
+ ['A10a','A10',0.09,0.042,[[-2.79,-5.271,-2.844],[-3.033,-5.665,-3.17],[-3.21,-5.936,-3.497]]],
+ ['A10b','A10',0.097,0.046,[[-3.073,-5.315,-2.446],[-3.272,-5.986,-2.58],[-3.395,-6.852,-2.79]]],
+ ['A10c','A10',0.09,0.044,[[-2.393,-5.331,-2.734],[-1.954,-5.788,-2.831],[-1.556,-6.107,-2.862]]],
+ ['V1','右上肺静脈',0.193,0.108,[[-2.19,-1.46,1.58],[-2.3,-0.95,1.74],[-2.22,-0.48,1.58],[-2.18,0.05,1.2]]],
+ ['V1a','V1',0.095,0.042,[[-2.2,0.54,0.87],[-2.27,1.38,0.57],[-2.31,2.07,0.29]]],
+ ['V1b','V1',0.085,0.039,[[-2.62,0.34,1.17],[-3.13,0.74,1.15],[-3.53,1.07,1.04]]],
+ ['V2','右上肺静脈',0.169,0.11,[[-2.32,-1.7,0.84],[-2.64,-1.4,0.27],[-2.89,-1.04,-0.43],[-3.04,-0.69,-0.85]]],
+ ['V2a','V2',0.097,0.041,[[-3.22,-0.18,-1.09],[-3.33,0.48,-1.36],[-3.33,1.09,-1.51]]],
+ ['V2b','V2',0.094,0.039,[[-3.52,-0.59,-1.25],[-3.97,-0.37,-1.59],[-4.26,-0.1,-1.85]]],
+ ['V2c','V2',0.099,0.041,[[-2.76,-1.19,-0.12],[-3.2,-1.07,0.02],[-3.76,-1.01,0.21],[-4.33,-0.88,0.26]]],
+ ['V2t','V2',0.078,0.037,[[-2.39,-1.64,0.67],[-2.67,-1.68,-0.08],[-2.96,-1.55,-0.69],[-3.2,-1.47,-1.16]]],
+ ['V3','右上肺静脈',0.153,0.117,[[-1.76,-2,0.83],[-2.35,-1.97,1.24],[-2.88,-1.98,1.74]]],
+ // 右V3の分枝名は『肺切除術』図56に合わせ、S3a・S3b間の枝をV3dとする。
+ ['V3d','V3',0.085,0.039,[[-3.18,-1.697,1.681],[-3.371,-1.316,1.694],[-3.337,-0.879,1.924]]],
+ ['V3b','V3',0.082,0.039,[[-3.097,-2.098,2.141],[-3.318,-2.118,2.586],[-3.493,-2.06,2.956]]],
+ ['V3c','V3',0.084,0.036,[[-2.812,-1.83,2.125],[-2.652,-1.553,2.554],[-2.493,-1.12,2.838]]],
+ ['V4+5','右上肺静脈',0.185,0.134,[[-1.17,-2.17,0.52],[-1.274,-2.684,0.593],[-1.627,-3.05,0.904],[-2.132,-3.211,1.314],[-2.726,-3.254,1.768]]],
+ ['V4','V4+5',0.12,0.091,[[-3.136,-3.203,1.929],[-3.53,-3.205,2.08]]],
+ ['V4a','V4',0.081,0.037,[[-3.98,-3.22,2.15],[-4.47,-3.08,2.12],[-4.9,-2.93,2.16]]],
+ ['V4b','V4',0.069,0.034,[[-3.82,-3.43,2.43],[-4.37,-3.51,2.79]]],
+ ['V5','V4+5',0.105,0.078,[[-2.696,-3.432,2.078],[-2.626,-3.605,2.426]]],
+ ['V5a','V5',0.068,0.031,[[-2.99,-3.76,2.67],[-3.28,-3.88,2.99]]],
+ ['V5b','V5',0.068,0.033,[[-2.35,-3.82,2.75],[-2.14,-3.96,3.07]]],
+ ['V6','右下肺静脈',0.192,0.148,[[-1.712,-3.193,-1.24],[-1.929,-3.048,-1.225],[-2.194,-3.032,-1.366]]],
+ ['V6b+c','V6',0.13,0.106,[[-2.339,-3.035,-1.519],[-2.451,-3.016,-1.757],[-2.65,-2.98,-1.934]]],
+ ['V6a','V6',0.093,0.042,[[-2.146,-2.833,-1.668],[-2.034,-2.681,-2.119],[-2.064,-2.362,-2.663],[-2.737,-1.582,-3.378]]],
+ ['V6b','V6b+c',0.097,0.045,[[-2.948,-2.907,-2.22],[-3.461,-3.073,-2.344],[-4.06,-3.06,-2.53]]],
+ ['V6c','V6b+c',0.096,0.044,[[-2.727,-3.161,-2.277],[-2.813,-3.295,-2.674],[-2.979,-3.57,-3.244]]],
+ ['総肺底静脈','右下肺静脈',0.318,0.273,[[-1.548,-3.516,-1.28],[-1.597,-3.648,-1.218],[-1.651,-3.725,-1.167]]],
+ ['V8+9','総肺底静脈',0.249,0.218,[[-1.635,-3.994,-0.918],[-1.854,-4.027,-0.614],[-2.272,-4.106,-0.443]]],
+ ['V8','V8+9',0.212,0.16,[[-2.733,-4.134,-0.232],[-3.163,-4.248,0.183],[-3.706,-4.591,0.524]]],
+ ['V8a','V8',0.117,0.056,[[-4.155,-4.728,0.774],[-4.555,-4.481,1.116],[-4.978,-4.364,1.35]]],
+ ['V8b','V8',0.144,0.068,[[-4.005,-4.821,0.836],[-4.664,-5.585,1.392],[-5.031,-5.932,1.708]]],
+ ['V9','V8+9',0.18,0.131,[[-2.567,-4.275,-0.41],[-2.903,-4.886,-0.84],[-3.292,-5.242,-1.071]]],
+ ['V9a','V9',0.115,0.054,[[-3.674,-5.583,-0.992],[-4.43,-5.953,-0.288],[-4.875,-6.185,0.021]]],
+ ['V9b','V9',0.102,0.05,[[-3.479,-5.488,-1.314],[-3.612,-6.091,-1.534],[-3.957,-6.497,-1.689]]],
+ ['V10','総肺底静脈',0.194,0.147,[[-1.79,-3.93,-1.304],[-1.926,-4.254,-1.577],[-1.965,-4.549,-1.751]]],
+ ['V10a','V10',0.104,0.046,[[-1.999,-4.985,-2.036],[-2.027,-5.789,-2.201],[-1.962,-6.194,-2.329]]],
+ ['V10b','V10',0.118,0.06,[[-2.152,-4.834,-1.74],[-2.608,-5.449,-1.533],[-3.299,-5.913,-1.828]]],
+ ['V10c','V10',0.091,0.043,[[-1.89,-4.969,-2.022],[-1.494,-5.644,-2.093],[-1.378,-6.038,-2.31]]],
+ ['V7','V10',0.086,0.04,[[-1.777,-3.958,-1.321],[-1.764,-4.376,-0.893],[-1.467,-5.066,-0.642]]]
+];
+function extendRight(){
+ for(const [title,parent,r,end,waypoints] of rightBranches){
+  const stem=lines.find(p=>p.title===parent),pts=waypoints.slice();
+  if(['A1+3','A2','A4+5','A6','A7','V3','V4+5','V7','V2c','V2t'].includes(title)){
+   const anchor=V(...pts.shift());
+   const nearest=stem.cl.reduce((a,b)=>b.distanceToSquared(anchor)<a.distanceToSquared(anchor)?b:a);
+   pts.unshift(nearest.toArray());
+  }else pts.unshift(stem.cl.at(-1).toArray());
+  tube(stem.family,title,r,end,pts);
+  Object.assign(lines.at(-1),{parent,peripheral:true});
+  if(title==='葉間肺動脈'){
+   // 肺門から葉間部へ、分岐の位置を保ちながら接線をつなぐ。
+   const a=stem.cl,b=lines.at(-1).cl;
+   const takeoff=lines.find(l=>l.title==='A2').cl[0];
+   const joint=a.find(v=>v.distanceTo(takeoff)<1e-6);
+   const span=a.slice(-5).concat(b.slice(1,5));
+   for(let pass=0;pass<6;pass++){
+    const before=span.map(p=>p.clone());
+    for(let i=1;i<span.length-1;i++)span[i].multiplyScalar(.5).addScaledVector(before[i-1],.25).addScaledVector(before[i+1],.25);
+   }
+   b[0].copy(a.at(-1));if(joint)takeoff.copy(joint);
+  }
+ }
+}
+extendRight();
+// 左肺。各行は枝、接続先、起始径と末梢径の半分、制御点2個、終点、親枝上の起点。
+// 患者左 +X、頭側 +Y、腹側 +Z。分岐型は『肺切除術』図43、45、46、49、52、59、61、67の例。
+const leftBranches=[
+ ["左A3","左肺動脈",0.195,0.136,[1.93,-0.15,0.32],[2.23,0.06,0.75],[2.64,0.05,1.11],[1.453,-.545,.179]],
+ ["左A3a","左A3",0.099,0.045,[3.11,0.05,0.92],[3.84,-0.25,1.59],[4.28,-0.59,2.01]],
+ ["左A3b+c","左A3",0.134,0.113,[2.68,0.06,1.32],[2.7,0.09,1.49],[2.72,0.1,1.68]],
+ ["左A3b","左A3b+c",0.094,0.045,[2.7,-0.18,2.03],[2.74,-0.58,2.55],[2.81,-0.76,2.81]],
+ ["左A3c","左A3b+c",0.09,0.042,[2.77,0.49,1.65],[2.72,0.78,1.87],[2.67,1.03,2.04]],
+ ["左A1+2a+b","左肺動脈",0.178,0.132,[2.03,-0.08,-0.41],[2.29,0.22,-0.55],[2.4,0.68,-0.6],[1.634,-0.512,-0.266]],
+ ["左A1+2a","左A1+2a+b",0.111,0.051,[2.39,1.26,-0.6],[2.28,2.1,-0.51],[2.13,2.74,-0.43]],
+ ["左A1+2b","左A1+2a+b",0.114,0.052,[2.57,1.29,-0.91],[2.91,1.89,-1.03],[3.13,2.36,-1.05]],
+ // 左上区の独立枝は左肺動脈の後外側からB1+2cの背側へ。
+ ["左A1+2c","左肺動脈",0.129,0.053,[2.66,-0.54,-1.01],[3.06,0.192,-1.56],[3.368,0.474,-2.449],[2.157,-1.094,-0.7]],
+ ["左葉間肺動脈","左肺動脈",0.287,0.221,[2.637,-2.265,-.731],[2.88,-2.779,-0.787],[2.944000278814,-3.199,-0.861]],
+ ["左A6","左肺動脈",0.169,0.117,[2.594,-2.128,-1.115],[2.683,-2.142,-1.512],[2.863,-1.987,-1.928],[2.577,-1.74,-0.76]],
+ ["左A6a","左A6",0.089,0.042,[3.002,-1.669,-2.322],[2.791,-1.307,-2.839],[2.735,-0.899,-3.199]],
+ ["左A6b","左A6",0.099,0.048,[3.162,-1.943,-2.278],[3.519,-1.737,-2.601],[3.79,-1.519,-2.967]],
+ ["左A6c","左A6",0.092,0.044,[3.027,-2.132,-2.452],[3.013,-2.541,-2.916],[2.989,-2.827,-3.445]],
+ // 舌区動脈は葉間型。舌区支の外側を腹側へ進み、A4とA5に分岐。
+ ["左A4+5","左葉間肺動脈",0.166,0.146,[2.972,-2.108,-0.311],[3.247,-2.106,0.394],[3.392,-2.041,1.066],[2.58,-1.975,-0.743]],
+ ["左A4","左A4+5",0.121,0.095,[3.501,-1.943,1.412],[3.656,-1.78,1.729],[3.81,-1.669,2.004]],
+ ["左A4a","左A4",0.081,0.042,[4.19,-1.55,2.02],[4.53,-1.36,2.06],[4.77,-1.27,2.17]],
+ ["左A4b","左A4",0.078,0.041,[3.95,-1.5,2.27],[4.08,-1.71,2.65],[4.34,-2.03,2.86]],
+ ["左A5","左A4+5",0.112,0.089,[3.467,-2.286,1.394],[3.52,-2.574,1.743],[3.57,-2.86,2.05]],
+ ["左A5a","左A5",0.079,0.039,[3.86,-3.02,2.37],[4.14,-3.29,2.62],[4.32,-3.5,2.79]],
+ ["左A5b","左A5",0.083,0.042,[3.63,-3.35,2.32],[3.65,-3.73,2.68],[3.73,-4.07,2.96]],
+ ["左A8","左葉間肺動脈",0.17,0.124,[3.101,-3.38,-0.463],[3.265,-3.587,0.03],[3.4,-3.799,0.457]],
+ ["左A8a","左A8",0.105,0.056,[3.695,-4.288,0.943],[3.982,-4.899,1.3],[4.534,-5.334,1.448]],
+ ["左A8b","左A8",0.105,0.052,[3.472,-4.287,1.128],[3.19,-5.083,1.884],[3.117,-5.665,2.311]],
+ ["左A9+10","左葉間肺動脈",0.206,0.177,[3.012,-3.462,-1.153],[3.015,-3.712,-1.462],[2.963,-3.954,-1.701]],
+ ["左A9","左A9+10",0.15,0.115,[3.274,-4.141,-1.676],[3.556,-4.325,-1.429],[3.899,-4.604,-1.229]],
+ ["左A9a","左A9",0.096,0.054,[4.24,-4.89,-0.934],[4.64,-5.12,-0.41],[5.024,-5.64,0.124]],
+ ["左A9b","左A9",0.097,0.053,[4.09,-5.096,-1.333],[4.39,-5.897,-1.512],[4.631,-6.59,-1.753]],
+ ["左A10","左A9+10",0.16,0.127,[2.922,-4.184,-2.024],[2.861,-4.576,-2.338],[2.795,-4.974,-2.562]],
+ ["左A10a","左A10",0.09,0.044,[2.868,-5.246,-2.889],[3.125,-5.698,-3.23],[3.362,-6.08,-3.57]],
+ ["左A10b","左A10",0.103,0.057,[3.278,-5.353,-2.384],[2.951,-6.406,-2.636],[3.119,-7.051,-2.757]],
+ ["左A10c","左A10",0.083,0.043,[2.494,-5.271,-2.799],[2.413,-5.922,-2.849],[1.959,-6.583,-2.922]],
+ ["左V1+2","左上肺静脈",0.227,0.16,[1.962,-.672,.996],[2.047,.187,1.682],[2.592,0.88,0.71]],
+ ["左V1+2a","左V1+2",0.117,0.058,[2.764,1.39,1.043],[2.756,2.01,0.735],[2.651,2.512,0.37]],
+ ["左V1+2b","左V1+2",0.114,0.057,[2.87,1.31,0.238],[2.87,1.88,-0.13],[2.989,2.589,-0.419]],
+ ["左V1+2c","左V1+2",0.102,0.045,[3.16,0.77,0.24],[3.43,1.15,-0.64],[3.67,1.18,-1.32],[2.442,0.715,0.871]],
+ ["左V1+2d","左V1+2",0.098,0.046,[3.03,0.54,0.82],[3.79,0.36,0.1],[4.21,0.33,-0.6],[2.323,0.468,1.107]],
+ ["左V3","左上肺静脈",0.187,0.14,[2.324,-1.034,1.05],[2.83,-1.03,1.658],[3.343,-1.005,1.944]],
+ ["左V3a","左V3",0.11,0.056,[3.771,-1.016,2.008],[4.251,-1.06,2.111],[4.625,-1.025,2.198]],
+ ["左V3b","左V3",0.1,0.05,[3.616,-1.06,2.239],[3.99,-1.139,2.613],[4.281,-1.159,2.841]],
+ ["左V3c","左V3",0.106,0.054,[3.59,-0.83,2.239],[3.77,-0.336,2.516],[3.785,0.126,2.717]],
+ ["左V4+5","左上肺静脈",0.181,0.138,[1.972,-1.865,.90],[2.766,-2.208,1.862],[3.195,-2.253,2.367],[1.441,-1.594,.326]],
+ ["左V4","左V4+5",0.131,0.065,[3.692,-2.302,2.635],[4.167,-2.306,2.794],[4.62,-2.243,2.894]],
+ ["左V5","左V4+5",0.122,0.061,[3.454,-2.652,2.782],[3.718,-3.048,3.097],[4.164,-3.377,3.259]],
+ ["左V6","左下肺静脈",0.193,0.143,[1.858,-2.74,-1.375],[2.179,-2.858,-1.935],[2.478,-2.836,-2.208]],
+ ["左V6a","左V6",0.112,0.055,[2.525,-2.571,-2.612],[2.349,-2.019,-3.101],[2.365,-1.53,-3.463]],
+ ["左V6b+c","左V6",0.134,0.103,[2.655,-2.795,-2.379],[2.8,-2.719,-2.528],[3.018,-2.645,-2.654]],
+ ["左V6b","左V6b+c",0.098,0.05,[3.292,-2.543,-2.731],[3.556,-2.447,-2.712],[3.931,-2.338,-2.747]],
+ ["左V6c","左V6b+c",0.087,0.047,[3.16,-2.892,-2.824],[3.304,-3.25,-3.064],[3.356,-3.624,-3.321]],
+ ["左総肺底静脈","左下肺静脈",0.284,0.254,[1.82,-2.976,-0.906],[1.97,-3.312,-1.2],[2.095,-3.585,-1.289]],
+ ["左V8+9","左総肺底静脈",0.238,0.197,[2.211,-3.835,-1.028],[2.381,-3.934,-0.649],[2.704,-3.986,-0.422]],
+ ["左V8","左V8+9",0.18,0.14,[3.103,-4.076,-0.203],[3.572,-4.223,0.177],[3.957,-4.218,0.413]],
+ ["左V8a","左V8",0.119,0.063,[4.334,-4.203,0.754],[4.736,-4.076,1.106],[5.055,-3.956,1.365]],
+ ["左V8b","左V8",0.132,0.066,[4.282,-4.33,0.79],[4.723,-4.918,1.248],[4.996,-5.66,1.519]],
+ ["左V9","左V8+9",0.174,0.13,[2.839,-4.395,-0.705],[3.189,-4.965,-1.426],[3.535,-5.311,-1.499]],
+ ["左V9a","左V9",0.114,0.06,[3.88,-5.547,-1.297],[4.268,-5.86,-0.488],[4.855,-5.971,0.045]],
+ ["左V9b","左V9",0.106,0.054,[3.562,-5.652,-1.579],[3.66,-6.179,-1.718],[3.761,-6.555,-1.783]],
+ ["左V10","左総肺底静脈",0.192,0.148,[2.171,-3.914,-1.563],[2.234,-4.312,-1.895],[2.263,-4.651,-2.014]],
+ ["左V10a","左V10",0.106,0.057,[2.216,-4.948,-2.253],[2.113,-5.493,-2.68],[2.023,-5.937,-2.862]],
+ ["左V10b","左V10",0.121,0.064,[2.451,-5.006,-1.791],[2.99,-5.56,-1.791],[3.433,-5.934,-2.149]],
+ ["左V10c","左V10",0.094,0.049,[2.086,-4.96,-2.093],[1.722,-5.609,-2.17],[1.541,-5.937,-2.247]]
+];
+function extendLeft(){
+ for(const [title,parent,r,end,p,q,tip,anchor] of leftBranches){
+   const stem=lines.find(l=>l.title===parent);
+   const guide=anchor&&V(...anchor);
+   const start=guide?stem.cl.reduce((a,b)=>a.distanceToSquared(guide)<b.distanceToSquared(guide)?a:b):stem.cl.at(-1);
+   const curve=new THREE.CubicBezierCurve3(start,V(...p),V(...q),V(...tip));
+   const cl=curve.getSpacedPoints(Math.max(8,Math.ceil(curve.getLength()/.034)));
+   const rs=cl.map((_,i)=>{
+     const t=i/(cl.length-1);
+     return THREE.MathUtils.lerp(r,end,stem.family===3?t:t*(.36+.64*t));
+   });
+   lines.push({id:'v'+lines.length,index:lines.length,title,parent,cl,rs,family:stem.family,peripheral:true,left:true});
+ }
+}
+extendLeft();
 const organs=[];
+const atrium={title:'左房',family:4,index:65535};
+const venous=f=>f>=4&&f<=7;
+const venousOwner=i=>i===atrium.index?atrium:lines[i];
 function organ(geo,family){
  const ends=Array.from({length:8},()=>new THREE.Vector4(30,30,30,.01));
  let count=0;
- for(const p of lines.filter(p=>p.family===family)){
+ for(const p of lines.filter(p=>(family===4?p.family===6||p.family===7:p.family===family)&&!p.peripheral)){
   for(const j of [0,p.cl.length-1]){
+   if(family===4||family===3&&(p.title!=='肺動脈幹'||j!==0))continue;
    if(lines.some(q=>q!==p&&q.family===family&&q.cl.some(v=>v.distanceTo(p.cl[j])<.32)))continue;
-   ends[count++]=new THREE.Vector4(...p.cl[j].toArray(),p.rs[j]);
+   if(count<ends.length)ends[count++]=new THREE.Vector4(...p.cl[j].toArray(),p.rs[j]);
   }
  }
- const material=new THREE.ShaderMaterial({uniforms:{...uniforms,nerve:{value:family>=10?1:0},ends:{value:ends},pigment:{value:V(...palettes[family])},sac:{value:family===8?1:0},litPart:{value:0}},vertexShader:vertex,fragmentShader:shared+`
- uniform vec4 ends[8];uniform vec3 pigment;
- uniform float nerve,sac,litPart;
+ const material=new THREE.ShaderMaterial({uniforms:{...uniforms,finishOn:{value:family===9||family===16?0:1},veil:{value:1},nerve:{value:family>=10?1:0},ends:{value:ends},pigment:{value:V(...palettes[family])},sac:{value:family===8?1:0},litPart:{value:0}},vertexShader:vertex,fragmentShader:shared+`
+ uniform vec4 ends[8];uniform vec3 pigment;uniform float finishOn;
+ varying float zone; uniform float nerve,sac,litPart,veil;
  void main(){
  vec3 n=normalize(norm),v=normalize(-eye),k=normalize(vec3(-.57,.83,.64));
  float f=max(0.,dot(n,v)),a=noise(point*2.1),b=noise(point*10.+a),c=noise(point*42.);
@@ -787,30 +1325,53 @@ function organ(geo,family){
  float shade=.4+.57*clamp((dot(n,k)+.45)/1.45,0.,1.)+.16*max(0.,dot(n,normalize(vec3(1.,.3,-.2))));
  vec3 base=pigment*(.90+.115*a+.06*b+.035*c)+sac*(.055*(silk-.5)+vec3(.045,-.022,-.038)*(a+b-.8));
  vec3 rgb=base*shade+.18*highlight(n,v,k,32.)+.07*highlight(n,v,k,105.)+vec3(.16,.21,.26)*pow(1.-min(1.,f),3.);
- rgb*=mix(vec3(.36,.26,.28),vec3(1.),contact(n));
+ float occ=contact(n);
+ rgb*=mix(vec3(.36,.26,.28),vec3(1.),occ);
+ if(finishOn>.5)rgb=finishTissue(rgb,base,n,v,(b-.5)*.63+(c-.5)*.37,occ,mix(.0024,.006,sac),mix(.92-.50*nerve,.78,sac),sac);
  if(sac<.5&&nerve<.5)for(int i=0;i<8;i++){
   float rr=distance(point,ends[i].xyz)/ends[i].w;
   if(rr<1.)rgb=mix(pigment*(.16+.21*rr*rr),rgb,smoothstep(.69,.83,rr));
  }
  rgb=mix(rgb,pigment,.4*nerve);
- rgb=mix(rgb,vec3(1.,.75,.37)*shade,.58*litPart);
- gl_FragColor=vec4(rgb,1.);
+ rgb=mix(rgb,vec3(1.,.75,.37)*shade,.58*max(litPart,0.));
+ if(litPart<0.)rgb=mix(base*shade*.74,vec3(1.,.78,.34)*shade,smoothstep(.05,.95,zone));
+ gl_FragColor=vec4(localLight(rgb),veil);
  }`});
  const m=new THREE.Mesh(geo,material);m.userData.family=family;scene.add(m);organs.push(m);
 }
-for(let i=0;i<8;i++)organ(skin(lines.filter(p=>p.family===i),true),i);
-organ(sacGeometry(),8);
+for(let i=0;i<4;i++)organ(skin(lines.filter(p=>p.family===i),true),i);
+// 左房と4本の肺静脈を単一の等値面として作り、静脈口に切断面を残さない。
+organ(skin(lines.filter(p=>venous(p.family)),true,true),4);
+const venousTree=organs.at(-1);
+organ(fittedWall(lines.filter(p=>!p.peripheral)),8);
+const sacMesh=organs.at(-1);
+sacMesh.material.uniforms.pericardialGloss={value:.60};
+sacMesh.material.onBeforeCompile=shader=>{
+ // 比較画面が光沢を指定済みの場合は二重に掛けない。
+ if(shader.fragmentShader.includes('uniform float pericardialGloss;'))return;
+ shader.fragmentShader='uniform float pericardialGloss;\n'+shader.fragmentShader
+  .replace('.18*highlight(n,v,k,32.)+.07*highlight(n,v,k,105.)','pericardialGloss*(.18*highlight(n,v,k,32.)+.07*highlight(n,v,k,105.))')
+  .replace('mix(.92-.50*nerve,.78,sac)','mix(.92-.50*nerve,.78*pericardialGloss,sac)');
+};
+let veilSac=false;
+function setVeil(on){
+ const m=sacMesh.material;
+ m.uniforms.veil.value=on ? .14 : 1;
+ m.transparent=on;m.depthWrite=!on;m.needsUpdate=true;
+}
 organ(skin([eso],true),9);
+startupSlices=null;
 for(const nerve of lines.filter(l=>l.family>=10)){
  const c=new THREE.CatmullRomCurve3(nerve.cl);
- const g=new THREE.TubeGeometry(c,200,nerve.rs[0],12,false);
+ const sides=nerve.family===16?32:12;
+ const g=new THREE.TubeGeometry(c,200,nerve.rs[0],sides,false);
  if(nerve.family===16){
   // 両端で少し広がる線維性の索。付着部の幅は模式値。
   const attr=g.attributes.position;
   for(let i=0;i<=200;i++){
-   const u=i/200,center=c.getPointAt(u),w=.82+.76*(Math.exp(-u*11)+Math.exp((u-1)*11));
-   for(let j=0;j<=12;j++){
-    const k=i*13+j,p=V().fromBufferAttribute(attr,k).sub(center).multiplyScalar(w).add(center);
+   const u=i/200,center=c.getPointAt(u),w=1+.76*Math.cos(Math.PI*u)**2;
+   for(let j=0;j<=sides;j++){
+    const k=i*(sides+1)+j,p=V().fromBufferAttribute(attr,k).sub(center).multiplyScalar(w).add(center);
     attr.setXYZ(k,p.x,p.y,p.z);
    }
   }
@@ -818,14 +1379,88 @@ for(const nerve of lines.filter(l=>l.family>=10)){
  }
  organ(g,nerve.family);
 }
-const layers=['vessels','sac','esophagus','vagus','phrenic','recurrent','pleura','ductus'];
-function layerFor(i){return layers[i<8?0:i===8?1:i===9?2:i<12?3:i<14?4:i<16?5:7]}
+const layers=['vessels','sac','esophagus','nerves','pleura','paOn','pvOn','airwayOn','ligamentOn','domeOn'];
+function layerFor(i){
+ if(i===3)return 'paOn';
+ if(i>=4&&i<=7)return 'pvOn';
+ if(i===8)return 'sac';
+ if(i===9)return 'esophagus';
+ if(i>=10&&i<=15)return 'nerves';
+ return 'vessels';
+}
+
+// 各三角形を所属する枝で分け、縦隔を横切る肺動脈も根元から切り替える。
+const lungOn=side=>$(side<0?'showR':'showL').checked;
+function partition(mesh,sideOf){
+ const g=mesh.geometry,all=g.index,idx=all.array,buckets=[[],[],[],[]];
+ for(let j=0;j<idx.length;j+=3){
+  const a=sideOf(idx[j]),b=sideOf(idx[j+1]),c=sideOf(idx[j+2]);
+  const side=a===b||a===c?a:b;
+  const keys=side<0?[1]:side>0?[2]:[0,1,2];
+  for(const key of keys)buckets[key].push(idx[j],idx[j+1],idx[j+2]);
+ }
+ const sets=buckets.slice(0,3).map(ids=>new THREE.BufferAttribute(new idx.constructor(ids),1));
+ sets.push(all);
+ return flags=>{if(g.index!==sets[flags])g.setIndex(sets[flags])};
+}
+const airwayMask=partition(tree,i=>({R:-1,L:1}[paths[route.getX(i)].id[0]]||0));
+const mainArtery=organs.find(m=>m.userData.family===3);
+const arterialMask=partition(mainArtery,i=>{
+ const line=lines[mainArtery.geometry.userData.owners[i]];
+ return line.title==='肺動脈幹'?0:line.title.startsWith('左')?1:-1;
+});
+// 左右の切り替えでも左房側に穴が残らないよう、各表示の外面を初回だけ生成する。
+const veinSurfaces=new Map([[3,venousTree.geometry]]);
+let lowerOnly=false,lowerTree;
+function useLowerTree(active){
+ lowerOnly=active;
+ if(active&&!lowerTree){
+  lowerTree=skin(paths.filter(p=>p.id==='RI'||p.group==='RL'));
+  lowerTree.setAttribute('chosen',new THREE.BufferAttribute(new Float32Array(lowerTree.attributes.route.count),1));
+ }
+ tree.geometry=active?lowerTree:geometry;
+}
+function venousMask(flags){
+ if(!flags)return;
+ if(!veinSurfaces.has(flags)){
+  const subset=flags===4?lines.filter(l=>l.family===5):lines.filter(l=>venous(l.family)&&(flags===1?l.family<6:l.family>=6));
+  veinSurfaces.set(flags,skin(subset,true,true));
+ }
+ venousTree.geometry=veinSurfaces.get(flags);
+}
+function applySides(){
+ const right=lungOn(-1),left=lungOn(1),flags=Number(right)+2*Number(left);
+ if(lowerOnly&&(flags!==1||$('paOn').checked||Number($('opacity').value)>0))useLowerTree(false);
+ airwayMask(flags);arterialMask(flags);venousMask(lowerOnly?4:flags);
+ for(const m of organs){
+  const f=m.userData.family;
+  if(f===3||f===4)m.visible=m.visible&&flags!==0;
+  if(f>=10&&f<=15)m.visible=m.visible&&(f%2?left:right);
+  if(f===16)m.visible=m.visible&&left;
+ }
+ for(const {b,path} of buttons)b.disabled=lowerOnly?path.group!=='RL':path.id[0]==='R'?!right:!left;
+ $('rightSegments').hidden=!right;$('leftSegments').hidden=!left;
+ $('hint').hidden=true;
+ syncNodes();
+}
+
 function syncMediastinum(){
+ if($('domeOn').checked&&!diaphragm.geometry.attributes.position){
+  diaphragm.geometry.dispose();
+  diaphragm.geometry=muscularSheet();
+ }
+ diaphragm.visible=$('domeOn').checked;
+ tree.visible=$("airwayOn").checked;
+ setVeil(veilSac&&$('sac').checked);
  for(const m of organs)m.visible=$(layerFor(m.userData.family)).checked;
+ applySides();
  redraw();
 }
 function identify(hit){
  const family=hit.object.userData.family;
+ const owners=hit.object.geometry.userData.owners;
+ if(owners)return venousOwner(owners[hit.face.a]);
+ if(family===19)return diaphragm.userData;
  if(family===8)return {title:'心嚢',family};
  let d=Infinity,title='';
  for(const line of lines)if(line.family===family)line.cl.forEach((p,i)=>{
@@ -876,6 +1511,18 @@ function mediastinalFace(side){
   }
   if(edge>0)p.setX(i,side*(Math.max(x,edge)+Math.max(0,.32-Math.abs(edge-x))**2/1.28));
  }
+ // 肺底を横隔膜の胸腔面に沿わせ、下縁の直上で側壁へ連続させる。
+ for(let i=0;i<p.count;i++){
+  const row=Math.floor(i/180);
+  if(row<=112)continue;
+  const j=156*180+i%180,base=domeY(p.getX(i),p.getZ(i))+.044;
+  if(row>=156)p.setY(i,base);
+  else {
+   const top=p.getY(112*180+i%180),v=(row-112)/44;
+   const end=domeY(p.getX(j),p.getZ(j))+.044;
+   p.setY(i,Math.max(base+(1-v)*.58,THREE.MathUtils.lerp(top,end,v)));
+  }
+ }
  g.computeVertexNormals();return g;
 }
 // 外側に回った鎖骨下動脈に縦隔面が引きずられないよう、内側部だけを輪郭計算に使う。
@@ -890,7 +1537,8 @@ const shells=[-1,1].map(side=>{
 
 function mediastinalPleura(side){
  const row=137,col=94,pts=[],faces=[],uvs=[],table=[];
- const items=lines.filter(l=>![4,5,6,7,14,15].includes(l.family));
+ // 肺内動静脈と肺門の血管は縦隔胸膜の輪郭を決める対象から除外。
+ const items=lines.filter(l=>![3,4,5,6,7,14,15,16].includes(l.family));
  const margins=items.flatMap(l=>{
   const subclavian=l.title.endsWith('鎖骨下動脈');
   return l.cl.map((c,k)=>({c,r:l.rs[k]+.18})).filter(({c})=>c.x*side>0&&(!subclavian||alongMediastinum(c)));
@@ -925,7 +1573,11 @@ function mediastinalPleura(side){
   }
   [a,b]=[b,a];
  }
- a.forEach((x,k)=>pts[3*k]=side*x);
+ a.forEach((x,k)=>{
+  pts[3*k]=side*x;
+  const y=pts[3*k+1],z=pts[3*k+2];
+  pts[3*k+1]+=smooth(-y,5.18,6.54)*(domeY(side*x,z)+6.56);
+ });
  const g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(faces);g.computeVertexNormals();
  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,forceSinglePass:true,
@@ -936,11 +1588,96 @@ function mediastinalPleura(side){
  float gloss=pow(rim,3.);
  float border=smoothstep(0.,.115,min(st.x,1.-st.x))*smoothstep(.0,.068,min(st.y,1.-st.y));
  float alpha=border*smoothstep(.87,1.,d)*(.16+.21*gloss+.12*exp(-abs(d-1.)*12.));
- gl_FragColor=vec4(mix(vec3(.55,.81,.84),vec3(.89,.99,1.),gloss),alpha);
+ vec3 viewDir=normalize(-e);
+ float wav=.018*sin(p.y*23.+3.*sin(7.*p.z))+.012*sin(52.*p.z+p.y*16.);
+ vec3 normalV=normalize(n+vec3(wav,.55*wav,-.33*wav));
+ float shine=pow(abs(dot(normalV,normalize(viewDir+normalize(vec3(-.5,.35,1.))))),66.);
+ gl_FragColor=vec4(mix(vec3(.97,.81,.76),vec3(1.),min(1.,gloss+shine*.8)),alpha*(.86+shine*2.8+wav*2.));
  }`}));
  m.renderOrder=1;scene.add(m);return m;
 }
 const sheets=[-1,1].map(mediastinalPleura);
+
+// 肺靱帯。各高さで縦隔胸膜と下葉の内側面の間を結ぶ二重のひだ。
+function makeFold(side){
+ const left=side>0,i=left?1:0,ray=new THREE.Raycaster(),dir=V(side,0,0);
+ const y0=left?-3.15:-3.61,y1=left?-6.21:-6.02,crest=left?.61:.68;
+ function hit(mesh,y,z){
+  ray.set(V(0,y,z),dir);
+  return ray.intersectObject(mesh,false)[0].distance;
+ }
+ const vein=lines.find(l=>l.title===(left?'左':'右')+'下肺静脈');
+ const rails=[[],[]];
+ for(let n=0;n<=32;n++){
+  const t=n/32,y=y0+(y1-y0)*t;
+  const z=left?-.58-.13*Math.sin(t*3.2)+.26*t*t:-.76-.41*t-.082*Math.sin(5*t);
+  for(let j=0;j<2;j++){
+   const depth=z+(j?-.16:.13)*(left?1:.82);
+   rails[j].push(V(side*hit(j?shells[i]:sheets[i],y,depth),y,depth));
+  }
+ }
+ const [a,b]=rails.map(r=>new THREE.CatmullRomCurve3(r));
+ function at(t,u){
+  const p=a.getPoint(t).lerp(b.getPoint(t),u);
+  const bow=Math.sin(Math.PI*u);
+  p.z+=bow*(.044*Math.sin(6*t+1.3*u)-.016);
+  p.y+=bow*((left?.025:-.01)*(1-t)+.14*t*t*t);
+  return p;
+ }
+ const rows=92,cols=48,vertices=[],faces=[],colors=[],cloud=[];
+ const focus=at(crest,.55);
+ for(let j=0;j<=rows;j++){
+  const t=j/rows;
+  for(let k=0;k<cols;k++){
+   const angle=k*Math.PI*2/cols,u=(1-Math.cos(angle))*.5,f=Math.sin(angle);
+   const q=at(t,u);
+   const swell=Math.exp(-(((t-crest)/.115)**2+((u-.55)/.43)**2));
+   const ripple=Math.sin(23*u+4*t+Math.sin(6*t))*.006+.005*Math.sin(50*u-4*t);
+   const layer=.032+.015*Math.cos(5*t+2*u)+ripple+.112*swell;
+   q.z+=f*layer;
+   // 上縁を下肺静脈の尾側の輪郭に近づける。
+   if(left){
+    q.y-=(1-smooth(t,0,.24))*(.117-.046*Math.sin(Math.PI*u)+.254*(1-smooth(u,.02,.51)));
+   }else if(t<.2){
+    let bottom=Infinity;
+    vein.cl.forEach((c,k)=>{
+     const r=vein.rs[k],d=r*r-(q.x-c.x)**2-(q.z-c.z)**2;
+     if(d>0)bottom=Math.min(bottom,c.y-Math.sqrt(d));
+    });
+    if(Number.isFinite(bottom))q.y+=(1-smooth(t,0,.2))*THREE.MathUtils.clamp(bottom-y0-.017,-.09,.076);
+   }
+   vertices.push(...q.toArray());
+   if((j%4===0||j===rows)&&k%4===0)cloud.push(q);
+   const rim=Math.pow(1-Math.abs(f),2);
+   const tint=new THREE.Color(0x92d5d1).lerp(new THREE.Color(0xffedba),.2+.63*swell)
+    .multiplyScalar(.96+.12*rim+.065*Math.sin(27*u+2*t+Math.sin(8*t)));
+   colors.push(tint.r,tint.g,tint.b,.45+.24*rim+.05*Math.sin(29*u+t*5));
+   if(j){
+    const c=j*cols+k,d=j*cols+(k+1)%cols;
+    if(left)faces.push(c-cols,c,d,d,d-cols,c-cols);
+    else faces.push(c-cols,d,c,d,c-cols,d-cols);
+   }
+  }
+ }
+ for(let j of [0,rows])for(let k=1;k<cols-1;k++){
+  const end=j*cols;
+  if((j===0)===left)faces.push(end,end+k,end+k+1);else faces.push(end,end+k+1,end+k);
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+ g.setAttribute('color',new THREE.Float32BufferAttribute(colors,4));
+ g.setIndex(faces);g.computeVertexNormals();
+ const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,side:THREE.DoubleSide,depthWrite:false,roughness:.42,forceSinglePass:true}));
+ mesh.userData={title:(left?'左':'右')+'肺靱帯',side,family:18,cloud,focus,tip:at(.91,.54)};
+ mesh.renderOrder=1;scene.add(mesh);return mesh;
+}
+const folds=[-1,1].map(makeFold);
+const diaphragm=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({
+ vertexColors:true,roughness:.62,transparent:true,opacity:.46,depthWrite:false,side:THREE.FrontSide
+}));
+diaphragm.visible=false;
+diaphragm.userData={family:19,title:'横隔膜'};
+scene.add(diaphragm);
 
 const tips=paths.filter(p=>p.sub&&!paths.some(q=>q.prev===p));
 function paintSurface(mesh,path){
@@ -970,10 +1707,11 @@ function paintSurface(mesh,path){
 
 let dirty=true,frame=0,chosenPath=null;
 function projectTags(){
+ projectGuide();projectMarker();placeInferiorTags();
  for(const [key,side] of [['R',-1],['L',1]]){
   const tag=$(key),p=V(side*4.83,4.12,-.25).project(camera);
   const x=(1+p.x)*view.clientWidth/2,y=(1-p.y)*view.clientHeight/2;
-  tag.hidden=x<27||x>view.clientWidth-27||y<14||y>view.clientHeight-14||adjusted;
+  tag.hidden=!lungOn(side)||x<27||x>view.clientWidth-27||y<14||y>view.clientHeight-14||adjusted||Math.abs(wholeDirection.x)>.95;
   tag.style.left=x+'px';tag.style.top=y+'px';
  }
 }
@@ -984,23 +1722,31 @@ function draw(){
   renderer.getDrawingBufferSize(size);
   depth.setSize(size.x,size.y);
   uniforms.lens.value=camera.projectionMatrix.elements[5]*size.y*.5;
-  sheets.forEach(m=>m.visible=false);shells.forEach(m=>m.visible=false);
+  folds.forEach(m=>m.visible=false);sheets.forEach(m=>m.visible=false);shells.forEach(m=>m.visible=false);
+  const showSac=sacMesh.visible,showDome=diaphragm.visible;
+  diaphragm.visible=false;
+  if(sacMesh.material.transparent)sacMesh.visible=false;
+  const skipFat=fatPads.filter(m=>m.visible);
+  for(const m of skipFat)m.visible=false;
   scene.overrideMaterial=depthMat;
   renderer.setRenderTarget(depth);renderer.render(scene,camera);
-  renderer.setRenderTarget(null);scene.overrideMaterial=null;
+  renderer.setRenderTarget(null);scene.overrideMaterial=null;sacMesh.visible=showSac;diaphragm.visible=showDome;
+  for(const m of skipFat)m.visible=true;
  }
- sheets.forEach(m=>m.visible=$('pleura').checked);shells.forEach(m=>m.visible=uniforms.density.value>0);
+ folds.forEach((m,i)=>m.visible=$('ligamentOn').checked&&lungOn(i?1:-1));
+ sheets.forEach((m,i)=>m.visible=$('pleura').checked&&lungOn(i?1:-1));shells.forEach(m=>m.visible=uniforms.density.value>0&&lungOn(m.userData.side));
  renderer.render(scene,camera);projectTags();
 }
 function redraw(depthChanged=true){dirty=dirty||depthChanged;if(!frame)frame=requestAnimationFrame(draw)}
-let adjusted=false;
-function fit(){
+// 全体の向きを保ちながら、表示中の肺に合わせて画角を選ぶ。
+let adjusted=false,wholeDirection=V(0,0,1);
+function fit(direction=wholeDirection){
+ wholeDirection=direction.clone().normalize();
+ const side=Number(lungOn(1))-Number(lungOn(-1));
+ const center=V(1.52*side,-1.46,0);
+ const width=$('domeOn').checked?(side?8.44:7.45):side?6.1:7.45;
+ observe(wholeDirection.clone(),center,Math.max(8.27,width/camera.aspect));
  adjusted=false;
- const radius=Math.max(7.96,7.25/camera.aspect);
- controls.target.set(0,-1.37,0);
- camera.position.copy(controls.target);
- camera.position.z+=radius/Math.sin(camera.fov*Math.PI/360);
- controls.update();redraw();
 }
 function resize(){
  const w=view.clientWidth,h=view.clientHeight;
@@ -1021,7 +1767,7 @@ for(const [group,name,codes] of groups){
    b.textContent=code;b.title=name+' '+path.title;b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed','false');
    b.onclick=()=>selectBranch(chosenPath===path?null:path);buttons.push({b,path});cell.append(b);
  }
- $(group[0]==='R'?'right':'left').append(row);
+ $(group[0]==='R'?'rightSegments':'leftSegments').append(row);
 }
 function fullName(p){
  const group=groups.find(g=>g[0]===p.group);
@@ -1031,7 +1777,17 @@ const smoothBuffer=new Float32Array(route.count),freq=new Float32Array(route.cou
 const edges=geometry.index.array;
 for(const i of edges)freq[i]++;
 function selectBranch(path){
- for(const m of organs)m.material.uniforms.litPart.value=Number(m.userData.family===path?.family);
+ if(path&&path.family===undefined&&!tree.visible){$('airwayOn').checked=true;syncMediastinum()}
+ for(const m of organs){
+   const {owners}=m.geometry.userData;
+   const on=m.userData.family===(venous(path?.family)?4:path?.family);
+   m.material.uniforms.litPart.value=on&&owners?-1:Number(on);
+   if(on&&owners){
+    const a=m.geometry.attributes.area;
+    for(let i=0;i<owners.length;i++)a.array[i]=Number(owners[i]===path.index);
+    a.needsUpdate=true;
+   }
+ }
  if(path?.sub)path=byId.get(path.sub);
  const subs=$('subs');subs.replaceChildren();subs.hidden=!path?.segment;
  if(path?.segment){
@@ -1046,7 +1802,18 @@ function selectBranch(path){
  chosenPath=path;
  for(const mesh of shells)paintSurface(mesh,path);
  const highlighted=new Set(),trail=[];
- if(path?.family!==undefined){trail.push(['大動脈系','上大静脈系','下大静脈系','肺動脈系','肺静脈','肺静脈','肺静脈','肺静脈','縦隔','後縦隔','迷走神経','迷走神経','横隔神経','横隔神経','右迷走神経 → 右鎖骨下動脈の下','左迷走神経 → ボタロー靱帯の背側・大動脈弓の下 → 気管食道溝','左肺動脈起始部 → 大動脈峡部下面（左鎖骨下動脈起始部のすぐ末梢）'][path.family])}else if(path){
+ if(path?.code){
+   station.value=path.code;syncNodes();
+   trail.push(path.title.endsWith('周囲脂肪')?'リンパ節周囲の脂肪組織（模式図）':'リンパ節の代表位置');
+ }else if(path?.peripheral){
+   for(let parent=path.parent;parent;parent=lines.find(l=>l.title===parent)?.parent)trail.unshift(parent);
+   trail.push(path.title);
+   if(path.family!==3){trail.reverse();trail.push('左房')}
+ }else if(path===atrium)trail.push('左右の上下肺静脈 → 左房');
+ else if(venous(path?.family))trail.push(path.title,'左房');
+ else if(path?.family===19)trail.push('淡色部は腱中心。大静脈孔、食道裂孔、大動脈裂孔を示しています。');
+ else if(path?.family===18)trail.push('下肺静脈の尾側に続く胸膜のひだ。内部に #9 を表示。');
+ else if(path?.family!==undefined){trail.push(['大動脈系','上大静脈系','下大静脈系','肺動脈系','肺静脈','肺静脈','肺静脈','肺静脈','縦隔','後縦隔','迷走神経','迷走神経','横隔神経','横隔神経','右迷走神経 → 右鎖骨下動脈の下','左迷走神経 → ボタロー靱帯の背側・大動脈弓の下 → 気管食道溝','左肺動脈起始部 → 大動脈峡部下面（左鎖骨下動脈起始部のすぐ末梢）'][path.family])}else if(path){
   for(let a=path;a;a=a.prev){
    highlighted.add(a.index);
    if(!a.segment&&a.id!=='Rbase2')trail.unshift(a.title);
@@ -1066,44 +1833,1195 @@ function selectBranch(path){
   }
   for(let j=0;j<route.count;j++)chosen.array[j]=smoothBuffer[j]/freq[j];
  }
+ if(lowerOnly){
+  const {route:local,chosen:active}=tree.geometry.attributes;
+  for(let i=0;i<local.count;i++)active.setX(i,highlighted.has(local.getX(i))?1:0);
+  active.needsUpdate=true;
+ }
  chosen.needsUpdate=true;uniforms.focus.value=path&&path.family===undefined?1:0;redraw(false);
 }
 function setDensity(){
  const value=Number($('opacity').value);
  $('amount').textContent=value+'%';uniforms.density.value=value/100;redraw(false);
 }
-$('opacity').oninput=setDensity;
-$('clear').onclick=()=>selectBranch(null);
-for(const id of layers)$(id).onchange=()=>{if(chosenPath?.family!==undefined)selectBranch(null);syncMediastinum()};
- $('reset').onclick=()=>{for(const id of layers)$(id).checked=true;syncMediastinum();$('opacity').value=30;setDensity();selectBranch(null);fit()};
+$('opacity').oninput=()=>{setDensity();if(lowerOnly&&Number($('opacity').value)>0){selectBranch(null);syncMediastinum()}};
+$('clear').onclick=()=>{station.value='';lnSide.value=lnArea.value='';syncNodes();selectBranch(null)};
+for(const id of layers)$(id).onchange=()=>{selectBranch(null);syncMediastinum();if(id==='domeOn'&&!adjusted)fit()};
+ scene.add(new THREE.HemisphereLight(0xffffff,0xbcd6e1,1.55));
+const nodeLight=new THREE.DirectionalLight(0xffffff,2);nodeLight.position.set(-3,5,6);scene.add(nodeLight);
+// 模型の高さで中心線を補間。上下に進む線の端を越えた区間は目印を端で止める。
+function sectionAt(line,y){
+ const {cl,rs}=line;
+ for(let i=1;i<cl.length;i++){
+  const a=cl[i-1],b=cl[i];
+  if((a.y-y)*(b.y-y)>0||a.y===b.y)continue;
+  const t=(y-a.y)/(b.y-a.y);
+  return {p:a.clone().lerp(b,t),r:THREE.MathUtils.lerp(rs[i-1],rs[i],t)};
+ }
+ const j=Math.abs(cl[0].y-y)<Math.abs(cl.at(-1).y-y)?0:cl.length-1;
+ return {p:cl[j].clone(),r:rs[j]};
+}
+// 気管の膜様部。skin と同じ接線、同じ扁平化率で水平断上の後壁を求める。
+function posteriorWall(line,y){
+ const {p,r}=sectionAt(line,y);
+ const axis=sectionAt(line,y+.02).p.sub(sectionAt(line,y-.02).p).normalize();
+ const back=V(0,0,-1).addScaledVector(axis,axis.z).normalize();
+ return {p,r,z:p.z+trachealDepth*r/back.z};
+}
+const rightNodeData=[
+ ['2R','右上部気管傍',[-0.721,1.64,0.055],[.16,.20,.135],-.25],
+ ['4R','右下部気管傍',[-.694,.745,.507],[.18,.23,.16],.29],
+ ['7','気管分岐下',[.02,-1.31,-.21],[.20,.24,.16],-.42],
+ ['10R','右肺門',[-0.753,-0.416,-0.198],[.18,.19,.154],.45],
+ ['11s','右上葉支と中間気管支幹の間',[-1.414,-1.173,-0.25],[.17,.15,.15],.34],
+ ['12u','右上葉支周囲',[-1.421,-0.644,-0.31],[.14,.135,.124],-.17]
+];
+const leftNodeData=[
+ ['2L','左上部気管傍',[.715,2.04,-.08],[.153,.231,.14],-.23],
+ ['4L','左下部気管傍',[.62,.205,-.19],[.143,.19,.12],-.15],
+ ['5','大動脈下',[1.56,.046,.50],[.164,.125,.14],.32],
+ ['6','大動脈傍',[1.402,.634,1.096],[.154,.205,.12],-.42],
+ ['8L','左食道傍',[0.333,-3.78,-1.22],[.143,.207,.125],.16],
+ ['9L','左肺靱帯内',folds[1].userData.focus.toArray(),[.15,.23,.135],.08],
+ ['10L','左肺門',[1.434,-.94,.13],[.17,.18,.152],-.23],
+ ['11L','左葉間',[2.248,-1.795,-0.318],[.15,.15,.124],-.34],
+ ['12Lu','左上葉支周囲',[2.465,-1.28,-.005],[.15,.135,.115],.36],
+ ['12Ll','左下葉支周囲',[2.323,-2.144,-0.838],[.14,.176,.128],.16]
+];
+// 既存の領域に追加する位置。コードの末尾は表示を切り替えるための識別子。
+const hilarSites={
+ '3a':{side:'右・分岐下',label:'3a',title:'血管前・上大静脈側',at:[-1.085,.42,2.032],guide:'上大静脈',size:.295,angle:.19,seed:25},
+ '3aLeft':{side:'左',label:'3a',title:'血管前・左総頸動脈側',at:[.54,1.98,1.084],guide:'左総頸動脈',size:.253,angle:-.26,seed:26},
+ '3p':{side:'右・分岐下',label:'3p',title:'気管後',at:[-.308,.42,-.523],guide:'食道',size:.223,angle:.04,seed:27},
+ '8R':{side:'右・分岐下',label:'8R',title:'右食道傍',at:[-.400,-4.19,-1.230],guide:'食道',size:.263,angle:-.23,seed:23},
+ '9R':{side:'右・分岐下',label:'9R',title:'右肺靱帯内',at:folds[0].userData.focus.toArray(),size:.197,angle:-.13,seed:24},
+ '11i':{side:'右・分岐下',label:'11i',title:'右中葉支と下葉支の間',at:[-1.785,-2.551,-0.388],guide:'右下葉支',size:0.238,angle:0.19,view:[-1,-0.23,0.03],seed:20},
+ '12m':{side:'右・分岐下',label:'12m',title:'右中葉支周囲',at:[-2.031,-2.47,0.286],guide:'右中葉支',size:0.208,angle:-0.24,view:[-1,0.21,-0.08],seed:21},
+ '12l':{side:'右・分岐下',label:'12l',title:'右下葉支周囲',at:[-1.835,-2.383,-0.674],guide:'右下葉支',size:0.196,angle:-0.52,view:[-1,0.13,-0.33],seed:22},
+ '10Lback':{side:'左',label:'10L',title:'左肺門・肺動脈背側',at:[1.66,-1.062,-.814],guide:'左肺動脈',apposed:true,size:.251,angle:.38,view:[-.16,.08,-1],seed:16},
+ '12LA3':{side:'左',label:'12u',title:'左A3と左上区支の間',at:[2.315,-.38,.485],guide:'左上区支',size:.231,angle:-.52,view:[.15,.10,.98],seed:17},
+ '10Rfront':{side:'右・分岐下',label:'10R',title:'右肺門・肺動脈腹側',at:[-1.410755,-.871404,.648736],guide:'右肺動脈',apposed:true,size:.209,angle:.21,view:[-.27,.92,.83],seed:18},
+ '12Rtr':{side:'右・分岐下',label:'12u',title:'右A1+3共通幹の背側',at:[-1.618,-.907,.162],guide:'右上葉支',size:.248,angle:-.23,view:[.10,.87,-.48],seed:19}
+};
+const nodules=[],marker=$('anchor'),station={value:''},nodeSwitch=$('nodesOn');
+// 同じ領域の節をまとめて選択する。座標は描画用の模型単位。
+// 各領域の中心を基準にした模式配置。局所座標、長軸半径の倍率、回転角。実測値ではない。
+const nodeLayouts={
+ '3a': [[.00,0,.476,-.32],[-.04,.685,.284,.41]],
+ '3aLeft': [[0,0,.464,1.11]],
+ '3p': [[0,0,.485,1.27]],
+ '11i':[[0,0,0.492,0.45]],
+ '12m':[[0.04,0.346,0.362,-0.36],[-0.09,-0.342,0.274,0.23]],
+ '12l':[[0,0,0.428,-0.6]],
+ '10Lback':[[0,0,.464,-.26]],
+ '12LA3':[[0,0,.585,.31]],
+ '10Rfront':[[0,0,.412,.18]],
+ '12Rtr':[[0,0,.636,-.31]],
+ '2R': [[.01,.04,.51,-.51]],
+ '4R': [[-.22,.57,.318,.48],[.225,-.07,.421,-.56],[-.28,-.54,.212,.22]],
+ '7':  [[.259,.60,.278,-.16],[-.21,-.03,.453,.24],[.236,-.628,.233,-.44]],
+ '10R':[[.185,.372,.258,.38],[-.12,-.342,.44,-.28]],
+ '11s':[[.015,-.421,.323,1.36],[.15,.639,.264,-1.44]],
+ '12u':[[.03,.10,.326,-.47]],
+ '2L': [[.13,.31,.461,-.46],[-.19,-.38,.244,.17]],
+ '4L': [[-.05,.02,.49,.62]],
+ '5':  [[-.11,.26,.335,-.31],[.15,-.33,.241,.82]],
+ '6':  [[.06,.40,.29,-.26],[-.04,-.40,.406,.19]],
+ '8L': [[.196,.56,.26,-.72],[-.18,-.02,.387,-.13],[.104,-.61,.205,.56]],
+ '8R': [[.08,.37,.37,-.66],[-.09,-.34,.308,.41]],
+ '9R': [[0,0,.535,1.39]],
+ '9L': [[0,0,.47,1.35]],
+ '10L':[[.08,.36,.245,-.53],[-.08,-.31,.425,.34]],
+ '11L':[[.02,.02,.457,-.38]],
+ '12Lu':[[0,-.06,.319,.70]],
+ '12Ll':[[.07,.31,.353,-.02],[-.17,-.31,.22,-.35]]
+};
+// 隣接する構造に沿うよう、各節の深さを局所座標の法線方向で調整する。
+const surfaceDepth={
+ '3a':[0,.009],
+ '3aLeft':[0],
+ '3p':[0],
+ '11i':[0.087],
+ '12m':[-0.003,-0.013],
+ '12l':[-0.01],
+ '10R':[0.004,0.052],
+ '11s':[-0.002,-0.029],
+ '12u':[0],
+ '8R':[.006,.003],
+ '9R':[0],
+ '9L':[0],
+ '8L':[-0.016,0.006,-0.019],
+ '10L':[-0.0115,0.001],
+ '11L':[0],
+ '12Lu':[0],
+ '12Ll':[0.009,0.0075],
+ '12LA3':[0],
+ '12Rtr':[0]
+};
+function packet(code,at,r,angle,seed){
+ const center=V(...at),axis=new THREE.Vector3();
+ const guides={'2R':'気管','4R':'気管','2L':'気管','4L':'気管','5':'左肺動脈','6':'大動脈','7':'食道','8L':'食道','10R':'右主気管支','11s':'右上葉支','12u':'右上葉支','10L':'左肺動脈','11L':'左上葉支','12Lu':'左上葉支','12Ll':'左下葉支'};
+ const all=[...paths,...lines];
+ const site=hilarSites[code];
+ const guide=all.find(p=>p.title===(site?.guide||guides[code]));
+ let gap=.187,along=V(0,1,0);
+ if(guide){
+  let best=Infinity;
+  for(let j=1;j<guide.cl.length;j++){
+   const edge=new THREE.Line3(guide.cl[j-1],guide.cl[j]),t=edge.closestPointToPointParameter(center,true);
+   const p=edge.at(t,V()),distance=p.distanceTo(center);
+   if(distance>=best)continue;
+   best=distance;axis.copy(center).sub(p).normalize();
+   gap=best-THREE.MathUtils.lerp(guide.rs[j-1],guide.rs[j],t);
+   along.copy(edge.end).sub(edge.start).normalize();
+  }
+ }else if(code==='9R'||code==='9L'){
+  axis.set(code==='9R'?.64:-.40,0,-1).normalize();gap=.043;
+ }else axis.set(1,0,-.35).normalize();
+ if(along.y<0)along.negate();
+ const X=V().crossVectors(along,axis).normalize().applyAxisAngle(axis,angle*.56);
+ const Y=V().crossVectors(axis,X).normalize();
+ const rotation=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(X,Y,axis));
+ const local=rotation.clone().invert();
+ const size=site?.size||({'2R':.40,'4R':.43,'2L':.355,'4L':.273,'5':.252,'6':.268,'7':.414,'8L':.324,'9L':.283,'10R':.32,'11s':.37,'10L':.232,'11L':.228,'12Lu':.214,'12Ll':.235})[code]||r[0]*1.74;
+ const retroFat=code==='3p';
+ const L=size*(retroFat?1.69:1.23),W=size*.91,scale=.015*size/.33;
+ const rx=W*(retroFat?1.83:1.45),ry=L*1.36,rz=gap+.23;
+ const nx=2*Math.ceil(rx/scale)+1,ny=2*Math.ceil(ry/scale)+1,nz=2*Math.ceil(rz/scale)+1,plane=nx*ny;
+ const h=scale,ox=(nx-1)*h/2,oy=(ny-1)*h/2,oz=(nz-1)*h/2;
+ const field=new Float32Array(plane*nz).fill(1),maskField=new Float32Array(field.length).fill(1);
+ const vessels=[];
+ const delta=V();
+ for(const line of all){
+  if(retroFat&&(line.title==='気管'||line===guide))continue;
+  for(let j=0;j<line.cl.length;j++){
+   const p=delta.copy(line.cl[j]).sub(center).applyQuaternion(local);
+   const radius=line.rs[j]+(site?.apposed&&line===guide?-.004:line.family>=10?.023:line.family===undefined?.015:.010);
+   if(Math.abs(p.x)>ox+radius+.04||Math.abs(p.y)>oy+radius+.04||Math.abs(p.z)>oz+radius+.04)continue;
+   vessels.push([p.x,p.y,p.z,radius]);
+  }
+ }
+ const blend=(a,b,s)=>Math.min(a,b)-Math.max(0,s-Math.abs(a-b))**2/(4*s);
+ const sgn=seed%2?-1:1,top=.463*size,base=-Math.min(gap,.325),tau=seed*1.91;
+ for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){
+  const x=i*h-ox,y=j*h-oy;
+  const u=x/W,v=y/L,a=Math.atan2(v,u);
+  const rim=1+.061*Math.sin(3*a+tau)+.049*Math.sin(5*a-.73)+.024*Math.cos(8*a+tau)-.087*sgn*u-.05*v;
+  const rho=Math.sqrt(u*u+v*v)/Math.max(.42,rim);
+  if(rho>1.04)continue;
+  const slope=1-THREE.MathUtils.smoothstep(rho,.28,1);
+  const bed=base-.56*x*x-.075*y*y;
+  const mound=.807+.154*Math.exp(-3*(u+.26*sgn)**2-1.5*v*v)+.069*Math.cos(5*v);
+  const wave=.039*Math.sin(14*u+tau+Math.sin(9*v))*Math.cos(10*v)+.032*Math.sin(19*v-6*u)+.02*Math.cos(24*u+13*v);
+  const skinZ=bed+(top-bed)*(retroFat?.76:1)*Math.pow(slope,.86)*(mound+.66*wave);
+  const low=bed-.039*(1-rho*rho);
+  for(let k=1;k<nz-1;k++){
+   const z=k*h-oz;
+   field[i+nx*j+plane*k]=Math.max((rho-1)*W,low-z,z-skinZ);
+  }
+ }
+ // 周囲の構造との間隔に合わせて節の大きさを制限する。
+ const vertsNode=[],colors=[],idxNode=[];
+ const hollows=[];
+ const pattern=nodeLayouts[code],count=pattern.length;
+ // 個々の節を覆う脂肪の厚みを変える。再表示や左右切替では配置を固定。
+ const coverLevels=[.293,.321,.267,.340,.371,.306,.259,.363,.247,.397,.311];
+ const coverStart=seed*7%coverLevels.length;
+ for(let n=0;n<count;n++){
+  const sign=n===0?1:-1;
+  const [dx,dy,scaleNode,turn]=pattern[n];
+  const q=V(dx*size,dy*size,surfaceDepth[code]?.[n]??0);
+  let d=Infinity;
+  for(const [x,y,z,radius] of vessels)d=Math.min(d,Math.hypot(q.x-x,q.y-y,q.z-z)-radius);
+  const unit=site?.apposed||surfaceDepth[code] ? size*scaleNode : Math.min(size*scaleNode,Math.max(.001,d-.032));
+
+  const g=new THREE.SphereGeometry(1,72,48),p=g.attributes.position,offset=vertsNode.length/3;
+  const color=new THREE.Color();
+  hollows.push([q,unit,turn,sign,coverLevels[(coverStart+n*3)%coverLevels.length]]);
+  for(let j=0;j<p.count;j++){
+   const u=p.getX(j),t=p.getY(j),w=p.getZ(j);
+   const grain=Math.cos(8*u+4*w+seed+n)*Math.sin(7*t-3*u+seed+n)+.45*Math.cos(12*w+14*u-7*t)+.19*Math.sin(43*t+31*w)*Math.cos(37*u);
+   const m=1+.016*grain+.012*Math.cos(4*t+5*u+3*w);
+   const fold=Math.exp(-((u+.09)**2/.093+(t+.84)**2/.44+w*w/.78));
+   const x=unit*(u*m+.046*t*t),y=unit*(n===0?.629:.651)*(t*m*(1+.14*u)+.48*fold-.06*u*u);
+   const z=unit*(code==='11i'?1.11:code==='12Rtr'?.88:n===0?.411:.404)*w*m*(1+.15*u-.19*fold);
+   vertsNode.push(q.x+x*Math.cos(turn)-y*Math.sin(turn),q.y+x*Math.sin(turn)+y*Math.cos(turn),q.z+z);
+   color.setHex(0x342e30).multiplyScalar(1+.148*grain-.13*fold);colors.push(color.r,color.g,color.b);
+  }
+  for(const id of g.index.array)idxNode.push(id+offset);
+  g.dispose();
+  for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++){
+   const y=j*h-oy-q.y,z=k*h-oz-q.z;
+   if(Math.abs(y)>unit+.12||Math.abs(z)>unit+.10)continue;
+   for(let i=1;i<nx-1;i++){
+    const x=i*h-ox-q.x,id=i+j*nx+k*plane;
+    const fit=Math.sqrt(x*x+y*y+(code==='11i'?1.08:1.73)*z*z)-unit*1.043-.031;
+    field[id]=blend(field[id],fit,size*.306);
+   }
+  }
+ }
+ // 気管後壁と食道壁の間で、節はそのままに脂肪の裾だけを上下と内側へ広げる。
+ if(retroFat){
+  const tr=all.find(l=>l.title==='気管');
+  const dx=V(1,0,0).applyQuaternion(rotation);
+  const dy=V(0,1,0).applyQuaternion(rotation);
+  const dz=V(0,0,1).applyQuaternion(rotation);
+  const levels=Array.from({length:451},(_,j)=>{
+   const y=(j-50)*.003,e=sectionAt(guide,y);
+   return {e,wall:posteriorWall(tr,y).z};
+  });
+  const clip=(a,b,s)=>-blend(-a,-b,s);
+  for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){
+   const x=i*h-ox,y=j*h-oy;
+   const v=y/(L*.95);
+   if(Math.abs(v)>1.22)continue;
+   const p=center.clone().addScaledVector(dx,x).addScaledVector(dy,y);
+   for(let k=1;k<nz-1;k++){
+    const z=k*h-oz,id=i+nx*j+plane*k;
+    const X=p.x+dz.x*z,Y=p.y+dz.y*z,Z=p.z+dz.z*z;
+    const {e,wall}=levels[THREE.MathUtils.clamp(Math.round(Y/.003)+50,0,450)];
+    const u=(X-center.x-.015-.026*v)/.214;
+    const w=(Z-center.z-.022-.35*(X-center.x)-.02*v)/.126;
+    const lobe=.12*(Math.sqrt(u*u+v*v+w*w)-1+.039*Math.cos(4*v+u)*Math.sin(3*u));
+    const d=blend(field[id],lobe,.036);
+    const clear=Math.min(wall-Z-.014,Math.hypot(X-e.p.x,Z-e.p.z)-e.r-.013);
+    field[id]=clip(d,-clear,.028);
+   }
+  }
+ }
+ // 上面だけを薄くし、各節の一部を外に出す。底面と周りの輪郭は保つ。
+ for(const [q,unit,turn,sign,cap] of hollows){
+  const ca=Math.cos(turn),sa=Math.sin(turn);
+  for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){
+   const dx=(i*h-ox-q.x)/unit,dy=(j*h-oy-q.y)/unit;
+   const x=ca*dx+sa*dy,y=(-sa*dx+ca*dy)/.64;
+   const u=x-.33,v=y-.04;
+   const dist=u*u+.83*v*v+.14*u*v;
+   if(dist>1.7)continue;
+   const ripple=.011*Math.sin(11*x+sign)*Math.cos(10*y+2*x)+.012*Math.cos(7*y-5*x);
+   const roof=q.z+unit*((code==='11i'?2.26:code==='12Rtr'?2.14:1)*cap-.030*(1-smooth(unit/size,.21,.37))+.41*dist+.76*ripple);
+   for(let k=Math.max(1,Math.floor((oz+roof-unit*.23)/h));k<nz-1;k++){
+    const id=i+nx*j+k*plane;
+    field[id]=-blend(-field[id],roof-(k*h-oz),.25*unit);
+   }
+  }
+ }
+ for(const [x,y,z,radius] of vessels){
+  const lo=(a,b)=>Math.max(1,Math.floor((a+b-radius-.048)/h));
+  const hi=(a,b,n)=>Math.min(n-2,Math.ceil((a+b+radius+.048)/h));
+  const x0=lo(x,ox),x1=hi(x,ox,nx),y0=lo(y,oy),y1=hi(y,oy,ny),z1=hi(z,oz,nz);
+  for(let k=lo(z,oz);k<=z1;k++)for(let j=y0;j<=y1;j++){
+   const d=(k*h-oz-z)**2+(j*h-oy-y)**2;
+   if(d>(radius+.05)**2)continue;
+   for(let i=x0;i<=x1;i++){
+    const id=i+j*nx+k*plane;
+    if(field[id]>.05)continue;
+    const gap=Math.sqrt(d+(i*h-ox-x)**2)-radius;
+    maskField[id]=Math.min(maskField[id],gap);
+   }
+  }
+ }
+ for(let j=0;j<field.length;j++)if(maskField[j]<.9)field[j]=-blend(-field[j],maskField[j],.026);
+ const nodes=new THREE.BufferGeometry();
+ nodes.setAttribute('position',new THREE.Float32BufferAttribute(vertsNode,3));
+ nodes.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+ nodes.setIndex(idxNode);nodes.computeVertexNormals();
+ // 薄い突起をなだらかにし、対角だけで接する部分を解消する。
+ const tmp=field.slice(),step=[1,nx,plane];
+ for(const s of step){
+  tmp.set(field);
+  for(let q=s;q<field.length-s;q++)if(Math.abs(tmp[q])<.09)
+   field[q]=.25*(tmp[q-s]+2*tmp[q]+tmp[q+s]);
+ }
+ function extract(field,inner){
+ for(let pass=0;pass<12;pass++){
+  let changed=false;
+  for(let q=0;q<field.length-plane-nx-1;q++){
+   if(Math.abs(field[q])>.05)continue;
+   for(let d=0;d<3;d++){
+    const a=q+step[d],b=q+step[(d+1)%3],c=a+b-q;
+    if((field[q]<0)!==(field[c]<0)||(field[a]<0)!==(field[b]<0)||(field[q]<0)===(field[a]<0))continue;
+    const e=field[q]<0?(field[q]>field[c]?q:c):(field[a]>field[b]?a:b);
+    field[e]=.0002;changed=true;
+   }
+  }
+  if(!changed)break;
+ }
+ // 等値面の格子辺ごとに隣接する4セルを接続する。
+ const ids=new Int32Array(field.length).fill(-1),verts=[],faces=[];
+ const corner=[0,1,nx,nx+1,plane,plane+1,plane+nx,plane+nx+1];
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+  const q=i+j*nx+k*plane;
+  let mask=0;
+  for(let a=0;a<8;a++)if(field[q+corner[a]]<0)mask|=1<<a;
+  if(!mask||mask===255)continue;
+  let x=0,y=0,z=0,m=0;
+  for(let a=0;a<8;a++)for(let d=0;d<3;d++){
+   const b=1<<d;
+   if(a&b)continue;
+   const l=field[q+corner[a]],r=field[q+corner[a]+step[d]];
+   if((l<0)===(r<0))continue;
+   const t=l/(l-r);
+   x+=d===0?t:a&1;y+=d===1?t:(a>>1)&1;z+=d===2?t:a>>2;m++;
+  }
+  ids[q]=verts.length/3;
+  verts.push((i+x/m)*h-ox,(j+y/m)*h-oy,(k+z/m)*h-oz);
+  for(let d=0;d<3;d++){
+   if((field[q]<0)===(field[q+step[d]]<0))continue;
+   const u=step[(d+1)%3],v=step[(d+2)%3],a=ids[q],b=ids[q-u],c=ids[q-u-v],e=ids[q-v];
+   if(Math.min(b,c,e)<0)continue;
+   if(field[q]<0)faces.push(a,b,c,a,c,e);else faces.push(a,c,b,a,e,c);
+  }
+ }
+ const geom=new THREE.BufferGeometry();
+ geom.setIndex(faces);geom.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+ geom.computeVertexNormals();
+ const rgba=[];
+ const {sin,cos}=Math;
+ const honey=new THREE.Color(0xd29850),cream=new THREE.Color(0xffe1a7),col=new THREE.Color();
+ for(let j=0;j<verts.length;j+=3){
+  const x=1.39*verts[j]/W,y=1.53*verts[j+1]/L,z=verts[j+2]/size;
+  const phase=tau+z*.75;
+  const a1=sin(9*x+1.6*sin(6*y)+3*y+.7*sin(14*y)+phase);
+  const a2=cos(11*y-4*x+.93*cos(8*x+3*y)+.52*sin(13*x-2*y)-phase);
+  const fleck=.42*a1+.46*a2+.18*sin(16*x+17*y+1.1*cos(7*y))+.11*cos(31*x-21*y);
+  const alpha=inner?smooth(fleck,.04,.66):.85+.05*THREE.MathUtils.clamp(1.6*fleck,-1,1);
+  const tint=.54+.133*sin(7*x+10*y+1.8*cos(4*y))*cos(6*y-4*x+1.5*sin(5*x))+.067*cos(27*x-11*y+3*cos(4*x+9*y))+.039*sin(48*y+20*x)*sin(23*x);
+  const p=V(verts[j],verts[j+1],verts[j+2]);
+  const d=Math.min(...hollows.map(([q,r])=>p.distanceTo(q)/r));
+  col.copy(honey).lerp(cream,tint).multiplyScalar((.69+.31*smooth(d,.72,1.48))*(.83+.17*smooth(z,-.72,.15)));
+  rgba.push(col.r,col.g,col.b,alpha);
+ }
+ geom.setAttribute('color',new THREE.Float32BufferAttribute(rgba,4));
+ return geom;
+ }
+ const dense=field.map(d=>d+size*.125);
+ return {nodes,pad:extract(field,false),inner:extract(dense,true),rotation};
+}
+const fatPads=[],fatLayers=[],fatSwitch=$('fatOn');
+let veilFat=false;
+function syncFat(){
+ const opacity=veilFat?.30:1;
+ const factor=.30;
+ for(const {base,over} of fatLayers){
+  base.opacity=opacity;
+  over.opacity=opacity*factor;
+ }
+}
+// 同じ領域の節が手前に見える画素でのみ脂肪の不透明度を下げる。
+function finishNodeLayer(mat,node){
+   mat.roughness=node ? .32 : .39;
+   mat.color.setRGB(...(node?[1.8,1.37,1.23]:[1.12,.82,.62]));
+   mat.customProgramCacheKey=()=>node?'lymph-wet':'fat-wet';
+   mat.onBeforeCompile=shader=>{
+    shader.vertexShader='varying vec3 labP;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlabP=position;');
+    shader.fragmentShader='varying vec3 labP;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     vec3 f=labP*vec3(75.,82.,66.);
+     float ripple=sin(f.x+sin(f.y*1.12))*sin(f.z+f.y+.78*sin(f.x))+.38*sin(2.2*f.x+2.7*f.y+1.5*f.z);
+     vec3 wetN=normalize(normal+vec3(.04*ripple,.05*sin(f.x+f.z),.01*ripple));
+     float shine=pow(max(0.,dot(wetN,normalize(normalize(vViewPosition)+vec3(-.26,.3,1.)))),118.);
+     outgoingLight*=1.+ripple*${node?'.048':'.078'};
+     outgoingLight+=vec3(1.,.91,.79)*shine*.35;
+     #include <opaque_fragment>`);
+   };
+ }
+function fatLayer(geometry,ref,order){
+ const base=new THREE.MeshStandardMaterial({
+  vertexColors:true,roughness:order===-2?.86:.58,transparent:true,depthWrite:false,
+  stencilWrite:true,stencilRef:ref,stencilFunc:THREE.NotEqualStencilFunc
+ });
+ const over=base.clone();over.stencilFunc=THREE.EqualStencilFunc;
+ finishNodeLayer(base,false);finishNodeLayer(over,false);
+ const shell=new THREE.Mesh(geometry,base),accent=new THREE.Mesh(geometry,over);
+ shell.renderOrder=accent.renderOrder=order;
+ shell.add(accent);fatLayers.push({base,over});
+ return shell;
+}
+function ensureNodes(){
+ if(nodules.length)return;
+ let originalSeed=0;
+for(const [side,data] of [['左',leftNodeData],['右・分岐下',rightNodeData]]){
+ const extra=Object.entries(hilarSites).filter(([,s])=>s.side===side).map(([id,s])=>[id,s.title,s.at,[],s.angle]);
+ for(const [code,name,at,r,angle] of [...data,...extra]){
+  const site=hilarSites[code],xyz=at;
+  const {nodes,pad:outer,inner,rotation}=packet(code,xyz,r,angle,site?.seed??originalSeed++);
+  const ref=nodules.length+1;
+  const m=new THREE.Mesh(nodes,new THREE.MeshStandardMaterial({
+   vertexColors:true,roughness:.67,stencilWrite:true,stencilRef:ref,
+   stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp
+  }));
+  finishNodeLayer(m.material,true);
+  m.renderOrder=2;
+  m.position.set(...xyz);m.quaternion.copy(rotation);
+  const title='#'+(site?.label||code.replace(/^12L([ul])$/,'12$1'))+' '+name;
+  outer.computeBoundingSphere();
+  m.userData={code,side,title,halo:Math.max(.34,outer.boundingSphere.radius*1.68)};if(code==='11i')m.userData.pin=V(0,0,surfaceDepth[code][0]).applyQuaternion(rotation).add(m.position);
+  nodules.push(m);scene.add(m);
+  const pad=fatLayer(outer,ref,-1);
+  pad.add(fatLayer(inner,ref,-2));
+  pad.position.copy(m.position);pad.quaternion.copy(rotation);
+  pad.userData={code,side,title:title+' 周囲脂肪'};
+  fatPads.push(pad);scene.add(pad);
+
+ }
+
+}
+}
+const windowNodes=['4L','5','6'];
+const hilarGroups={station3:['3a','3aLeft','3p'],inferior:['8R','9R','8L','9L','10R','10Rfront','10L','10Lback'],hilarL:['10L','12Lu','10Lback','12LA3','11L','12Ll'],middleR:['11i','12m','12l'],hilarR:['10R','12u','10Rfront','12Rtr','11s','11i','12m','12l']};
+let hilarFocus='';
+const lnSide=$('lnSide'),lnArea=$('lnArea'),lnNumber=$('lnNumber');
+const midline=m=>['7','3p'].includes(m.userData.code);
+const nodeSide=m=>midline(m)?'':m.userData.side==='左'?'L':'R';
+const nodeArea=m=>/^1[012]/.test(m.userData.code)?'H':'M';
+function matchesArea(m){
+ return (!lnSide.value||midline(m)||lnSide.value===nodeSide(m))&&(!lnArea.value||lnArea.value===nodeArea(m));
+}
+function updateNodeMenu(active){
+ const one=active.find(m=>m.userData.code===station.value);
+ if(one){
+  if(!matchesArea(one))lnSide.value=nodeSide(one);
+  lnArea.value=nodeArea(one);
+ }
+ lnNumber.hidden=!lnArea.value;
+ lnNumber.replaceChildren(new Option('全番号',''));
+ if(!lnArea.value)return;
+ const visible=active.filter(matchesArea);
+ for(const [s,name] of [['R','右'],['L','左'],['','左右共通']]){
+  const items=visible.filter(m=>nodeSide(m)===s);
+  if(!items.length)continue;
+  const section=document.createElement('optgroup');section.label=name;
+  items.sort((a,b)=>a.userData.code.localeCompare(b.userData.code,'ja',{numeric:true}));
+  for(const m of items)section.append(new Option(m.userData.title,m.userData.code));
+  lnNumber.append(section);
+ }
+ lnNumber.value=one?.userData.code||'';
+}
+function applyNodeFilters(){
+ station.value='';hilarFocus='';nodeSwitch.checked=true;
+ selectBranch(null);syncNodes();
+}
+lnSide.onchange=()=>{
+ station.value='';
+ if(lnSide.value&&!lungOn(lnSide.value==='L'?1:-1)){
+  $(lnSide.value==='L'?'showL':'showR').checked=true;syncMediastinum();if(!adjusted)fit();
+ }
+ applyNodeFilters();
+};
+lnArea.onchange=applyNodeFilters;
+lnNumber.onchange=()=>{station.value=lnNumber.value;station.onchange()};
+function selectedSide(){return ['windowR','hilarR','middleR'].includes(station.value)?'右・分岐下':['windowL','hilarL'].includes(station.value)?'左':nodules.find(m=>m.userData.code===station.value)?.userData.side||station.value}
+function syncNodes(){
+ if(nodeSwitch.checked)ensureNodes();
+ $('nodeOptions').hidden=!nodeSwitch.checked;
+ clearHover();syncFat();
+ if(!hilarGroups[station.value]?.includes(hilarFocus))hilarFocus='';
+ const active=nodules.filter(m=>['7','3p'].includes(m.userData.code)||lungOn(m.userData.side==='左'?1:-1));
+ updateNodeMenu(active);
+ for(const m of nodules){
+  const {code,side}=m.userData;
+  m.visible=active.includes(m)&&matchesArea(m)&&nodeSwitch.checked&&(!station.value||station.value===side||station.value===code||hilarGroups[station.value]?.includes(code)||(station.value==='windowL'&&windowNodes.includes(code))||(station.value==='windowR'&&['2R','4R'].includes(code)));
+  m.material.emissive.setHex(station.value===code?0x221918:0);
+  fatPads[nodules.indexOf(m)].visible=m.visible&&fatSwitch.checked;
+ }
+ redraw();
+}
+function projectMarker(){
+ view.classList.toggle('guided',!note.hidden);
+ const selected=hilarFocus||station.value;
+ const m=nodules.find(m=>m.visible&&m.userData.code===selected&&(note.hidden||stationOf(selected)===note.dataset.code));
+ marker.hidden=true;
+ if(!m)return;
+ const p=pinOf(m).clone().project(camera);
+ if(Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))>=1)return;
+ marker.hidden=false;
+ marker.style.left=(1+p.x)*50+'%';marker.style.top=(1-p.y)*50+'%';
+ marker.textContent=m.userData.title.split(' ')[0];
+}
+fatSwitch.onchange=()=>{
+ if(fatSwitch.checked)nodeSwitch.checked=true;
+ if(chosenPath?.code&&chosenPath.title.endsWith('周囲脂肪'))selectBranch(null);
+ syncNodes();
+};
+nodeSwitch.onchange=()=>{if(chosenPath?.code)selectBranch(null);syncNodes()};
+station.onchange=()=>{
+ hilarFocus="";
+ if(station.value&&!['7','3p','station3','inferior'].includes(station.value)){
+  const side=selectedSide();
+  $(side==='左'?'showL':'showR').checked=true;
+  syncMediastinum();if(!adjusted)fit();
+ }
+ nodeSwitch.checked=true;syncNodes();const n=nodules.find(m=>m.userData.code===station.value);selectBranch(n?{...n.userData,family:17}:null)};
+function resetNodes(){lnSide.value=lnArea.value='';station.value='';nodeSwitch.checked=false;syncNodes()}
+function observe(direction,target,range){
+ adjusted=true;
+ controls.target.copy(target);
+ camera.position.copy(target).addScaledVector(direction.normalize(),range/Math.sin(camera.fov*Math.PI/360));
+ controls.update();redraw();
+}
+function inspection(air,artery,veil,isolated=false){
+ useLowerTree(isolated);
+ for(const id of layers)$(id).checked=id==='pvOn'||id==='sac'||(air&&id==='airwayOn')||(artery&&id==='paOn');
+ veilSac=veil;
+ if(air){$('showR').checked=true;$('showL').checked=false}
+ else if(!lungOn(-1)&&!lungOn(1))$('showR').checked=$('showL').checked=true;
+ nodeSwitch.checked=false;syncNodes();$('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+}
+function venousView(){
+ if(lowerOnly){useLowerTree(false);selectBranch(null);syncMediastinum();return}
+ inspection(true,false,false,true);
+ observe(V(0,0,-1),V(-2.47,-4.015,-1.23),Math.max(3.56,3.20/camera.aspect));
+};
+function veinFront(){
+ if(!lowerOnly||!$('airwayOn').checked||!$('pvOn').checked)inspection(true,false,false,true);
+ observe(V(0,0,1),V(-2.62,-4.015,-.46),Math.max(3.56,3.2/camera.aspect));
+};
+function basalView(){
+ inspection(true,true,false);
+ observe(V(0,0,-1),V(-2.47,-3.96,-1.23),Math.max(3.46,3.17/camera.aspect));
+};
+function basalOblique(){
+ if(!$('showR').checked||$('showL').checked||!$('airwayOn').checked)inspection(true,true,false);
+ observe(V(.44,.06,-1),V(-2.23,-3.86,-1.2),Math.max(3.55,3.46/camera.aspect));
+};
+function atriumView(){
+ inspection(false,false,true);
+ observe(V(0,-.085,-1),V(-.18,-2.73,-.2),Math.max(2.93,3.81/camera.aspect));
+};
+// 右肺・左肺の独立スイッチは全体表示の標準操作。視点の変更と表示対象の変更を分ける。
+function overview(both,back=false,left=false){
+ useLowerTree(false);
+ $('showR').checked=!left;$('showL').checked=both||left;
+
+ for(const id of layers)$(id).checked=(both&&id!=='domeOn')||['airwayOn','paOn','pvOn','sac','vessels','pleura','ligamentOn'].includes(id);
+ $('opacity').value=both?30:24;
+ setDensity();resetNodes();syncMediastinum();selectBranch(null);
+ fit(back?V(0,0,-1):both?V(0,0,1):V(left?.54:-.54,.045,1));
+}
+function showStage(){
+ document.querySelector('.stage').scrollIntoView({block:'start',behavior:'instant'});
+}
+// 左肺だけを表示し、心嚢を閉じたまま血管と気管支を確認する。
+function leftDetail(region){
+ const fissure=region==='fissure';
+ useLowerTree(false);
+ $('showL').checked=true;$('showR').checked=false;
+ for(const id of layers)$(id).checked=['sac','paOn','pvOn','airwayOn'].includes(id)&&(!fissure||id!=='pvOn');
+ nodeSwitch.checked=false;station.value='';
+ $('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+ const back=region==='lower'||region==='back';
+ const whole=region==='back'||region==='front';
+ const target=whole?V(2.75,-2.05,0):back?V(2.99,-4.07,-1.1):V(2.68,-.51,.54);
+ const half=whole?6.18:back?3.91:4.03;
+ if(fissure)observe(V(1,.028,-.13),V(2.64,-1.41,-.27),Math.max(2.80,3.43/camera.aspect));
+ else observe(V(0,0,back?-1:1),target,Math.max(half,3.52/camera.aspect));
+ showStage();
+}
+for(const id of ['showL','showR'])$(id).onchange=()=>{
+ selectBranch(null);
+ const side=selectedSide();
+ if(station.value&&!['7','3p','station3','inferior'].includes(station.value)&&!lungOn(side==='左'?1:-1))station.value='';
+ if(lnSide.value&&!lungOn(lnSide.value==='L'?1:-1))lnSide.value='';
+ const wasLower=lowerOnly;
+ syncMediastinum();
+ if(!adjusted)fit();
+ else if(wasLower||controls.target.x<-.6&&!lungOn(-1)||controls.target.x>.6&&!lungOn(1))fit(camera.position.clone().sub(controls.target));
+};
 const ray=new THREE.Raycaster(),canvas=renderer.domElement;
+canvas.tabIndex=0;
+canvas.setAttribute('aria-label','肺と縦隔の3D模型。ドラッグで回転、Homeキーで正面に戻ります。');
+canvas.addEventListener('keydown',e=>{
+ if(e.key==='Home'){e.preventDefault();fit(V(0,0,1))}
+});
 function pick(e){
  const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ if(!b.width||!b.height)return null;
  ray.setFromCamera({x:x/b.width*2-1,y:1-2*y/b.height},camera);
- const hit=ray.intersectObjects([tree,...organs.filter(m=>m.visible)],false)[0];
+ const hit=ray.intersectObjects([tree,...organs,...nodules,...(veilFat?[]:fatPads)].filter(m=>m.visible&&!(m===sacMesh&&m.material.transparent)),false)[0];
+ if(hit?.object.userData.code)return {...hit.object.userData,family:17};
  if(hit&&hit.object!==tree)return identify(hit);
- if(!hit)return null;
- return paths[route.getX(hit.face.a)];
+ if(!hit){
+  const fold=ray.intersectObjects(folds.filter(m=>m.visible),false)[0]?.object;
+  if(fold)return {title:fold.userData.title,family:18};
+  return diaphragm.visible&&ray.intersectObject(diaphragm,false).length?diaphragm.userData:null;
+ }
+ return paths[tree.geometry.attributes.route.getX(hit.face.a)];
 }
-let down,hoverFrame=0;
-canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+// 同じ側・同じ番号の節と脂肪を一緒に照らす。表示範囲や選択には干渉しない。
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const stationOf=code=>({'3aLeft':'3a','10Lback':'10L','10Rfront':'10R','12LA3':'12Lu','12Rtr':'12u'})[code]||code;
+// 規約に示された目印と、模型での投影範囲を別に扱う。幅や奥行きは模式値。
+function buildStationGuides(){
+ const guides={},traces=new Map([...paths,...lines].map(l=>[l.title,l]));
+ function point(title,f){
+  const line=traces.get(title),i=Math.round((line.cl.length-1)*f);
+  return line.cl[i].clone();
+ }
+ const mark=(label,title,f,layer='airwayOn')=>[label,point(title,f),layer];
+ const ring=(p,rx,rz,normal=V(0,1,0))=>{
+  const u=V().crossVectors(normal,Math.abs(normal.z)<.9?V(0,0,1):V(0,1,0)).normalize(),v=V().crossVectors(normal,u);
+  return Array.from({length:24},(_,i)=>p.clone().addScaledVector(u,rx*Math.cos(i*Math.PI/12)).addScaledVector(v,rz*Math.sin(i*Math.PI/12)));
+ };
+ const bands=(...rows)=>rows.flatMap(([x,y,z,a,b])=>ring(V(x,y,z),a,b));
+ function sleeve(title,a,b,extra){
+  const line=traces.get(title);
+  return Array.from({length:9},(_,k)=>{
+   const f=a+(b-a)*k/8,axis=point(title,Math.min(1,f+.14)).sub(point(title,Math.max(0,f-.14))).normalize();
+   const r=line.rs[Math.round(f*(line.rs.length-1))]+extra;
+   return ring(point(title,f),r,r,axis);
+  }).flat();
+ }
+ // 葉支の断端で輪郭を丸め、区域支の軸には延ばさない。
+ function endRim(title,extra,depth,towards){
+  const l=traces.get(title),tip=l.cl.at(-1);
+  const axis=tip.clone().sub(point(title,.76)).normalize();
+  const width=l.rs.at(-1)+extra,cap=[];
+  for(let i=0;i<=8;i++){
+   const t=Math.PI*i/16;
+   const row=ring(tip.clone().addScaledVector(axis,depth*Math.sin(t)),width*Math.cos(t),width*Math.cos(t),axis);
+   // 分岐の反対側にある肺門側の裾を残す。
+   for(const p of row)if(towards(p,tip))cap.push(p);
+  }
+  return cap;
+ }
+ // 両主気管支の間にあるくぼみの頂点を気道の外面で求める。
+ // 内腔の分岐稜そのものを表す点ではない。
+ function forkSurface(){
+  const mid=point('右主気管支',.51).lerp(point('左主気管支',.26),.5);
+  const p=tree.geometry.getAttribute('position').array;
+  let best=null;
+  for(let j=0;j<p.length;j+=3){
+   const x=p[j],y=p[j+1],z=p[j+2];
+   if(Math.abs(x-mid.x)>.22||Math.abs(z-mid.z)>.032||y<mid.y-.58||y>mid.y+.16)continue;
+   if(!best||y>best.y)best=V(x,y,z);
+  }
+  return best||mid;
+ }
+ function zone(key,title,definition,cloud,...marks){guides[key]={title,definition,cloud,marks}}
+ zone('11i','右 #11i　中下葉間','中葉支と下葉支の起始部の間。葉間側からは中葉動脈とA8が目印。',
+  bands([-1.62,-2.34,-.39,.09,.07],[-1.77,-2.47,-.34,.19,.19],[-1.82,-2.63,-.31,.19,.22],[-1.83,-2.78,-.32,.12,.15]),
+  mark('中葉支','右中葉支',.29),mark('下葉支','右下葉支',.88),mark('葉間肺動脈','葉間肺動脈',.45,'paOn'));
+ const upperFork=[];
+ // 上葉支の下面を起始部から末端手前までたどり、中間幹に向く側を結ぶ。
+ for(let k=0;k<=14;k++){
+  const f=.28+.70*k/14,l=traces.get('右上葉支');
+  const i=Math.round((l.cl.length-1)*f),p=l.cl[i],r=l.rs[i];
+  const bulge=Math.pow(Math.sin(Math.PI*k/14),.7);
+  const depth=.068+.111*bulge;
+  const center=p.clone().add(V(0,-r-.061-.035*bulge,-.032));
+  upperFork.push(...ring(center,depth,.103+.157*bulge,V(1,0,0)));
+ }
+ zone('11s','右 #11s　上葉支と中間幹の間','上葉支の起始部と中間気管支幹の間。',
+  upperFork,
+  mark('上葉支','右上葉支',.58),mark('中間幹','中間気管支幹',.34));
+ zone('11L','左 #11　葉間','左上葉支と左下葉支の起始部の間。',
+  bands([2.02,-1.57,-.42,.12,.15],[2.22,-1.8,-.32,.27,.26],[2.32,-2.01,-.3,.16,.17]),
+  mark('上葉支','左上葉支',.42),mark('下葉支','左下葉支',.53));
+ for(const [k,t,name] of [['12m','右中葉支','右 #12m'],['12l','右下葉支','右 #12l'],['12u','右上葉支','右 #12u'],['12Lu','左上葉支','左 #12u'],['12Ll','左下葉支','左 #12l']]){
+  const cloud=sleeve(t,0,1,.15);
+  if(k==='12l')cloud.push(...endRim(t,.15,.273,(p,b)=>p.x<b.x-.04&&p.z>b.z-.24&&p.y>b.y-.08));
+  // 短い下葉支を含むため、葉支の起始方向から分岐の股を分けて表示する。
+  // 投影の重なりを抑える描画処理であり、医学的な距離基準ではない。
+  if(k==='12m'||k==='12l'){
+   const joint=point('右中葉支',0);
+   const axis=point('右中葉支',.45).sub(joint).normalize().sub(point('右下葉支',1).sub(joint).normalize()).normalize();
+   const offset=p=>p.clone().sub(joint).dot(axis);
+   const span=guides['11i'].cloud.map(offset);
+   const limit=k==='12m'?Math.max(...span):Math.min(...span);
+   const direction=k==='12m'?1:-1;
+   const cut=[];
+   for(let i=0;i<cloud.length;i++){
+    const p=cloud[i],d=direction*(offset(p)-limit);
+    if(d>=0)cut.push(p);
+    const j=i-i%24;
+    for(const q of [cloud[j+(i+1)%24],cloud[i+24]]){
+     if(!q)continue;
+     const e=direction*(offset(q)-limit);
+     if(d*e<0)cut.push(p.clone().lerp(q,d/(d-e)));
+    }
+   }
+   cloud.splice(0,cloud.length,...cut);
+  }
+  if(k==='12Lu'){
+   cloud.push(...sleeve('左上区支',0,1,.13),
+    ...endRim('左上区支',.16,.244,(p,b)=>p.x<=b.x-.065&&p.z>=b.z-.1));
+  }
+  const definition=k==='12Lu'?'左上葉支周囲。上区支末端のA3側は分岐部の目安。区域支に沿う部分は #13。':t+'に接する領域。葉支どうしの間は #11、区域支に沿う部分は #13。';
+  zone(k,name+'　'+t+'周囲',definition,cloud,
+   mark(t+'起始部',t,0),mark(k==='12m'?'B4・B5分岐':k==='12l'||k==='12Ll'?'B6・底幹分岐':k==='12Lu'?'上区支・舌区支分岐':'区域支分岐',t,1));
+  if(k==='12Lu')guides[k].marks.push(mark('上区支の末端','左上区支',1),mark('A3','左A3',.55,'paOn'));
+ }
+ const azy=mark('奇静脈弓','奇静脈・奇静脈弓',.18,'vessels'),inn=mark('左腕頭静脈','左腕頭静脈',.5,'vessels');
+ const arch=mark('大動脈弓','大動脈',.34,'vessels'),pa=mark('左肺動脈','左肺動脈',.26,'paOn'),lig=mark('ボタロー靱帯','ボタロー靱帯（動脈管索）',.5,'vessels');
+ const midline='気管左縁で左右を分ける。';
+ const upper='上限は肺尖・胸膜腔頂、正中は胸骨柄上縁。';
+ const trachea=traces.get('気管'),svc=traces.get('上大静脈'),carotid=traces.get('左総頸動脈');
+ const retro=[],preR=[],preL=[];
+ // 胸骨・椎体は省略。厚みと左右への広がりは投影の目安。
+ // 血管が存在する高さで後縁を合わせ、頭側の腕頭静脈の前では輪郭をなだらかにつなぐ。
+ const caudal=trachea.cl.at(-1).y,apex=3.74;
+ const front=(line,y)=>{const {p,r}=sectionAt(line,y);return p.z+r};
+ // 水平面が表面三角形の辺を横切る点から、目印の前縁・後縁を採る。
+ function surfaceTrace(geo,line,sign,lo,hi){
+  const {array:points}=geo.getAttribute('position'),indices=geo.index.array,levels=[];
+  for(let j=0;j<=48;j++){
+   const y=THREE.MathUtils.lerp(caudal,apex,j/48),{p,r}=sectionAt(line,y);
+   levels.push({x:p.x,y,z:p.z,r,edge:-Infinity});
+  }
+  for(let t=0;t<indices.length;t+=3)for(let i=0;i<3;i++){
+   const a=3*indices[t+i],b=3*indices[t+(i+1)%3],s=points[a+1],e=points[b+1];
+   if(s>=e||s>hi||e<lo)continue;
+   const start=Math.max(0,Math.ceil((s-caudal)*48/(apex-caudal)));
+   for(let j=start;j<=48&&levels[j].y<e;j++){
+    const q=levels[j];if(q.y<lo||q.y>hi)continue;
+    const f=(q.y-s)/(e-s),x=THREE.MathUtils.lerp(points[a],points[b],f),z=THREE.MathUtils.lerp(points[a+2],points[b+2],f);
+    if(Math.abs(x-q.x)<q.r*.62&&Math.abs(z-q.z)<q.r*1.19)q.edge=Math.max(q.edge,sign*z);
+   }
+  }
+  return levels.map(q=>isFinite(q.edge)?sign*q.edge:null);
+ }
+ const rear=surfaceTrace(tree.geometry,trachea,-1,.25,apex);
+ const vesselMesh=family=>organs.find(m=>m.userData.family===family).geometry;
+ const rightFront=surfaceTrace(vesselMesh(1),svc,1,0,.68);
+ const leftFront=surfaceTrace(vesselMesh(0),carotid,1,1.9,apex);
+ const sin=Math.sin,cos=Math.cos;
+ for(let j=0;j<=48;j++){
+  const y=THREE.MathUtils.lerp(caudal,apex,j/48);
+  const {p,r,z:plane}=posteriorWall(trachea,y),z=rear[j]??plane;
+  const cava=sectionAt(svc,y),neck=sectionAt(carotid,y);
+  const turn=smooth(y,.53,1.42),rise=smooth(y,1.53,2.86);
+  const boundR=(rightFront[j]??front(svc,y))+.25*turn-.76*rise;
+  const boundL=(leftFront[j]??front(carotid,y))+.54*(1-smooth(y,.55,1.05))+.99*smooth(y,.50,1.32)*(1-smooth(y,1.51,1.94));
+  const spanR=-cava.p.x+.26-.29*turn-.31*rise;
+  const spanL=neck.p.x+.52+.11*(1-turn);
+  for(let i=0;i<24;i++){
+   const a=i*Math.PI/12,s=sin(a),c=cos(a);
+   // 気管後壁に平行な前辺と丸い背側。正中に近いほど膜様部に沿う。
+   retro.push(V(p.x+c*(r+.086),y,z-(s>0?.14*(1-s)**4:.14-.65*s)));
+   preR.push(V(-spanR*(1+c)*.5,y,boundR+(.36-.09*rise)*(1+s)));
+   preL.push(V(spanL*(1+c)*.5,y,boundL+(.39-.11*rise)*(1+s)));
+  }
+ }
+ const backWall=posteriorWall(trachea,caudal+(apex-caudal)*9/48);
+ const ca=sectionAt(carotid,2.36),cv=sectionAt(svc,.18);
+ zone('3a','#3a　血管前','胸膜頂から気管分岐部の高さまで。胸骨後面と、右は上大静脈前縁、左は左総頸動脈との間。',[preR,preL],
+  ['上大静脈前縁',cv.p.add(V(0,0,cv.r)),'vessels'],['左総頸動脈',ca.p.add(V(0,0,ca.r)),'vessels'],mark('気管分岐部','気管',1));
+ zone('3p','#3p　気管後','胸膜頂から気管分岐部の高さまで、気管後壁より後方。破線の前縁は気管の膜様部に沿う。',retro,
+  ['気管後壁',V(backWall.p.x,backWall.p.y,rear[9]??backWall.z),'airwayOn'],mark('食道','食道',.33,'esophagus'),mark('気管分岐部','気管',1));
+ zone('2R','右 #2R　上部気管傍',upper+'下限は左腕頭静脈の下縁が気管と交わる高さ。'+midline,
+  bands([-.33,3.74,.42,.72,.56],[-.36,1.10,.39,.77,.66]),mark('気管','気管',.6),inn);
+ zone('2L','左 #2L　上部気管傍',upper+'下限は大動脈弓上縁。'+midline,
+  bands([.76,3.74,.17,.28,.52],[.74,1.21,-.06,.31,.57]),mark('気管','気管',.6),arch);
+ zone('4R','右 #4R　下部気管傍','左腕頭静脈下縁と気管の交差部から奇静脈弓下縁まで。気管前方は気管左縁まで。',
+  bands([-.36,1.10,.39,.77,.66],[-.39,.27,.4,.81,.64]),inn,azy);
+ zone('4L','左 #4L　下部気管傍','大動脈弓上縁から左主肺動脈上縁まで。気管左縁の左側で、ボタロー靱帯の内側。',
+  bands([.71,1.21,-.16,.28,.45],[.73,-.16,-.03,.31,.58]),arch,lig,pa);
+ zone('5','#5　大動脈下','大動脈弓下縁から左主肺動脈上縁まで。ボタロー靱帯の外側。',
+  bands([1.46,.21,.42,.41,.54],[1.49,-.16,.39,.39,.56]),arch,lig,pa);
+ zone('6','#6　大動脈傍','上行大動脈・大動脈弓の前方と外側。大動脈弓上縁の接線から弓下縁まで。',
+  bands([1.12,1.21,.73,.58,.82],[.84,.64,.98,1.02,.94],[.51,.21,1.17,.9,.77]),arch,mark('上行大動脈','大動脈',.20,'vessels'));
+ const lowerL=mark('左下葉支','左下葉支',0);
+ const fork=forkSurface();
+ zone('7','#7　気管分岐下','気管分岐部から、右は中間気管支幹下縁、左は下葉支上縁まで。',
+  bands([fork.x,fork.y,fork.z,.035,.064],[fork.x,fork.y-.13,fork.z-.04,.16,.205],[.10,-1.09,-.27,.49,.39],[.14,-1.32,-.38,.79,.48],[-.65,-2.29,-.51,.41,.31]),
+  ['分岐部の外面',fork,'airwayOn'],mark('中間幹末端','中間気管支幹',1),lowerL);
+ for(const [i,side] of ['右','左'].entries()){
+  const key=i?'L':'R',fold=folds[i].userData;
+  const para=[],upper=i?-1.32:-2.29;
+  for(const p of traces.get('食道').cl)if(p.y<=upper&&p.y>=-6.35)para.push(...ring(p.clone().add(V((i?1:-1)*.44,0,0)),.19,.34));
+  zone('8'+key,side+' #8　食道傍',(i?'左下葉支上縁':'右中間気管支幹下縁')+'から横隔膜まで。食道壁の'+side+'側に接する領域から #7 を除く。',
+   para,i?lowerL:mark('中間幹末端','中間気管支幹',1),mark('食道','食道',.71,'esophagus'));
+  zone('9'+key,side+' #9　肺靱帯',side+'下肺静脈から横隔膜までの肺靱帯内。ひだの長さは模式的に表示。',
+   fold.cloud,mark(side+'下肺静脈',side+'下肺静脈',.66,'pvOn'),[fold.title,fold.tip,'ligamentOn']);
+ }
+ for(const side of ['右','左']){
+  const right=side==='右',key=right?'10R':'10L';
+  const cloud=[sleeve(side+'主気管支',right?.21:.41,1,.16),sleeve(side+'肺動脈',right?.44:.13,right?.76:.68,.15)];
+  let rim=pa;
+  if(!right){
+   const artery=traces.get('左肺動脈');
+   const top=artery.cl.map((v,i)=>v.clone().add(V(0,artery.rs[i],0))).reduce((a,b)=>a.y>b.y?a:b);
+   for(const q of cloud[1])q.y=Math.min(q.y,top.y);
+   rim=['左肺動脈上縁',top,'paOn'];
+  }
+  for(const level of ['上','下'])cloud.push(sleeve(side+level+'肺静脈',.18,.55,.045));
+  zone(key,side+' #'+key+'　肺門',(right?'奇静脈弓下縁':'左肺動脈上縁')+'から葉間まで。主気管支や肺門血管に直接接する節。下肺静脈も近位部が対象。尾側の肺靱帯内は #9。',cloud,right?azy:rim,mark(side+'主気管支',side+'主気管支',.77),mark('下肺静脈の近位部',side+'下肺静脈',.38,'pvOn'));
+ }
+ return guides;
+}
+const stationGuides=buildStationGuides(),guideOn=$('guideOn'),zoneCanvas=$('zoneCanvas'),note=$('zoneNote');
+guideOn.onchange=()=>redraw(false);
+const pinOf=m=>m.userData.pin||m.position;
+function stationKey(){
+ if(!guideOn.checked||!nodeSwitch.checked)return '';
+ for(const code of [glowGoal,chosenPath?.code,hilarFocus,station.value]){
+  if(code&&nodules.some(m=>m.visible&&stationOf(m.userData.code)===stationOf(code)))return stationOf(code);
+ }
+ return '';
+}
+// 模型を回すたびに、各目印と領域を同じカメラで画面に投影する。
+function silhouette(points){
+ const sorted=points.sort((a,b)=>a.x-b.x||a.y-b.y);
+ function half(list){
+  const h=[];
+  for(const p of list){
+   while(h.length>1){
+    const a=h[h.length-2],b=h[h.length-1];
+    if((b.x-a.x)*(p.y-a.y)>(b.y-a.y)*(p.x-a.x))break;
+    h.pop();
+   }
+   h.push(p);
+  }
+  h.pop();return h;
+ }
+ return [...half(sorted),...half(sorted.reverse())];
+}
+// 連続する断面ごとの投影をつなぎ、血管に沿ってくぼむ箇所も残す。
+function bandOutline(points){
+ if(points.length<48||points.length%24)return silhouette(points);
+ function center(start){
+  let x=0,y=0;
+  for(let i=start;i<start+24;i++){x+=points[i].x;y+=points[i].y}
+  return {x:x/24,y:y/24};
+ }
+ const base=center(0),tip=center(points.length-24);
+ const length=Math.hypot(tip.x-base.x,tip.y-base.y);
+ if(length<.001)return silhouette(points);
+ const u=(tip.x-base.x)/length,v=(tip.y-base.y)/length;
+ const p=points.map(q=>({x:q.x*v-q.y*u,y:q.x*u+q.y*v}));
+ const a=Math.min(...p.map(q=>q.y)),b=Math.max(...p.map(q=>q.y));
+ if(length<(b-a)*.52)return silhouette(points);
+ const steps=128,low=new Float64Array(steps+1).fill(Infinity),high=new Float64Array(steps+1).fill(-Infinity);
+ for(let i=24;i<p.length;i+=24){
+  const hull=silhouette(p.slice(i-24,i+24));
+  for(let k=0;k<hull.length;k++){
+   let l=hull[k],r=hull[(k+1)%hull.length];
+   if(l.y>r.y)[l,r]=[r,l];
+   if(l.y===r.y)continue;
+   const start=Math.ceil((l.y-a)*steps/(b-a)),end=Math.floor((r.y-a)*steps/(b-a));
+   for(let n=start;n<=end;n++){
+    const y=a+(b-a)*n/steps,x=l.x+(r.x-l.x)*(y-l.y)/(r.y-l.y);
+    low[n]=Math.min(low[n],x);high[n]=Math.max(high[n],x);
+   }
+  }
+ }
+ const left=[],right=[];
+ for(let i=0;i<=steps;i++){
+  if(!isFinite(low[i]))continue;
+  const y=a+(b-a)*i/steps;
+  left.push({x:v*low[i]+u*y,y:v*y-u*low[i]});
+  right.push({x:v*high[i]+u*y,y:v*y-u*high[i]});
+ }
+ return left.concat(right.reverse());
+}
+function projectGuide(){
+ const code=stationKey(),spec=stationGuides[code],w=view.clientWidth,h=view.clientHeight;
+ note.hidden=zoneCanvas.hidden=!spec||!w||!h;
+ if(note.hidden)return;
+ const narrow=w<530;
+ if(note.dataset.code!==code){
+  note.dataset.code=code;
+  $('zoneTitle').textContent=spec.title;
+  $('zoneText').textContent=spec.definition;
+  $('zoneLegend').textContent=code==='3a'?'概略・胸骨は省略':code==='3p'?'概略・椎体は省略':spec.cloud.length?'破線は領域の投影目安':'目印のみ';
+ }
+ const scale=Math.min(devicePixelRatio,2);
+ if(zoneCanvas.width!==Math.round(w*scale)||zoneCanvas.height!==Math.round(h*scale)){
+  zoneCanvas.width=Math.round(w*scale);zoneCanvas.height=Math.round(h*scale);
+ }
+ const ctx=zoneCanvas.getContext('2d');
+ ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,w,h);
+ function project(p){
+  const q=p.clone().project(camera);
+  return {x:(1+q.x)*w/2,y:(1-q.y)*h/2,z:q.z};
+ }
+ const parts=(Array.isArray(spec.cloud[0])?spec.cloud:[spec.cloud]).filter((_,i)=>code!=='3a'||nodules.some(m=>m.visible&&m.userData.code===['3a','3aLeft'][i]));
+ const outline=code==='3a'||code==='3p'?bandOutline:silhouette;
+ const hulls=parts.map(part=>outline(part.map(project).filter(p=>Math.abs(p.z)<1))).filter(h=>h.length>=3);
+ const tint=code==='3a'?'#ffce79':code==='3p'?'#87e7ff':code==='12m'||code.startsWith('8')?'#ffe18a':code==='12l'||code.startsWith('9')?'#e0c1ff':'#96ffe1';
+ note.style.setProperty('--tint',tint);
+ if(hulls.length){
+  ctx.beginPath();
+  for(const hull of hulls){
+   const first=hull[0],end=hull.at(-1);
+   const f0=Math.min(.5,9/Math.max(.01,Math.hypot(first.x-end.x,first.y-end.y)));
+   ctx.moveTo(first.x+(end.x-first.x)*f0,first.y+(end.y-first.y)*f0);
+   for(const [i,p] of hull.entries()){
+    const q=hull[(i+1)%hull.length],d=Math.hypot(q.x-p.x,q.y-p.y);
+    const f=Math.min(.5,9/Math.max(.01,d));
+    ctx.quadraticCurveTo(p.x,p.y,p.x+(q.x-p.x)*f,p.y+(q.y-p.y)*f);
+    ctx.lineTo(q.x+(p.x-q.x)*f,q.y+(p.y-q.y)*f);
+   }
+   ctx.closePath();
+  }
+  ctx.fillStyle=tint+'24';ctx.fill();
+  ctx.lineWidth=3.5;ctx.strokeStyle='#081e2c88';ctx.stroke();
+  ctx.lineWidth=1.75;ctx.setLineDash([6,4]);ctx.strokeStyle=tint;ctx.stroke();ctx.setLineDash([]);
+ }
+ const refs=spec.marks.filter(([,,layer],i)=>$(layer).checked&&(code!=='3a'||i>1||parts.includes(spec.cloud[i]))).map(([label,p])=>({label,...project(p)}))
+  .filter(p=>Math.abs(p.z)<1&&p.x>=0&&p.y>=0&&p.x<w&&p.y<h).sort((a,b)=>a.y-b.y);
+ const font=narrow?11:12;
+ ctx.font='600 '+font+'px system-ui,sans-serif';ctx.textBaseline='middle';
+ const last=[-16,-16],maxY=h-note.offsetHeight-34;
+ for(const [index,{x,y,label}] of refs.entries()){
+  const side=x<w*.5?0:1,tw=Math.ceil(ctx.measureText(label).width)+18;
+  const box=side?Math.min(w-12-tw,x+(narrow?48:123)):Math.max(12,x-tw-(narrow?48:123));
+  const target=THREE.MathUtils.clamp(y+(y<h*.49?-55:45),19,Math.max(19,maxY-30*(refs.length-1-index)));
+  let ly=Math.max(target,last[side]+30);
+  if(ly>maxY)ly=last[side]-30;
+  last[side]=ly;
+  const edge=box+(side?0:tw);
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(edge+(side?-10:10),ly);ctx.lineTo(edge,ly);
+  ctx.lineWidth=2.6;ctx.strokeStyle='#0c24359a';ctx.stroke();ctx.lineWidth=1.1;ctx.strokeStyle='#f2f9ffdf';ctx.stroke();
+  ctx.fillStyle='#0c2435';ctx.beginPath();ctx.arc(x,y,3.2,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.roundRect(box,ly-12,tw,24,6);ctx.fillStyle='#0c2435f5';ctx.fill();ctx.strokeStyle='#afcad6';ctx.stroke();
+  ctx.fillStyle='white';ctx.fillText(label,box+9,ly+.5);
+ }
+}
+
+let glowKey='',glowGoal='',glowLevel=0,glowTime=0,glowFrame=0;
+function shadeRegion(now){
+ glowFrame=0;
+ const step=reduced.matches?1:THREE.MathUtils.clamp((now-glowTime)/150,0,1);
+ glowTime=now;
+ if(glowKey!==glowGoal){
+  glowLevel=Math.max(0,glowLevel-step*1.45);
+  if(!glowLevel){
+   glowKey=glowGoal;
+   const zones=uniforms.nodeZones.value;
+   zones.forEach(z=>z.set(0,0,0,0));
+   let i=0;
+   for(const m of nodules)if(m.visible&&glowKey===stationOf(m.userData.code)){
+    const p=pinOf(m);
+    zones[i++].set(p.x,p.y,p.z,1/m.userData.halo);
+   }
+  }
+ }
+ if(glowGoal&&glowGoal===glowKey)glowLevel=Math.min(1,glowLevel+step);
+ const g=glowLevel*glowLevel*(3-2*glowLevel);
+ uniforms.nodeLightMix.value=g;
+ nodules.forEach((m,i)=>{
+  const c=m.userData.code,k=stationOf(c)===glowKey?g:0;
+  m.material.emissive.setRGB(.078*k,.048*k,.015*k);
+  if(station.value===c)m.material.emissive.add(selectedTint);
+  if(m.userData.glow!==k){
+   fatPads[i].traverse(p=>p.material.emissive.setRGB(.355*k,.225*k,.053*k));
+   m.userData.glow=k;
+  }
+ });
+ redraw(false);
+ if(glowKey!==glowGoal||glowLevel!==(glowGoal?1:0))glowFrame=requestAnimationFrame(shadeRegion);
+}
+const selectedTint=new THREE.Color(0x221918);
+function lightRegion(code){
+ const key=stationOf(code)||'';
+ if(glowGoal===key)return;
+ glowGoal=key;glowTime=performance.now();
+ if(!glowFrame)glowFrame=requestAnimationFrame(shadeRegion);
+}
+let down,hoverFrame=0,lastPointer;
+function clearHover(){
+ $('hint').hidden=true;
+ cancelAnimationFrame(hoverFrame);hoverFrame=0;lastPointer=null;
+ lightRegion('');
+}
+canvas.addEventListener('pointerdown',e=>{clearHover();down={x:e.clientX,y:e.clientY}});
 canvas.addEventListener('pointerup',e=>{
- if(down&&e.button===0&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<4)selectBranch(pick(e));down=null;
+ if(down&&e.button===0&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<4)selectBranch(pick(e));
+ down=null;
 });
 canvas.addEventListener('pointermove',e=>{
- if(moving||e.pointerType!=='mouse'||hoverFrame)return;
+ if(moving||down||e.buttons||e.pointerType==='touch')return;
+ lastPointer=e;
+ if(hoverFrame)return;
  hoverFrame=requestAnimationFrame(()=>{
   hoverFrame=0;
-  const p=pick(e),hint=$('hint'),r=canvas.getBoundingClientRect();
-  hint.hidden=!p||moving;
-  if(p){
-   hint.textContent=fullName(p);hint.style.left=THREE.MathUtils.clamp(e.clientX-r.left,110,r.width-110)+'px';
-   hint.style.top=Math.max(42,e.clientY-r.top-14)+'px';
+  if(!lastPointer||moving)return;
+  const e=lastPointer,p=pick(e),hint=$('hint'),r=canvas.getBoundingClientRect();
+  lightRegion(p?.code);
+  hint.hidden=!p||!!(p?.code&&guideOn.checked);
+  if(!hint.hidden){
+   hint.textContent=fullName(p);
+   const edge=Math.min(r.width/2,hint.offsetWidth/2+6);
+   hint.style.left=THREE.MathUtils.clamp(e.clientX-r.left,edge,r.width-edge)+'px';
+   hint.style.top=Math.max(42,e.clientY-r.top-(p.code?42:14))+'px';
   }
  });
 });
-canvas.addEventListener('pointerleave',()=>{$('hint').hidden=true;cancelAnimationFrame(hoverFrame);hoverFrame=0});
-resize();new ResizeObserver(resize).observe(view);draw();$('busy').hidden=true;
+canvas.addEventListener('pointerleave',clearHover);
+canvas.addEventListener('pointercancel',()=>{down=null;clearHover()});
+window.addEventListener('blur',()=>{down=null;clearHover()});
+window.addEventListener('scroll',clearHover,{passive:true});
+controls.addEventListener('start',clearHover);
+controls.addEventListener('change',clearHover);
+
+resize();
+function botalloView(front){
+  useLowerTree(false);
+  $('showL').checked=$('showR').checked=true;
+  for(const id of layers)$(id).checked=['vessels','sac','nerves','paOn'].includes(id);
+
+  nodeSwitch.checked=false;station.value='';$('opacity').value=0;
+  setDensity();syncMediastinum();selectBranch(null);
+  observe(front?V(.12,.08,1):V(.87,.36,1),V(.95,.05,.55),Math.max(1.47,1.8/camera.aspect));
+  showStage();
+}
+function archSix(){
+ rlnView(false);
+ observe(V(.61,.13,1),V(1.18,.53,.99),Math.max(1.05,1.21/camera.aspect));
+ $('focusName').textContent='#6 大動脈傍';
+ $('trail').textContent='大動脈弓と周囲のリンパ節を左前方から表示しています。';
+}
+function rlnView(deep){
+ useLowerTree(false);
+ $('showL').checked=true;$('showR').checked=false;
+ const visible=deep?['vessels','nerves','airwayOn','esophagus','sac']:['vessels','nerves','paOn','sac'];
+ for(const id of layers)$(id).checked=visible.includes(id);
+ nodeSwitch.checked=true;station.value=deep?'4L':'windowL';
+ $('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+ if(deep)observe(V(1,.24,.20),V(.75,.34,.09),Math.max(1.03,1.28/camera.aspect));
+ else observe(V(.94,.30,.80),V(1.10,.36,.53),Math.max(1.73,2.03/camera.aspect));
+ showStage();
+}
+function tissueView(both){
+ useLowerTree(false);
+ $('showR').checked=true;$('showL').checked=both;
+ const visible=both?['sac','vessels','nerves','airwayOn','paOn']:['sac','vessels','nerves','airwayOn','esophagus'];
+ for(const id of layers)$(id).checked=visible.includes(id);
+ nodeSwitch.checked=!both;station.value=both?'':'windowR';
+ $('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+ if(both)observe(V(.19,.04,1),V(.12,-.86,1.15),Math.max(6.28,4.84/camera.aspect));
+ else observe(V(-1,.10,.54),V(-.94,1.11,.35),Math.max(1.85,2.20/camera.aspect));
+ showStage();
+}
+function hilarZoom(code){
+ if(code==='7'||code==='11s'){
+  const central=code==='7';
+  useLowerTree(false);
+  $('showR').checked=true;$('showL').checked=central;
+  for(const id of layers)$(id).checked=id==='airwayOn';
+  nodeSwitch.checked=true;
+  station.value=code;hilarFocus='';
+  $('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+  $('focusName').textContent=stationGuides[code].title;
+  $('trail').textContent=central?'正面から両主気管支の間を観察します。上端は気道の外面で推定した分岐位置です。':'背側から上葉支の下面と中間幹を見ます。肺動脈を重ねて葉間側からも確認できます。';
+  if(central)observe(V(0,-.06,1),V(0,-1.23,-.26),Math.max(1.83,2.07/camera.aspect));
+  else observe(V(0,.04,-1),V(-1.29,-1.09,-.20),Math.max(.95,1.32/camera.aspect));
+  showStage();return;
+ }
+ const site=hilarSites[code],left=site.side==='左',lower=['11i','12m','12l'].includes(code);
+ useLowerTree(false);
+ $('showL').checked=left;$('showR').checked=!left;
+ for(const id of layers)$(id).checked=(lower?['airwayOn']:['airwayOn','paOn','sac']).includes(id);
+ nodeSwitch.checked=true;
+ station.value=lower?'middleR':left?'hilarL':'hilarR';hilarFocus=code;
+ $('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+ $('focusName').textContent='#'+site.label+' '+site.title;
+ $('trail').textContent='白い丸が選択位置です。肺静脈を重ねるには「肺静脈・左房」をオンにしてください。';
+ if(code==='10Lback') $('trail').textContent='左肺動脈上縁と、背側で肺動脈に接する節を確認します。肺静脈の近位部も破線で示しています。';
+ if(code==='12LA3') $('trail').textContent='上区支の末端とA3の間を観察します。区域支に沿う部分は #13 です。';
+ if(lower)$('trail').textContent='節や脂肪にカーソルを合わせると領域が切り替わります。「肺動脈」をオンにすると、手前の葉間肺動脈も確認できます。';
+ observe(V(...site.view),V(...site.at),lower?Math.max(.84,1.05/camera.aspect):Math.max(1.35,1.38/camera.aspect));
+ showStage();
+}
+const lowerStations=['8R','9R','8L','9L','10R','10L'];
+function ligamentView(code){
+ const both=code==='ligaments',side=code.endsWith('L')?1:-1,hilum=code.startsWith('10');
+ useLowerTree(false);
+ $('showL').checked=both||side===1;$('showR').checked=both||side===-1;
+ for(const id of layers)$(id).checked=['pvOn','esophagus','ligamentOn','domeOn'].includes(id)||(hilum&&['airwayOn','paOn'].includes(id));
+ nodeSwitch.checked=true;
+ station.value='inferior';hilarFocus=both?'':code;
+ $('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+ $('focusName').textContent=both?'左右の肺靱帯と下肺静脈':stationGuides[code].title;
+ $('trail').textContent=hilum?'#10 は肺門の血管に接する領域です。下肺静脈の近位部と、その下の肺靱帯を見比べてください。':'背側から観察。食道沿いの #8 と、薄いひだの中の #9 にカーソルを合わせてください。横隔膜の形と肺靱帯の下端は模式的です。';
+ const at=both?V(0,-4.24,-.85):hilum?V(side*1.13,-2.73,-.58):V(side*.74,-4.29,-.89);
+ const dir=both?V(0,-.08,-1):hilum?V(side*.79,-.12,-1):V(side*.35,-.05,-1);
+ const range=both?Math.max(2.43,2.85/camera.aspect):hilum?Math.max(3.45,2.38/camera.aspect):Math.max(2.19,1.82/camera.aspect);
+ observe(dir,at,range);
+ showStage();
+}
+function placeInferiorTags(){
+ const active=nodeSwitch.checked&&(station.value==='inferior'||station.value==='station3');
+ for(const [code,badge] of lowerTags){
+  const node=nodules.find(m=>m.visible&&m.userData.code===code);
+  badge.hidden=true;
+  if(!active||!node||!note.hidden)continue;
+  const p=pinOf(node).clone().project(camera);
+  if(Math.max(Math.abs(p.x),Math.abs(p.y),Math.abs(p.z))>=1)continue;
+  badge.style.left=(1+p.x)*50+'%';badge.style.top=(1-p.y)*50+'%';
+  badge.hidden=false;
+ }
+}
+const lowerTags=[...lowerStations.slice(0,4),...hilarGroups.station3].map(code=>{
+ const badge=document.createElement('span');
+ badge.className='foldBadge '+(code==='3a'||code.endsWith('R')?'patientR':'patientL');
+ badge.textContent='#'+stationOf(code);badge.hidden=true;
+ view.append(badge);return [code,badge];
+});
+const stationThreeViews={
+ station3:[[-1,.18,-.51],[0,1.19,.70],2.02,2.66,'右後方から、奇静脈弓の奥にある気管後方を見ます。各番号に対応する脂肪かリンパ節にカーソルを合わせてください。'],
+ '3a':[[0,-.04,1],[-.28,1.24,1.54],1.92,2.08,'正面から、右の上大静脈と左の総頸動脈を見比べます。どちらの前方も同じ #3a です。'],
+ '3aLeft':[[.33,.13,1],[.49,1.79,1.04],1.42,1.63,'左前方から左総頸動脈の前に置いた #3a を見ます。'],
+ '3p':[[-1,.16,-.57],[-.24,.46,-.49],1.06,1.21,'右背側から気管後壁と食道を見ます。奇静脈弓を含む大血管は「大血管」で戻せます。']
+};
+function stationThreeView(code){
+ const [dir,at,half,width,help]=stationThreeViews[code];
+ useLowerTree(false);
+ $('showL').checked=$('showR').checked=true;
+ for(const id of layers)$(id).checked=['airwayOn','esophagus'].includes(id)||(id==='vessels'&&code!=='3p');
+ nodeSwitch.checked=true;
+ station.value=code==='3p'?'3p':'station3';hilarFocus=code==='station3'||code==='3p'?'':code;
+ $('opacity').value=0;setDensity();syncMediastinum();selectBranch(null);
+ $('focusName').textContent=code!=='station3'?'#'+hilarSites[code].label+' '+hilarSites[code].title:'血管前 #3a と気管後 #3p';
+ $('trail').textContent=help;
+ observe(V(...dir),V(...at),Math.max(half,width/camera.aspect));
+ showStage();
+}
+function showPreset(){
+ veilSac=false;
+ veilFat=false;
+ const detail=location.hash.slice(1);
+ if(Object.hasOwn(stationThreeViews,detail)){stationThreeView(detail);requestAnimationFrame(showStage);return}
+ if(detail==='ligaments'||lowerStations.includes(detail)){ligamentView(detail);requestAnimationFrame(showStage);return}
+ if(detail==='7'||detail==='11s'||hilarSites[detail]?.view){hilarZoom(detail);requestAnimationFrame(showStage);return}
+ if(location.hash==='#fat-inside'){
+  fatSwitch.checked=true;veilFat=true;tissueView(false);
+ }
+ if(location.hash==='#fat-right'||location.hash==='#phrenic')tissueView(location.hash==='#phrenic');
+ if(location.hash==='#arch6'){archSix();requestAnimationFrame(showStage);return}
+ if(location.hash==='#rln'||location.hash==='#rln-deep')rlnView(location.hash==='#rln-deep');
+ if(location.hash==='#left')overview(false,false,true);
+ if(location.hash==='#left-back')overview(false,true,true);
+ if(location.hash==='#right')overview(false);
+ for(const region of ['upper','lower','front','back','fissure'])if(location.hash==='#left-'+region+'-vessels')leftDetail(region);
+ if(location.hash==='#botallo'||location.hash==='#botallo-front'){
+  botalloView(location.hash==='#botallo-front');
+ }
+ if(location.hash==='#left-fissure-all'){
+  leftDetail('fissure');
+  $('pvOn').checked=true;
+  syncMediastinum();
+ }
+ if(location.hash==='#left-hilum-vessels'){
+  leftDetail('back');
+  observe(V(.31,-.18,-1),V(1.81,-2.03,-.45),Math.max(2.76,2.85/camera.aspect));
+ }
+ if(location.hash==='#right-back')overview(false,true);
+ if(!location.hash||location.hash==='#both')overview(true);
+ if(['#vein','#veinOblique'].includes(location.hash)){
+  if(lowerOnly)useLowerTree(false);
+  venousView();
+  if(location.hash==='#veinOblique')basalOblique();
+ }
+ if(location.hash==='#veinFront')veinFront();
+ if(location.hash==='#basal')basalView();
+if(location.hash==='#oblique'){inspection(true,true,false);basalOblique()}
+if(location.hash==='#atrium')atriumView();
+ if(location.hash.startsWith('#left')||['#right','#right-back','#both','#atrium','#basal','#oblique','#vein','#veinOblique','#veinFront'].includes(location.hash))requestAnimationFrame(showStage);
+}
+showPreset();window.addEventListener('hashchange',showPreset);
+new ResizeObserver(resize).observe(view);draw();$('busy').hidden=true;
 
 </script>
 </body></html>
