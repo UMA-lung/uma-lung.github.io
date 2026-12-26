@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化学療法による悪心・嘔吐と制吐療法｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+.main .table-scroll,.main table,.main tbody{break-inside:auto!important} .main tr,.main .refs li{break-inside:avoid!important} .main thead{display:table-header-group}
+a{text-decoration:none}
+}
+.main .refs,.main td,.main th{overflow-wrap:anywhere}.main [id]{scroll-margin-top:86px}.main .comp-table th{white-space:normal!important}@media screen and (max-width:650px){html.alt .main table.multi :is(th,td){width:100%!important;text-align:left!important;box-sizing:border-box}html.alt .main .table-scroll table{min-width:0!important}}
+html.alt .main .art-h1{text-wrap:balance;line-height:1.36}
+.main p,.main strong{overflow-wrap:anywhere}
+.main sup{white-space:nowrap}
+.main .refs a{overflow-wrap:anywhere}
+@media screen and (max-width:650px){
+html.alt .main .art-h1{font-size:clamp(22px,6.4vw,28px)!important}
+.main .route a{padding-block:4px}
+html.alt .main table.multi tbody th[scope=row]{background:#e3ede5!important;color:#104e36!important;font-weight:700!important;border-top:2px solid #7f9d8a!important}
+}
+@media print{
+html.alt .main .refs li{line-height:1.36!important;margin-block:4px!important}
+html.alt .main .sec-h2,.main h3{break-after:avoid-page!important}
+html.alt .main p{orphans:2;widows:2}
+
+}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#day">01　単日投与の予防</a><a class="sb-item" href="#dose">02　成人の処方例と相互作用</a><a class="sb-item" href="#diabetes">03　OLZと糖尿病</a><a class="sb-item" href="#multiple">04　多日投与とステロイド短縮</a><a class="sb-item" href="#grade">05　悪心・嘔吐のGrade</a><a class="sb-item" href="#rescue">06　突出性・予期性と次コース</a><a class="sb-item" href="#refs">07　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a>　/　<a href="ae-chemotherapy.html">化学療法</a></div>
+<h1 class="art-h1">化学療法による悪心・嘔吐と制吐療法</h1>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>嘔吐がなくても、悪心で食事を抜いていることがあるよ。次の処方を決める前に、何日目に何が食べられなかったかを聞いてみよう。</p></div></aside>
+<p>化学療法誘発性悪心・嘔吐（CINV）は<strong>初回から催吐性リスクに合わせて予防する</strong>。シスプラチン（CDDP）は高度、カルボプラチン（CBDCA）は中等度リスクで、CBDCAでは目標AUCによって予防薬の組合せが変わる。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<p>投与後24時間以内の急性期と、それ以降の遅発期を分ける。飲水困難や尿量低下があれば、制吐薬の追加と並行して<a href="ae-renal.html#aki">脱水・腎障害</a>を評価する。</p>
+<nav class="route" aria-label="診療時の参照先"><a href="#day">単日投与</a><a href="#dose">用量と相互作用</a><a href="#diabetes">糖尿病</a><a href="#rescue">救済と次コース</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#day">01　単日投与の予防</a><a class="sb-item" href="#dose">02　成人の処方例と相互作用</a><a class="sb-item" href="#diabetes">03　OLZと糖尿病</a><a class="sb-item" href="#multiple">04　多日投与とステロイド短縮</a><a class="sb-item" href="#grade">05　悪心・嘔吐のGrade</a><a class="sb-item" href="#rescue">06　突出性・予期性と次コース</a><a class="sb-item" href="#refs">07　参考文献</a></details>
+<h2 class="sec-h2" id="day"><span aria-hidden="true">01</span>単日投与の予防</h2>
+<p>5-HT₃受容体拮抗薬、NK₁受容体拮抗薬、デキサメタゾン（DEX）を3剤の基本とする。4剤ではオランザピン（OLZ）を加える。以下は経口アプレピタント（APR）を選択した例。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">治療</th><th scope="col">Day 1</th><th scope="col">Day 2以降</th></tr></thead><tbody>
+<tr><th scope="row">CDDP＋ペメトレキセド（PEM）など</th><td data-col="Day 1">投与前に3剤。OLZも当日から開始</td><td data-col="Day 2以降">Day 2・3はAPR＋DEX＋OLZ。Day 4はDEX＋OLZ</td></tr>
+<tr><th scope="row">CBDCA＋PEMなど、3剤対象</th><td data-col="Day 1">投与前に3剤</td><td data-col="Day 2以降">Day 2・3はAPR。MASCC/ESMOでは制吐目的のDEX継続は原則不要</td></tr>
+<tr><th scope="row">その他の中等度リスク</th><td data-col="Day 1">通常は5-HT₃受容体拮抗薬＋DEX</td><td data-col="Day 2以降">前コースの症状とレジメンに応じて再評価</td></tr>
+</tbody></table></div>
+<p><strong>CBDCAのAUCと3剤予防</strong>　国内の日本癌治療学会はAUC 4以上、MASCC/ESMOはAUC 5以上。特に4以上5未満で判断が分かれる。AUCを下げた際も前回の悪心と救済薬の使用を聞く。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<h2 class="sec-h2" id="dose"><span aria-hidden="true">02</span>成人の処方例と相互作用</h2>
+<p>国内製剤を用いた例。経口APR、注射用パロノセトロン、注射用DEXを選択した場合を示す。別の製剤への換算や前投薬との重複に注意する。</p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">薬剤</th><th scope="col">投与量と時刻</th><th scope="col">確認すること</th></tr></thead><tbody>
+<tr><th scope="row">APR<sup>[<a href="#r3">3</a>]</sup></th><td data-col="投与量と時刻">Day 1は125 mgを抗癌薬の60～90分前、Day 2・3は80 mgを午前中に各1回経口</td><td data-col="確認すること">ピモジドは併用禁忌。CYP3A4阻害でDEXの曝露量が増える。ワルファリンの作用低下にも注意</td></tr>
+<tr><th scope="row">パロノセトロン<sup>[<a href="#r4">4</a>]</sup></th><td data-col="投与量と時刻">Day 1の投与前に0.75 mgを1回静注または点滴静注</td><td data-col="確認すること">成人の国内用量。多日投与での反復は別に設計する</td></tr>
+<tr><th scope="row">DEX<sup>[<a href="#r5">5</a>,<a href="#r6">6</a>,<a href="#r7">7</a>]</sup></th><td data-col="投与量と時刻">Day 1の静注例はCDDPの手引きで9.9 mg、CBDCAの下記試験で4.95 mg</td><td data-col="確認すること">DEX本体量。国内注射剤の制吐用量は1日3.3～16.5 mgを1～2回。上限16.5 mg/日</td></tr>
+<tr><th scope="row">OLZ<sup>[<a href="#r8">8</a>,<a href="#r2">2</a>]</sup></th><td data-col="投与量と時刻">5 mgを1日1回経口、Day 1～4。鎮静が問題なら就寝前を検討</td><td data-col="確認すること">国内制吐用量は通常5 mg、適宜増量し上限10 mg/日。1コース6日間までが目安</td></tr>
+</tbody></table></div>
+<p><strong>CDDP投与後のDEX</strong>　日本肺癌学会の補液例ではDay 2～4に各日8 mgを経口投与する。国内錠剤の制吐用量は1日4～20 mgを1～2回に分け、上限は20 mg/日。注射剤とは用量範囲が異なる。<sup>[<a href="#r6">6</a>,<a href="#r12">12</a>]</sup></p>
+<p>パクリタキセル（PTX）の過敏反応予防、PEMの皮疹対策などでステロイドを併用する場合は、投与目的ごとに日程と総量を突き合わせる。CBDCA試験でもPTX併用時は前投薬が別途規定された。<sup>[<a href="#r7">7</a>,<a href="#r9">9</a>]</sup></p>
+<h2 class="sec-h2" id="diabetes"><span aria-hidden="true">03</span>OLZと糖尿病</h2>
+<p><strong>糖尿病・既往がある場合</strong>　国内の制吐目的では有益性が危険性を上回る場合に限る。投与前と投与期間中は毎日頻回に血糖を測り、終了後も安定まで監視する。緊急対応体制を確保できるか処方前に確認する。<sup>[<a href="#r8">8</a>]</sup></p>
+<p>昏睡、強い中枢神経抑制下、成分への過敏症歴では使用しない。アドレナリン併用禁忌にはアナフィラキシーの救急治療などの例外がある。眠気と運転制限も説明する。<sup>[<a href="#r8">8</a>]</sup></p>
+<p><strong>CBDCAにOLZを加える場合</strong>　胸部悪性腫瘍でAUC 5以上を用いた第III相試験では、3剤にOLZ 5 mgをDay 1～4の夕食後に追加した。全期間の完全奏効（嘔吐なし・救済薬なし）は有意に増えなかったが、悪心なしの割合は増えた。糖尿病患者は除外されており、この集団の安全性は判断できない。<sup>[<a href="#r7">7</a>]</sup></p>
+<h2 class="sec-h2" id="multiple"><span aria-hidden="true">04</span>多日投与とステロイド短縮</h2>
+<ul class="points"><li><strong>CDDPを連日投与</strong>　MASCC/ESMOでは各投与日に5-HT₃受容体拮抗薬を用い、DEX・APR・OLZは初日からCDDP終了後2日までを基本とする。パロノセトロンでは投与間隔が異なる。<sup>[<a href="#r2">2</a>]</sup></li>
+<li><strong>CDDPは初日のみ</strong>　エトポシドなどを翌日以降も投与する場合は、各日の催吐性と前日からの遅発期が重なる。CDDP連日投与の日程をそのまま流用しない。<sup>[<a href="#r2">2</a>]</sup></li>
+<li><strong>DEXの短縮</strong>　CBDCAでのDay 1のみの方針をCDDPに広げない。高血糖や不眠、前回の遅発性悪心、併用薬を確認する。成人でAPRを5日超使用した際の有効性・安全性は国内添文上未確立。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>]</sup></li></ul>
+<h2 class="sec-h2" id="grade"><span aria-hidden="true">05</span>悪心・嘔吐のGrade</h2>
+<p>CTCAE v6.0の成人での要点。悪心は摂取量、嘔吐は必要な介入を別に記録する。<sup>[<a href="#r10">10</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">悪心</th><th scope="col">嘔吐</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td data-col="悪心">食欲低下はあるが摂食習慣を維持</td><td data-col="嘔吐">治療不要</td></tr>
+<tr><th scope="row">2</th><td data-col="悪心">摂取低下があるが著しい体重減少・脱水・栄養失調はない、または静脈内治療を要する</td><td data-col="嘔吐">外来で静脈内輸液の開始や内科的治療を要する</td></tr>
+<tr><th scope="row">3</th><td data-col="悪心">水分・カロリー摂取が不十分で経管栄養、静脈栄養や入院を要する状況</td><td data-col="嘔吐">経管栄養の開始、完全静脈栄養や入院を要する</td></tr>
+<tr><th scope="row">4</th><td data-col="悪心">規定なし</td><td data-col="嘔吐">生命を脅かす</td></tr>
+</tbody></table></div>
+<h2 class="sec-h2" id="rescue"><span aria-hidden="true">06</span>突出性・予期性と次コース</h2>
+<ul class="points"><li><strong>予防中に出現</strong>　服薬できたか、便通、腹痛、頭痛、内服薬、腎機能と電解質を確認する。水分を保てない場合は当日評価し、輸液や入院の必要性を判断する。</li>
+<li><strong>救済薬</strong>　予防に使っていない機序の薬剤を検討する。国内指針ではメトクロプラミドが候補。消化管の出血・穿孔・器質的閉塞では禁忌。OLZと併用する場合は錐体外路症状に注意する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r11">11</a>]</sup></li>
+<li><strong>次の投与前から悪心</strong>　予期性を考え、前コースでつらかった日、誘因、食事量、救済薬の効果を聞く。急性期の予防不足と遅発期の処方漏れを分けて修正する。<sup>[<a href="#r1">1</a>]</sup></li></ul>
+<p>患者には予防薬と症状時の薬を分けて日付で示す。水分も取れない、尿が減る、発熱や強い腹痛を伴う場合の連絡先を伝える。</p>
+<p class="fine">COI　CBDCAの第III相試験では著者の一部が企業からの講演料等を開示している。</p>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">07</span>参考文献</h2>
+<ol class="refs"><li id="r1">Iihara H, et al. 2023 Japan Society of clinical oncology clinical practice guidelines update for antiemesis. Int J Clin Oncol. 2024;29:873–888. <a href="https://doi.org/10.1007/s10147-024-02535-x">DOI 10.1007/s10147-024-02535-x</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38753042/">PMID 38753042</a></li>
+<li id="r2">Herrstedt J, et al. 2023 MASCC and ESMO guideline update for the prevention of chemotherapy- and radiotherapy-induced nausea and vomiting. ESMO Open. 2024;9:102195. <a href="https://doi.org/10.1016/j.esmoop.2023.102195">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38458657/">PMID 38458657</a></li>
+<li id="r3"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/300119_2391008M1048_1_03">PMDA．アプレピタントカプセル「サワイ」 電子添文</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400107_2391404A1020_1_08">PMDA．パロノセトロン（アロキシ） 電子添文</a></li>
+<li id="r5"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670109_2454405H1032_1_09">PMDA．デキサメタゾン（デキサート注） 電子添文</a></li>
+<li id="r6"><a href="https://www.haigan.gr.jp/wp-content/uploads/2024/11/%E3%82%B7%E3%82%B9%E3%83%97%E3%83%A9%E3%83%81%E3%83%B3%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D_-2024_%E6%94%B9%E8%A8%82%E3%81%BE%E3%81%A8%E3%82%81%EF%BC%88%E6%8F%90%E5%87%BA%E7%94%A8%EF%BC%89.pdf">日本肺癌学会．シスプラチン投与におけるショートハイドレーション法の手引き．2024年改訂．</a></li>
+<li id="r7">Inui N, et al. Olanzapine Plus Triple Antiemetic Therapy for the Prevention of Carboplatin-Induced Nausea and Vomiting: A Randomized, Double-Blind, Placebo-Controlled Phase III Trial. J Clin Oncol. 2024;42:2780–2789. <a href="https://doi.org/10.1200/JCO.24.00278">DOI 10.1200/JCO.24.00278</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38833659/">PMID 38833659</a></li>
+<li id="r8"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/672173_1179044F1088_2_04">PMDA．オランザピン錠「アメル」電子添文．警告1.3（制吐目的の使用）</a></li>
+<li id="r9"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4240406A1031_3_05">PMDA．パクリタキセル（タキソール） 電子添文</a></li>
+<li id="r10"><a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">有害事象共通用語規準 v6.0 日本語訳JCOG版．2026年3月1日版．</a></li>
+<li id="r11"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530169_2399004F1200_2_08">PMDA．メトクロプラミド（プリンペラン錠5）電子添文</a></li><li id="r12"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530169_2454002F1183_3_18">PMDA．デキサメタゾン（デカドロン錠）電子添文</a></li></ol><p class="fine">最終更新　2026年12月27日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

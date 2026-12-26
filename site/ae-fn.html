@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>骨髄抑制と発熱性好中球減少症｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+.main .table-scroll,.main table,.main tbody{break-inside:auto!important} .main tr,.main .refs li{break-inside:avoid!important} .main thead{display:table-header-group}
+a{text-decoration:none}
+}
+.main .refs,.main td,.main th{overflow-wrap:anywhere}.main [id]{scroll-margin-top:86px}.main .comp-table th{white-space:normal!important}@media screen and (max-width:650px){html.alt .main table.multi :is(th,td){width:100%!important;text-align:left!important;box-sizing:border-box}html.alt .main .table-scroll table{min-width:0!important}}
+html.alt .main .art-h1{text-wrap:balance;line-height:1.36}
+.main p,.main strong{overflow-wrap:anywhere}
+.main sup{white-space:nowrap}
+.main .refs a{overflow-wrap:anywhere}
+@media screen and (max-width:650px){
+html.alt .main .art-h1{font-size:clamp(22px,6.4vw,28px)!important}
+.main .route a{padding-block:4px}
+html.alt .main table.multi tbody th[scope=row]{background:#e3ede5!important;color:#104e36!important;font-weight:700!important;border-top:2px solid #7f9d8a!important}
+}
+@media print{
+html.alt .main .refs li{line-height:1.36!important;margin-block:4px!important}
+html.alt .main .sec-h2,.main h3{break-after:avoid-page!important}
+html.alt .main p{orphans:2;widows:2}
+html.alt .main :is(p,li,td,th){line-height:1.38!important}
+html.alt .main .comp-table :is(th,td){padding:4px!important}
+html.alt .main .points li{margin-block:3px!important}
+html.alt .main .refs li{line-height:1.3!important;margin:3px 0!important}
+html.alt .main #refs{break-before:auto}
+}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#first">01　発熱時の初期対応</a><a class="sb-item" href="#definition">02　発熱と好中球数の読み方</a><a class="sb-item" href="#abx">03　経験的抗菌薬と再評価</a><a class="sb-item" href="#risk">04　入院と外来の分岐</a><a class="sb-item" href="#grade">05　血球減少と回復時期</a><a class="sb-item" href="#gcsf">06　G-CSFと次コース</a><a class="sb-item" href="#doc">07　ドセタキセル併用時のFN</a><a class="sb-item" href="#refs">08　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a>　/　<a href="ae-chemotherapy.html">化学療法</a></div>
+<h1 class="art-h1">骨髄抑制と発熱性好中球減少症</h1>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>電話で好中球数が分からなくても、悪寒や意識の変化があれば待てないよ。発熱の基準を満たすまで自宅で様子をみると、敗血症を見逃すことがあるんだ。</p></div></aside>
+<p>化学療法後の発熱・悪寒では<strong>発熱性好中球減少症（FN）と敗血症を同時に評価する</strong>。呼吸・循環の安定化と並行して培養を採り、FNが疑わしければ受診から1時間以内を目標に抗菌薬を開始する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<p>外来治療の適否は重症所見を除外した後に判断する。初回投与後の経過、内服の可否、夜間も再受診できるかまで確認する。<sup>[<a href="#r1">1</a>]</sup></p>
+<nav class="route" aria-label="診療時の参照先"><a href="#first">初期対応</a><a href="#abx">抗菌薬</a><a href="#risk">外来の条件</a><a href="#grade">血球のGrade</a><a href="#amc">単球の推移</a><a href="#gcsf">次コース</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#first">01　発熱時の初期対応</a><a class="sb-item" href="#definition">02　発熱と好中球数の読み方</a><a class="sb-item" href="#abx">03　経験的抗菌薬と再評価</a><a class="sb-item" href="#risk">04　入院と外来の分岐</a><a class="sb-item" href="#grade">05　血球減少と回復時期</a><a class="sb-item" href="#gcsf">06　G-CSFと次コース</a><a class="sb-item" href="#doc">07　ドセタキセル併用時のFN</a><a class="sb-item" href="#refs">08　参考文献</a></details>
+<h2 class="sec-h2" id="first"><span aria-hidden="true">01</span>発熱時の初期対応</h2>
+<ul class="points"><li><strong>電話で聞くこと</strong>　最終投与日、薬剤、最高体温と持続時間、悪寒、息切れ、反応の鈍さ、腹痛、下痢を聞く。連絡先と受診先を初回治療前に患者・家族に伝える。</li>
+<li><strong>到着時</strong>　意識、血圧、脈拍、呼吸数、SpO₂、尿量を確認。低血圧、低酸素、意識変容では直ちに蘇生と集中治療部門への連絡を進める。</li>
+<li><strong>抗菌薬投与前</strong>　血液培養2セットを別部位から採取し、中心静脈カテーテルがあれば少なくとも1セットはカテーテルから採る。採取困難で治療を遅らせない。血算・分画、腎肝機能、電解質、乳酸を測定する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></li></ul>
+<p>口腔、皮膚、留置部、呼吸器、腹部、肛門周囲に感染巣を探す。呼吸器症状では胸部CT、腹痛・下痢では好中球減少性腸炎を疑い腹部CTを検討する。免疫チェックポイント阻害薬（ICI）併用時は<a href="irae-colitis.html#tests">免疫関連大腸炎の鑑別</a>も進める。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<h2 class="sec-h2" id="definition"><span aria-hidden="true">02</span>発熱と好中球数の読み方</h2>
+<p>好中球数（ANC、/µL）は白血球数に好中球分画を掛けて求める。現在値と今後の低下見込みを確認する。</p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">用途</th><th scope="col">発熱</th><th scope="col">ANC（/µL）</th></tr></thead><tbody>
+<tr><th scope="row">国内研究の定義（Udaら）<sup>[<a href="#r3">3</a>]</sup></th><td data-col="発熱">腋窩温37.5℃以上</td><td data-col="ANC（/µL）">500未満、または1,000未満で48時間以内に500以下への低下を予測</td></tr>
+<tr><th scope="row">SEOMのFN診療<sup>[<a href="#r1">1</a>]</sup></th><td data-col="発熱">38℃超の発熱または敗血症の臨床徴候</td><td data-col="ANC（/µL）">500未満、または1,000未満でさらに低下が予測される場合</td></tr>
+<tr><th scope="row">国内の下記2剤のFN投与条件<sup>[<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></th><td data-col="発熱">1回38℃以上、または37.5℃以上が1時間以上持続</td><td data-col="ANC（/µL）">500未満、または1,000未満で500未満への低下を予測</td></tr>
+<tr><th scope="row">CTCAE v6.0のFN<sup>[<a href="#r6">6</a>]</sup></th><td data-col="発熱">1回でも38.3℃超、または38℃以上が1時間を超えて持続</td><td data-col="ANC（/µL）">1,000未満。発熱とANCの条件を満たせばG3、生命の危険があり緊急処置を要すればG4</td></tr>
+</tbody></table></div>
+<p>国内研究の定義は当該研究で用いたもの。表の後半2行はそれぞれ電子添文と有害事象記録の条件。患者が受診を待つための体温や時間の目安には使わない。</p>
+<h2 class="sec-h2" id="abx"><span aria-hidden="true">03</span>経験的抗菌薬と再評価</h2>
+<p>薬剤アレルギー、直近の抗菌薬、耐性菌の検出歴、院内感受性、感染巣を確認する。成人で腎機能による調整を要しない場合の国内FN用量を示す。いずれかを選び、腎機能低下・透析時には投与量と間隔を再設定する。<sup>[<a href="#r1">1</a>,<a href="#r4">4</a>,<a href="#r5">5</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">抗緑膿菌薬</th><th scope="col">投与例</th><th scope="col">追加の判断</th></tr></thead><tbody>
+<tr><th scope="row">タゾバクタム・ピペラシリン</th><td data-col="投与例">1回4.5 g、1日4回点滴静注</td><td data-col="追加の判断">腹腔内感染では嫌気性菌も考慮</td></tr>
+<tr><th scope="row">セフェピム</th><td data-col="投与例">1回2 g、1日2回点滴静注</td><td data-col="追加の判断">腸炎・肛門周囲感染では嫌気性菌のカバーを追加検討</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>悪化した場合</strong>　循環動態、培養、感染巣を直ちに再評価。カテーテル感染や皮膚感染、循環不安定などでは耐性グラム陽性菌への治療追加を検討し、感染症科と相談する。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>発熱が続く場合</strong>　安定していれば発熱だけで抗菌薬を変更しない。再培養と画像で感染巣を探し、高リスクで72～96時間持続する場合は侵襲性真菌症も評価する。<sup>[<a href="#r2">2</a>]</sup></li>
+<li><strong>終了の判断</strong>　感染巣・原因菌が判明すれば標的治療に切り替え、感染症別に期間を決める。原因不明熱ではAGIHOは解熱が3～5日続き臨床的に回復した場合、好中球数にかかわらず経験的抗菌薬を終了できるとしている。発熱持続例や感染巣が残る例には適用しない。<sup>[<a href="#r2">2</a>]</sup></li></ul>
+<h2 class="sec-h2" id="risk"><span aria-hidden="true">04</span>入院と外来の分岐</h2>
+<p>低血圧、低酸素、肺炎、臓器障害、強い腹痛、内服困難があれば入院管理する。スコア計算で初期治療を遅らせない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">評価</th><th scope="col">使う場面</th><th scope="col">見落としやすい点</th></tr></thead><tbody>
+<tr><th scope="row">MASCC<sup>[<a href="#r7">7</a>]</sup></th><td data-col="使う場面">症状、血圧、脱水、併存疾患、年齢、発症場所などで合併症リスクを評価</td><td data-col="見落としやすい点">21点以上が低リスクの目安。高得点でも感染巣や通院条件を確認</td></tr>
+<tr><th scope="row">CISNE</th><td data-col="使う場面">初診時に安定して見える固形癌のFNで重篤な合併症を予測</td><td data-col="見落としやすい点">不安定例には用いない。0点は低、1～2点は中間、3点以上は高リスク</td></tr>
+</tbody></table></div>
+<p><strong>MASCCの配点</strong>　症状なし・軽度5点、中等度3点、重度0点のいずれか。低血圧なし5点、活動性の慢性閉塞性肺疾患なし4点、固形腫瘍または真菌感染歴のない血液腫瘍4点、輸液を要する脱水なし3点、外来発症3点、60歳未満2点を加える。最高26点。<sup>[<a href="#r7">7</a>]</sup></p>
+<p><strong>CISNEの配点</strong>　ECOG PS 2以上とストレス高血糖が各2点。慢性閉塞性肺疾患、慢性心血管疾患、G2以上の粘膜炎、単球200/µL未満が各1点。3点以上、または2点で他の危険因子があれば入院を優先する。<sup>[<a href="#r1">1</a>]</sup></p>
+<p>外来候補でも初回投与後少なくとも4時間は観察する。経口摂取、介助者、連絡手段、速やかな再受診、翌日以降の追跡を確認する。SEOMの経口移行例はアモキシシリン・クラブラン酸とシプロフロキサシンの併用。キノロン予防歴や耐性菌リスクがあれば再検討する。再発熱、嘔吐、状態悪化時は直ちに再受診するよう伝える。<sup>[<a href="#r1">1</a>]</sup></p>
+<h2 class="sec-h2" id="grade"><span aria-hidden="true">05</span>血球減少と回復時期</h2>
+<p>CTCAE v6.0の成人の目安。GはGrade、LLNは施設基準下限。旧版の試験結果は当該試験の版で読む。投与可否はレジメン別に判定する。<sup>[<a href="#r6">6</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">項目</th><th scope="col">G1・G2</th><th scope="col">G3・G4</th></tr></thead><tbody>
+<tr><th scope="row">ANC（/µL）</th><td data-col="G1・G2">G1　1,000以上1,500未満。G2　500以上1,000未満</td><td data-col="G3・G4">G3　100以上500未満。G4　100未満</td></tr>
+<tr><th scope="row">血小板（/µL）</th><td data-col="G1・G2">G1　75,000以上LLN未満。G2　50,000以上75,000未満</td><td data-col="G3・G4">G3　10,000以上50,000未満または輸血を要する。G4　10,000未満または生命を脅かし緊急処置を要する</td></tr>
+<tr><th scope="row">Hb（g/dL）</th><td data-col="G1・G2">G1　10以上LLN未満。G2　8以上10未満</td><td data-col="G3・G4">G3　8未満または輸血を要する。G4　生命を脅かし緊急処置を要する</td></tr>
+</tbody></table></div>
+<ul class="points"><li><strong>最低値と回復</strong>　パクリタキセル（PTX）A法ではANCの最低値まで中央値13日、最低値から回復まで中央値7日。アムルビシンでは投与開始からANC最低値まで中央値14日、血小板は13日。週1回投与や併用療法に一律に当てはめない。<sup>[<a href="#r8">8</a>,<a href="#r9">9</a>]</sup></li>
+<li><strong>貧血</strong>　息切れ、胸痛、出血、溶血、腎機能、鉄欠乏を確認。心血管リスクがない患者でHb 7～8 g/dLを下回る場合や症状が強い場合は赤血球輸血を検討する。心疾患、急性出血では個別に判断する。<sup>[<a href="#r10">10</a>]</sup></li>
+<li><strong>急な血小板減少・汎血球減少</strong>　出血、凝固異常、溶血、感染、骨髄浸潤を再評価。活動性出血や複数系統の急減では血液内科に相談し、ICI併用時は<a href="irae-hematology.html#tests">血液irAEの初期検査</a>を進める。</li></ul>
+<h3 id="amc">単球の先行低下と回復の読み方</h3>
+<p><strong>単球数（AMC、/µL）＝白血球数（/µL）×単球比率（%）÷100</strong>。好中球が減るだけでも単球の割合は上がる。治療前、投与後、最低値付近の採血で、同じ日のANCとAMCを並べて読む。</p>
+<ul class="points"><li><strong>低下期</strong>　AMCが先に下がることがある。ANCが保たれていても、発熱や悪寒があれば<a href="#first">初期評価</a>を進める。</li>
+<li><strong>回復期</strong>　AMCが上向いたら、次の血算でANCも上昇に転じたかを確認する。単球の反転だけでは好中球の回復日を予測できず、抗菌薬終了・退院・次コース開始の根拠にはできない。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>,<a href="#r15">15</a>]</sup></li>
+<li><strong>FN発症時</strong>　<a href="#risk">CISNE</a>のAMC 200/µL未満は、安定して見える患者の合併症リスクに加える1点。骨髄回復の判定値には使わない。<sup>[<a href="#r1">1</a>]</sup></li></ul>
+<p>III期非小細胞肺癌で白金製剤を含む同時化学放射線療法を受けた237例の単施設後ろ向き研究では、1週時の治療前比の中央値はAMC 69%、ANC 88%だった。最低値は単球が先行121例、同時77例、好中球が先行39例。単球の先行期間中央値は治療前を含めると6日、治療第1～6週に限ると0日だった。第1週の複数の血球数等を使った予測モデルもANC単独を上回らず、個々の患者で「何日後」とは見積もれない。<sup>[<a href="#r15">15</a>]</sup></p>
+<h2 class="sec-h2" id="gcsf"><span aria-hidden="true">06</span>G-CSFと次コース</h2>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">目的</th><th scope="col">判断の目安（SEOM）<sup>[<a href="#r1">1</a>]</sup></th></tr></thead><tbody>
+<tr><th scope="row">一次予防</th><td data-col="判断の目安（SEOM）">FNリスクが20%を超える場合は顆粒球コロニー刺激因子（G-CSF）を推奨。10～20%では年齢、併存疾患、臓器機能、既往を加味する</td></tr>
+<tr><th scope="row">二次予防</th><td data-col="判断の目安（SEOM）">FN後、延期や減量によって治療効果が損なわれる懸念があれば次コースの予防を検討</td></tr>
+<tr><th scope="row">発症後</th><td data-col="判断の目安（SEOM）">抗菌薬を優先し、ANC 100/µL未満や重い感染合併など高リスク例で治療投与を検討。ペグフィルグラスチムは予防用</td></tr>
+</tbody></table></div>
+<p><strong>ペグフィルグラスチムによる予防</strong>　成人では化学療法終了の翌日以降に3.6 mgを1サイクル1回皮下注。抗癌薬投与開始10日前から終了後24時間以内の投与は安全性未確立。最終投与時刻と次回予定を照合する。自動投与製剤は装着時刻と実際の投与時刻を区別する。<sup>[<a href="#r11">11</a>,<a href="#r12">12</a>]</sup></p>
+<h2 class="sec-h2" id="doc"><span aria-hidden="true">07</span>ドセタキセル併用時のFN</h2>
+<p>ドセタキセル（DOC）＋ラムシルマブ（RAM）の国内単群第II相試験。G-CSFの使用条件を含めて読む。<sup>[<a href="#r13">13</a>,<a href="#r14">14</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">試験</th><th scope="col">集団・予防</th><th scope="col">FN</th></tr></thead><tbody>
+<tr><th scope="row">DRAGON</th><td data-col="集団・予防">75歳以上の進行非小細胞肺癌。ペグ化G-CSF一次予防を組み込んだ</td><td data-col="FN">1/54例（1.9%）</td></tr>
+<tr><th scope="row">SCORPION</th><td data-col="集団・予防">白金製剤＋ICI後の二次治療。ペグフィルグラスチムを強く推奨</td><td data-col="FN">3/33例（9%）</td></tr>
+</tbody></table></div>
+<p>両試験ともDOC 60 mg/m²とRAM 10 mg/kgを使用した。予防なしの自然発生率や予防の効果量はこの比較から求められない。</p>
+<p>再投与前に最低値・回復日、感染の転帰、治療目的、次回の採血日を記録する。延期・減量の具体例は<a href="ae-cipn.html#dose">nab-PTXの投与条件</a>を参照。</p>
+<p>COI　DRAGONとSCORPIONは日本イーライリリーの資金提供を受けた。</p>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">08</span>参考文献</h2>
+<ol class="refs"><li id="r1">Carmona-Bayonas A, et al. SEOM clinical practice guideline: management and prevention of febrile neutropenia in adults with solid tumors (2018). Clin Transl Oncol. 2019;21:75–86. <a href="https://doi.org/10.1007/s12094-018-1983-4">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/30470991/">PMID 30470991</a></li>
+<li id="r2">Sandherr M, et al. 2024 update of the AGIHO guideline on diagnosis and empirical treatment of fever of unknown origin (FUO) in adult neutropenic patients with solid tumours and hematological malignancies. Lancet Reg Health Eur. 2025;51:101214. <a href="https://doi.org/10.1016/j.lanepe.2025.101214">DOI 10.1016/j.lanepe.2025.101214</a> <a href="https://pubmed.ncbi.nlm.nih.gov/39973942/">PMID 39973942</a></li>
+<li id="r3">Uda H, et al. Multiday corticosteroids in cancer chemotherapy delay the diagnosis of and antimicrobial administration for febrile neutropenia: a double-center retrospective study. J Pharm Health Care Sci. 2019;5:3. <a href="https://doi.org/10.1186/s40780-018-0130-2">DOI 10.1186/s40780-018-0130-2</a> <a href="https://pubmed.ncbi.nlm.nih.gov/30766727/">PMID 30766727</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400107_6139505F3020_1_17">PMDA．タゾバクタム・ピペラシリン 電子添文</a></li>
+<li id="r5"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/260054_6132425D1040_1_09">PMDA．セフェピム 電子添文</a></li>
+<li id="r6"><a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">有害事象共通用語規準 v6.0 日本語訳JCOG版．2026年3月1日版．</a></li>
+<li id="r7">Jean T, et al. Real-World Data to Assess the Proportion of Patients Admitted for Febrile Neutropenia That Could Be Considered at Low Risk: The Experience of the Centre Hospitalier Universitaire de Québec. Curr Oncol. 2025;32:133. <a href="https://doi.org/10.3390/curroncol32030133">DOI 10.3390/curroncol32030133</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40136338/">PMID 40136338</a></li>
+<li id="r8"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4240406A1031_3_05">PMDA．パクリタキセル（タキソール） 電子添文</a></li>
+<li id="r9"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400093_4235406D1020_2_14">PMDA．アムルビシン 電子添文</a></li>
+<li id="r10">Escobar Álvarez Y, et al. SEOM clinical guidelines for anaemia treatment in cancer patients (2020). Clin Transl Oncol. 2021;23:931–939. <a href="https://doi.org/10.1007/s12094-021-02580-2">DOI 10.1007/s12094-021-02580-2</a> <a href="https://pubmed.ncbi.nlm.nih.gov/33768441/">PMID 33768441</a></li>
+<li id="r11"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/230124_3399410G1020_1_13">PMDA．ペグフィルグラスチム（ジーラスタ皮下注） 電子添文</a></li>
+<li id="r12"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/230124_3399410G2027_1_04">PMDA．ジーラスタ皮下注ボディーポッド 電子添文</a></li>
+<li id="r13">Tachihara M, et al. Docetaxel Plus Ramucirumab With Primary Prophylactic Pegylated Granulocyte-Colony Stimulating Factor Support for Elderly Patients With Advanced NSCLC: A Multicenter Prospective Single Arm Phase 2 Trial: DRAGON Study (WJOG9416L). JTO Clin Res Rep. 2023;4:100569. <a href="https://doi.org/10.1016/j.jtocrr.2023.100569">DOI 10.1016/j.jtocrr.2023.100569</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37822699/">PMID 37822699</a></li>
+<li id="r14">Matsuzawa R, et al. Efficacy and safety of second-line therapy of docetaxel plus ramucirumab after first-line platinum-based chemotherapy plus immune checkpoint inhibitors in non-small cell lung cancer (SCORPION): a multicenter, open-label, single-arm, phase 2 trial. EClinicalMedicine. 2023;66:102303. <a href="https://doi.org/10.1016/j.eclinm.2023.102303">DOI 10.1016/j.eclinm.2023.102303</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38034077/">PMID 38034077</a></li><li id="r15">Hwang S, et al. Week-1 blood counts for early risk stratification of grade 3–4 neutropenia during concurrent chemoradiotherapy for stage III non-small cell lung cancer. J Thorac Dis. 2026;18:1182. <a href="https://doi.org/10.21037/jtd-2026-2553">DOI 10.21037/jtd-2026-2553</a> <a href="https://pubmed.ncbi.nlm.nih.gov/43141702/">PMID 43141702</a></li></ol><p class="fine">最終更新　2026年12月27日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

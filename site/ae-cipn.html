@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>化学療法誘発性末梢神経障害（CIPN）｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+.main .table-scroll,.main table,.main tbody{break-inside:auto!important} .main tr,.main .refs li{break-inside:avoid!important} .main thead{display:table-header-group}
+a{text-decoration:none}
+}
+.main .refs,.main td,.main th{overflow-wrap:anywhere}.main [id]{scroll-margin-top:86px}.main .comp-table th{white-space:normal!important}@media screen and (max-width:650px){html.alt .main table.multi :is(th,td){width:100%!important;text-align:left!important;box-sizing:border-box}html.alt .main .table-scroll table{min-width:0!important}}
+html.alt .main .art-h1{text-wrap:balance;line-height:1.36}
+.main p,.main strong{overflow-wrap:anywhere}
+.main sup{white-space:nowrap}
+.main .refs a{overflow-wrap:anywhere}
+@media screen and (max-width:650px){
+html.alt .main .art-h1{font-size:clamp(22px,6.4vw,28px)!important}
+.main .route a{padding-block:4px}
+html.alt .main table.multi tbody th[scope=row]{background:#e3ede5!important;color:#104e36!important;font-weight:700!important;border-top:2px solid #7f9d8a!important}
+}
+@media print{
+html.alt .main .refs li{line-height:1.36!important;margin-block:4px!important}
+html.alt .main .sec-h2,.main h3{break-after:avoid-page!important}
+html.alt .main p{orphans:2;widows:2}
+html.alt .main :is(p,li,td,th){line-height:1.38!important}
+html.alt .main .comp-table :is(th,td){padding:4px!important}
+html.alt .main .points li{margin-block:3px!important}
+html.alt .main .refs li{line-height:1.3!important;margin:3px 0!important}
+html.alt .main #refs{break-before:auto}
+}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#course">01　発症時期と症状の分布</a><a class="sb-item" href="#exam">02　診察と鑑別</a><a class="sb-item" href="#grade">03　感覚障害のGrade</a><a class="sb-item" href="#dose">04　投与延期と再開</a><a class="sb-item" href="#pain">05　痛みとしびれへの対応</a><a class="sb-item" href="#refs">06　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a>　/　<a href="ae-chemotherapy.html">化学療法</a></div>
+<h1 class="art-h1">化学療法誘発性末梢神経障害（CIPN）</h1>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>「しびれは同じです」と言われても、箸をスプーンに替えていることがあるよ。前のコースまでできていた動作を一つずつ聞いてみよう。</p></div></aside>
+<p><strong>しびれ、痛み、筋力低下を分け、変化した生活動作を記録する</strong>。左右対称で手足の先から広がる感覚障害では、薬剤と投与歴を照合する。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<p>急速な脱力、歩行不能、嚥下・呼吸障害では投与を見合わせ、緊急に神経内科へ相談する。免疫チェックポイント阻害薬（ICI）併用時には<a href="irae-neurology.html#first">神経irAEの初動</a>を確認する。</p>
+<nav class="route" aria-label="診療時の参照先"><a href="#course">薬剤別の経過</a><a href="#grade">Grade</a><a href="#dose">休薬と減量</a><a href="#pain">疼痛治療</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#course">01　発症時期と症状の分布</a><a class="sb-item" href="#exam">02　診察と鑑別</a><a class="sb-item" href="#grade">03　感覚障害のGrade</a><a class="sb-item" href="#dose">04　投与延期と再開</a><a class="sb-item" href="#pain">05　痛みとしびれへの対応</a><a class="sb-item" href="#refs">06　参考文献</a></details>
+<h2 class="sec-h2" id="course"><span aria-hidden="true">01</span>発症時期と症状の分布</h2>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">薬剤</th><th scope="col">患者に聞くこと</th><th scope="col">経過の読み方</th></tr></thead><tbody>
+<tr><th scope="row">パクリタキセル（PTX）<sup>[<a href="#r3">3</a>]</sup></th><td data-col="患者に聞くこと">投与後数日で出たしびれか、筋肉痛・関節痛か</td><td data-col="経過の読み方">国内添文では末梢神経症状は一般に開始約3～5日後に出現。長期投与で頻度が高まる</td></tr>
+<tr><th scope="row">ナブパクリタキセル（nab-PTX）<sup>[<a href="#r4">4</a>]</sup></th><td data-col="患者に聞くこと">毎週の投与前に、前回のしびれが残っているか</td><td data-col="経過の読み方">コース内でも症状を再評価する。通常のPTXとは投与変更条件が異なる</td></tr>
+<tr><th scope="row">シスプラチン（CDDP）<sup>[<a href="#r2">2</a>,<a href="#r1">1</a>]</sup></th><td data-col="患者に聞くこと">足裏の感覚低下、ふらつき、投与終了後の変化</td><td data-col="経過の読み方">累積毒性に注意。終了後も一時的に悪化することがある</td></tr>
+</tbody></table></div>
+<p>冷刺激で誘発される急性の異常感覚は特にオキサリプラチンで知られる。CDDPを含む白金製剤すべてに共通する初期症状とは扱わない。<sup>[<a href="#r2">2</a>]</sup></p>
+<h2 class="sec-h2" id="exam"><span aria-hidden="true">02</span>診察と鑑別</h2>
+<ul class="points"><li><strong>治療前</strong>　既存のしびれ、糖尿病、神経毒性のある薬剤の使用歴を聞く。薬剤ごとに投与日、1回量、実際の累積量を記録する。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>毎回の診察</strong>　両手足の分布、触覚、振動覚、筋力、腱反射、歩行を確認。転倒、熱傷、ボタン掛け、箸、筆記の変化を具体的に聞く。<sup>[<a href="#r1">1</a>,<a href="#r5">5</a>]</sup></li>
+<li><strong>典型的な経過と異なるとき</strong>　左右差、近位筋の脱力、急速な進行、排尿障害があれば脊髄病変、免疫性ニューロパチー、腫瘍随伴性障害を検討する。必要に応じ神経伝導検査や画像評価を依頼する。<sup>[<a href="#r2">2</a>]</sup></li></ul>
+<p>ICI投与中の上行性脱力・腱反射低下は<a href="irae-neurology.html#gbs">ギラン・バレー症候群の評価</a>へ。眼瞼下垂、複視、嚥下障害があれば<a href="irae-myocarditis-overlap.html">筋炎・重症筋無力症・心筋炎の重複</a>も疑う。</p>
+<h2 class="sec-h2" id="grade"><span aria-hidden="true">03</span>感覚障害のGrade</h2>
+<p>成人のCTCAE v6.0「末梢性感覚ニューロパチー」の要点。生活動作の例は問診の手掛かりであり、動作一つで機械的に判定しない。運動障害は別に評価する。<sup>[<a href="#r6">6</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">Grade</th><th scope="col">症状と生活への影響</th><th scope="col">問診・診察</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td data-col="症状と生活への影響">軽度の症状</td><td data-col="問診・診察">指先にしびれはあるが、普段の作業は続けられるか</td></tr>
+<tr><th scope="row">2</th><td data-col="症状と生活への影響">中等度。身の回り以外の日常生活動作を制限</td><td data-col="問診・診察">調理、買い物、仕事で助けが必要になったか</td></tr>
+<tr><th scope="row">3</th><td data-col="症状と生活への影響">高度。身の回りの日常生活動作を制限</td><td data-col="問診・診察">着替え、食事、入浴に介助を要するか</td></tr>
+<tr><th scope="row">4</th><td data-col="症状と生活への影響">生命を脅かし緊急処置を要する</td><td data-col="問診・診察">呼吸状態や急速な麻痺の進行を直ちに評価</td></tr>
+</tbody></table></div>
+<h2 class="sec-h2" id="dose"><span aria-hidden="true">04</span>投与延期と再開</h2>
+<p><strong>通常のPTX</strong>　重篤な末梢神経障害では、次回に骨髄抑制時の減量目安に沿った減量を考慮する。投与法を確認し、他製剤の再開条件を流用しない。<sup>[<a href="#r3">3</a>]</sup></p>
+<p><strong>nab-PTXの非小細胞肺癌に対するB法</strong>　国内電子添文に基づく。併用薬と試験固有の規定は別途確認する。<sup>[<a href="#r4">4</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">場面</th><th scope="col">延期・減量の条件</th></tr></thead><tbody>
+<tr><th scope="row">末梢神経障害G3</th><td data-col="延期・減量の条件">G1以下に軽快・回復するまで延期し、次回は減量</td></tr>
+<tr><th scope="row">次コースの開始前</th><td data-col="延期・減量の条件">好中球1,500/µL未満または血小板10万/µL未満なら骨髄機能回復まで延期</td></tr>
+<tr><th scope="row">同一コース内</th><td data-col="延期・減量の条件">好中球500/µL未満または血小板5万/µL未満なら骨髄機能回復まで延期</td></tr>
+<tr><th scope="row">次コースで減量</th><td data-col="延期・減量の条件">好中球500/µL未満が7日以上、血小板5万/µL未満、発熱性好中球減少症、好中球減少による次コース開始の7日以上の延期のいずれか</td></tr>
+</tbody></table></div>
+<p>延期しても生活の制限が続く場合は、治療効果、残りの予定投与回数、転倒リスクを共有し、減量、薬剤変更、中止を検討する。<sup>[<a href="#r5">5</a>,<a href="#r1">1</a>]</sup></p>
+<h2 class="sec-h2" id="pain"><span aria-hidden="true">05</span>痛みとしびれへの対応</h2>
+<ul class="points"><li><strong>疼痛を伴うCIPN</strong>　デュロキセチンの鎮痛効果には限界がある。痛みと睡眠、生活への影響を追って効果を判定する。国内サインバルタの効能にCIPNは含まれない。<sup>[<a href="#r1">1</a>,<a href="#r7">7</a>]</sup></li>
+<li><strong>無痛性のしびれ</strong>　鎮痛薬で感覚が回復すると説明しない。プレガバリンなどの神経障害性疼痛に対する成績と、CIPN自体に対する成績を区別する。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>ミロガバリン</strong>　MiroCIPはタキサンまたはオキサリプラチンを含む治療中の患者を対象にした前向き単群試験。対照群がなく、自然経過やプラセボ効果と区別できない。<sup>[<a href="#r8">8</a>]</sup></li>
+<li><strong>予防と安全</strong>　確立した薬物予防はない。足元の照明、滑りにくい靴、湯温の確認など、低下した感覚を補う工夫を一緒に決める。転倒や歩行の不安があればリハビリテーションを相談する。<sup>[<a href="#r5">5</a>,<a href="#r1">1</a>]</sup></li></ul>
+<p>患者には、次回受診までにできなくなった動作と痛みの変化を記録し、急な脱力や飲み込みづらさはその日のうちに連絡するよう伝える。</p>
+<p><strong>牛車腎気丸</strong>　カルボプラチン＋PTXの国内無作為化第II相試験OLCSG2101では、65例中52例が肺癌だった。4コース以内のG2以上のCIPNは牛車腎気丸群9/32例、対照群17/33例。主解析は非層別で差を認めたが、年齢・癌種で層別した補足解析では差は明確でなかった。非盲検で、薬物介入や投与変更もイベント判定に含むため、予防のため一律に使用する根拠としては限界がある。評価はCTCAE v5.0に基づく。<sup>[<a href="#r9">9</a>]</sup></p>
+<p class="fine">COI　MiroCIPは第一三共の支援を受けた。OLCSG2101では著者1名がツムラからの講演料を開示している。</p>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span>参考文献</h2>
+<ol class="refs"><li id="r1">Desforges AD, et al. Treatment and diagnosis of chemotherapy-induced peripheral neuropathy: An update. Biomed Pharmacother. 2022;147:112671. <a href="https://doi.org/10.1016/j.biopha.2022.112671">DOI 10.1016/j.biopha.2022.112671</a> <a href="https://pubmed.ncbi.nlm.nih.gov/35104697/">PMID 35104697</a></li>
+<li id="r2">Zoccarato M, et al. Paraneoplastic Neuropathies: What’s New Since the 2004 Recommended Diagnostic Criteria. Front Neurol. 2021;12:706169. <a href="https://doi.org/10.3389/fneur.2021.706169">DOI 10.3389/fneur.2021.706169</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34659082/">PMID 34659082</a></li>
+<li id="r3"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4240406A1031_3_05">PMDA．パクリタキセル（タキソール） 電子添文</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400107_4240409D1023_1_17">PMDA．パクリタキセル（アブラキサン） 電子添文</a></li>
+<li id="r5">Kanzawa-Lee G, Knoerl R. What do the data say about chemotherapy-induced peripheral neuropathy assessment and management? Asia Pac J Oncol Nurs. 2023;10:100170. <a href="https://doi.org/10.1016/j.apjon.2022.100170">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/36593974/">PMID 36593974</a></li>
+<li id="r6"><a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">有害事象共通用語規準 v6.0 日本語訳JCOG版．2026年3月1日版．</a></li>
+<li id="r7"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/340018_1179052M1022_2_25">PMDA．デュロキセチン（サインバルタ） 電子添文</a></li>
+<li id="r8">Misawa S, et al. Efficacy and safety of mirogabalin for chemotherapy-induced peripheral neuropathy: a prospective single-arm trial (MiroCIP study). BMC Cancer. 2023;23:1098. <a href="https://doi.org/10.1186/s12885-023-11560-4">DOI 10.1186/s12885-023-11560-4</a> <a href="https://pubmed.ncbi.nlm.nih.gov/37951905/">PMID 37951905</a></li><li id="r9">Tanaka T, et al. Preventive effect of goshajinkigan on paclitaxel-induced peripheral neuropathy: an open-label, randomized phase II study (OLCSG2101). Oncologist. 2026;31:oyag352. <a href="https://doi.org/10.1093/oncolo/oyag352">DOI 10.1093/oncolo/oyag352</a> <a href="https://pubmed.ncbi.nlm.nih.gov/42750137/">PMID 42750137</a></li></ol><p class="fine">最終更新　2026年12月27日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

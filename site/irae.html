@@ -209,9 +209,8 @@ sup { font-size: 10px; color: var(--green-dark); font-family: var(--mono); }
   .data-table th, .data-table td { font-size: 11.5px; }
 }
 </style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-  <script src="/lungatlas/mobile.js" defer></script>
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="article-journal.css">
 <link rel="stylesheet" href="article-journal-v1.css">
 <style>.main a.moa-link{display:inline-block;margin:4px 0 14px;padding:5px 10px;border-left:2px solid #64977a;color:#0d5c3a;background:#eef5ee;font-size:14px;scroll-margin-top:85px}.moa-link:target{outline:2px solid #64977a}</style>
 <style>.sidebar .sb-item{display:block}
@@ -229,14 +228,14 @@ sup { font-size: 10px; color: var(--green-dark); font-family: var(--mono); }
 
 <div id="nav-placeholder"></div>
 <script>
-fetch('/lungatlas/nav.html')
+fetch('nav.html')
   .then(function(r){ return r.text(); })
   .then(function(h){
     document.getElementById('nav-placeholder').innerHTML = h;
     if (!document.getElementById('la-mobile')) {
       var s = document.createElement('script');
       s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
+      s.src = 'mobile.js';
       document.body.appendChild(s);
     }
   });
@@ -245,7 +244,7 @@ fetch('/lungatlas/nav.html')
 <div class="layout">
   <aside class="sidebar" style="position:sticky;align-self:flex-start"><div class="sb-head">このページの内容</div><a class="sb-item" href="#mechanism">1. irAEとは・機序</a><a class="sb-item" href="#epidemiology">2. 疫学・頻度</a><a class="sb-item" href="#timing">3. 発症時期と定期評価</a><a class="sb-item" href="#grade-management">4. Grade別対応の原則</a><a class="sb-item" href="#organs">5. 臓器別irAE</a><a class="sb-item" href="#clinical-notes">6. 専門科への申し送り</a><a class="sb-item" href="#japan">7. 日本での注記</a><a class="sb-item" href="#coi">8. COI注記</a><a class="sb-item" href="#references">参考文献</a></aside><main class="main">
 
-    <div class="crumb"><a href="/lungatlas/index.html#ae">副作用・合併症</a> › <span>免疫関連有害事象（irAE）</span></div>
+    <div class="crumb"><a href="index.html#ae">副作用・合併症</a> › <span>免疫関連有害事象（irAE）</span></div>
 
     <p class="fine">医療者向けの学習資料です。個々の投与判断では使用製剤の最新の電子添文と院内手順を確認してください。</p>
 
@@ -494,7 +493,7 @@ fetch('/lungatlas/nav.html')
     <!-- ⑩ 血液・眼・膵 -->
     <div class="panel" id="p-other">
       <h3 class="sec-h3"><a href="irae-hematology.html">血液irAEの各論</a></h3>
-      <p>出血・溶血・発熱を確認し、急な血球減少は血液内科へ相談する。発熱と好中球減少があれば<a href="ae-chemotherapy.html#fn">発熱性好中球減少症の緊急対応</a>を優先する。持続熱と複数系統の血球減少では<a href="irae-hematology.html#hlh">血球貪食症候群</a>も疑う。</p>
+      <p>出血・溶血・発熱を確認し、急な血球減少は血液内科へ相談する。発熱と好中球減少があれば<a href="ae-fn.html#first">発熱性好中球減少症の緊急対応</a>を優先する。持続熱と複数系統の血球減少では<a href="irae-hematology.html#hlh">血球貪食症候群</a>も疑う。</p>
       <nav aria-label="血液irAEの各論"><a href="irae-hematology.html#tests">ITP・溶血性貧血・好中球減少</a><a href="irae-hematology.html#urgent">汎血球減少・持続熱</a></nav>
       <ul class="points"><li><a href="irae-joint-eye-pancreas.html#eye">眼症状</a>　視力低下、眼痛、羞明は眼科へ至急相談する。診察前のステロイド点眼は避ける。</li>
       <li><a href="irae-joint-eye-pancreas.html#pancreas">膵酵素上昇</a>　腹痛・嘔吐と画像を確認する。無症状の酵素上昇のみで膵炎と判断しない。<sup>[3]</sup></li></ul>
@@ -591,7 +590,7 @@ fetch('/lungatlas/nav.html')
       </li>
       <li id="r9" class="ref-item">小野薬品工業株式会社、ブリストル・マイヤーズ スクイブ株式会社．オプジーボ・ヤーボイにおける副作用マネジメントの実際　irAEアトラス．2026年2月版．第1～14章．</li></ol>
 
-    <p class="fine">最終更新　2026年12月26日</p>
+    <p class="fine">最終更新　2026年12月27日</p>
   </main>
 </div><!-- /layout -->
 

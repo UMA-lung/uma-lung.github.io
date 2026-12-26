@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>白金製剤・ペメトレキセドの腎障害と電解質異常｜LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+html.alt .main table.multi tbody th[scope=row]{background:#e3ede5!important;color:#104e36!important;font-weight:700!important;border-top:2px solid #7f9d8a!important}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.alt .layout>.main{min-width:0;width:100%}
+.alt .layout{width:92%;margin:auto}
+.main .refs li,.main p.fine{color:#41564d!important}
+.main .refs li{line-height:1.55}
+.main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main strong,.main a{color:#0b593b}
+.main sup a{text-decoration:none;padding:0 2px}
+.main .urgent{color:#9e3022}
+.main .unit{white-space:nowrap;font:inherit!important;color:inherit!important}.main sup{line-height:0}
+.main .route{display:flex;padding:.6em 0;gap:6px 22px;flex-wrap:wrap;font-weight:600}
+.main .triage{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+.triage li{border-top:2px solid #43725e;padding-top:8px}
+.triage strong{display:block}
+.main .comp-table{min-width:0;width:100%;border-collapse:collapse;text-align:left}
+.main .comp-table :is(th,td){vertical-align:top;overflow-wrap:anywhere}
+.main .comp-table tbody th{white-space:normal;width:21%;font-weight:600}
+.main .comp-table thead th{background:#e7eee6;color:#143d30}
+.main .comp-table td,.main .comp-table th{border-bottom:1px solid #c9d5cb}
+.main .table-scroll{overflow:visible}
+.main .refs a{margin-right:6px}
+.main .refs li:target{background:#e3efe5}
+@media(max-width:650px){
+.alt .layout>.main{padding-inline:0}
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
+.main .triage{grid-template-columns:1fr}
+.main .table-scroll{border:0}
+.main .comp-table:not(.multi) tbody th{width:27%}
+.main table.multi,.main table.multi tbody,.main table.multi tr,.main table.multi td,.main table.multi tbody th{display:block;width:100%}
+.main table.multi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.main table.multi tbody th{background:#e6eee5}
+.main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
+}
+
+@page{size:A4;margin:13mm 14mm}
+@media print{
+.alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
+.alt .sidebar,.toc,.route,#nav-placeholder,.policy{display:none!important}
+html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
+html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
+html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
+html.alt .main .comp-table{table-layout:auto}
+html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
+html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
+h2,h3{break-after:avoid}
+li,tr,.table-scroll,.triage{break-inside:avoid}
+.main .table-scroll,.main table,.main tbody{break-inside:auto!important} .main tr,.main .refs li{break-inside:avoid!important} .main thead{display:table-header-group}
+a{text-decoration:none}
+}
+.main .refs,.main td,.main th{overflow-wrap:anywhere}.main [id]{scroll-margin-top:86px}.main .comp-table th{white-space:normal!important}@media screen and (max-width:650px){html.alt .main table.multi :is(th,td){width:100%!important;text-align:left!important;box-sizing:border-box}html.alt .main .table-scroll table{min-width:0!important}}
+html.alt .main .art-h1{text-wrap:balance;line-height:1.36}
+.main p,.main strong{overflow-wrap:anywhere}
+.main sup{white-space:nowrap}
+.main .refs a{overflow-wrap:anywhere}
+@media screen and (max-width:650px){
+html.alt .main .art-h1{font-size:clamp(22px,6.4vw,28px)!important}
+.main .route a{padding-block:4px}
+}
+@media print{
+html.alt .main .refs li{line-height:1.36!important;margin-block:4px!important}
+html.alt .main .sec-h2,.main h3{break-after:avoid-page!important}
+html.alt .main p{orphans:2;widows:2}
+html.alt .main :is(#electrolytes,#replace,#refs){break-before:page}
+}
+</style>
+</head><body>
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-ae')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#aki">01　Cr上昇・乏尿の初動</a><a class="sb-item" href="#calvert">02　GFR・CcrとCalvert式</a><a class="sb-item" href="#hydration">03　CDDPのショートハイドレーション</a><a class="sb-item" href="#pem">04　PEMの腎機能と補充療法</a><a class="sb-item" href="#sodium">05　低Na・低Mg・低K血症</a><a class="sb-item" href="#electrolytes">06　抗EGFR抗体とGrade</a><a class="sb-item" href="#replace">07　電解質の補充</a><a class="sb-item" href="#refs">08　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a>　/　<a href="ae-chemotherapy.html">化学療法</a></div>
+<h1 class="art-h1">白金製剤・ペメトレキセドの腎障害と電解質異常</h1>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>体重が落ちた患者さんでは、血清Crが低くても腎機能を高く見積もることがあるよ。カルボプラチンの計算に使った値の単位も確かめよう。</p></div></aside>
+<p><strong>血清クレアチニン（Cr）が上昇したら、投与の可否を決める前に尿量と循環動態を評価する</strong>。急性腎障害（AKI）の重症度、抗癌薬の用量、短時間補液の適否はそれぞれ別に判断する。<sup>[<a href="#r1">1</a>]</sup></p>
+<p>シスプラチン（CDDP）では補液に耐えられるか、カルボプラチン（CBDCA）では投与量の計算に何を使ったか、ペメトレキセド（PEM）では腎排泄低下による毒性増強がないかを確認する。<sup>[<a href="#r2">2</a>,<a href="#r3">3</a>,<a href="#r4">4</a>]</sup></p>
+<nav class="route" aria-label="診療時の参照先"><a href="#aki">Cr上昇</a><a href="#calvert">Calvert式</a><a href="#hydration">補液の設計</a><a href="#sodium">低Na血症</a><a href="#electrolytes">ポートラーザ</a><a href="#replace">補充方法</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#aki">01　Cr上昇・乏尿の初動</a><a class="sb-item" href="#calvert">02　GFR・CcrとCalvert式</a><a class="sb-item" href="#hydration">03　CDDPのショートハイドレーション</a><a class="sb-item" href="#pem">04　PEMの腎機能と補充療法</a><a class="sb-item" href="#sodium">05　低Na・低Mg・低K血症</a><a class="sb-item" href="#electrolytes">06　抗EGFR抗体とGrade</a><a class="sb-item" href="#replace">07　電解質の補充</a><a class="sb-item" href="#refs">08　参考文献</a></details>
+<h2 class="sec-h2" id="aki"><span aria-hidden="true">01</span>Cr上昇・乏尿の初動</h2>
+<ul class="points"><li><strong>当日評価</strong>　治療前のCrと推移、最終投与日、尿量、血圧、体重、嘔吐・下痢、飲水量を確認。乏尿の進行、呼吸困難、意識障害や重い電解質異常では入院・腎臓内科への緊急相談を進める。</li>
+<li><strong>原因を探す</strong>　再採血でCr、尿素窒素、Na・K・Mgを確認。尿蛋白、血尿、尿沈渣、造影検査、NSAIDsなどの併用薬を見直す。閉塞が疑わしければ超音波などで尿路を評価する。<sup>[<a href="#r1">1</a>,<a href="#r5">5</a>]</sup></li>
+<li><strong>免疫チェックポイント阻害薬（ICI）併用</strong>　脱水、尿細管障害、間質性腎炎を鑑別する。<a href="irae-nephritis.html#grade">AKIの病期とCTCAE</a>、<a href="irae-nephritis.html#biopsy">腎生検の判断</a>を参照。腎機能の変動中は単回の推算値だけで次回量を決めない。</li></ul>
+<h2 class="sec-h2" id="calvert"><span aria-hidden="true">02</span>GFR・CcrとCalvert式</h2>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">指標</th><th scope="col">使う場面</th><th scope="col">注意点</th></tr></thead><tbody>
+<tr><th scope="row">血清Cr</th><td data-col="使う場面">ベースラインからの変化を追う</td><td data-col="注意点">筋肉量低下で低く出る。体重減少時には腎機能を過大評価しうる</td></tr>
+<tr><th scope="row">標準化eGFR</th><td data-col="使う場面">腎機能の評価。通常はmL/min/1.73 m²</td><td data-col="注意点">個人の値に戻すには標準化eGFR×体表面積（m²）÷1.73。単位はmL/min</td></tr>
+<tr><th scope="row">クレアチニンクリアランス（Ccr）</th><td data-col="使う場面">試験や電子添文の適格条件を照合</td><td data-col="注意点">糸球体濾過量（GFR）と異なり尿細管分泌を含む。測定法・推算式を記録</td></tr>
+</tbody></table></div>
+<p><strong>CBDCA投与量（mg）＝目標AUC ×〔GFR（mL/min）＋25〕</strong>。目標AUCは採用レジメンで確認する。Calvert式の原法は実測GFRに基づく。標準化された値を直接代入したり、Ccrを無条件に同一視したりしない。<sup>[<a href="#r1">1</a>]</sup></p>
+<p>例として標準化eGFRが60、体表面積が1.50 m²なら、体表面積補正を外した推算値は約52 mL/min。これは単位換算の例であり、筋肉量の著しい低下があればGFRの実測も検討する。<sup>[<a href="#r1">1</a>]</sup></p>
+<h2 class="sec-h2" id="hydration"><span aria-hidden="true">03</span>CDDPのショートハイドレーション</h2>
+<p>国内電子添文は短時間補液が適用できる患者に限定している。以下は日本肺癌学会の手引きによる選択の目安で、すべてのCDDP療法の適格基準には使わない。<sup>[<a href="#r2">2</a>,<a href="#r6">6</a>,<a href="#r7">7</a>]</sup></p>
+<ul class="points"><li><strong>選択</strong>　Crが施設上限以下、Ccr 60 mL/min以上が一つの目安。PS 0～1で、飲水指示を理解し、約500 mL/時の輸液に耐えられる心機能を確認する。必要なら初回は入院で導入する。</li>
+<li><strong>当日の準備</strong>　<a href="ae-cinv.html#day">遅発期を含む制吐薬</a>を処方し、併用薬の輸液量、尿量、体重変化と経口補液を一緒に管理する。</li></ul>
+<div class="table-scroll"><table class="comp-table"><thead><tr><th scope="col">項目</th><th scope="col">手引きの例<sup>[<a href="#r6">6</a>]</sup></th></tr></thead><tbody>
+<tr><th scope="row">静脈内補液</th><td data-col="手引きの例">生理食塩液を含めて計1.5～2.5 Lを3～4時間30分で投与。CDDPの投与時間は1時間</td></tr>
+<tr><th scope="row">経口補液</th><td data-col="手引きの例">当日、CDDP終了までに500 mL～1 L程度。過剰な自由水摂取を避ける</td></tr>
+<tr><th scope="row">Mg補充</th><td data-col="手引きの例">計8 mEq以上。投与前に8 mEq、または前後に4 mEqずつの例がある</td></tr>
+<tr><th scope="row">強制利尿</th><td data-col="手引きの例">20%マンニトール150～300 mL程度またはフロセミド20 mg静注。どちらが優れるかは確立していない</td></tr>
+</tbody></table></div>
+<p><strong>帰宅後</strong>　悪心で予定量が飲めない、尿が減る、嘔吐が続く場合は早めに連絡してもらう。摂取不足では追加の静脈内補液を検討し、浮腫・呼吸困難があれば体液過剰も評価する。<sup>[<a href="#r6">6</a>]</sup></p>
+<h2 class="sec-h2" id="pem"><span aria-hidden="true">04</span>PEMの腎機能と補充療法</h2>
+<p><strong>国内添文では重度の腎機能障害患者には投与しないことが望ましい</strong>。Ccr 45 mL/min未満は臨床試験での除外条件。新たな腎機能低下では再投与前に血算、粘膜障害、併用薬も再評価する。<sup>[<a href="#r4">4</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">補充薬</th><th scope="col">初回前</th><th scope="col">治療中・終了後<sup>[<a href="#r4">4</a>]</sup></th></tr></thead><tbody>
+<tr><th scope="row">葉酸</th><td data-col="初回前">7日以上前から0.5 mgを1日1回経口</td><td data-col="治療中・終了後">連日継続し、最終投与日から22日目まで可能な限り続ける</td></tr>
+<tr><th scope="row">ビタミンB12</th><td data-col="初回前">少なくとも7日前に1 mg筋注</td><td data-col="治療中・終了後">9週ごと（3コースごと）に1 mg筋注。中止後22日目までが対象</td></tr>
+</tbody></table></div>
+<p>維持療法に移る際も補充の実施日と次回予定を照合する。発疹の発現・重症化を軽減するため副腎皮質ステロイドの併用を考慮する。<sup>[<a href="#r4">4</a>]</sup></p>
+<h2 class="sec-h2" id="sodium"><span aria-hidden="true">05</span>低Na・低Mg・低K血症</h2>
+<p>低Na血症では神経症状、発症速度、血糖、血清・尿浸透圧と尿中Naを確認する。意識障害やけいれんがあれば緊急対応する。低張性低Na血症で尿中Naが高い場合も、尿量と体液量で方針が変わる。<sup>[<a href="#r5">5</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">所見</th><th scope="col">抗利尿ホルモン不適合分泌症候群（SIADH）</th><th scope="col">腎性塩喪失（RSW）</th></tr></thead><tbody>
+<tr><th scope="row">体液量・尿量</th><td data-col="抗利尿ホルモン不適合分泌症候群（SIADH）">概ね正常な体液量、尿量は通常増えない</td><td data-col="腎性塩喪失（RSW）">体液量低下、多尿、起立性低血圧や頻脈が手掛かり</td></tr>
+<tr><th scope="row">治療の方向</th><td data-col="抗利尿ホルモン不適合分泌症候群（SIADH）">病因を確認し水分制限などを検討</td><td data-col="腎性塩喪失（RSW）">塩分・体液を補う。水分制限で悪化しうる</td></tr>
+</tbody></table></div>
+<p>ICI併用時には<a href="irae-endocrine.html">副腎不全</a>も除外する。低K血症が補正しにくいときは低Mg血症を確認し、両者を補正する。筋力低下、動悸、不整脈では心電図を確認し、腎機能と再検値に応じて補充を調整する。<sup>[<a href="#r5">5</a>]</sup></p>
+<h2 class="sec-h2" id="electrolytes"><span aria-hidden="true">06</span>抗EGFR抗体とGrade</h2>
+<p><strong>ポートラーザ（ネシツムマブ）の投与開始前・投与中・終了後はMg、Ca、K、無機リン（P）を測る。</strong> 抗EGFR抗体とシスプラチンはいずれも腎からのMg喪失に関わる。低Mg血症が続くときは、下痢、摂取不足、利尿薬、プロトンポンプ阻害薬の使用も確認する。<sup>[<a href="#r5">5</a>,<a href="#r8">8</a>,<a href="#r11">11</a>]</sup></p>
+<p>低Mg血症は治療終了後にも再検する。正常化まで時間を要した例は<a href="necitumumab.html#ninja-mg">NINJA追加解析</a>を参照。動悸、失神、筋けいれん、テタニー、著しい筋力低下では心電図と電解質を直ちに確認し、不整脈やけいれん発作があれば救急対応を優先する。</p>
+<h3>ネシツムマブの投与判断に使うCTCAE v3.0</h3>
+<p>国内電子添文第7項の指定版。LLNは施設基準下限。範囲は下限を含み上限を含まない。Caはアルブミン補正後の総Caを示す。<sup>[<a href="#r8">8</a>,<a href="#r9">9</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">項目</th><th scope="col">Grade 1・2</th><th scope="col">Grade 3・4</th></tr></thead><tbody>
+<tr><th scope="row">Mg（mg/dL）</th><td data-col="Grade 1・2">G1　1.2～LLN<br>G2　0.9～1.2</td><td data-col="Grade 3・4">G3　0.7～0.9<br>G4　0.7未満</td></tr>
+<tr><th scope="row">P（mg/dL）</th><td data-col="Grade 1・2">G1　2.5～LLN<br>G2　2.0～2.5</td><td data-col="Grade 3・4">G3　1.0～2.0<br>G4　1.0未満</td></tr>
+<tr><th scope="row">補正Ca（mg/dL）</th><td data-col="Grade 1・2">G1　8.0～LLN<br>G2　7.0～8.0</td><td data-col="Grade 3・4">G3　6.0～7.0<br>G4　6.0未満</td></tr>
+<tr><th scope="row">K（mmol/L）</th><td data-col="Grade 1・2">G1　3.0～LLN<br>G2　設定なし</td><td data-col="Grade 3・4">G3　2.5～3.0<br>G4　2.5未満</td></tr>
+</tbody></table></div>
+<p><strong>Mgが<span class="unit">0.9 mg/dL</span>未満</strong>ならG2以下までネシツムマブを休薬する。他の電解質異常がG3–4なら<a href="necitumumab.html#sec5">「その他の副作用」の休薬・減量規定</a>を確認する。複数の異常があればそれぞれ判定する。</p>
+<h3>CTCAE v6.0で記録するとき</h3>
+<p><strong>低リン血症は数値だけで決めない。</strong> G1は検査異常のみで治療不要、G2は経口補充を要する場合、G3は医学的に重大または入院・入院延長を要する場合、G4は生命を脅かす場合。KとCaも症状や治療・入院の必要性を考慮する。例えばK <span class="unit">3.2 mmol/L</span>で基準下限未満かつ症状があれば、v3.0の数値区分はG1でもv6.0ではG2に該当しうる。<sup>[<a href="#r10">10</a>]</sup></p>
+<h2 class="sec-h2" id="replace"><span aria-hidden="true">07</span>電解質の補充</h2>
+<p>成人の補充例。投与前に血清値、症状、腎機能、尿量、経口摂取の可否、当日の他の補液に含まれる量を確認する。<strong>乏尿・AKIでは下記の量をそのまま反復せず、再採血と腎臓内科への相談を優先する。</strong> ネシツムマブの点滴液には電解質を混注しない。<sup>[<a href="#r8">8</a>,<a href="#r11">11</a>,<a href="#r12">12</a>]</sup></p>
+<h3 id="mg">Mg｜経口か静脈内か</h3>
+<ul class="points"><li><strong>軽症・無症状</strong>　経口Mg塩を分割して補う。海外総説の例はMgとして計<span class="unit">15～20 mmol/日</span>。下痢で喪失が増える場合は剤形と投与経路を見直す。<sup>[<a href="#r11">11</a>]</sup></li>
+<li><strong>重症・有症状、経口困難</strong>　静脈内補充を検討する。海外総説では重症・有症状で硫酸Mg <span class="unit">25 mmol</span>（Mg <span class="unit">50 mEq</span>）を12～24時間かけて投与する例がある。けいれん発作や重篤な不整脈の初期救急投与には当てはめない。腎機能低下時は減量と頻回の再検が必要。<sup>[<a href="#r11">11</a>]</sup></li>
+<li><strong>国内製剤の換算</strong>　硫酸Mg補正液<span class="unit">1 mEq/mL</span>は<span class="unit">20 mL</span>で<span class="unit">20 mEq</span>（<span class="unit">10 mmol</span>）。上記<span class="unit">50 mEq</span>なら原液量は<span class="unit">50 mL</span>。必ず電解質補液に加えて希釈する。国内添文には成人の一律の補充量・速度の指定はない。<sup>[<a href="#r13">13</a>]</sup></li></ul>
+<h3 id="phosphate">P｜血清リン値と症状から選ぶ</h3>
+<p>無症状で消化管を使える場合は経口補充を検討する。症状がある場合やP <span class="unit">1.0 mg/dL</span>未満では静脈内補充を検討する。投与中は不整脈、低Ca血症、Kの変化を監視する。<sup>[<a href="#r12">12</a>]</sup></p>
+<p><strong>点滴の計算例</strong>　海外総説では、体重40～60 kg、P <span class="unit">1.8～2.2 mg/dL</span>で経口困難な場合、リン<span class="unit">10 mmol</span>を3～6時間かけて静脈内投与する例がある。国内のリン酸Na補正液<span class="unit">0.5 mmol/mL</span>なら<span class="unit">20 mL</span>でリン<span class="unit">10 mmol</span>（<span class="unit">310 mg</span>）、Na <span class="unit">15 mEq</span>。Na負荷も計算し、必ず希釈して緩徐に投与する。これは国内添文が指定する成人固定量ではない。<sup>[<a href="#r12">12</a>,<a href="#r14">14</a>]</sup></p>
+<p>リン酸Na補正液とCa塩・Mg塩は沈殿を生じうる。同一バッグへの混合を避け、投与経路の配合可否を確認する。急速な補充では低Ca血症や腎へのリン酸Ca沈着に注意し、血清P・Caと腎機能を再評価する。<sup>[<a href="#r14">14</a>]</sup></p>
+<h3 id="kca">K・Ca｜低Mgの併存を確認</h3>
+<ul class="points"><li><strong>K</strong>　KCl補正液<span class="unit">1 mEq/mL</span>は必ず希釈し、十分に混和して点滴静注する。国内添文の上限は最終濃度<span class="unit">40 mEq/L</span>、速度<span class="unit">20 mEq/時</span>。例えばK <span class="unit">20 mEq</span>を最終液量<span class="unit">500 mL</span>にすると<span class="unit">40 mEq/L</span>。原液を直接静注しない。<sup>[<a href="#r15">15</a>]</sup></li>
+<li><strong>Ca</strong>　低Ca血症によるテタニー・関連症状ではカルチコール注射液8.5%を用いる場合、成人通常量はグルコン酸カルシウム水和物<span class="unit">0.4～2.0 g</span>（Ca <span class="unit">1.8～8.9 mEq</span>）を1日1回、Caとして毎分<span class="unit">0.68～1.36 mEq</span>で緩徐に静注する。重篤な腎不全、腎結石、高Ca血症では禁忌。ジゴキシンなど強心配糖体との併用では不整脈に注意する。<sup>[<a href="#r16">16</a>]</sup></li></ul>
+<p>補充後は症状、心電図、Mg・P・K・Ca、尿量とCrを再確認する。低K・低Caが遷延する場合はMgの不足が続いていないかを見直す。<sup>[<a href="#r5">5</a>,<a href="#r11">11</a>]</sup></p>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">08</span>参考文献</h2>
+<ol class="refs"><li id="r1"><a href="https://jsn.or.jp/medic/guideline/pdf/guide/2022-Guidelines-for-Renal-Injury-during-Cancer-Drug-Therapy.pdf">日本腎臓学会・日本癌治療学会・日本臨床腫瘍学会・日本腎臓病薬物療法学会編．がん薬物療法時の腎障害診療ガイドライン2022．ライフサイエンス出版．</a></li>
+<li id="r2"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291401A1097_1_16">PMDA．シスプラチン 電子添文</a></li>
+<li id="r3"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4291403A1088_3_05">PMDA．カルボプラチン 電子添文</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530471_4229401D1020_1_17">PMDA．ペメトレキセド（アリムタ） 電子添文</a></li>
+<li id="r5">Oronsky B, et al. Electrolyte disorders with platinum-based chemotherapy: mechanisms, manifestations and management. Cancer Chemother Pharmacol. 2017;80:895–907. <a href="https://doi.org/10.1007/s00280-017-3392-8">DOI 10.1007/s00280-017-3392-8</a> <a href="https://pubmed.ncbi.nlm.nih.gov/28730291/">PMID 28730291</a></li>
+<li id="r6"><a href="https://www.haigan.gr.jp/wp-content/uploads/2024/11/%E3%82%B7%E3%82%B9%E3%83%97%E3%83%A9%E3%83%81%E3%83%B3%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D_-2024_%E6%94%B9%E8%A8%82%E3%81%BE%E3%81%A8%E3%82%81%EF%BC%88%E6%8F%90%E5%87%BA%E7%94%A8%EF%BC%89.pdf">日本肺癌学会．シスプラチン投与におけるショートハイドレーション法の手引き．2024年改訂．</a></li>
+<li id="r7">Ninomiya K, et al. Guidance on the short hydration method for cisplatin administration. Int J Clin Oncol. 2025;30:1287–1293. <a href="https://doi.org/10.1007/s10147-025-02780-8">DOI 10.1007/s10147-025-02780-8</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40465128/">PMID 40465128</a></li><li id="r8"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291448A1026_1_05">PMDA．ポートラーザ点滴静注液800 mg 電子添文．2026年11月改訂、第3版．</a></li>
+<li id="r9"><a href="https://jcog.jp/assets/ctcaev3.pdf">National Cancer Institute. Common Terminology Criteria for Adverse Events v3.0. 2006.</a></li>
+<li id="r10"><a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">有害事象共通用語規準 v6.0 日本語訳JCOG版．2026年3月1日版．</a></li><li id="r11">Liamis G, et al. An overview of diagnosis and management of drug-induced hypomagnesemia. Pharmacol Res Perspect. 2021;9:e00829. <a href="https://doi.org/10.1002/prp2.829">DOI 10.1002/prp2.829</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34278747/">PMID 34278747</a></li><li id="r12">Adhikari S, et al. Hypophosphatemia in cancer patients. Clin Kidney J. 2021;14:2304–2315. <a href="https://doi.org/10.1093/ckj/sfab078">DOI 10.1093/ckj/sfab078</a> <a href="https://pubmed.ncbi.nlm.nih.gov/34754427/">PMID 34754427</a></li><li id="r13"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/180079_1244401A1069_1_05">PMDA．硫酸Mg補正液1 mEq/mL 電子添文．</a></li>
+<li id="r14"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/180079_3319407A1025_1_05">PMDA．リン酸Na補正液0.5 mmol/mL 電子添文．</a></li>
+<li id="r15"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/180079_3319402A2070_1_05">PMDA．KCL補正液1 mEq/mL 電子添文．</a></li>
+<li id="r16"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530169_3213400A2047_2_04">PMDA．カルチコール注射液8.5% 電子添文．</a></li></ol><p class="fine">最終更新　2026年12月27日</p></main></div>
+<script>
+document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

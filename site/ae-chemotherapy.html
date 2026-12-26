@@ -37,11 +37,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main{flex:1;padding:28px 36px 60px;max-width:900px}
 .crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
 </style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css"><style>
-
-
-
-
-
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
 .main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
 .main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
 .main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
@@ -50,7 +50,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main .refs li,.main p.fine{color:#41564d!important}
 .main .refs li{line-height:1.55}
 .main .sec-h2,.main h3,.main li[id]{scroll-margin-top:80px}
- .main h3{scroll-margin-top:84px;font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
+.main h3{font-size:1.12em;color:#124934;margin:1.3em 0 .4em}
 .main strong,.main a{color:#0b593b}
 .main sup a{text-decoration:none;padding:0 2px}
 .main .urgent{color:#9e3022}
@@ -69,8 +69,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main .refs li:target{background:#e3efe5}
 @media(max-width:650px){
 .alt .layout>.main{padding-inline:0}
-
-
+.main .lung-note{gap:10px;align-items:flex-start}
+.lung-note svg{width:36px;margin-top:14px}
 .main .triage{grid-template-columns:1fr}
 .main .table-scroll{border:0}
 .main .comp-table:not(.multi) tbody th{width:27%}
@@ -79,6 +79,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .main table.multi tbody th{background:#e6eee5}
 .main table.multi td:before{content:attr(data-col);color:#145336;font-weight:600;display:block}
 }
+
 @page{size:A4;margin:13mm 14mm}
 @media print{
 .alt .layout,.alt .layout>.main{width:100%;max-width:none;margin:0;padding:0;display:block}
@@ -86,25 +87,32 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 html.alt .main :is(p,li,td,th),html.alt body{font-size:10pt!important;line-height:1.5!important}
 html.alt .main .art-h1{font-size:19pt;margin:0 0 8px}
 html.alt .main .sec-h2{font-size:14pt;margin:12px 0 6px;padding-top:6px}
-html.alt  .main h3{scroll-margin-top:84px;font-size:11pt;margin:8px 0 4px}
-html.alt .main :is(p,ul.points,.table-scroll,.triage){margin:6px 0}
+html.alt .main h3{font-size:11pt;margin:8px 0 4px}
+html.alt .main :is(p,ul.points,.table-scroll,.lung-note,.triage){margin:6px 0}
 html.alt .main .comp-table{table-layout:auto}
 html.alt .main .comp-table :is(th,td){padding:5px!important;font-size:9.5pt!important}
 html.alt .main .refs li{font-size:9pt!important;margin:6px 0}
 h2,h3{break-after:avoid}
 li,tr,.table-scroll,.triage{break-inside:avoid}
-#nausea,#refs{break-before:page}
+.main .table-scroll,.main table,.main tbody{break-inside:auto!important} .main tr,.main .refs li{break-inside:avoid!important} .main thead{display:table-header-group}
 a{text-decoration:none}
 }
-
-.main .triage li{border-color:#a1372a}
-.main .triage li strong{color:#93271c}
-@media print{.main .route{display:none}}
- .main .guide{display:flex;align-items:center;gap:12px;margin:12px 0}
-.guide svg{width:54px;flex:none;height:auto}
-.main table.multi tbody th{width:12%}
-@media(max-width:650px){.main table.multi tbody th{width:100%}}
-@media(min-width:651px){.main table.multi td:first-of-type{width:33%}}
+.main .refs,.main td,.main th{overflow-wrap:anywhere}.main [id]{scroll-margin-top:86px}.main .comp-table th{white-space:normal!important}@media screen and (max-width:650px){html.alt .main table.multi :is(th,td){width:100%!important;text-align:left!important;box-sizing:border-box}html.alt .main .table-scroll table{min-width:0!important}}
+html.alt .main .art-h1{text-wrap:balance;line-height:1.36}
+.main p,.main strong{overflow-wrap:anywhere}
+.main sup{white-space:nowrap}
+.main .refs a{overflow-wrap:anywhere}
+@media screen and (max-width:650px){
+html.alt .main .art-h1{font-size:clamp(22px,6.4vw,28px)!important}
+.main .route a{padding-block:4px}
+html.alt .main table.multi tbody th[scope=row]{background:#e3ede5!important;color:#104e36!important;font-weight:700!important;border-top:2px solid #7f9d8a!important}
+}
+@media print{
+html.alt .main .refs li{line-height:1.36!important;margin-block:4px!important}
+html.alt .main .sec-h2,.main h3{break-after:avoid-page!important}
+html.alt .main p{orphans:2;widows:2}
+html.alt .main #refs{break-before:page}
+}
 </style>
 </head><body>
 <div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
@@ -130,41 +138,84 @@ fetch('nav.html').then(response => {
 });
 </script>
 <div class="layout">
-<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#fn">01　発熱と好中球減少</a><a class="sb-item" href="#marrow">02　血球減少と次コース</a><a class="sb-item" href="#nausea">03　制吐療法</a><a class="sb-item" href="#cipn">04　末梢神経障害</a><a class="sb-item" href="#kidney">05　腎機能の悪化</a><a class="sb-item" href="#refs">06　参考文献</a></aside>
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#fn">01　当日の緊急対応</a><a class="sb-item" href="#regimens">02　レジメン別の確認事項</a><a class="sb-item" href="#setting">03　治療場面による違い</a><a class="sb-item" href="#marrow">04　骨髄抑制と次コース</a><a class="sb-item" href="#nausea">05　悪心・嘔吐と食事</a><a class="sb-item" href="#bowel">06　下痢・便秘</a><a class="sb-item" href="#cipn">07　しびれ・疼痛・脱毛</a><a class="sb-item" href="#kidney">08　腎機能とPEMの前処置</a><a class="sb-item" href="#infusion">09　過敏反応と血管外漏出</a><a class="sb-item" href="#prevention">10　HBVと血栓症</a><a class="sb-item" href="#refs">11　参考文献</a></aside>
 <main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="ae-management.html">副作用管理</a></div>
-
 <h1 class="art-h1">化学療法の副作用と支持療法</h1>
-<div class="guide"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+<div class="opening"><aside class="lung-note" aria-label="肺くんの要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
  <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
  <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
- <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><p>発熱の連絡を受けたら、最後に抗癌薬を投与した日と今の全身状態を確かめよう。好中球が減る時期の悪寒やぐったりした様子も見逃せないよ。</p></div>
-<nav class="route" aria-label="診療時の参照先"><a href="#marrow">血球減少と次コース</a><a href="#nausea">制吐療法</a><a href="#cipn">末梢神経障害</a></nav>
-<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#fn">01　発熱と好中球減少</a><a class="sb-item" href="#marrow">02　血球減少と次コース</a><a class="sb-item" href="#nausea">03　制吐療法</a><a class="sb-item" href="#cipn">04　末梢神経障害</a><a class="sb-item" href="#kidney">05　腎機能の悪化</a><a class="sb-item" href="#refs">06　参考文献</a></details>
-<h2 class="sec-h2" id="fn"><span aria-hidden="true">01</span>発熱と好中球減少</h2>
-<p>化学療法後の発熱、悪寒、意識変容や血圧低下では<strong>発熱性好中球減少症（FN）と敗血症</strong>を疑い、直ちに診察する。好中球数が分からない電話相談でも、次の定期採血まで待たせない。<sup>[<a href="#r1">1</a>]</sup></p>
-<ul class="points"><li><strong>到着時</strong>　血圧・脈拍・呼吸数・SpO₂・意識状態を評価する。呼吸・循環不全があれば蘇生と集中治療部門への連絡を並行する。</li>
-<li><strong>抗菌薬開始前</strong>　血算・分画、腎肝機能、電解質、乳酸を確認する。血液培養2セットを別部位から採取し、中心静脈カテーテルがあれば少なくとも1セットはそこから採る。肺、口腔、皮膚、カテーテル、腹部を診察する。</li>
-<li><strong>受診から1時間以内を目標</strong>　FNを疑えば培養結果を待たず、抗緑膿菌活性をもつβラクタム薬を静注する。例はピペラシリン・タゾバクタム、セフェピム。アレルギー、腎機能、耐性菌歴、院内感受性を確認する。<sup>[<a href="#r1">1</a>]</sup></li></ul>
-<p>低血圧、低酸素、肺炎、腹痛や臓器障害があれば入院管理する。腹痛と下痢があれば好中球減少性腸炎を疑い、腹部CTを検討する。ICI併用時は<a href="irae-colitis.html#tests">免疫関連大腸炎との鑑別</a>も必要になる。<sup>[<a href="#r1">1</a>]</sup></p><h2 class="sec-h2" id="marrow"><span aria-hidden="true">02</span>血球減少と次コース</h2>
-<p>好中球数は実測値と、今後さらに低下する見込みを確認する。前コースの最低値・回復日、FNの有無、出血・貧血症状を記録し、再投与日はレジメンごとの血算・臓器機能基準で決める。</p>
-<ul class="points"><li><strong>一次予防</strong>　SEOMではFN発症リスクが20%を超える場合に顆粒球コロニー刺激因子（G-CSF）を推奨し、10～20%では年齢、併存疾患、臓器機能などで個別化する。<sup>[<a href="#r1">1</a>]</sup></li>
-<li><strong>FN後</strong>　治療目的と減量・延期による影響を検討し、用量強度を維持する必要があれば次コースのG-CSF二次予防を検討する。<sup>[<a href="#r1">1</a>]</sup></li>
-<li><strong>血小板だけの急減や溶血、回復の遅れ</strong>　感染や薬剤、骨髄浸潤を見直す。ICI併用時は<a href="irae-hematology.html#tests">血液irAEの検査</a>も進める。</li></ul><h2 class="sec-h2" id="nausea"><span aria-hidden="true">03</span>制吐療法</h2>
-<p>単日投与の例。MASCC/ESMO 2023年更新版に沿い、投与当日の急性期と翌日以降の遅発期を分けて処方する。多日投与は別の予防計画を用いる。<sup>[<a href="#r2">2</a>]</sup></p><div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">例</th><th scope="col">投与前</th><th scope="col">翌日以降</th></tr></thead><tbody>
-<tr><th scope="row">シスプラチン</th><td data-col="投与前">5-HT₃受容体拮抗薬＋NK₁受容体拮抗薬＋デキサメタゾン＋オランザピン。</td><td data-col="翌日以降">2～4日目にデキサメタゾンとオランザピン。初日に経口アプレピタントを使った場合は2・3日目も継続。</td></tr>
-<tr><th scope="row">カルボプラチン<br>国内 AUC 4以上<br>MASCC/ESMO AUC 5以上</th><td data-col="投与前">5-HT₃受容体拮抗薬＋NK₁受容体拮抗薬＋デキサメタゾン。</td><td data-col="翌日以降">デキサメタゾンの定期継続は原則不要。経口アプレピタントを初日に使った場合は2・3日目も継続。</td></tr>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>「前回は大丈夫」でも、白金製剤の過敏反応は投与を重ねてから出ることがあるよ。再導入するときは、前の治療も含めた投与歴を確認しよう。</p></div></aside>
+<p><strong>発熱、急な息切れ、点滴中の血圧低下は、その場で緊急度を判断する</strong>。患者には夜間の連絡先を渡し、最終投与日と症状が出た時刻を伝えてもらう。<sup>[<a href="#r1">1</a>,<a href="#r2">2</a>]</sup></p>
+<p>次コース前には最低血球数、摂食・飲水、腎機能、しびれと生活の変化を確認する。免疫チェックポイント阻害薬（ICI）の併用歴があれば<a href="irae.html#organs">免疫関連有害事象</a>も鑑別する。</p>
+<nav class="route" aria-label="診療時の参照先"><a href="ae-fn.html#first">発熱</a><a href="#regimens">レジメン別</a><a href="ae-cinv.html#day">制吐</a><a href="ae-renal.html#aki">腎機能</a><a href="ae-cipn.html#grade">しびれ</a></nav></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#fn">01　当日の緊急対応</a><a class="sb-item" href="#regimens">02　レジメン別の確認事項</a><a class="sb-item" href="#setting">03　治療場面による違い</a><a class="sb-item" href="#marrow">04　骨髄抑制と次コース</a><a class="sb-item" href="#nausea">05　悪心・嘔吐と食事</a><a class="sb-item" href="#bowel">06　下痢・便秘</a><a class="sb-item" href="#cipn">07　しびれ・疼痛・脱毛</a><a class="sb-item" href="#kidney">08　腎機能とPEMの前処置</a><a class="sb-item" href="#infusion">09　過敏反応と血管外漏出</a><a class="sb-item" href="#prevention">10　HBVと血栓症</a><a class="sb-item" href="#refs">11　参考文献</a></details>
+<h2 class="sec-h2" id="fn"><span aria-hidden="true">01</span>当日の緊急対応</h2>
+<ul class="points"><li><strong>発熱・悪寒</strong>　好中球数が不明でも直ちに評価する。<a href="ae-fn.html#first">発熱性好中球減少症（FN）の初動</a>から培養、抗菌薬、入院の判断へ進む。<sup>[<a href="#r1">1</a>]</sup></li>
+<li><strong>呼吸困難・胸痛</strong>　酸素化を確認し、感染、肺塞栓、心不全、<a href="ae-targeted.html#lung">薬剤性肺障害</a>を評価する。胸部照射後やICI併用時は<a href="irae-pneumonitis.html">肺臓炎の鑑別</a>も参照。</li>
+<li><strong>点滴中の急変</strong>　投与を止めて応援を呼ぶ。全身症状は<a href="ae-targeted.html#irr">アナフィラキシーの初期対応</a>、局所の疼痛・腫脹は<a href="#infusion">血管外漏出</a>へ。</li></ul>
+<h2 class="sec-h2" id="regimens"><span aria-hidden="true">02</span>レジメン別の確認事項</h2>
+<p>シスプラチン（CDDP）、カルボプラチン（CBDCA）、ペメトレキセド（PEM）、パクリタキセル（PTX）、ナブパクリタキセル（nab-PTX）の組合せ。投与量・休薬条件は採用レジメンで確認する。<sup>[<a href="#r3">3</a>,<a href="#r2">2</a>,<a href="#r4">4</a>,<a href="#r5">5</a>,<a href="#r6">6</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">非小細胞肺癌</th><th scope="col">投与前に準備</th><th scope="col">投与後・次コース</th></tr></thead><tbody>
+<tr><th scope="row">CDDP＋PEM</th><td data-col="投与前に準備"><a href="ae-renal.html#hydration">短時間補液の適否</a>、4剤制吐、葉酸・ビタミンB12</td><td data-col="投与後・次コース">飲水・尿量、Cr、Mg、血算、発疹。維持期も補充を確認</td></tr>
+<tr><th scope="row">CBDCA＋PEM</th><td data-col="投与前に準備"><a href="ae-renal.html#calvert">Calvert式</a>、AUC別の制吐、PEMの補充</td><td data-col="投与後・次コース">血小板・好中球、腎機能、悪心。両剤の腎機能の扱いを分ける</td></tr>
+<tr><th scope="row">CBDCA＋PTX</th><td data-col="投与前に準備">PTXの過敏反応対策と制吐用ステロイドを照合</td><td data-col="投与後・次コース">点滴時反応、筋肉痛、しびれと血球の回復</td></tr>
+<tr><th scope="row">CBDCA＋nab-PTX</th><td data-col="投与前に準備">通常のPTXと製剤・日程を区別</td><td data-col="投与後・次コース">毎回の血算、歩行・手指機能。<a href="ae-cipn.html#dose">コース内の延期条件</a></td></tr>
+<tr><th scope="row">週1回PTX</th><td data-col="投与前に準備">前投薬と前週の症状を確認</td><td data-col="投与後・次コース">投与ごとに血算、しびれの残存、日常生活への影響を確認</td></tr>
 </tbody></table></div>
-<p>カルボプラチンの3剤併用は、日本癌治療学会の指針ではAUC 4以上が対象となる。翌日以降の記載はMASCC/ESMOに基づく。<sup>[<a href="#r2">2</a>,<a href="#r5">5</a>]</sup></p><p><strong>オランザピンと糖尿病</strong>　国内の制吐目的では、糖尿病または既往のある患者には有益性が危険性を上回る場合に限る。投与前から投与中は毎日頻回に血糖を測定し、終了後も安定まで監視できる緊急対応体制が必要となる。<sup>[<a href="#r4">4</a>]</sup></p><p>突出性悪心・嘔吐には予防で使用しなかった作用機序の薬剤を検討し、嘔吐した日、食事量、救済薬の効果を次コースに反映する。<sup>[<a href="#r2">2</a>]</sup></p><h2 class="sec-h2" id="cipn"><span aria-hidden="true">04</span>末梢神経障害</h2>
-<p>タキサン・白金製剤では毎回、しびれ、痛み、ボタン掛け、箸の操作、歩行と転倒を確認する。機能障害が進めば次回投与前に延期・減量・変更を検討する。痛みを伴う化学療法誘発性末梢神経障害（CIPN）ではデュロキセチンが選択肢となる。無痛性のしびれへの効果とは区別する。<sup>[<a href="#r3">3</a>]</sup></p>
-<p>急な脱力、嚥下困難、左右差があれば、単純な蓄積毒性として扱わない。ICI併用時は<a href="irae-neurology.html#gbs">進行性の神経障害</a>を評価する。</p><h2 class="sec-h2" id="kidney"><span aria-hidden="true">05</span>腎機能の悪化</h2>
-<p>白金製剤・ペメトレキセド投与中にCrが上がったら、尿量、摂取量、脱水、電解質、造影歴、併用薬を確認する。<a href="irae-nephritis.html#grade">AKIの病期</a>と薬剤ごとの投与可能な腎機能の基準を分けて判断する。ICI併用時の<a href="irae-nephritis.html#tests">鑑別と尿検査</a>も参照。</p><h2 class="sec-h2" id="refs"><span aria-hidden="true">06</span>参考文献</h2>
+<p id="sclc">エトポシド（ETP）、イリノテカン（CPT-11）、アムルビシン（AMR）を含む治療では、各薬剤の最終投与日を確認する。<sup>[<a href="#r7">7</a>,<a href="#r8">8</a>,<a href="#r9">9</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">小細胞肺癌</th><th scope="col">投与前に準備</th><th scope="col">投与後・次コース</th></tr></thead><tbody>
+<tr><th scope="row">CDDP＋ETP</th><td data-col="投与前に準備">補液、制吐薬とETPの投与日を照合</td><td data-col="投与後・次コース">遅発性悪心、脱水、腎機能、血球減少</td></tr>
+<tr><th scope="row">CBDCA＋ETP</th><td data-col="投与前に準備">AUCと腎機能、制吐、採血予定</td><td data-col="投与後・次コース">血小板と好中球、発熱時の受診先を確認</td></tr>
+<tr><th scope="row">CDDP＋CPT-11</th><td data-col="投与前に準備">水様便、腸閉塞の有無、補液</td><td data-col="投与後・次コース">早発・遅発の下痢を区別。発熱・腹痛では腸炎を評価</td></tr>
+<tr><th scope="row">AMR</th><td data-col="投与前に準備">血算と前治療からの回復を確認</td><td data-col="投与後・次コース"><a href="ae-fn.html#grade">最低値の時期</a>と次回採血、発熱・出血を確認</td></tr>
+</tbody></table></div>
+<p>ドセタキセル（DOC）とラムシルマブ（RAM）では治療前から浮腫と出血歴を確認する。<sup>[<a href="#r10">10</a>,<a href="#r11">11</a>]</sup></p>
+<div class="table-scroll"><table class="comp-table multi"><thead><tr><th scope="col">治療</th><th scope="col">投与前に準備</th><th scope="col">投与後・次コース</th></tr></thead><tbody>
+<tr><th scope="row">DOC</th><td data-col="投与前に準備">FNリスクと予防、浮腫・体重の基準値</td><td data-col="投与後・次コース">発熱、浮腫、胸水、体重増加と息切れ</td></tr>
+<tr><th scope="row">DOC＋RAM</th><td data-col="投与前に準備"><a href="ae-fn.html#doc">G-CSF予防の検討</a>、出血、血圧、尿蛋白</td><td data-col="投与後・次コース">FNに加え出血に注意。重度の出血後はRAMを再投与しない</td></tr>
+</tbody></table></div>
+<h2 class="sec-h2" id="setting"><span aria-hidden="true">03</span>治療場面による違い</h2>
+<ul class="points"><li><strong><a href="chemoradiation.html">化学放射線療法</a></strong>　嚥下痛、食事量、発熱、新しい咳や低酸素を確認し、照射野と陰影の分布を放射線治療科と照合する。</li>
+<li><strong><a href="perioperative.html">周術期</a></strong>　感染、血球減少、腎障害が残れば手術日または次コースの予定と回復見込みを外科と共有する。</li>
+<li><strong><a href="driver-negative.html#chapters">ICI併用療法</a></strong>　下痢、肺陰影、Cr上昇、血球減少は抗癌薬・感染・irAEの可能性を並行して評価する。<a href="sclc-ed.html#chemo-io">小細胞肺癌の併用療法</a>も参照。</li></ul>
+<h2 class="sec-h2" id="marrow"><span aria-hidden="true">04</span>骨髄抑制と次コース</h2>
+<p><a href="ae-fn.html#grade">血球別のGrade</a>と最低値・回復日を記録する。FN後は用量強度を維持する必要性と延期・減量の影響を比べ、<a href="ae-fn.html#gcsf">G-CSFの二次予防</a>を検討する。急な血小板減少、溶血、回復遅延では<a href="irae-hematology.html#tests">血液irAE</a>も考える。<sup>[<a href="#r1">1</a>]</sup></p>
+<h2 class="sec-h2" id="nausea"><span aria-hidden="true">05</span>悪心・嘔吐と食事</h2>
+<p>CDDPは4剤、CBDCAは国内指針ではAUC 4以上で3剤を基本とする。<a href="ae-cinv.html#day">投与日別の制吐薬</a>と<a href="ae-cinv.html#diabetes">糖尿病がある場合の注意</a>を確認する。<sup>[<a href="#r12">12</a>,<a href="#r13">13</a>]</sup></p>
+<p>味覚変化、食欲低下、倦怠感は食事量、体重の推移、離床時間を聞く。口腔粘膜炎では食事を変えれば摂れるか、痛みで摂取自体が難しいかを区別する。飲水困難では当日中に脱水を評価し、体重減少が続けば栄養支援につなぐ。<sup>[<a href="#r14">14</a>]</sup></p>
+<h2 class="sec-h2" id="bowel"><span aria-hidden="true">06</span>下痢・便秘</h2>
+<p>CPT-11の投与中・直後の下痢はコリン作動性を考え、副交感神経遮断薬を検討する。24時間以降の遅発性下痢では脱水と電解質異常に注意する。<strong>水様便、腸管麻痺、腸閉塞がある場合はCPT-11禁忌</strong>。<sup>[<a href="#r8">8</a>]</sup></p>
+<p>下痢は治療前からの増加が1日4～6回ならG2、7回以上ならG3の目安。回数に加え生活動作や入院の必要性も評価する。発熱、血便、強い腹痛では感染、好中球減少性腸炎、<a href="irae-colitis.html#tests">ICI関連大腸炎</a>を調べる。便秘に腹部膨満や嘔吐を伴う場合も閉塞を評価する。<sup>[<a href="#r14">14</a>,<a href="#r1">1</a>]</sup></p>
+<h2 class="sec-h2" id="cipn"><span aria-hidden="true">07</span>しびれ・疼痛・脱毛</h2>
+<p>PTXによる筋肉痛・関節痛は投与開始2～3日後に出ることがある。痛みの場所と持続を聞き、鎮痛薬の適否を判断する。手足の感覚低下が続く場合は<a href="ae-cipn.html#grade">末梢神経障害の評価</a>へ。急な脱力は<a href="irae-neurology.html#first">神経irAE</a>も考える。<sup>[<a href="#r5">5</a>]</sup></p>
+<p>脱毛では患者が気にしている外見の変化と生活への影響を確認し、希望に応じて治療開始前から帽子・ウィッグなどの相談先を案内する。</p>
+<h2 class="sec-h2" id="kidney"><span aria-hidden="true">08</span>腎機能とPEMの前処置</h2>
+<p>Crが上がったら<a href="ae-renal.html#aki">尿量と併用薬の確認</a>から始める。PEMでは<a href="ae-renal.html#pem">葉酸・ビタミンB12の補充</a>が必要。発疹の発現・重症化を軽減するため副腎皮質ステロイドの併用を考慮する。<sup>[<a href="#r4">4</a>]</sup></p>
+<h2 class="sec-h2" id="infusion"><span aria-hidden="true">09</span>過敏反応と血管外漏出</h2>
+<ul class="points"><li><strong>過敏反応</strong>　CBDCAは投与回数を重ねるとショック、アナフィラキシーが増える傾向がある。再導入時は過去の症状、処置、投与回数を確認する。重症反応後に他剤の再開速度を流用しない。<sup>[<a href="#r2">2</a>]</sup></li>
+<li><strong>血管外漏出</strong>　投与を止め、薬剤名、濃度、推定量、疼痛と腫脹の範囲を記録し、院内の漏出対応手順を開始する。国内3学会の指針では冷罨法は弱い推奨で、温罨法単独は避ける。アントラサイクリン系ではデクスラゾキサンの適否を速やかに確認する。<sup>[<a href="#r15">15</a>]</sup></li></ul>
+<h2 class="sec-h2" id="prevention"><span aria-hidden="true">10</span>HBVと血栓症</h2>
+<p>治療前にHBs抗原、HBc抗体、HBs抗体を確認する。陽性項目に応じて<a href="irae-hepatobiliary.html#hbv">HBV DNAの測定と肝臓内科への相談</a>を進める。<sup>[<a href="#r16">16</a>]</sup></p>
+<p>急な胸痛や呼吸困難では肺塞栓を疑う。出血、血小板、腎機能と併用薬を確認する。アミバンタマブ＋ラゼルチニブの<a href="ae-targeted.html#vte">特定レジメンの予防投与</a>と発症後の治療は区別する。</p>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">11</span>参考文献</h2>
 <ol class="refs"><li id="r1">Carmona-Bayonas A, et al. SEOM clinical practice guideline: management and prevention of febrile neutropenia in adults with solid tumors (2018). Clin Transl Oncol. 2019;21:75–86. <a href="https://doi.org/10.1007/s12094-018-1983-4">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/30470991/">PMID 30470991</a></li>
-<li id="r2">Herrstedt J, et al. 2023 MASCC and ESMO guideline update for the prevention of chemotherapy- and radiotherapy-induced nausea and vomiting. ESMO Open. 2024;9:102195. <a href="https://doi.org/10.1016/j.esmoop.2023.102195">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38458657/">PMID 38458657</a></li>
-<li id="r3">Kanzawa-Lee G, Knoerl R. What do the data say about chemotherapy-induced peripheral neuropathy assessment and management? Asia Pac J Oncol Nurs. 2023;10:100170. <a href="https://doi.org/10.1016/j.apjon.2022.100170">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/36593974/">PMID 36593974</a></li>
-<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/672173_1179044F1088_2_04">PMDA．オランザピン錠「アメル」電子添文．警告1.3（制吐目的の使用）</a></li>
-<li id="r5">Iihara H, et al. 2023 Japan Society of clinical oncology clinical practice guidelines update for antiemesis. Int J Clin Oncol. 2024;29:873–888. <a href="https://doi.org/10.1007/s10147-024-02535-x">DOI 10.1007/s10147-024-02535-x</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38753042/">PMID 38753042</a></li></ol><p class="fine">最終更新　2026年12月26日</p></main></div>
+<li id="r2"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4291403A1088_3_05">PMDA．カルボプラチン 電子添文</a></li>
+<li id="r3"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291401A1097_1_16">PMDA．シスプラチン 電子添文</a></li>
+<li id="r4"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530471_4229401D1020_1_17">PMDA．ペメトレキセド（アリムタ） 電子添文</a></li>
+<li id="r5"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4240406A1031_3_05">PMDA．パクリタキセル（タキソール） 電子添文</a></li>
+<li id="r6"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400107_4240409D1023_1_17">PMDA．パクリタキセル（アブラキサン） 電子添文</a></li>
+<li id="r7"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/450900_4240403A2050_3_01">PMDA．エトポシド注 電子添文</a></li>
+<li id="r8"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530258_4240404A1091_2_03">PMDA．イリノテカン 電子添文</a></li>
+<li id="r9"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400093_4235406D1020_2_14">PMDA．アムルビシン 電子添文</a></li>
+<li id="r10"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/780069_4240405A1037_1_15">PMDA．ドセタキセル 電子添文</a></li>
+<li id="r11"><a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530471_4291429A1023_1_18">PMDA．ラムシルマブ 電子添文</a></li>
+<li id="r12">Iihara H, et al. 2023 Japan Society of clinical oncology clinical practice guidelines update for antiemesis. Int J Clin Oncol. 2024;29:873–888. <a href="https://doi.org/10.1007/s10147-024-02535-x">DOI 10.1007/s10147-024-02535-x</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38753042/">PMID 38753042</a></li>
+<li id="r13">Herrstedt J, et al. 2023 MASCC and ESMO guideline update for the prevention of chemotherapy- and radiotherapy-induced nausea and vomiting. ESMO Open. 2024;9:102195. <a href="https://doi.org/10.1016/j.esmoop.2023.102195">DOI</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38458657/">PMID 38458657</a></li>
+<li id="r14"><a href="https://jcog.jp/assets/CTCAEv6J_20260301_v28_0.pdf">有害事象共通用語規準 v6.0 日本語訳JCOG版．2026年3月1日版．</a></li>
+<li id="r15">Matsumoto K, et al. Extravasation associated with cancer drug therapy: multidisciplinary guideline of the Japanese Society of Cancer Nursing, Japanese Society of Medical Oncology, and Japanese Society of Pharmaceutical Oncology. ESMO Open. 2024;9:103932. <a href="https://doi.org/10.1016/j.esmoop.2024.103932">DOI 10.1016/j.esmoop.2024.103932</a> <a href="https://pubmed.ncbi.nlm.nih.gov/39389005/">PMID 39389005</a></li>
+<li id="r16"><a href="https://www.jsh.or.jp/lib/files/medical/guidelines/jsh_guidlines/B_v5.pdf">日本肝臓学会．B型肝炎治療ガイドライン．第5版．2026年6月．</a></li></ol><p class="fine">最終更新　2026年12月27日</p></main></div>
 <script>
 document.querySelector('.toc').addEventListener('click',e=>{if(e.target.closest('a'))e.currentTarget.open=false});
 const items=[...document.querySelectorAll('.sidebar .sb-item')];
