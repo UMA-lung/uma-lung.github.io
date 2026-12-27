@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>肺癌の薬剤検索 — LungAtlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Noto+Serif+JP:wght@600&amp;display=swap">
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="pharmacotherapy.css">
+<style>
+.tools {display:grid;grid-template-columns:minmax(0,1fr) auto}
+.tools p,header p {margin:0}
+#matches {display:grid;grid-template-columns:29% minmax(0,1fr);gap:4%;border-top:1px solid var(--rule);padding-bottom:32px}
+#choices a {display:block;padding:13px 12px;border-bottom:1px dotted var(--rule);border-left:3px solid transparent;font-weight:600}
+#choices a[aria-current] {background:#e1ebdf;border-color:#326249}
+#choices small {margin:0}
+article {padding:22px 0;overflow-wrap:anywhere}
+h2 {font-size:clamp(25px,3vw,34px)}
+h3 {margin:24px 0 8px;border-top:1px solid var(--rule);padding-top:14px;color:var(--green);font-size:17px}
+h3 span {font:500 13px var(--mono);color:#45725d;margin-right:12px}
+article p {margin:5px 0}
+dl {margin:0}
+dt {font-size:13px;color:var(--muted);margin-top:12px}
+dd {margin:2px 0 0;padding-bottom:10px;border-bottom:1px dotted var(--rule)}
+article a {text-decoration:underline;text-decoration-color:#799887}
+#trials {display:flex;flex-wrap:wrap;gap:0 20px;margin:6px 0 20px}
+#trials a {padding:9px 0;font-weight:500}
+#source {font-size:13px;border-top:1px solid var(--rule);padding-top:14px}
+#empty {padding:16px 0 32px}
+[hidden] {display:none!important}
+#categories,#forms {display:flex;flex-wrap:wrap;gap:5px 8px}
+#categories {padding:0 0 16px}
+#forms {margin:10px 0}
+#categories button,#forms a {position:static;display:inline-flex;align-items:center;min-height:44px;height:auto;padding:6px 10px;border:1px solid var(--rule);border-radius:4px;line-height:1.5;text-decoration:none;font-family:inherit;font-size:14px}
+#categories button[aria-pressed=true],#forms a[aria-current] {background:var(--green);color:#fff;border-color:var(--green)}
+#categories button:hover,#forms a:hover {border-color:var(--green)}
+#choices {overflow-wrap:anywhere}
+#name {scroll-margin-top:78px}
+#toggle {display:none}
+  @media(max-width:760px){
+  .tools,#matches {display:block}
+  .summary {display:flex;align-items:center;justify-content:space-between;font-size:14px}
+  #toggle {display:block;position:static;height:44px;font:inherit;font-weight:600}
+  #toggle::after {content:" ▾"}
+  #toggle[aria-expanded=true]::after {content:" ▴"}
+  #choices:not(.open) {display:none}
+  #choices {max-height:42vh;overflow-y:auto}
+  #choices a {display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px;font-size:14px;gap:6px;overflow-wrap:anywhere}
+  article {padding:14px 0}
+}
+@media print {#categories,#forms,#choices,.tools,#nav-placeholder {display:none} #matches {display:block}}
+</style>
+<script defer src="drug-index.js"></script>
+<script defer src="drug-search.js"></script>
+</head>
+<body>
+<div id="nav-placeholder" data-nav="nav.html"></div>
+<main id="top">
+<header>
+  <div><a class="home-link" href="pharmacotherapy.html">薬物療法</a>　/　肺癌
+    <h1>薬剤検索<span>DRUG INDEX</span></h1>
+  </div>
+  <p>一般名・商品名・略称・標的・試験名のほか、<br>疾患名や治療時期でも検索できます。<br>候補を選ぶと薬剤の詳細が表示されます。</p>
+</header>
+<div class="tools">
+  <div role="search">
+    <input type="search" aria-label="薬剤名・疾患名・標的・治療時期・試験名" placeholder="例　タグリッソ、SCLC、術後" autocomplete="off">
+    <button type="button" hidden>クリア</button>
+  </div>
+  <div class="summary"><p role="status"></p><button type="button" id="toggle" aria-controls="choices" aria-expanded="false">一覧を開く</button></div>
+</div>
+<div id="categories" role="group" aria-label="薬剤分類"></div>
+<noscript>薬剤検索にはJavaScriptが必要です。</noscript>
+<p id="empty" hidden>該当する薬剤がありません。分類を「すべて」に戻すか、検索語を短くしてください。<a href="pharmacotherapy.html" class="home-link">薬物療法ポータル</a>もご覧ください。</p>
+<div id="matches" hidden>
+  <nav id="choices" aria-label="薬剤の候補"></nav>
+  <article aria-labelledby="name">
+    <h2 id="name" tabindex="-1"></h2>
+    <p id="names"></p>
+    <div id="forms" role="group" aria-label="アミバンタマブの剤形" hidden></div>
+    <h3><span>01</span>作用機序</h3>
+    <strong id="target"></strong>
+    <p id="mechanism"></p>
+    <h3><span>02</span>肺癌における主な国内承認レジメン</h3>
+    <small>肺癌に関する主な用法の抜粋です。対象条件、併用薬の選択、用量・期間は最新の電子添文を確認してください。</small>
+    <dl></dl>
+    <section id="related">
+    <h3><span>03</span>関連する臨床試験・解説</h3>
+    <small>試験名から解説へ移動できます。国内承認の範囲外で検討された治療も含みます。</small>
+    <div id="trials"></div>
+    </section>
+    <p id="source"><a rel="noreferrer"></a><small>参照項目　1・2（警告・禁忌）、4〜7（効能・用法と関連する注意）、17（臨床成績）、18（薬効薬理）</small></p>
+  </article>
+</div>
+<footer><a href="pharmacotherapy.html">← 薬物療法ポータル</a><time datetime="2026-12-27">最終更新　2026年12月27日</time></footer>
+</main>
+<div id="notice"></div>
+</body>
+</html>

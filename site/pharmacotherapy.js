@@ -28,14 +28,28 @@
     Number(a.type.startsWith('Scraps')) - Number(b.type.startsWith('Scraps')));
   function filter() {
     const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-    directory.hidden = !!terms.length;
-    results.hidden = !terms.length;
+    directory.hidden = !!input.value.trim();
+    results.hidden = !directory.hidden;
     clear.hidden = !input.value;
     list.replaceChildren();
-    if (!terms.length) return;
+    if (!terms.length) {
+      status.textContent = '薬剤名や試験名などを入力してください。';
+      return;
+    }
+    if (typeof drugIndex !== 'undefined') {
+      for (const drug of drugIndex.search(input.value)) {
+        const link = document.createElement('a');
+        link.href = 'drug-search.html#' + drug.en;
+        const label = document.createElement('small');
+        label.textContent = '薬剤';
+        link.append(drug.name + '（' + drug.brand + '）', label);
+        list.append(link);
+      }
+    }
     for (const [href, page] of ordered) {
       // FLAURA と LAURA、NSCLC と SCLC は区別する。
       const matches = terms.every(term => {
+        if (term === 'pem') return page.terms.split(' ').some(word => word === 'pem' || word.includes('ペメトレキセド'));
         if (term === 'laura' || term === 'sclc') return page.terms.includes(' ' + term);
         if (term === '小細胞肺癌') return page.terms.replaceAll('非小細胞肺癌', '').includes(term);
         return page.terms.includes(term);

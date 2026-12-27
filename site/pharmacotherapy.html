@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="pharmacotherapy.css">
+<script defer src="drug-index.js"></script>
 <script defer src="pharmacotherapy.js"></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
   </header>
   <div class="tools">
     <div role="search" hidden>
-      <input type="search" aria-label="薬剤名・遺伝子名・試験名で検索" placeholder="薬剤名・遺伝子名・試験名で検索" autocomplete="off">
+      <input type="search" aria-label="薬剤名・疾患名・遺伝子名・試験名で検索" placeholder="薬剤名・疾患名・試験名など" autocomplete="off">
       <button hidden type="button">クリア</button>
     </div>
     <nav aria-label="薬物療法の目次">
@@ -84,7 +85,7 @@
     <section class="chapter" id="sclc">
       <h2><span>03</span>小細胞肺癌</h2>
       <div class="entries">
-        <a href="sclc-overview.html" data-key="小細胞肺癌 SCLC">SCLC 総論（作成中）</a>
+        <a href="sclc-overview.html" data-key="小細胞肺癌 SCLC">SCLC 総論</a>
         <a href="sclc-ld.html" data-key="SCLC 小細胞肺癌">限局型 SCLC</a>
         <a href="sclc-ed.html" data-key="SCLC 小細胞肺癌 IMpower133 CASPIAN">進展型 SCLC</a>
         <a href="sclc-ed.html#second-line" data-key="SCLC 小細胞肺癌">進展型 SCLC・二次治療以降</a>
@@ -103,6 +104,7 @@
     <section class="chapter" id="mechanisms">
       <h2><span>05</span>薬剤・作用機序</h2>
       <div class="entries">
+        <a href="drug-search.html" data-key="一般名 商品名 承認レジメン">薬剤検索（作用機序・国内承認レジメン・試験）</a>
         <a href="mechanisms/index.html">作用機序の基礎</a>
         <a href="necitumumab.html" data-key="抗EGFR抗体 扁平上皮癌 necitumumab portrazza SQUIRE JFCM WJOG14120L NINJA">ポートラーザ（ネシツムマブ）</a>
         <a href="mechanisms/egfr-tki.html">EGFR-TKIの作用機序</a>
@@ -174,7 +176,7 @@
       </div>
     </section>
   </div>
-  <footer><a href="#top">薬物療法の目次へ ↑</a><time datetime="2026-12-23">最終更新　2026年12月23日</time></footer>
+  <footer><a href="#top">薬物療法の目次へ ↑</a><time datetime="2026-12-27">最終更新　2026年12月27日</time></footer>
 </main>
 <div id="notice"></div>
 </body>
