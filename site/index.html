@@ -195,14 +195,50 @@ a.map-card:hover .map-title { color: var(--green-dark); text-decoration: underli
 .therapy-links{display:flex;flex-wrap:wrap;gap:0 22px}
 .moa-title{display:inline-block;margin-bottom:16px;color:#0d5c3a;font-weight:700;text-decoration:underline;text-underline-offset:4px}
 </style>
+<style>
+body.book{background:#fbfaf5;color:#202f2b}
+.book .home{max-width:1140px}
+.book .home-masthead{padding-block:25px 14px;border-bottom:2px solid #174c3e}
+.book .home-masthead h1{font-size:clamp(44px,6vw,77px);letter-spacing:-.055em}
+.book .chapter-index{display:flex;flex-wrap:wrap;gap:0 22px;padding:5px 0;border-bottom:1px solid #aec1b8}
+.book .chapter-index a{display:flex;align-items:center;min-height:36px;font-size:13px;font-weight:550;text-decoration:none;color:#16513f}
+.book .chapter-index a{background:none;padding:0;border-radius:0}
+.book .chapter-index a:hover{text-decoration:underline;background:none;color:#104331}
+.book main{counter-reset:chapter}
+.book .home-section{counter-increment:chapter;grid-template-columns:minmax(175px,22%) minmax(0,1fr);padding:22px 0;border-bottom:1px solid #96afa4;scroll-margin-top:10px}
+.book .home-section:target h2{text-decoration:underline;text-underline-offset:6px}
+.book .home-section-head{color:#154f40;font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;font-size:21px}
+.book .home-section-head:before{content:counter(chapter,decimal-leading-zero);display:block;font:italic 24px Georgia;color:#647d70;margin-bottom:7px}
+.book .card-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.book .map-card{padding:10px 0}
+.book .map-card+.map-card{border-top:1px solid #e2e3db}
+.book .mc-body{display:grid;grid-template-columns:minmax(175px,36%) 1fr;gap:12px;align-items:baseline}
+.book .map-title{font-size:15px;font-weight:600}
+.book .map-note{font-size:13px;color:#52615a;margin:0;line-height:1.55}
+.book .therapy-head{margin-top:16px}
+@media(max-width:850px){
+.book .mc-body{display:block}.book .map-note{margin-top:2px}
+.book .home-section{grid-template-columns:1fr;gap:4px;padding:18px 0 8px}
+.book .home-section-head:before{display:inline;margin-right:12px;font-size:20px}
+.book .chapter-index{column-gap:16px}.book .chapter-index a{min-height:40px}
+.book .home-section-head{font-size:19px}
+}
+</style>
 </head>
-<body>
+<body class="book">
 
 <div class="home">
   <header class="home-masthead">
     <h1>LungAtlas</h1>
     <div id="nav-placeholder"></div>
   </header>
+  <nav class="chapter-index" aria-label="分野別目次">
+    <a href="#anatomy">胸腔内解剖</a>
+    <a href="#basics">疫学・病期分類</a>
+    <a href="#surgery">外科治療</a>
+    <a href="#chemo">薬物療法</a>
+    <a href="#ae">副作用・合併症</a>
+  </nav>
 
   <main aria-label="章の目次">
     <section id="anatomy" class="home-section">
