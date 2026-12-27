@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>非小細胞肺癌（NSCLC）総論 — LungAtlas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
@@ -39,240 +36,284 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 /* MAIN */
 .main{flex:1;padding:28px 36px 60px;max-width:900px}
 .crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
-.crumb span{color:var(--green-mid)}
-.updated{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;color:var(--green-dark);background:var(--green-light);padding:4px 12px;border-radius:20px;margin-bottom:14px}
-.updated::before{content:'↻';font-size:12px}
-.art-h1{font-size:22px;font-weight:600;line-height:1.2;margin-bottom:10px}
-.lead{font-size:13.5px;color:var(--text2);line-height:1.75;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:24px}
-.sec-h2{font-size:15px;font-weight:600;color:var(--text);margin:28px 0 14px;display:flex;align-items:center;gap:8px}
-.sec-h2::before{content:'';display:block;width:3px;height:16px;background:var(--green-mid);border-radius:2px;flex-shrink:0}
-.sec-h3{font-size:13.5px;font-weight:600;color:var(--text);margin:18px 0 10px}
-
-/* SUMMARY TABLE */
-.summary-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;margin-bottom:24px}
-.st-header{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;background:var(--surface2);border-bottom:1px solid var(--border)}
-.st-cell{padding:10px 14px;font-size:12px;font-weight:600;color:var(--text);border-right:1px solid var(--border)}
-.st-cell:last-child{border-right:none}
-.st-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-bottom:1px solid var(--border)}
-.st-row:last-child{border-bottom:none}
-.st-row:nth-child(even){background:#f8fbf9}
-.st-d{padding:10px 14px;font-size:12px;color:var(--text2);border-right:1px solid var(--border);line-height:1.5}
-.st-d:last-child{border-right:none}
-.highlight-cell{background:var(--green-light);color:var(--green-dark);font-weight:600}
-.warn-cell{background:var(--red-light);color:var(--red-dark)}
-.neutral-cell{color:var(--text3)}
-
-/* DECISION CARDS */
-.dec-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
-.dec-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
-.dec-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s}
-.dec-head:hover{background:var(--surface2)}
-.dec-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;margin-top:1px}
-.ic-green{background:var(--green-light);color:var(--green-dark)}
-.ic-blue{background:var(--blue-light);color:var(--blue-dark)}
-.ic-amber{background:var(--amber-light);color:var(--amber-dark)}
-.ic-red{background:var(--red-light);color:var(--red-dark)}
-.ic-purple{background:var(--purple-light);color:var(--purple-dark)}
-.dec-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px}
-.dec-sub{font-size:12px;color:var(--text3);line-height:1.5}
-.rec-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:12px;margin-left:auto;flex-shrink:0;white-space:nowrap}
-.rb-green{background:var(--green-light);color:var(--green-dark)}
-.rb-blue{background:var(--blue-light);color:var(--blue-dark)}
-.rb-amber{background:var(--amber-light);color:var(--amber-dark)}
-.dec-body{padding:16px 20px;display:none}
-.dec-body.open{display:block}
-.dec-reason{font-size:13px;color:var(--text2);line-height:1.8;margin-bottom:12px}
-.dec-evidence{background:var(--green-pale);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:10px}
-.dec-caution{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:var(--amber-dark);line-height:1.7}
-.tox-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tox{font-size:11px;background:var(--red-light);color:var(--red-dark);padding:3px 10px;border-radius:10px}
-
-/* FLOW */
-.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
-.flow-step{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border);align-items:flex-start}
-.flow-step:last-child{border-bottom:none}
-.step-num{width:26px;height:26px;border-radius:50%;background:var(--green-dark);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.step-body{flex:1}
-.step-title{font-size:13px;font-weight:600;margin-bottom:3px}
-.step-detail{font-size:12px;color:var(--text2);line-height:1.65}
-.branch{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.branch-item{font-size:11px;font-weight:500;padding:4px 10px;border-radius:8px;cursor:default}
-.bi-green{background:var(--green-light);color:var(--green-dark)}
-.bi-blue{background:var(--blue-light);color:var(--blue-dark)}
-.bi-amber{background:var(--amber-light);color:var(--amber-dark)}
-
-/* INFO / NOTE */
-.info-box{background:var(--blue-light);border-left:3px solid #2d6db5;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--blue-dark);line-height:1.75;margin:14px 0}
-.note-box{background:var(--green-light);border-left:3px solid var(--green-mid);border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--green-dark);line-height:1.75;margin:14px 0}
-.warn-box{background:var(--amber-light);border-left:3px solid #d97a00;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12.5px;color:var(--amber-dark);line-height:1.75;margin:14px 0}
-
-/* COMPARISON TABLE */
-.comp-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px}
-.comp-table th{padding:9px 12px;background:var(--surface2);font-weight:600;color:var(--text);border:1px solid var(--border);text-align:left}
-.comp-table td{padding:9px 12px;border:1px solid var(--border);color:var(--text2);line-height:1.5;vertical-align:top}
-.comp-table tr:nth-child(even) td{background:#f8fbf9}
-.comp-table .best{color:var(--green-dark);font-weight:600}
-.comp-table .worst{color:var(--red-dark)}
-.comp-table .mid{color:var(--amber-dark)}
-
-/* NEXT ROW */
-.next-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.next-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--green-dark);font-weight:500;background:var(--green-light);border:none;cursor:pointer;padding:9px 16px;border-radius:8px;font-family:var(--font);text-decoration:none;transition:background .15s}
-.next-btn:hover{background:#cce8d4}
-
-/* TRIAL LINK */
-.trial-link{font-size:13px;font-weight:600;color:var(--green-dark);text-decoration:none;font-family:var(--mono)}
-.trial-link:hover{opacity:.7}
-
-/* FOOTER */
-.footer{background:var(--surface);border-top:1px solid var(--border);padding:18px 36px;font-size:12px;color:var(--text3);display:flex;align-items:center;justify-content:space-between}
-.footer-logo{font-weight:600;color:var(--text)}
-.footer-logo span{color:var(--green-mid)}
-
-.trial-meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
-.trial-meta-item{background:var(--surface2);border-radius:6px;padding:6px 10px;font-size:11px}
-.meta-label{font-weight:600;color:var(--text3);margin-right:4px}
-.meta-val{color:var(--text2)}
-.meta-val a{color:var(--green-dark);text-decoration:none}
-
-@media(max-width:768px){
-  .sidebar{display:none}
-  .main{padding:20px 18px 40px}
-  .comp-table{font-size:11px}
-  .nav-links{display:none}
-  .summary-table .st-header,.summary-table .st-row{grid-template-columns:1fr 1fr}
-}
-
-/* TRIAL REF BLOCK */
-.trial-ref-block{margin:12px 0 28px 0;display:flex;flex-direction:column;gap:8px}
-.trial-ref-item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.trial-ref-name{font-weight:bold;font-size:.95em;min-width:100px;color:#1a1a1a}
-.trial-ref-btn{display:inline-block;padding:4px 12px;border-radius:5px;text-decoration:none;font-size:.85em;font-weight:bold;transition:opacity .2s}
-.trial-ref-btn:hover{opacity:.8}
-.trial-ref-btn.detail{background:#0d5c3a;color:#fff}
-.trial-ref-btn.pubmed{background:#e8f0fe;color:#1a56db;border:1px solid #c3d3f7}
-</style>
-  <link rel="stylesheet" href="/lungatlas/mobile.css">
-
-  <link rel="stylesheet" href="/lungatlas/article-journal.css">
-<link rel="stylesheet" href="article-journal-v1.css">
-<style>.main a.moa-link{display:inline-block;margin:4px 0 14px;padding:5px 10px;border-left:2px solid #64977a;color:#0d5c3a;background:#eef5ee;font-size:14px;scroll-margin-top:85px}.moa-link:target{outline:2px solid #64977a}</style>
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
 <style>
-.guide-policy { background: var(--surface2); border-bottom: 1px solid var(--border); }
-.guide-policy summary { width: min(calc(100% - 2 * var(--journal-gutter)), var(--journal-width)); margin-inline: auto; padding-block: 5px; cursor: pointer; color: var(--text3); font-size: 11px; }
-html.journal .guide-policy .disclaimer-footer { border-top: 0; padding-block: 3px 10px; }
-.main .routes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin:0 0 18px; }
-.main .routes a { display:block; padding:11px 0; border-bottom:1px dotted var(--border); color:var(--green-dark); line-height:1.6; text-underline-offset:4px; }
-.main .routes small { display:block; font-size:13px; color:var(--text2); }
-.main .route-head { margin:20px 0 4px; font-size:16px; font-weight:600; }
-.main [id] { scroll-margin-top:72px; }
-@media(max-width:640px){.main .routes{grid-template-columns:1fr}}
+.main .unit{white-space:nowrap}
+.alt .main .art-h1{line-height:1.35}
+.main .related{display:flex;flex-wrap:wrap;gap:0 1.25em;padding:0 0 10px}
+.main .related a{display:inline-block;font-weight:600;padding:6px 0}
+.main .points{padding-left:1.25em;margin:.6em 0 1em;list-style:disc}
+.main .points li{line-height:1.8;margin:.5em 0}
+.main .points strong,.main .points li::marker{color:#16553d}
+.main .stage{margin:1em 0;border-block:1px solid var(--border)}
+.main .stage div{display:grid;grid-template-columns:9em 1fr;gap:1em;padding:12px 0}
+.main .stage div+div{border-top:1px solid var(--border)}
+.main .stage dt{font-weight:600;color:#16553d}
+.main .stage dd{margin:0}
+.main .refs a{display:inline;margin:0}
+.main .refs{line-height:1.75}
+.main h2,.main h3{scroll-margin-top:72px}
+@media(max-width:600px){
+.alt .main .art-h1{font-size:25px}
+.main .stage div{display:block}
+.main .stage dt{margin-bottom:4px}
+.main .related{gap:0 1em}
+.main .related a{padding:10px 0}
+}
+@media print{
+.alt .main .toc,.alt .sidebar,.main .related,#nav-placeholder{display:none!important}
+.main li,.stage,.main p{break-inside:avoid}
+.main :is(h1,h2,h3),.main .refs{break-after:avoid}
+.alt .main .sec-h2{margin-top:18px}
+.alt .main :is(p,li,dt,dd){font-size:10pt!important;line-height:1.55!important}
+}
 </style>
-</head>
-<body>
-
-<div id="nav-placeholder"></div>
+<style>
+.main .refs li{margin:.65em 0;overflow-wrap:anywhere}
+.main sup{font:500 11px var(--mono);white-space:nowrap}
+.main sup a{text-decoration:none}
+.main .route{margin:1.3em 0 1.6em;break-inside:avoid}
+.route figcaption{text-align:center;color:#154e39;font-weight:600;border-block:1px solid #89a995;padding:10px;background:#edf3ea}
+.route .paths{display:flex;align-items:stretch}
+.route .paths>div{flex:1;min-width:0;text-align:center;padding:0 12px 12px;border-bottom:1px solid #b0c4b6}
+.route .paths>div+div{border-left:1px solid var(--border)}
+.route .paths>div::before{content:"↓";display:block;color:#467b62;padding:6px 0}
+.route strong,.route span,.route a{display:block}
+.route strong{color:#16553d}
+.route span{font-size:14px;line-height:1.6;margin:6px 0 10px}
+.route a{font-size:14px;padding:5px 0;text-underline-offset:4px}
+.main .comp-table{min-width:0;border-collapse:collapse;width:100%}
+.main .comp-table :is(td,th){white-space:normal;overflow-wrap:anywhere}
+.main .comp-table th:first-child{width:27%}
+.main .stage div{break-inside:avoid}
+.main [id]{scroll-margin-top:80px}
+.main .related{margin:12px 0}
+.main .related a{font-size:14px}
+.main .moa-link{display:inline-block;border-left:2px solid #66957d;padding:5px 12px}
+@media(max-width:600px){
+ .route .paths{display:block}
+ .route .paths>div{position:relative;text-align:left;padding:12px 0 10px 24px}
+ .route .paths>div::before{position:absolute;left:1px;top:6px;content:"↳"}
+ .route .paths>div+div{border-left:none}
+ .route span{margin:3px 0}
+ .route a{display:inline-block;margin-right:12px;padding:8px 0}
+ .main .comp-table th:first-child{width:30%}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ .main .stage{break-inside:auto}
+ .main .refs li,.main tr{break-inside:avoid}
+ .alt .main .refs li{font-size:9pt!important;line-height:1.4!important}
+ .main .route :is(span,a){font-size:9pt}
+ .main .route a{padding:1px}
+}
+</style></head><body>
+<div id="nav-placeholder"><a href="pharmacotherapy.html">LungAtlas　薬物療法</a></div>
 <script>
-fetch('/lungatlas/nav.html')
-  .then(function(r){ return r.text(); })
-  .then(function(h){
-    const placeholder = document.getElementById('nav-placeholder');
-    placeholder.innerHTML = h;
-    const notice = placeholder.querySelector('.disclaimer-footer');
-    if (notice) {
-      const policy = document.createElement('details');
-      policy.className = 'guide-policy';
-      const label = document.createElement('summary');
-      label.textContent = '免責事項・AI使用方針';
-      policy.append(label);
-      notice.before(policy);
-      policy.append(notice);
-    }
-    if (!document.getElementById('la-mobile')) {
-      var s = document.createElement('script');
-      s.id  = 'la-mobile';
-      s.src = '/lungatlas/mobile.js';
-      document.body.appendChild(s);
-    }
-  });
-</script>
-
-<div class="layout">
-  <aside class="sidebar">
-    <div class="sb-head">このページの内容</div>
-    <a class="sb-item" href="#treatment-map">病期別の治療</a>
-    <a class="sb-sub" href="#advanced">進行・転移</a>
-    <a class="sb-item" href="#drugs">薬剤と臨床試験</a>
-    <a class="sb-item" href="#epidemiology">疫学・組織型・病期分類</a>
-    <div class="sb-head" style="margin-top:12px">関連ページ</div>
-    <a class="sb-sub" href="/lungatlas/driver-negative.html">ドライバー陰性 NSCLC</a>
-    <a class="sb-sub" href="/lungatlas/driver-positive.html">ドライバー陽性 NSCLC</a>
-  </aside>
-
-  <main class="main">
-    <div class="crumb"><a href="pharmacotherapy.html">薬物療法</a> › NSCLC › <span>総論</span></div>
-    <div class="updated">本文 2026年7月（作成中）　目次更新 2026年12月22日</div>
-    <h1 class="art-h1">非小細胞肺癌（NSCLC）<br>総論</h1>
-    <p class="lead opening">病期別に手術・周術期薬物療法・化学放射線療法・IV期薬物療法の解説を案内する。進行・転移例は<a href="driver-positive.html">ドライバー陽性</a>と<a href="driver-negative.html">ドライバー陰性</a>から、個別の試験は<a href="pharmacotherapy.html#trials">臨床試験索引</a>から探せる。</p>
-    <details class="mobile-toc toc"><summary>このページの内容</summary>
-    <a class="sb-item" href="#treatment-map">病期別の治療</a>
-    <a class="sb-sub" href="#advanced">進行・転移</a>
-    <a class="sb-item" href="#drugs">薬剤と臨床試験</a>
-    <a class="sb-item" href="#epidemiology">疫学・組織型・病期分類</a>
-    </details>
-
-    <h2 class="sec-h2" id="treatment-map"><span>01</span>病期別の治療</h2>
-    <h3 class="route-head">早期（I–II期・一部IIIA）</h3>
-    <div class="routes">
-      <a href="lung-surgery.html">肺癌外科手術（総論）</a>
-      <a href="adjuvant.html">術後補助療法</a>
-    </div>
-    <h3 class="route-head">局所進行（III期）</h3>
-    <div class="routes">
-      <a href="perioperative.html">周術期薬物療法</a>
-      <a href="chemoradiation.html">化学放射線療法<small>根治的CRT・PACIFIC地固め等</small></a>
-    </div>
-    <h3 class="route-head" id="advanced">IV期（進行・転移）</h3>
-    <div class="routes">
-      <a href="driver-positive.html">ドライバー陽性 NSCLC<small>遺伝子別・治療歴別の解説</small></a>
-      <a href="driver-negative.html">ドライバー陰性 NSCLC<small>一次治療の解説</small></a>
-    </div>
-    <h2 class="sec-h2" id="drugs"><span>02</span>薬剤と臨床試験</h2>
-    <div class="routes">
-      <a href="adc.html">抗体薬物複合体（ADC）</a>
-      <a href="harmoni.html">PD-1・VEGF二重特異性抗体（HARMONi）</a>
-      <a href="pharmacotherapy.html#genes">遺伝子別の索引</a>
-      <a href="pharmacotherapy.html#trials">臨床試験索引</a>
-    </div>
-    <h2 class="sec-h2" id="epidemiology"><span>03</span>疫学・組織型・病期分類</h2>
-    <div class="routes">
-      <a href="epidemiology.html">肺癌の疫学</a>
-      <a id="pathology" href="epidemiology.html#histology">組織型分布</a>
-    </div>
-    <h3 class="route-head" id="biomarker">バイオマーカー検査の関連教材</h3>
-      <a class="moa-link" id="read-90-1" href="mechanisms/chapter3.html?from=read-90-1#topic-105">作用機序（かんたん）｜TKIが結合する場所 →</a>
-    <h3 class="route-head" id="staging">病期分類</h3>
-    <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:12px">
-      肺癌のTNM病期分類（第9版）の詳細は <a href="/lungatlas/tnm-staging.html" style="color:var(--green-dark);font-weight:500">TNM分類 第9版ページ</a> を参照。
-    </p>
-
-  </main>
-</div>
-
-<footer class="footer">
-  <span class="footer-logo"><span>lung</span>atlas</span>
-  <span>Built on trials, not textbooks. — lungatlas.io</span>
-</footer>
-
-<script>
-// スムーズスクロール
-document.querySelectorAll('a[href^="#"]').forEach(a=>{
-  a.addEventListener('click',e=>{
-    const id=a.getAttribute('href').slice(1);
-    const el=document.getElementById(id);
-    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
-  });
+if (location.protocol !== 'file:') fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
 });
 </script>
-</body>
-</html>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div>
+<a class="sb-item" href="#epidemiology">01　疫学と組織型</a>
+<a class="sb-item" href="#biology">02　分子生物学的特徴</a>
+<a class="sb-item" href="#diagnosis">03　診断と病期評価</a>
+<a class="sb-item" href="#biomarker">04　バイオマーカー検査</a>
+<a class="sb-item" href="#treatment-map">05　病期別の治療体系</a>
+<a class="sb-item" href="#advanced">06　進行・再発例の薬物療法</a>
+<a class="sb-item" href="#background">07　治療選択と患者背景</a>
+<a class="sb-item" href="#refs">08　参考文献</a>
+</aside>
+<main class="main">
+<div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　NSCLC</div>
+<h1 class="art-h1">非小細胞肺癌（NSCLC）総論</h1>
+<div class="opening">
+<p>同じ大きさの末梢肺腺癌でも、CTで大半がすりガラス状に見える病変と、充実成分が大きい病変では、切除範囲を考えるときに参照する試験が異なる。遠隔転移を伴う肺腺癌では、同じ組織型でもEGFR変異の有無によって薬物療法の効果が異なる。<sup>[<a href="#ref-1">1</a>,<a href="#ref-2">2</a>,<a href="#ref-3">3</a>,<a href="#ref-4">4</a>]</sup></p>
+<p>非小細胞肺癌（non-small cell lung cancer：NSCLC）の治療方針を考えるとき、病期は病変の広がりを、組織型や分子診断は腫瘍の性質を教えてくれる。早期から進行期まで、それぞれの情報がどの場面で治療の選択を変えるかを、臨床試験の対象と比較方法から読み解く。</p></div>
+<details class="toc"><summary>このページの目次</summary>
+<a class="sb-item" href="#epidemiology">01　疫学と組織型</a>
+<a class="sb-item" href="#biology">02　分子生物学的特徴</a>
+<a class="sb-item" href="#diagnosis">03　診断と病期評価</a>
+<a class="sb-item" href="#biomarker">04　バイオマーカー検査</a>
+<a class="sb-item" href="#treatment-map">05　病期別の治療体系</a>
+<a class="sb-item" href="#advanced">06　進行・再発例の薬物療法</a>
+<a class="sb-item" href="#background">07　治療選択と患者背景</a>
+<a class="sb-item" href="#refs">08　参考文献</a>
+</details>
+<nav class="related" aria-label="治療から読む"><a href="#treatment-map">病期別の治療へ ↓</a><a href="#advanced">進行・再発例へ ↓</a></nav>
+<h2 class="sec-h2" id="epidemiology"><span aria-hidden="true">01</span> 疫学と組織型</h2>
+<h3 class="sec-h3" id="pathology">組織型と検体の大きさ</h3>
+<p>腺癌では腺管形成や粘液産生、扁平上皮癌では角化や細胞間橋が診断の手がかりとなる。分化の方向が形態から判断しにくい場合は、TTF-1やp40などの免疫染色を組み合わせる。<sup>[<a href="#ref-5">5</a>,<a href="#ref-6">6</a>]</sup></p>
+<p>小さな生検検体では腫瘍の一部しか観察できない。腺癌や扁平上皮癌への分化が確認できなくても、小検体だけで大細胞癌と診断することは避ける。組織型の判定に必要な染色を選び、分子診断に使う検体も確保する。<sup>[<a href="#ref-5">5</a>,<a href="#ref-6">6</a>]</sup></p>
+<h3 class="sec-h3">国内の肺癌手術例</h3>
+<p>2010年の全国肺癌手術登録18,973例のうち、組織型を集計した18,806例では腺癌が13,175例（70.1%）、扁平上皮癌が3,776例（20.1%）であった。分母には小細胞癌も含まれ、手術を受けなかった患者は含まれない。<sup>[<a href="#ref-7">7</a>]</sup></p>
+<nav class="related" aria-label="疫学"><a href="epidemiology.html">肺癌の疫学と危険因子</a><a href="epidemiology.html#histology">手術例の組織型分布</a></nav>
+<h2 class="sec-h2" id="biology"><span aria-hidden="true">02</span> 分子生物学的特徴</h2>
+<p>2004年、Lynchらはゲフィチニブが奏効した肺癌患者9例のうち8例に、EGFRのチロシンキナーゼ領域の体細胞変異を見いだした。これは奏効した患者の腫瘍を調べた結果であり、変異陽性患者に投与したときの奏効率を示す数字ではない。<sup>[<a href="#ref-8">8</a>]</sup></p>
+<p>腫瘍の増殖や生存を支える遺伝子異常をドライバー遺伝子異常という。治療標的となるかを判断するときは、遺伝子名に加えて、どのような異常が検出されたかを確認する。<sup>[<a href="#ref-9">9</a>]</sup></p>
+<table class="comp-table"><caption>主な遺伝子異常と関連する解説</caption><thead><tr><th scope="col">遺伝子</th><th scope="col">異常の例</th></tr></thead><tbody>
+<tr><th scope="row"><a href="egfr-firstline.html">EGFR</a></th><td>エクソン19欠失、L858R変異など</td></tr>
+<tr><th scope="row"><a href="driver-positive.html#p-alk">ALK</a></th><td>融合遺伝子</td></tr>
+<tr><th scope="row"><a href="driver-positive.html#p-ros1">ROS1</a></th><td>融合遺伝子</td></tr>
+<tr><th scope="row"><a href="driver-positive.html#p-braf">BRAF</a></th><td>V600E変異</td></tr>
+<tr><th scope="row"><a href="driver-positive.html#p-met">MET</a></th><td>エクソン14スキッピング</td></tr>
+<tr><th scope="row"><a href="driver-positive.html#p-ret">RET</a></th><td>融合遺伝子</td></tr>
+<tr><th scope="row"><a href="driver-positive.html#p-kras">KRAS</a></th><td>G12C変異</td></tr>
+<tr><th scope="row"><a href="her2.html">HER2</a></th><td>遺伝子変異</td></tr>
+<tr><th scope="row"><a href="driver-positive.html#p-ntrk">NTRK</a></th><td>融合遺伝子</td></tr>
+</tbody></table>
+<p>融合遺伝子は異なる遺伝子の一部がつながって生じる。MET exon 14スキッピングでは、RNAの成熟過程でエクソン14が抜け落ちる。HER2では、塩基配列が変わる遺伝子変異、コピー数が増える増幅、蛋白量が増える過剰発現を区別する。<sup>[<a href="#ref-9">9</a>]</sup></p>
+<a class="moa-link" id="read-90-1" href="mechanisms/chapter3.html?from=read-90-1#topic-105">作用機序（かんたん）｜TKIが結合する場所 →</a>
+<h3 class="sec-h3">PD-L1発現</h3>
+<p>腫瘍細胞陽性割合（TPS）は、評価可能な生存腫瘍細胞のうち、免疫組織化学（IHC）で細胞膜にPD-L1の染色を認める細胞の割合である。同じ腫瘍の中でも発現にはばらつきがあり、小さな生検検体が腫瘍全体の発現をどこまで反映するかは採取部位にも左右される。<sup>[<a href="#ref-9">9</a>,<a href="#ref-10">10</a>]</sup></p>
+<h2 class="sec-h2" id="diagnosis"><span aria-hidden="true">03</span> 診断と病期評価</h2>
+<h3 class="sec-h3">どこから検体を採取するか</h3>
+<p>中枢気道病変では気管支鏡で病変を観察し、末梢病変では病変の位置や気管支との関係から経気管支生検、経皮針生検などを選択する。肺門・縦隔リンパ節からの採取で確定診断と病期評価を同時に進められる場合もある。診断が得られない場合には外科的生検の適応を検討する。<sup>[<a href="#ref-5">5</a>]</sup></p>
+<h3 class="sec-h3" id="staging">臨床病期と病理病期</h3>
+<dl class="stage">
+<div><dt>T　原発巣</dt><dd>胸部造影CTで腫瘍の大きさと周囲臓器への浸潤を評価する。</dd></div>
+<div><dt>N　所属リンパ節</dt><dd>胸部造影CTとFDG-PET/CTで評価する。縦隔リンパ節転移が疑われ、その有無で治療が変わる場合は、EBUS-TBNAやEUS-FNAによる病理学的確認を行う。</dd></div>
+<div><dt>M　遠隔転移</dt><dd>FDG-PET/CTと頭部造影MRIを用いる。PET/CTで単発転移を疑う場合は、可能な範囲で別の画像検査や病理診断で確認する。<sup>[<a href="#ref-5">5</a>]</sup></dd></div>
+</dl>
+<h3 class="sec-h3">縦隔リンパ節の検査が陰性だったら</h3>
+<p>ASTERでは、縦隔の外科的病期診断を先に行う群と、超音波内視鏡検査を先に行い陰性なら外科的病期診断を追加する群を比較した。N2・N3転移の診断感度はそれぞれ79%と94%であった。後者は二段階の検査を合わせた成績である。<sup>[<a href="#ref-11">11</a>]</sup></p>
+<p>MEDIASTrialでは、系統的な超音波内視鏡検査で陰性となった切除可能例に対象を絞った。肺切除時に初めて判明したN2の割合は、直接切除群8.8%、確認縦隔鏡群7.7%で、事前に定めた8ポイントの非劣性マージンを満たした。陰性という結果を読む際には、どのリンパ節をどこまで評価したかが重要になる。<sup>[<a href="#ref-12">12</a>]</sup></p>
+<h3 class="sec-h3">TNM第9版の読み方</h3>
+<p>治療前の臨床病期をcTNM、初回手術後の病理病期をpTNM、術前治療後に切除した場合の病理学的評価をypTNMで表す。第9版のN2aとN2bを分けるのは転移リンパ節の個数ではなく、転移を認めるステーションが単一か複数かである。胸腔外多発転移は、単一臓器系（M1c1）と複数臓器系（M1c2）に分ける。<sup>[<a href="#ref-13">13</a>,<a href="#ref-14">14</a>]</sup></p>
+<nav class="related"><a href="tnm-staging.html">TNM分類 第9版と病期表 →</a></nav>
+<h2 class="sec-h2" id="biomarker"><span aria-hidden="true">04</span> バイオマーカー検査</h2>
+<h3 class="sec-h3">患者選択を変えたEGFR変異</h3>
+<p>IPASSでは、東アジアの肺腺癌患者を非喫煙者または軽喫煙歴のある既喫煙者に絞り、ゲフィチニブとカルボプラチン＋パクリタキセルを比較した。登録1,217例のうち、EGFR変異を評価できたのは437例（35.9%）であった。<sup>[<a href="#ref-4">4</a>]</sup></p>
+<p>この集団では、化学療法を対照としたゲフィチニブの無増悪生存期間（PFS）のハザード比は、変異陽性261例で<strong>0.48</strong>（95% CI 0.36–0.64）、陰性176例で<strong>2.85</strong>（2.05–3.98）と、治療効果の方向が逆になった。喫煙歴と組織型が似ていても、両群の患者を臨床背景だけで見分けるのは難しい。<sup>[<a href="#ref-4">4</a>]</sup></p>
+<p>国内のNEJ002では、登録時点でEGFR変異陽性を確認して同じ二つの治療を比較した。PFS中央値はゲフィチニブ群10.8か月、化学療法群5.4か月であった。IPASSの部分集団解析で見えた差を、変異陽性を参加条件に組み込んだ試験からも読み取れる。<sup>[<a href="#ref-15">15</a>]</sup></p>
+<h3 class="sec-h3">一つの検体から複数の情報を得る</h3>
+<p>現在、国内で薬物療法を考慮するNSCLCでは、EGFR、ALK、ROS1、BRAF、MET、RET、KRAS、HER2の遺伝子検査とPD-L1 IHCを並行して進める。NTRK融合など、固形癌を横断して治療標的を探す検査もある。<sup>[<a href="#ref-5">5</a>,<a href="#ref-9">9</a>]</sup></p>
+<p>組織・細胞検体の腫瘍細胞割合や核酸の品質を確認し、複数の異常を一度に調べるマルチプレックス検査を活用する。検査法ごとに検出できる異常とコンパニオン診断として対応する薬剤が異なる。<sup>[<a href="#ref-9">9</a>]</sup></p>
+<p>検体不適や解析不成功は陰性と区別する。別の検体や再採取を検討し、血漿を用いた検査で異常が検出されなかった場合にも、腫瘍由来DNAが少ない可能性を考慮する。増悪時には<a href="egfr-resistance-biopsy.html">耐性機序と再生検</a>も参照。<sup>[<a href="#ref-9">9</a>]</sup></p>
+<h2 class="sec-h2" id="treatment-map"><span aria-hidden="true">05</span> 病期別の治療体系</h2>
+<p>病期は腫瘍の広がりを表す。局所治療の選択では、完全切除が見込めるかという<strong>切除可能性</strong>と、心肺機能や併存疾患から手術に耐えられるかという<strong>耐術能</strong>を分けて評価する。臨床病期Ⅱ～Ⅲ期（N3を除く）では、呼吸器外科・内科・放射線治療科を含むチームで治療方針を検討する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<figure class="route"><figcaption>病変の広がりと局所治療の適応</figcaption>
+<div class="paths">
+<div><strong>Ⅰ～Ⅱ期</strong><span>切除範囲と耐術能を評価</span><a href="lung-surgery.html">外科治療</a><a href="#sbrt">根治的放射線治療</a></div>
+<div><strong>局所進行</strong><span>切除可能性を多職種で検討</span><a href="#operable">切除可能・周術期治療</a><a href="#unresectable">切除不能・胸部照射</a></div>
+<div><strong>遠隔転移・再発</strong><span>病変の分布、症状、既治療を確認</span><a href="#advanced">全身薬物療法</a><a href="#background">患者背景と治療目標</a></div>
+</div></figure>
+<h3 class="sec-h3" id="operable">早期肺癌でどこまで切除するか</h3>
+<p>小型末梢肺癌の試験を読むときは、まずCTでどの部分の径を測ったかに注目する。充実成分径を病変全体径で割った値がCTR（consolidation-to-tumor ratio）である。病変全体径が同じ2 cmでも、充実成分径が4 mmならCTRは0.2、16 mmなら0.8となる。<sup>[<a href="#ref-1">1</a>,<a href="#ref-2">2</a>,<a href="#ref-3">3</a>]</sup></p>
+<table class="comp-table"><caption>小型末梢肺癌の切除範囲を検討した3試験</caption>
+<thead><tr><th scope="col">試験</th><th scope="col">主な対象条件</th><th scope="col">検討した術式</th></tr></thead>
+<tbody>
+<tr><th scope="row">JCOG0804 <sup>[<a href="#ref-2">2</a>]</sup></th><td>全体径2 cm以下、CTR 0.25以下</td><td>楔状切除を基本とする縮小切除。単群試験</td></tr>
+<tr><th scope="row">JCOG0802 <sup>[<a href="#ref-3">3</a>]</sup></th><td>全体径2 cm以下、CTR 0.5超</td><td>区域切除と肺葉切除を比較</td></tr>
+<tr><th scope="row">CALGB 140503 <sup>[<a href="#ref-17">17</a>]</sup></th><td>充実成分径2 cm以下、術中にリンパ節転移陰性を確認</td><td>区域切除または楔状切除と、肺葉切除を比較</td></tr>
+</tbody></table>
+<p>JCOG0802で肺葉切除の比較対象となった術式は区域切除である。一方、CALGB 140503では縮小切除群の中で区域切除と楔状切除を選択できた。後者の無作為化比較から、区域切除と楔状切除の優劣を直接判断することはできない。<sup>[<a href="#ref-3">3</a>,<a href="#ref-17">17</a>]</sup></p>
+<h3 class="sec-h3">完全切除後の再発と周術期治療</h3>
+<p>画像や手術所見で確認できる病変をすべて切除しても、遠隔再発は起こりうる。術後のシスプラチン併用化学療法を検討した5試験の統合解析LACEでは、5年生存割合は術後化学療法群で5.4ポイント高かった。効果の大きさは病期によって異なる。<sup>[<a href="#ref-18">18</a>]</sup></p>
+<p>切除標本で得られる情報には、再発リスクを示す病理病期と、治療薬の選択に関わるバイオマーカーがある。術後の分子標的療法を検討した<a href="adaura.html">ADAURA</a>はEGFR変異、<a href="adjuvant.html#p-alina">ALINA</a>はALK融合を対象とした。術後免疫療法とPD-L1発現の関係は<a href="adjuvant.html#p-impower">IMpower010</a>を参照。<sup>[<a href="#ref-19">19</a>,<a href="#ref-20">20</a>]</sup></p>
+<p>免疫療法を手術の前後どこに組み込むかも試験によって異なる。<a href="cm816.html">CheckMate 816</a>は術前化学療法へのニボルマブ追加を、<a href="kn671.html">KEYNOTE-671</a>と<a href="perioperative.html#aegean">AEGEAN</a>は術前から術後までを含む治療戦略を評価した。これらの試験を並べても、同じ術前治療後に術後免疫療法だけを追加する効果は分離できない。<sup>[<a href="#ref-21">21</a>,<a href="#ref-22">22</a>,<a href="#ref-23">23</a>]</sup></p>
+<nav class="related"><a href="adjuvant.html#p-cyto">術後の細胞傷害性抗癌薬 →</a><a href="perioperative.html">周術期薬物療法 →</a><a href="adjuvant.html">術後補助療法 →</a></nav>
+<h3 class="sec-h3" id="sbrt">医学的に手術が難しいⅠ～Ⅱ期</h3>
+<p>医学的理由で手術ができない場合は根治的放射線治療を検討する。Ⅰ期では体幹部定位放射線治療（SBRT）など、腫瘍に線量を集中させる照射法を用いる。治療計画では呼吸による腫瘍の移動を評価する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<p>医学的に手術ができない末梢型NSCLCを対象とした単群第Ⅱ相試験RTOG 0236では、評価可能な55例の3年原発巣制御率は97.6%であった。同じ肺葉内の別部位での再発まで含めると、3年局所制御率は90.6%となる。<sup>[<a href="#ref-24">24</a>]</sup></p>
+<p>全生存割合は3年で55.8%、5年で40.0%であった。長期報告では治療関連のGrade 3、4の有害事象をそれぞれ15例、2例に認め、Grade 5は報告されなかった。手術との比較群はなく、手術可能例での優劣は判断できない。<sup>[<a href="#ref-24">24</a>,<a href="#ref-25">25</a>]</sup></p>
+<h3 class="sec-h3" id="unresectable">切除不能Ⅲ期</h3>
+<p>PS 0～1では化学放射線療法（CRT）を中心に、化学療法と放射線治療の同時併用が可能かを評価する。逐次併用との違いは<a href="chemoradiation.html#regimen">併用時期の選択</a>を参照。化学療法を併用できない場合には放射線単独療法を検討する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<p>根治的CRT後に増悪がない場合、次の治療を考えるうえでEGFR変異の情報が重要になる。<a href="chemoradiation.html#pacific-design">PACIFIC</a>は同時CRT後のデュルバルマブを評価した。<a href="chemoradiation.html#laura">LAURA</a>はEGFRエクソン19欠失またはL858R変異を有する患者を対象とし、同時または逐次CRT後のオシメルチニブを評価した。いずれもプラセボ対照で、両薬を直接比較した試験ではない。<sup>[<a href="#ref-26">26</a>,<a href="#ref-27">27</a>]</sup></p>
+<p>日本肺癌学会の2026年版では、同時CRT後のデュルバルマブによる地固め療法は強い推奨、EGFR変異陽性例での同時CRT後のオシメルチニブ維持療法は弱い推奨である。治療開始前には肺臓炎などの有害事象も確認する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<nav class="related"><a href="chemoradiation.html">Ⅲ期の化学放射線療法 →</a></nav>
+<h2 class="sec-h2" id="advanced"><span aria-hidden="true">06</span> 進行・再発例の薬物療法</h2>
+<p>Ⅳ期や再発時には、病変の分布と症状を確認し、局所治療の必要性も検討する。全身治療を選ぶ際には、組織型とPSに加え、周術期の治療を含む既治療、効果、副作用を確認する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<figure class="route" id="drugs"><figcaption>全身治療を考えるときの検査結果の読み方</figcaption>
+<div class="paths">
+<div><strong>標的となる異常あり</strong><span>異常の種類と治療ラインを確認</span><a href="driver-positive.html">遺伝子別の治療</a><a href="egfr-resistance.html">EGFR-TKI耐性後</a></div>
+<div><strong>結果待ち・判定不能</strong><span>未報告の項目と検体の状態を確認</span><a href="#biomarker">検体と検査の再評価</a></div>
+<div><strong>標的となる異常なし</strong><span>PD-L1 TPS、組織型、PSを確認</span><a href="driver-negative.html">ドライバー陰性の一次治療</a></div>
+</div></figure>
+<h3 class="sec-h3">一次治療の試験で何を比較したか</h3>
+<table class="comp-table"><thead><tr><th scope="col">対象の特徴</th><th scope="col">比較した治療</th></tr></thead><tbody>
+<tr><th scope="row">EGFR変異<br>エクソン19欠失・L858R</th><td><a href="flaura.html">FLAURA</a>ではオシメルチニブと第一世代EGFR阻害薬を比較した。<a href="flaura2.html">FLAURA2</a>では化学療法の追加を、<a href="mariposa.html">MARIPOSA</a>ではアミバンタマブ＋ラゼルチニブを、いずれもオシメルチニブ単剤と比較した。<sup>[<a href="#ref-28">28</a>,<a href="#ref-29">29</a>,<a href="#ref-30">30</a>]</sup></td></tr>
+<tr><th scope="row">ALK融合</th><td><a href="driver-positive.html#p-alk">ALEXとCROWN</a>の対照薬はともにクリゾチニブである。アレクチニブとロルラチニブを直接比較した成績はこの2試験からは得られない。<sup>[<a href="#ref-31">31</a>,<a href="#ref-32">32</a>]</sup></td></tr>
+<tr><th scope="row">PD-L1 TPS 50%以上</th><td><a href="keynote-024.html">KEYNOTE-024</a>は感受性EGFR変異やALK転座のない患者で、ペムブロリズマブ単剤と化学療法を比較した。<sup>[<a href="#ref-33">33</a>]</sup></td></tr>
+<tr><th scope="row">PD-L1発現を問わず登録</th><td>非扁平上皮癌の<a href="keynote-189.html">KEYNOTE-189</a>と扁平上皮癌の<a href="keynote-407.html">KEYNOTE-407</a>では、それぞれの組織型に合わせた化学療法にペムブロリズマブを追加する効果を調べた。<sup>[<a href="#ref-34">34</a>,<a href="#ref-35">35</a>]</sup></td></tr>
+</tbody></table>
+<h3 class="sec-h3">ドライバー遺伝子異常陽性</h3>
+<p>同じ遺伝子でも変異の種類や治療歴で選択肢が変わる。例えばEGFRでは、エクソン19欠失・L858R変異とエクソン20挿入変異を区別する。異常によっては二次治療以降に分子標的薬を検討する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<nav class="related"><a href="egfr-firstline.html">EGFR一次治療</a><a href="driver-positive.html#egfr-exon20">Exon 20挿入変異</a><a href="egfr-resistance-cns.html">脳転移・髄膜転移</a></nav>
+<h3 class="sec-h3">ドライバー遺伝子異常陰性</h3>
+<p>PS 0～1ではPD-L1 TPSを50%以上、1～49%、1%未満に分け、免疫チェックポイント阻害薬（ICI）単剤の適応や化学療法との併用を検討する。併用する細胞傷害性抗癌薬は組織型によって異なる。PS 2とPS 3～4は別に評価する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<nav class="related"><a href="driver-negative.html#p-mono">ICI単剤</a><a href="driver-negative.html#p-nonsq">非扁平上皮癌</a><a href="driver-negative.html#p-sq">扁平上皮癌</a></nav>
+<h3 class="sec-h3">二次治療以降</h3>
+<p>増悪時には、どの部位が増悪したか、白金製剤やICIを使用したか、前治療の毒性が残っているかを再評価する。ドライバー陰性例では、PSや既治療に応じてドセタキセル単剤やラムシルマブ併用などを検討する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<nav class="related" aria-label="関連する解説と試験"><a href="adc.html">抗体薬物複合体（ADC）</a><a href="harmoni.html">HARMONiシリーズ</a><a href="pharmacotherapy.html#genes">遺伝子別索引</a><a href="pharmacotherapy.html#trials">臨床試験索引</a></nav>
+<h2 class="sec-h2" id="background"><span aria-hidden="true">07</span> 治療選択と患者背景</h2>
+<p>免疫療法の主要試験に参加した患者の多くはPS 0～1であった。高齢者やPS 2以上の患者、間質性肺疾患や自己免疫疾患を伴う患者については、試験から得られる情報が限られる。PSが低下しているときは、腫瘍による症状と、もともとの併存疾患がそれぞれ日常生活にどう影響しているかを確認する。<sup>[<a href="#ref-16">16</a>,<a href="#ref-36">36</a>]</sup></p>
+<h3 class="sec-h3">抗癌治療と並行して症状を和らげる</h3>
+<p>Temelらは、新たに診断された転移性NSCLCの患者151例を、通常の腫瘍診療に早期から緩和ケアを組み込む群と通常診療群に無作為に割り付けた。12週時点の生活の質（FACT-L）は早期緩和ケア群で良好だった。治療開始時から患者の生活に目を向ける意義を示した試験である。<sup>[<a href="#ref-37">37</a>]</sup></p>
+<nav class="related"><a href="ae-management.html">副作用管理</a><a href="irae.html">免疫関連有害事象</a><a href="pharmacotherapy.html">薬物療法ポータルへ戻る</a></nav>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">08</span> 参考文献</h2>
+<ol class="refs">
+<li id="ref-1">Zhang C, Gu X, Wang P, et al. Early stage non–small cell lung cancer: Toward a risk-adaptive paradigm in the era of biologic precision. <em>CA Cancer J Clin.</em> 2026;e70100. <a href="https://doi.org/10.3322/caac.70100">DOI</a></li>
+<li id="ref-2">Suzuki K, Watanabe S, Wakabayashi M, et al. A single-arm study of sublobar resection for ground-glass opacity dominant peripheral lung cancer. <em>J Thorac Cardiovasc Surg.</em> 2022;163:289–301. <a href="https://doi.org/10.1016/j.jtcvs.2020.09.146">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33487427/">PMID 33487427</a></li>
+<li id="ref-3">Saji H, Okada M, Tsuboi M, et al. Segmentectomy versus lobectomy in small-sized peripheral non-small-cell lung cancer (JCOG0802/WJOG4607L): a multicentre, open-label, phase 3, randomised, controlled, non-inferiority trial. <em>Lancet.</em> 2022;399:1607–1617. <a href="https://doi.org/10.1016/S0140-6736(21)02333-3">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35461558/">PMID 35461558</a></li>
+<li id="ref-4">Mok TS, Wu YL, Thongprasert S, et al. Gefitinib or carboplatin-paclitaxel in pulmonary adenocarcinoma. <em>N Engl J Med.</em> 2009;361:947–957. <a href="https://doi.org/10.1056/NEJMoa0810699">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/19692680/">PMID 19692680</a></li>
+<li id="ref-5">日本肺癌学会編．肺癌診療ガイドライン2026年版．肺癌の診断．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/1/260101020100.html">確定診断</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/1/260101030100.html">病理・細胞診断</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/1/260101040100.html">病期診断</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/1/260101050100.html">分子診断</a></li>
+<li id="ref-6">Nicholson AG, Tsao MS, Beasley MB, et al. The 2021 WHO Classification of Lung Tumors: Impact of Advances Since 2015. <em>J Thorac Oncol.</em> 2022;17:362–387. <a href="https://doi.org/10.1016/j.jtho.2021.11.003">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34808341/">PMID 34808341</a></li>
+<li id="ref-7">岡見次郎，新谷康，奥村明之進ほか．2010年肺癌外科切除例の全国集計に関する肺癌登録合同委員会報告（二次報告）．肺癌．2019;59:2–28．</li>
+<li id="ref-8">Lynch TJ, Bell DW, Sordella R, et al. Activating mutations in the epidermal growth factor receptor underlying responsiveness of non-small-cell lung cancer to gefitinib. <em>N Engl J Med.</em> 2004;350:2129–2139. <a href="https://doi.org/10.1056/NEJMoa040938">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15118073/">PMID 15118073</a></li>
+<li id="ref-9">日本肺癌学会バイオマーカー委員会編．肺癌患者におけるバイオマーカー検査の手引き．2026年11月改訂，v2.2.3．</li>
+<li id="ref-10">Gompelmann D, Sarova P, Mosleh B, et al. PD-L1 assessment in lung cancer biopsies—pitfalls and limitations. <em>Int J Biol Markers.</em> 2024;39:3–8. <a href="https://doi.org/10.1177/03936155231214273">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38111297/">PMID 38111297</a></li>
+<li id="ref-11">Annema JT, van Meerbeeck JP, Rintoul RC, et al. Mediastinoscopy vs endosonography for mediastinal nodal staging of lung cancer: a randomized trial. <em>JAMA.</em> 2010;304:2245–2252. <a href="https://doi.org/10.1001/jama.2010.1705">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/21098770/">PMID 21098770</a></li>
+<li id="ref-12">Bousema JE, Dijkgraaf MGW, van der Heijden EHFM, et al. Endosonography with or without confirmatory mediastinoscopy for resectable lung cancer: a randomized clinical trial. <em>J Clin Oncol.</em> 2023;41:3805–3815. <a href="https://doi.org/10.1200/JCO.22.01728">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37018653/">PMID 37018653</a></li>
+<li id="ref-13">日本肺癌学会編．臨床・病理 肺癌取扱い規約．第9版．金原出版，2025．ISBN 978-4-307-20485-9．</li>
+<li id="ref-14">Rami-Porta R, Nishimura KK, Giroux DJ, et al. The International Association for the Study of Lung Cancer Lung Cancer Staging Project: Proposals for Revision of the TNM Stage Groups in the Forthcoming (Ninth) Edition of the TNM Classification for Lung Cancer. <em>J Thorac Oncol.</em> 2024;19:1007–1027. <a href="https://doi.org/10.1016/j.jtho.2024.02.011">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38447919/">PMID 38447919</a></li>
+<li id="ref-15">Maemondo M, Inoue A, Kobayashi K, et al. Gefitinib or chemotherapy for non-small-cell lung cancer with mutated EGFR. <em>N Engl J Med.</em> 2010;362:2380–2388. <a href="https://doi.org/10.1056/NEJMoa0909530">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20573926/">PMID 20573926</a></li>
+<li id="ref-16">日本肺癌学会編．肺癌診療ガイドライン2026年版．非小細胞肺癌の治療．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102010100.html">外科治療</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102030100.html">放射線治療基本的事項</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102040100.html">周術期</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102050100.html">Ⅰ～Ⅱ期放射線治療</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102060100.html">Ⅲ期</a>・<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html">Ⅳ期</a></li>
+<li id="ref-17">Altorki N, Wang X, Kozono D, et al. Lobar or Sublobar Resection for Peripheral Stage IA Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2023;388:489–498. <a href="https://doi.org/10.1056/NEJMoa2212083">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36780674/">PMID 36780674</a></li>
+<li id="ref-18">Pignon JP, Tribodet H, Scagliotti GV, et al. Lung adjuvant cisplatin evaluation: a pooled analysis by the LACE Collaborative Group. <em>J Clin Oncol.</em> 2008;26:3552–3559. <a href="https://doi.org/10.1200/JCO.2007.13.9030">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/18506026/">PMID 18506026</a></li>
+<li id="ref-19">Wu YL, Tsuboi M, He J, et al. Osimertinib in Resected EGFR-Mutated Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2020;383:1711–1723. <a href="https://doi.org/10.1056/NEJMoa2027071">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/32955177/">PMID 32955177</a></li>
+<li id="ref-20">Wu YL, Dziadziuszko R, Ahn JS, et al. Alectinib in Resected ALK-Positive Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2024;390:1265–1276. <a href="https://doi.org/10.1056/NEJMoa2310532">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38598794/">PMID 38598794</a></li>
+<li id="ref-21">Forde PM, Spicer J, Lu S, et al. Neoadjuvant Nivolumab plus Chemotherapy in Resectable Lung Cancer. <em>N Engl J Med.</em> 2022;386:1973–1985. <a href="https://doi.org/10.1056/NEJMoa2202170">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/35403841/">PMID 35403841</a></li>
+<li id="ref-22">Wakelee H, Liberman M, Kato T, et al. Perioperative Pembrolizumab for Early-Stage Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2023;389:491–503. <a href="https://doi.org/10.1056/NEJMoa2302983">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37272513/">PMID 37272513</a></li>
+<li id="ref-23">Remon J, Cascone T, et al. Early-stage non-small-cell lung cancer: emerging treatments and evolving challenges. <em>Lancet Respir Med.</em> 2026;14:894–913. <a href="https://doi.org/10.1016/S2213-2600(26)00221-3">DOI</a></li>
+<li id="ref-24">Timmerman R, Paulus R, Galvin J, et al. Stereotactic Body Radiation Therapy for Inoperable Early Stage Lung Cancer. <em>JAMA.</em> 2010;303:1070–1076. <a href="https://doi.org/10.1001/jama.2010.261">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20233825/">PMID 20233825</a></li>
+<li id="ref-25">Timmerman RD, Hu C, Michalski JM, et al. Long-term Results of Stereotactic Body Radiation Therapy in Medically Inoperable Stage I Non–Small Cell Lung Cancer. <em>JAMA Oncol.</em> 2018;4:1287–1288. <a href="https://doi.org/10.1001/jamaoncol.2018.1258">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29852036/">PMID 29852036</a></li>
+<li id="ref-26">Antonia SJ, Villegas A, Daniel D, et al. Durvalumab after Chemoradiotherapy in Stage III Non–Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2017;377:1919–1929. <a href="https://doi.org/10.1056/NEJMoa1709937">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/28885881/">PMID 28885881</a></li>
+<li id="ref-27">Lu S, Kato T, Dong X, et al. Osimertinib after Chemoradiotherapy in Stage III EGFR-Mutated NSCLC. <em>N Engl J Med.</em> 2024;391:585–597. <a href="https://doi.org/10.1056/NEJMoa2402614">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38828946/">PMID 38828946</a></li>
+<li id="ref-28">Soria JC, Ohe Y, Vansteenkiste J, et al. Osimertinib in Untreated EGFR-Mutated Advanced Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2018;378:113–125. <a href="https://doi.org/10.1056/NEJMoa1713137">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29151359/">PMID 29151359</a></li>
+<li id="ref-29">Planchard D, Jänne PA, Cheng Y, et al. Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC. <em>N Engl J Med.</em> 2023;389:1935–1948. <a href="https://doi.org/10.1056/NEJMoa2306434">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37937763/">PMID 37937763</a></li>
+<li id="ref-30">Cho BC, Lu S, Felip E, et al. Amivantamab plus Lazertinib in Previously Untreated EGFR-Mutated Advanced NSCLC. <em>N Engl J Med.</em> 2024;391:1486–1498. <a href="https://doi.org/10.1056/NEJMoa2403614">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38924756/">PMID 38924756</a></li>
+<li id="ref-31">Peters S, Camidge DR, Shaw AT, et al. Alectinib versus Crizotinib in Untreated ALK-Positive Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2017;377:829–838. <a href="https://doi.org/10.1056/NEJMoa1704795">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/28586279/">PMID 28586279</a></li>
+<li id="ref-32">Shaw AT, Bauer TM, de Marinis F, et al. First-Line Lorlatinib or Crizotinib in Advanced ALK-Positive Lung Cancer. <em>N Engl J Med.</em> 2020;383:2018–2029. <a href="https://doi.org/10.1056/NEJMoa2027187">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33207094/">PMID 33207094</a></li>
+<li id="ref-33">Reck M, Rodríguez-Abreu D, Robinson AG, et al. Pembrolizumab versus Chemotherapy for PD-L1-Positive Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2016;375:1823–1833. <a href="https://doi.org/10.1056/NEJMoa1606774">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/27718847/">PMID 27718847</a></li>
+<li id="ref-34">Gandhi L, Rodríguez-Abreu D, Gadgeel S, et al. Pembrolizumab plus Chemotherapy in Metastatic Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2018;378:2078–2092. <a href="https://doi.org/10.1056/NEJMoa1801005">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29658856/">PMID 29658856</a></li>
+<li id="ref-35">Paz-Ares L, Luft A, Vicente D, et al. Pembrolizumab plus Chemotherapy for Squamous Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2018;379:2040–2051. <a href="https://doi.org/10.1056/NEJMoa1810865">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30280635/">PMID 30280635</a></li>
+<li id="ref-36">Meyers DE, Rittberg R, Dawe DE, et al. Immunotherapy in Patients with Advanced Non-Small-Cell Lung Cancer Under-Represented by Clinical Trials. <em>Curr Oncol.</em> 2024;31:5498–5515. <a href="https://doi.org/10.3390/curroncol31090407">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39330035/">PMID 39330035</a></li>
+<li id="ref-37">Temel JS, Greer JA, Muzikansky A, et al. Early palliative care for patients with metastatic non-small-cell lung cancer. <em>N Engl J Med.</em> 2010;363:733–742. <a href="https://doi.org/10.1056/NEJMoa1000678">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20818875/">PMID 20818875</a></li>
+</ol>
+<p class="fine">最終更新　2026年12月27日</p></main></div>
+<script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
