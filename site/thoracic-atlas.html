@@ -20,7 +20,10 @@ main{max-width:1390px;margin:auto;padding:24px 4vw 48px}
 a{color:var(--green-dark)}
 .crumb a{text-decoration:none}
 h1{font:600 clamp(24px,3vw,34px)/1.35 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.05em;margin:6px 0 0}
-.head>a{font-size:13px;text-decoration:none;border-bottom:1px solid #9bada0;white-space:nowrap}
+.related{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:4px 20px}
+.related a:hover,.related a:focus-visible{border-color:currentColor}
+@media(max-width:890px){.head{align-items:flex-start;flex-direction:column;gap:6px}.related{justify-content:flex-start}}
+.related a{font-size:13px;text-decoration:none;border-bottom:1px solid #9bada0;white-space:nowrap}
 .stage{background:var(--night);color:var(--milk);border-radius:18px;overflow:hidden;box-shadow:0 14px 32px #192e2310}
 .bar,.brand,.ctrl,.bottom,.side-title,.status{display:flex;align-items:center;gap:10px}
 .bar{padding:12px 20px;justify-content:space-between;border-bottom:1px solid #ffffff18}
@@ -71,7 +74,7 @@ input[type=range]{accent-color:#a7e2d0;width:clamp(120px,18vw,260px);cursor:poin
  .bottom{flex-wrap:wrap}.brand small{display:none}
 }
 @media(max-width:580px){
- main{padding:16px 10px 32px}.bar{padding:10px 12px}.head{gap:5px;align-items:flex-start;flex-direction:column;padding-left:4px}.head>a{font-size:12px}
+ main{padding:16px 10px 32px}.bar{padding:10px 12px}.head{gap:5px;align-items:flex-start;flex-direction:column;padding-left:4px}.related a{font-size:12px}
  .ctrl{gap:5px}button{padding:7px 8px;font-size:12px}.brand{font-size:16px;gap:4px}.brand svg{width:27px}
  .stage{border-radius:14px}.bottom{padding:12px}.bottom label{width:100%}.bottom input{flex:1}
  .row button{min-height:34px}.row{align-items:baseline}.row>div{gap:3px}.row>span{width:24px}.row button{min-width:26px;padding:6px 3px}.tag{font-size:11px}.tag b{margin-right:3px}
@@ -141,7 +144,9 @@ if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(
 </script>
 <main>
 <header class="head"><div><div class="crumb"><a href="index.html#anatomy">胸腔内解剖</a>　/　肺と縦隔</div><h1>胸部3D解剖アトラス</h1></div>
-<a href="astra-iab-fixed.html">右上葉の立体解剖へ　→</a></header>
+<nav class="related" aria-label="関連する立体解剖">
+<a href="lung-ct.html">肺の立体解剖とCT</a>
+<a href="astra-iab-fixed.html">右上葉の立体解剖へ　→</a></nav></header>
 <section class="stage" id="right" aria-label="両肺・気管支・縦隔胸膜・心嚢・大血管・食道・神経・横隔膜の立体モデル">
 <div class="bar"><div class="brand"><svg viewBox="0 0 42 34" width="36" height="31" aria-hidden="true">
       <path d="M21 3v10l-7 6m7-6 7 6" stroke="#9cd2c2" fill="none" stroke-width="3" stroke-linecap="round"/>
