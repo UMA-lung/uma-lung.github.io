@@ -45,7 +45,7 @@
     choices.replaceChildren();
     if (!drug) return;
     for (const d of hits) {
-      const a = make('a', d.name);
+      const a = make('a', d.shortName || d.name);
       a.href = '#' + d.en;
       a.append(make('small', d.brand));
       if (d === drug) a.setAttribute('aria-current','true');
@@ -74,8 +74,12 @@
       });
       return link;
     }));
-    get('#name').textContent = drug.name;
-    get('#names').textContent = drug.brand + (drug.form || '') + '　／　' + drug.en.replace('Amivantamab-SC','Amivantamab SC').replace('Trastuzumab-deruxtecan','Trastuzumab deruxtecan');
+    get('#name').textContent = drug.shortName || drug.name;
+    const english = drug.english || drug.en.replace('Amivantamab-SC','Amivantamab SC').replace('Trastuzumab-deruxtecan','Trastuzumab deruxtecan');
+    const names = get('#names');
+    names.replaceChildren();
+    if (drug.shortName) names.append(drug.name, document.createElement('br'));
+    names.append(drug.brand + (drug.form || '') + '　／　' + english);
     get('#target').textContent = drug.target;
     get('#mechanism').textContent = drug.mechanism;
     get('article dl').replaceChildren(...drug.regimens.flatMap(([who,...options]) => [

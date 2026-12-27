@@ -6,7 +6,8 @@
   const search = document.querySelector('[role=search]');
   const input = search.querySelector('input');
   const clear = search.querySelector('button');
-  const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s‐‑–−ー-]/g, '');
+  const normalize = typeof drugIndex !== 'undefined' ? drugIndex.normalize :
+    value => value.normalize('NFKC').toLowerCase().replace(/[\s‐‑–−ー-]/g, '');
   // 同一ページの別名も検索対象にし、結果はリンク先ごとに一度だけ表示する。
   const pages = new Map();
   for (const link of directory.querySelectorAll('a')) {
@@ -27,7 +28,9 @@
   const ordered = [...pages].sort(([,a], [,b]) =>
     Number(a.type.startsWith('Scraps')) - Number(b.type.startsWith('Scraps')));
   function filter() {
-    const terms = input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const terms = typeof drugIndex !== 'undefined' && drugIndex.searchTerms
+      ? drugIndex.searchTerms(input.value)
+      : input.value.trim().split(/\s+/).map(normalize).filter(Boolean);
     directory.hidden = !!input.value.trim();
     results.hidden = !directory.hidden;
     clear.hidden = !input.value;
@@ -42,13 +45,15 @@
         link.href = 'drug-search.html#' + drug.en;
         const label = document.createElement('small');
         label.textContent = '薬剤';
-        link.append(drug.name + '（' + drug.brand + '）', label);
+        link.append((drug.shortName || drug.name) + '（' + drug.brand + '）', label);
         list.append(link);
       }
     }
     for (const [href, page] of ordered) {
       // FLAURA と LAURA、NSCLC と SCLC は区別する。
       const matches = terms.every(term => {
+        if (term === 's1' || term === 'ts1') return page.terms.split(' ').includes(term);
+        if (term === 'metex14') return page.terms.includes('metexon14') || page.terms.includes('metex14');
         if (term === 'pem') return page.terms.split(' ').some(word => word === 'pem' || word.includes('ペメトレキセド'));
         if (term === 'laura' || term === 'sclc') return page.terms.includes(' ' + term);
         if (term === '小細胞肺癌') return page.terms.replaceAll('非小細胞肺癌', '').includes(term);

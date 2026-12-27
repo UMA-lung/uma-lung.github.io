@@ -312,6 +312,262 @@ const drugIndex = (() => {
       version: "2025年10月 第4版",
       category: "細胞傷害性抗がん薬",
       diseases: "NSCLC"
+    },
+    {
+      name: "ロルラチニブ",
+      brand: "ローブレナ",
+      en: "Lorlatinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "ALK CROWN",
+      target: "ALK阻害薬",
+      mechanism: "ALK融合タンパクのチロシンキナーゼ活性を阻害する。",
+      regimens: [["非小細胞肺癌","ALK融合遺伝子陽性の切除不能な進行・再発NSCLC。錠剤を1日1回経口投与する。術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"ALK":"driver-positive.html#p-alk"},
+      label: "672212_4291055F1020_2_07",
+      version: "2026年8月 第5版"
+    },
+    {
+      name: "ブリグチニブ",
+      brand: "アルンブリグ",
+      en: "Brigatinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "ALK",
+      target: "ALK阻害薬",
+      mechanism: "ALK融合タンパクのチロシンキナーゼ活性を阻害する。",
+      regimens: [["非小細胞肺癌","ALK融合遺伝子陽性の切除不能な進行・再発NSCLC。1日1回経口投与し、最初の7日間は低用量で開始する。術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"ALK":"driver-positive.html#p-alk"},
+      label: "400256_4291069F1022_1_05",
+      version: "2025年4月 第5版"
+    },
+    {
+      name: "クリゾチニブ",
+      brand: "ザーコリ",
+      en: "Crizotinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "ALK ROS1 CROWN",
+      target: "ALK・ROS1阻害薬",
+      mechanism: "ALKやROS1などのチロシンキナーゼ活性を阻害する。",
+      regimens: [["非小細胞肺癌","ALK融合遺伝子陽性またはROS1融合遺伝子陽性の切除不能な進行・再発NSCLC。カプセルを1日2回経口投与する。術後補助化学療法の有効性・安全性は未確立。"]],
+      trials: {"ALK":"driver-positive.html#p-alk","ROS1":"driver-positive.html#ros1-trials"},
+      label: "672212_4291026M1023_2_05",
+      version: "2023年3月 第2版"
+    },
+    {
+      name: "エヌトレクチニブ",
+      brand: "ロズリートレク",
+      en: "Entrectinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "ROS1 NTRK TRK",
+      target: "ROS1・TRK阻害薬",
+      mechanism: "ROS1やTRKのチロシンキナーゼ活性を阻害する。",
+      regimens: [["ROS1融合遺伝子陽性","ROS1融合遺伝子陽性の切除不能な進行・再発NSCLCでは、術後補助療法の有効性・安全性は未確立。"],["NTRK融合遺伝子陽性","NTRK融合遺伝子陽性の進行・再発固形癌では、試験対象のがん種を確認し、他の治療も慎重に検討する。"],["両適応に共通","いずれも成人は1日1回経口投与。他の抗悪性腫瘍薬との併用の有効性・安全性は未確立。"]],
+      trials: {"ROS1":"driver-positive.html#ros1-trials","NTRK":"driver-positive.html#p-ntrk"},
+      label: "450045_4291061M1025_1_11",
+      version: "2025年8月 第12版"
+    },
+    {
+      name: "レポトレクチニブ",
+      brand: "オータイロ",
+      en: "Repotrectinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "ROS1 NTRK TRK",
+      target: "ROS1・TRK阻害薬",
+      mechanism: "ROS1やTRKの融合タンパクのチロシンキナーゼ活性を阻害する。",
+      regimens: [["ROS1融合遺伝子陽性","ROS1融合遺伝子陽性の切除不能な進行・再発NSCLC。"],["NTRK融合遺伝子陽性","NTRK融合遺伝子陽性の進行・再発固形癌では、試験対象のがん種を確認し、他の治療も慎重に検討する。"],["両適応に共通","いずれも補助療法および他の抗悪性腫瘍薬との併用の有効性・安全性は未確立。最初の14日間は1日1回経口投与し、忍容性が確認できた場合に1日2回に増量する。"]],
+      trials: {"ROS1":"driver-positive.html#ros1-trials","NTRK":"driver-positive.html#p-ntrk"},
+      label: "670605_4291086M1025_1_04",
+      version: "2025年12月 第5版"
+    },
+    {
+      name: "タレトレクチニブ",
+      brand: "イブトロジー",
+      en: "Taletrectinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "ROS1",
+      target: "ROS1阻害薬",
+      mechanism: "ROS1融合タンパクなどのリン酸化を阻害する。",
+      regimens: [["非小細胞肺癌","ROS1融合遺伝子陽性の切除不能な進行・再発NSCLC。1日1回、空腹時に経口投与する。術前・術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"ROS1":"driver-positive.html#ros1-trials"},
+      label: "530191_4291095M1024_1_03",
+      version: "2026年12月 第4版"
+    },
+    {
+      name: "セルペルカチニブ",
+      brand: "レットヴィモ",
+      en: "Selpercatinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "RET RET融合 LIBRETTO-431",
+      target: "RET阻害薬",
+      mechanism: "RETなどのキナーゼ活性を阻害する。",
+      regimens: [["非小細胞肺癌","RET融合遺伝子陽性の進行・再発固形腫瘍。NSCLCでは、他の治療も慎重に検討する。成人は1日2回経口投与。術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"RET":"driver-positive.html#p-ret"},
+      label: "530471_4291075F1028_1_06",
+      version: "2026年9月 第5版"
+    },
+    {
+      name: "テポチニブ",
+      brand: "テプミトコ",
+      en: "Tepotinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "MET METex14",
+      target: "MET阻害薬",
+      mechanism: "METのリン酸化を阻害し、下流のシグナル伝達を抑える。",
+      regimens: [["非小細胞肺癌","MET遺伝子エクソン14スキッピング変異陽性の切除不能な進行・再発NSCLC。1日1回、食後に経口投与する。術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"MET exon 14":"driver-positive.html#met-trials"},
+      label: "380079_4291065F1024_1_06",
+      version: "2025年1月 第6版"
+    },
+    {
+      name: "カプマチニブ",
+      brand: "タブレクタ",
+      en: "Capmatinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "MET METex14",
+      target: "MET阻害薬",
+      mechanism: "METのリン酸化を阻害し、下流のシグナル伝達を抑える。",
+      regimens: [["非小細胞肺癌","MET遺伝子エクソン14スキッピング変異陽性の切除不能な進行・再発NSCLC。1日2回経口投与する。術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"MET exon 14":"driver-positive.html#met-trials"},
+      label: "300242_4291067F1023_1_04",
+      version: "2026年6月 第5版"
+    },
+    {
+      name: "グマロンチニブ",
+      brand: "ハイイータン",
+      en: "Gumarontinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "MET METex14",
+      target: "MET阻害薬",
+      mechanism: "METのリン酸化を阻害し、下流のシグナル伝達を抑える。",
+      regimens: [["非小細胞肺癌","MET遺伝子エクソン14スキッピング変異陽性の切除不能な進行・再発NSCLC。1日1回、空腹時に経口投与する。術前・術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"MET exon 14":"driver-positive.html#met-trials"},
+      label: "400107_4291085F1021_2_01",
+      version: "2026年10月 第3版"
+    },
+    {
+      name: "ソトラシブ",
+      brand: "ルマケラス",
+      en: "Sotorasib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "KRAS G12C KRASG12C",
+      target: "KRAS-G12C阻害薬",
+      mechanism: "G12C変異を有するKRASに結合し、その活性化を阻害する。",
+      regimens: [["非小細胞肺癌","がん化学療法後に増悪したKRAS G12C変異陽性の切除不能な進行・再発NSCLC。1日1回経口投与する。他の治療も慎重に検討する。一次治療および術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"KRAS G12C":"driver-positive.html#kras-later"},
+      label: "112292_4291076F1022_1_06",
+      version: "2026年7月 第7版"
+    },
+    {
+      name: "ダブラフェニブ",
+      brand: "タフィンラー",
+      en: "Dabrafenib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "BRAF V600E E2201",
+      target: "BRAF阻害薬",
+      mechanism: "変異型BRAFのキナーゼ活性を阻害する。",
+      regimens: [["非小細胞肺癌","BRAF遺伝子変異を有する切除不能な進行・再発NSCLC。トラメチニブと併用し、カプセルを1日2回、空腹時に経口投与する。電子添文17.1.6のE2201試験はV600E変異例が対象。術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"BRAF V600E":"driver-positive.html#p-braf"},
+      label: "300242_4291046M1020_1_16",
+      version: "2025年3月 第7版"
+    },
+    {
+      name: "トラメチニブ",
+      brand: "メキニスト",
+      en: "Trametinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "BRAF MEK V600E E2201",
+      target: "MEK阻害薬",
+      mechanism: "MEK1とMEK2の活性化およびキナーゼ活性を阻害する。",
+      regimens: [["非小細胞肺癌","BRAF遺伝子変異を有する切除不能な進行・再発NSCLC。ダブラフェニブと併用し、錠剤を1日1回、空腹時に経口投与する。電子添文17.1.5のE2201試験はV600E変異例が対象。術後補助療法の有効性・安全性は未確立。"]],
+      trials: {"BRAF V600E":"driver-positive.html#p-braf"},
+      label: "300242_4291047F1026_1_18",
+      version: "2026年2月 第8版"
+    },
+    {
+      name: "テガフール・ウラシル",
+      brand: "ユーエフティ",
+      en: "UFT",
+      shortName: "UFT",
+      english: "Tegafur / Uracil",
+      category: "細胞傷害性抗がん薬",
+      diseases: "NSCLC",
+      keywords: "UFT ユーエフティE 肺癌 術後 周術期",
+      target: "フッ化ピリミジン系",
+      mechanism: "テガフールから生成する5-FUがDNA合成を阻害し、RNA機能を障害する。",
+      regimens: [["肺癌（テガフール・ウラシル通常療法）","肺癌の自覚的・他覚的症状の寛解にはテガフール・ウラシル通常療法を用いる。ホリナート併用療法の適応は結腸・直腸癌。S-1投与中および中止後7日以内は禁忌。"]],
+      trials: {"術後補助療法・UFT":"adjuvant.html#p-cyto"},
+      label: "400107_4229100D3023_1_08",
+      version: "2025年1月 第2版"
+    },
+    {
+      name: "テガフール・ギメラシル・オテラシルカリウム",
+      brand: "ティーエスワン",
+      en: "S-1",
+      shortName: "S-1",
+      english: "Tegafur / Gimeracil / Oteracil potassium",
+      category: "細胞傷害性抗がん薬",
+      diseases: "NSCLC",
+      keywords: "S-1 TS-1 S1",
+      target: "フッ化ピリミジン系",
+      mechanism: "テガフールから5-FUが生成する。ギメラシルは5-FUの分解を抑え、オテラシルは消化管での5-FUの活性化を抑える。",
+      regimens: [["非小細胞肺癌","配合カプセル・配合顆粒ではA法、B法またはC法を用いる。術前・術後補助療法の有効性・安全性は未確立。UFTを含む他のフッ化ピリミジン系抗悪性腫瘍薬やフルシトシンの投与中は禁忌。"]],
+      trials: {},
+      label: "400107_4229101D1025_1_14",
+      version: "2025年1月 第4版"
+    },
+    {
+      name: "イリノテカン",
+      brand: "トポテシン",
+      en: "Irinotecan",
+      category: "細胞傷害性抗がん薬",
+      diseases: "NSCLC SCLC",
+      keywords: "CPT-11 CPT11",
+      target: "トポイソメラーゼⅠ阻害薬",
+      mechanism: "活性代謝物SN-38に変換され、Ⅰ型DNAトポイソメラーゼを阻害する。",
+      regimens: [["非小細胞肺癌・小細胞肺癌","いずれもトポテシン点滴静注のA法を用いる。術後補助化学療法の有効性・安全性は未確立。"]],
+      trials: {"進展型SCLC・一次治療":"sclc-ed.html#chemo-io"},
+      label: "530258_4240404A1091_2_03",
+      version: "2025年12月 第2版"
+    },
+    {
+      name: "アムルビシン",
+      brand: "カルセド",
+      en: "Amrubicin",
+      category: "細胞傷害性抗がん薬",
+      diseases: "NSCLC SCLC",
+      keywords: "AMR",
+      target: "トポイソメラーゼⅡ阻害薬",
+      mechanism: "アムルビシンと活性代謝物アムルビシノールがトポイソメラーゼⅡを阻害する。",
+      regimens: [["非小細胞肺癌・小細胞肺癌","3日間連日静脈内投与した後、3〜4週間休薬する。"]],
+      trials: {"進展型SCLC・二次治療以降":"sclc-ed.html#second-line"},
+      label: "400093_4235406D1020_2_14",
+      version: "2023年6月 第1版"
+    },
+    {
+      name: "ビノレルビン",
+      brand: "ロゼウス",
+      en: "Vinorelbine",
+      category: "細胞傷害性抗がん薬",
+      diseases: "NSCLC",
+      keywords: "VNR",
+      target: "微小管重合阻害薬",
+      mechanism: "チュブリンの重合を阻害し、有糸分裂を妨げる。",
+      regimens: [["非小細胞肺癌","ロゼウス静注液を1週間間隔で緩徐に静脈内注射する。"]],
+      trials: {"PACIFICで許容された化学療法":"chemoradiation.html#pacific-regimen"},
+      label: "530191_4240407A1036_1_06",
+      version: "2024年9月 第2版"
     }
   ];
   const categories = ["細胞傷害性抗がん薬","分子標的薬","免疫療法薬","ADC","血管新生阻害薬"];
@@ -342,10 +598,15 @@ const drugIndex = (() => {
     NSCLC: ['nsclc','非小細胞肺癌','非小細胞肺ガン'],
     SCLC: ['sclc','小細胞肺癌','小細胞肺ガン']
   };
+  function searchTerms(query) {
+    return query.normalize('NFKC')
+      .replace(/MET[\s‐‑–−ー-]*(?:ex(?:on)?|エクソン)[\s‐‑–−ー-]*14(?:\s*(?:スキッピング|skipping))?/gi, 'METex14')
+      .trim().split(/\s+/).map(normalize).filter(Boolean);
+  }
   function matches(d, terms) {
     const tags = (d.keywords || '').split(' ').map(normalize);
     if (/^抗(PD-|CTLA-4)/.test(d.target)) tags.push('ici','免疫チェックポイント阻害薬');
-    const fields = [d.name,d.brand,d.en,d.form || '',d.target,d.category].map(normalize);
+    const fields = [d.name,d.brand,d.en,d.english || '',d.form || '',d.target,d.category].map(normalize);
     return d.diseases.split(' ').some(code => {
       const aliases = tags.filter(tag => code !== 'SCLC' || !['術前','術後','周術期'].includes(tag));
       const trials = Object.entries(d.trials)
@@ -353,19 +614,19 @@ const drugIndex = (() => {
         .map(([name]) => normalize(name));
       return terms.every(q => {
         if (diseases[code].includes(q) || aliases.includes(q)) return true;
-        if (['pem','ptx','ami'].includes(q)) return false;
+        if (['pem','ptx','ami','s1','ts1','metex14','ici'].includes(q)) return false;
         if (q === 'laura') return trials.includes(q);
         return fields.concat(trials).some(f => f.includes(q));
       });
     });
   }
   function search(query, category = '') {
-    const terms = query.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const terms = searchTerms(query);
     if (!terms.length && query.trim()) return [];
     const hits = drugs.filter(d => !category || d.category === category)
       .map(d => forms(d).find(form => matches(form, terms))).filter(Boolean);
     const exact = d => [d.name,d.brand,d.en].some(value => normalize(value) === normalize(query));
     return hits.sort((a,b) => Number(exact(b)) - Number(exact(a)));
   }
-  return {drugs, search, normalize, forms, categories};
+  return {drugs, search, searchTerms, normalize, forms, categories};
 })();
