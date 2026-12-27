@@ -1,0 +1,28 @@
+html.journal.alt.v1:has(.folio),body.folio{background:#fcfaf4!important;color:#232e29}
+html .folio .layout{max-width:1080px;gap:clamp(22px,4vw,58px)}
+html .folio .main .art-h1{font:600 clamp(32px,4vw,48px)/1.14 Georgia,serif!important;letter-spacing:-.035em;color:#133f34;border-bottom:3px double #53806c;padding-bottom:12px;margin:9px 0 17px}
+html .folio .main .opening{border:none;padding:0}
+html .folio .main .opening>p{line-height:1.82!important;margin:12px 0}
+html .folio .main .lung-note{gap:12px;margin:0 0 16px}
+html .folio .main .speech{border-radius:2px;background:#eaf0e6;padding:10px 14px;border:none}
+html .folio .main .speech:before{border-right-color:#eaf0e6}
+html .folio .sidebar{background:none!important}
+html .folio .sidebar .sb-item{border:0!important;border-bottom:1px solid #d7dfd7!important;background:none!important;padding:11px 5px!important;border-radius:0!important}
+html .folio .sidebar .sb-item[aria-current]{color:#12533c!important;font-weight:bold;box-shadow:inset 0 -2px #226b52}
+html .folio .main .sec-h2{font:600 clamp(19px,2.2vw,24px)/1.45 "Hiragino Mincho ProN","Yu Mincho",serif!important;border:0!important;border-top:1px solid #729784!important;padding:13px 0 0!important;margin:28px 0 13px!important;color:#134d3c}
+html .folio .sec-h2 span{font:italic 21px Georgia!important;color:#597462;margin-right:10px}
+html .folio .main .toc{border-radius:0;background:none;border-block:1px solid #b5c6ba;padding:10px 0}
+html .folio .main :is(.comp-table,.results,.dose,.study,.data-table,.orr,.hr){font-variant-numeric:tabular-nums;border-collapse:collapse;border-block:1px solid #416958!important}
+html .folio .main :is(.comp-table,.results,.dose,.study,.data-table,.orr,.hr) thead th{background:#e5ede4!important;color:#153d2e!important;border-bottom:1px solid #769784!important}
+html .folio .main :is(.comp-table,.results,.dose,.study,.data-table,.orr,.hr) tbody :is(td,th){border-color:#d0d9d1!important}
+html .folio .main :is(.comp-table,.results,.dose,.study,.data-table,.orr,.hr) tr:hover td{background:#eef3ea!important}
+html .folio .main :is(.refs,.ref-list,#references + ol) > li{padding:9px 0;border-bottom:1px solid #d9dfd8;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:600px){html .folio .main .speech{padding:8px 10px}html .folio .main .lung-note{gap:8px}}
+
+html .folio .sidebar .sb-sub[aria-current="location"]{font-weight:700;color:#12533c;text-decoration:underline;text-underline-offset:4px}
+html .folio .main .art-h1,html .folio .main .sec-h2{overflow-wrap:anywhere}
+@media print{
+  html.journal.alt.v1:has(.folio),body.folio{background:white!important}
+  html .folio .main .sec-h2{break-after:avoid}
+  html .folio .main tr{break-inside:avoid}
+}

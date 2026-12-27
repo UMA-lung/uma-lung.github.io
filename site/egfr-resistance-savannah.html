@@ -181,7 +181,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 <style>.main .unit{white-space:nowrap}.main h2{break-after:avoid}.main .d-stack td>span{min-width:0}@media print{.alt .main .toc,.alt .sidebar{display:none!important}.main .refs li{break-inside:avoid}.main .methods>summary{break-after:avoid}.main .comp-table{font-size:9pt!important}.main .eglinks{display:none}}</style><script>
 addEventListener('beforeprint',()=>document.querySelectorAll('.methods:not([open])').forEach(el=>{el.dataset.printOpen='1';el.open=true}));
 addEventListener('afterprint',()=>document.querySelectorAll('[data-print-open]').forEach(el=>{el.open=false;delete el.dataset.printOpen}));
-</script></head><body>
+</script><link rel="stylesheet" href="trial-folio.css">
+</head><body class="folio">
 <div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
 <script>
 fetch('nav.html').then(response => {
