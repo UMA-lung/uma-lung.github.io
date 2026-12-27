@@ -626,7 +626,22 @@ organTabs.forEach(function(t, i) {
     next.click();
   });
 });
-swOrgan('pneumo', organTabs[0]);
+function followOrgan() {
+  const tab = organTabs.find(t => t.getAttribute('aria-controls') === location.hash.slice(1));
+  if (tab) {
+    swOrgan(location.hash.slice(3), tab);
+    document.getElementById('organs').scrollIntoView();
+  } else if (!location.hash || location.hash === '#organs') {
+    swOrgan('pneumo', organTabs[0]);
+  }
+}
+organTabs.forEach(tab => tab.addEventListener('click', () => {
+  const hash = '#' + tab.getAttribute('aria-controls');
+  if (hash !== location.hash) history.pushState(null, '', hash);
+}));
+window.addEventListener('hashchange', followOrgan);
+window.addEventListener('pageshow', followOrgan);
+followOrgan();
 </script>
 
 </body>

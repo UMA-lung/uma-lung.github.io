@@ -36,7 +36,14 @@
       <button hidden type="button">クリア</button>
     </div>
     <nav aria-label="薬物療法の目次">
-      <a href="#disease">疾患別</a><a href="#genes">遺伝子別</a><a href="#mechanisms">作用機序別</a><a href="#trials">試験名</a>
+      <a href="#disease"><span>01</span>非小細胞肺癌</a>
+      <a href="#genes"><span>02</span>ドライバー陽性</a>
+      <a href="#sclc"><span>03</span>小細胞肺癌</a>
+      <a href="#local"><span>04</span>周術期・局所進行</a>
+      <a href="#mechanisms"><span>05</span>薬剤・作用機序</a>
+      <a href="#safety"><span>06</span>副作用・合併症</a>
+      <a href="#trials"><span>07</span>臨床試験索引</a>
+      <a href="#scraps"><span>08</span>Scraps</a>
     </nav>
   </div>
   <div id="results" hidden>
@@ -49,6 +56,7 @@
       <div class="entries">
         <a href="nsclc-overview.html" data-key="非小細胞肺癌">NSCLC 総論</a>
         <a href="driver-negative.html" data-key="NSCLC PD-L1 免疫療法 一次治療 非扁平上皮癌 扁平上皮癌">ドライバー陰性の一次治療</a>
+        <a href="#genes">ドライバー陽性の治療</a>
       </div>
     </section>
     <section class="chapter" id="genes">
@@ -72,14 +80,14 @@
           <a href="egfr-resistance-cns.html" data-key="EGFR CNS">限局進行・脳転移・髄膜転移</a>
           <a href="egfr-resistance-chemo-io.html" data-key="ATTLAS ORIENT-31">EGFR-TKI後の化学免疫療法</a>
         </details>
-        <a href="driver-positive.html#p-alk" data-key="CROWN アレクチニブ ブリグチニブ ロルラチニブ クリゾチニブ セリチニブ">ALK</a>
-        <a href="driver-positive.html#ros1-trials" data-key="クリゾチニブ エヌトレクチニブ レポトレクチニブ タレトレクチニブ">ROS1</a>
-        <a href="her2.html" data-overview data-key="ERBB2 ゾンゲルチニブ セバベルチニブ トラスツズマブ デルクステカン">HER2変異陽性肺癌</a>
-        <a href="driver-positive.html#p-kras" data-key="ソトラシブ">KRAS G12C</a>
-        <a href="driver-positive.html#met-trials" data-key="テポチニブ カプマチニブ グマロンチニブ">MET exon 14 スキッピング</a>
-        <a href="driver-positive.html#p-ret" data-key="セルペルカチニブ LIBRETTO-431">RET</a>
-        <a href="driver-positive.html#p-braf" data-key="ダブラフェニブ トラメチニブ">BRAF V600E</a>
-        <a href="driver-positive.html#p-ntrk" data-key="エヌトレクチニブ ラロトレクチニブ レポトレクチニブ">NTRK</a>
+        <a href="driver-positive.html#p-alk" data-key="CROWN アレクチニブ ブリグチニブ ロルラチニブ クリゾチニブ セリチニブ">ALK<small>総論内解説</small></a>
+        <a href="driver-positive.html#ros1-trials" data-key="クリゾチニブ エヌトレクチニブ レポトレクチニブ タレトレクチニブ">ROS1<small>総論内解説</small></a>
+        <a href="her2.html" data-overview data-key="ERBB2 ゾンゲルチニブ セバベルチニブ トラスツズマブ デルクステカン">HER2変異陽性肺癌<small>総覧</small></a>
+        <a href="driver-positive.html#p-kras" data-key="ソトラシブ">KRAS G12C<small>総論内解説</small></a>
+        <a href="driver-positive.html#met-trials" data-key="テポチニブ カプマチニブ グマロンチニブ">MET exon 14 スキッピング<small>総論内解説</small></a>
+        <a href="driver-positive.html#p-ret" data-key="セルペルカチニブ LIBRETTO-431">RET<small>総論内解説</small></a>
+        <a href="driver-positive.html#p-braf" data-key="ダブラフェニブ トラメチニブ">BRAF V600E<small>総論内解説</small></a>
+        <a href="driver-positive.html#p-ntrk" data-key="エヌトレクチニブ ラロトレクチニブ レポトレクチニブ">NTRK<small>総論内解説</small></a>
       </div>
     </section>
     <section class="chapter" id="sclc">
@@ -87,7 +95,9 @@
       <div class="entries">
         <a href="sclc-overview.html" data-key="小細胞肺癌 SCLC">SCLC 総論</a>
         <a href="sclc-ld.html" data-key="SCLC 小細胞肺癌">限局型 SCLC</a>
-        <a href="sclc-ed.html" data-key="SCLC 小細胞肺癌 IMpower133 CASPIAN">進展型 SCLC</a>
+        <a href="sclc-ed.html" data-key="SCLC 小細胞肺癌">進展型 SCLC</a>
+        <a href="sclc-ed.html#chemo-io" data-key="小細胞肺癌">進展型 SCLC・一次治療</a>
+        <a href="sclc-ed.html#maintenance" data-key="小細胞肺癌">進展型 SCLC・維持療法</a>
         <a href="sclc-ed.html#second-line" data-key="SCLC 小細胞肺癌">進展型 SCLC・二次治療以降</a>
         <a href="dll3.html" data-overview data-key="SCLC 小細胞肺癌 tarlatamab DeLLphi BiTE タルラタマブ">DLL3標的治療</a>
       </div>
@@ -97,8 +107,19 @@
       <div class="entries">
         <a href="perioperative.html">周術期薬物療法</a>
         <a href="adjuvant.html">術後補助療法</a>
-        <a href="adaura.html" data-key="オシメルチニブ EGFR">ADAURA</a>
         <a href="chemoradiation.html">Ⅲ期 NSCLC・化学放射線療法</a>
+        <details class="branches">
+          <summary>術後補助療法の詳細</summary>
+          <a href="adaura.html" data-key="オシメルチニブ EGFR">EGFR｜ADAURA</a>
+          <a href="adjuvant.html#p-alina">ALK｜ALINA</a>
+          <a href="adjuvant.html#p-impower">PD-L1｜IMpower010</a>
+          <a href="adjuvant.html#p-cyto">細胞毒性化学療法</a>
+        </details>
+        <details class="branches">
+          <summary>化学放射線療法後の試験</summary>
+          <a href="chemoradiation.html#pacific-design">PACIFIC</a>
+          <a href="chemoradiation.html#laura">LAURA</a>
+        </details>
       </div>
     </section>
     <section class="chapter" id="mechanisms">
@@ -110,67 +131,112 @@
         <a href="mechanisms/egfr-tki.html">EGFR-TKIの作用機序</a>
         <a href="adc.html" data-overview data-key="TROP2 HER2 HER3 c-Met">ADC（抗体薬物複合体）</a>
         <a href="dll3.html">DLL3・タルラタマブ</a>
-        <a href="harmoni.html" data-overview data-key="ivonescimab AK112">HARMONi・PD-1／VEGF二重特異性抗体</a>
+        <a href="harmoni.html" data-overview data-key="HARMONi ivonescimab AK112">HARMONi・PD-1／VEGF二重特異性抗体</a>
       </div>
     </section>
     <section class="chapter" id="safety">
       <h2><span>06</span>副作用・合併症</h2>
       <div class="entries">
         <a href="ae-management.html" data-key="AE 有害事象">レジメン別の副作用管理</a>
+        <div class="branches">
+          <a href="ae-management.html#urgent" data-key="副作用 AE">緊急対応</a>
+          <a href="ae-management.html#course" data-key="副作用 AE">次の投与前に</a>
+        </div>
         <a href="irae.html" data-key="副作用">免疫関連有害事象（irAE）</a>
+        <div class="branches">
+          <a href="irae.html#timing" data-key="irAE">発症時期と定期評価</a>
+          <a href="irae.html#grade-management" data-key="irAE">Grade別対応の原則</a>
+        </div>
+        <details class="branches organs">
+          <summary>臓器別irAE</summary>
+          <div class="entries">
+            <a href="irae.html#p-pneumo" data-key="irAE 副作用">肺臓炎</a>
+            <a href="irae.html#p-cardio" data-key="irAE 副作用">心筋炎</a>
+            <a href="irae.html#p-colitis" data-key="irAE 副作用">大腸炎</a>
+            <a href="irae.html#p-hepatitis" data-key="irAE 副作用">肝胆道系</a>
+            <a href="irae.html#p-endo" data-key="irAE 副作用">内分泌</a>
+            <a href="irae.html#p-skin" data-key="irAE 副作用">皮膚</a>
+            <a href="irae.html#p-neuro" data-key="irAE 副作用">神経</a>
+            <a href="irae.html#p-renal" data-key="irAE 副作用">腎</a>
+            <a href="irae.html#p-musculo" data-key="irAE 副作用">筋・関節</a>
+            <a href="irae.html#p-other" data-key="irAE 副作用">血液・眼・膵</a>
+          </div>
+        </details>
       </div>
     </section>
     <section class="chapter" id="trials">
-      <h2><span>07</span>臨床試験索引</h2>
-      <div class="entries">
-        <a href="adaura.html">ADAURA</a>
-        <a href="egfr-resistance-aura3.html" data-key="EGFR オシメルチニブ osimertinib T790M">AURA3</a>
-        <a href="her2-beamion-firstline.html" data-key="HER2 ゾンゲルチニブ zongertinib 脳転移">Beamion LUNG-1（未治療）</a>
-        <a href="her2-beamion-treated.html" data-key="HER2 ゾンゲルチニブ zongertinib">Beamion LUNG-1（既治療）</a>
-        <a href="cm816.html" data-key="周術期 ニボルマブ nivolumab">CheckMate 816</a>
-        <a href="egfr-resistance-compel.html" data-key="EGFR オシメルチニブ osimertinib">COMPEL</a>
-        <a href="dll3-300.html" data-key="DLL3 タルラタマブ tarlatamab SCLC 脳転移">DeLLphi-300</a>
-        <a href="dll3-301.html" data-key="DLL3 タルラタマブ tarlatamab SCLC">DeLLphi-301</a>
-        <a href="dll3-304.html" data-key="DLL3 タルラタマブ tarlatamab SCLC">DeLLphi-304</a>
-        <a href="adc-destiny-lung01.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung01</a>
-        <a href="adc-destiny-lung02.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung02（用量別）</a>
-        <a href="her2-destiny.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung02（最終解析・脳転移）</a>
-        <a href="adc-evoke-01.html" data-key="ADC TROP2 SG sacituzumab govitecan">EVOKE-01</a>
-        <a href="flaura.html" data-key="EGFR オシメルチニブ osimertinib">FLAURA</a>
-        <a href="flaura2.html" data-key="EGFR オシメルチニブ osimertinib ペメトレキセド PEM 白金製剤">FLAURA2</a>
-        <a href="harmoni-global.html" data-key="ivonescimab PD-1 VEGF EGFR">HARMONi（国際試験）</a>
-        <a href="harmoni-a.html" data-key="ivonescimab PD-1 VEGF EGFR">HARMONi-A</a>
-        <a href="harmoni-2.html" data-key="ivonescimab PD-1 VEGF">HARMONi-2</a>
-        <a href="harmoni-6.html" data-key="ivonescimab PD-1 VEGF">HARMONi-6</a>
-        <a href="adc-herthena-lung01.html" data-key="ADC HER3-DXd EGFR patritumab deruxtecan">HERTHENA-Lung01</a>
-        <a href="egfr-resistance-impress.html" data-key="EGFR ゲフィチニブ gefitinib">IMPRESS</a>
-        <a href="egfr-resistance-insight-2.html" data-key="EGFR MET テポチニブ tepotinib オシメルチニブ">INSIGHT 2</a>
-        <a href="keynote-024.html" data-key="KN024 ドライバー陰性 ICI単剤 ペムブロリズマブ pembrolizumab PD-L1 TPS 50%以上 高発現">KEYNOTE-024</a>
-        <a href="keynote-042.html" data-key="KN042 ドライバー陰性 ICI単剤 ペムブロリズマブ pembrolizumab PD-L1 TPS 1%以上 1–49%">KEYNOTE-042</a>
-        <a href="keynote-189.html" data-key="KN189 ドライバー陰性 非扁平上皮癌 ペムブロリズマブ ペメトレキセド pembrolizumab">KEYNOTE-189</a>
-        <a href="keynote-407.html" data-key="KN407 ドライバー陰性 扁平上皮癌 ペムブロリズマブ パクリタキセル pembrolizumab">KEYNOTE-407</a>
-        <a href="kn671.html" data-key="周術期 ペムブロリズマブ pembrolizumab">KEYNOTE-671</a>
-        <a href="adc-luminosity.html" data-key="ADC c-Met telisotuzumab vedotin">LUMINOSITY</a>
-        <a href="mariposa.html" data-key="EGFR アミバンタマブ ラゼルチニブ amivantamab lazertinib">MARIPOSA</a>
-        <a href="egfr-resistance-mariposa-2.html" data-key="EGFR アミバンタマブ amivantamab">MARIPOSA-2</a>
-        <a href="adc-optitrop-lung04.html" data-key="ADC TROP2 Sac-TMT EGFR sacituzumab tirumotecan">OptiTROP-Lung04</a>
-        <a href="adc-optitrop-lung05.html" data-key="ADC TROP2 Sac-TMT sacituzumab tirumotecan ペムブロリズマブ">OptiTROP-Lung05</a>
-        <a href="persee.html" data-key="GFPC 01-2020 ドライバー陰性 NSCLC 一次治療 PD-L1 TPS 50%以上 高発現 ペムブロリズマブ pembrolizumab ICI単剤 化学療法併用">PERSEE</a>
-        <a href="egfr-resistance-sachi.html" data-key="EGFR MET サボリチニブ savolitinib オシメルチニブ">SACHI</a>
-        <a href="egfr-resistance-savannah.html" data-key="EGFR MET サボリチニブ savolitinib オシメルチニブ">SAVANNAH</a>
-        <a href="her2-soho-01.html" data-key="HER2 セバベルチニブ sevabertinib">SOHO-01</a>
-        <a href="necitumumab.html#sec2" data-key="扁平上皮癌 ネシツムマブ ポートラーザ necitumumab">SQUIRE・JFCM</a>
-        <a href="necitumumab.html#sec3" data-key="扁平上皮癌 ネシツムマブ ポートラーザ necitumumab ICI後 NESSIE">WJOG14120L・NINJA</a>
-        <a href="tasuki-52.html" data-key="ドライバー陰性 非扁平上皮癌 ニボルマブ ベバシズマブ nivolumab">TASUKI-52</a>
-        <a href="adc-tropion-lung01.html" data-key="ADC TROP2 Dato-DXd datopotamab deruxtecan ダトポタマブ デルクステカン">TROPION-Lung01</a>
-        <a href="adc-tropion-lung05.html" data-key="ADC TROP2 Dato-DXd datopotamab deruxtecan ダトポタマブ デルクステカン">TROPION-Lung05</a>
+      <h2><span>07</span>臨床試験索引<small role="status">52項目</small></h2>
+      <div class="trial-index">
+        <div class="filters" role="group" aria-label="試験の分類" hidden>
+          <button type="button" data-filter="" aria-pressed="true">すべて</button>
+          <button type="button" data-filter="negative" aria-pressed="false">ドライバー陰性</button>
+          <button type="button" data-filter="positive" aria-pressed="false">ドライバー陽性</button>
+          <button type="button" data-filter="sclc" aria-pressed="false">SCLC</button>
+          <button type="button" data-filter="periop" aria-pressed="false">周術期</button>
+          <button type="button" data-filter="local" aria-pressed="false">局所進行</button>
+          <button type="button" data-filter="adc" aria-pressed="false">ADC</button>
+        </div>
+        <div class="entries">
+          <a data-groups="positive periop" href="adaura.html">ADAURA<small>各論</small></a>
+          <a data-groups="sclc" href="sclc-ld.html#adriatic" data-key="限局型">ADRIATIC<small>総論内解説</small></a>
+          <a data-groups="periop" href="perioperative.html#aegean" data-key="術前">AEGEAN<small>総論内解説</small></a>
+          <a data-groups="positive periop" href="adjuvant.html#p-alina" data-key="術後補助療法 ALK">ALINA<small>総論内解説</small></a>
+          <a data-groups="positive" href="egfr-resistance-aura3.html" data-key="EGFR オシメルチニブ osimertinib T790M">AURA3<small>各論</small></a>
+          <a data-groups="positive" href="her2-beamion-firstline.html" data-key="HER2 ゾンゲルチニブ zongertinib 脳転移">Beamion LUNG-1（未治療）<small>各論</small></a>
+          <a data-groups="positive" href="her2-beamion-treated.html" data-key="HER2 ゾンゲルチニブ zongertinib">Beamion LUNG-1（既治療）<small>各論</small></a>
+          <a data-groups="sclc" href="sclc-ed.html#caspian" data-key="進展型">CASPIAN<small>総論内解説</small></a>
+          <a data-groups="periop" href="cm816.html" data-key="周術期 ニボルマブ nivolumab">CheckMate 816<small>各論</small></a>
+          <a data-groups="positive" href="egfr-resistance-compel.html" data-key="EGFR オシメルチニブ osimertinib">COMPEL<small>各論</small></a>
+          <a data-groups="sclc" href="dll3-300.html" data-key="DLL3 タルラタマブ tarlatamab SCLC 脳転移">DeLLphi-300<small>各論</small></a>
+          <a data-groups="sclc" href="dll3-301.html" data-key="DLL3 タルラタマブ tarlatamab SCLC">DeLLphi-301<small>各論</small></a>
+          <a data-groups="sclc" href="dll3-304.html" data-key="DLL3 タルラタマブ tarlatamab SCLC">DeLLphi-304<small>各論</small></a>
+          <a data-groups="positive adc" href="adc-destiny-lung01.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung01<small>各論</small></a>
+          <a data-groups="positive adc" href="adc-destiny-lung02.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung02（用量別）<small>各論</small></a>
+          <a data-groups="positive adc" href="her2-destiny.html" data-key="ADC HER2 T-DXd トラスツズマブ デルクステカン trastuzumab deruxtecan">DESTINY-Lung02（最終解析・脳転移）<small>各論</small></a>
+          <a data-groups="adc" href="adc-evoke-01.html" data-key="ADC TROP2 SG sacituzumab govitecan">EVOKE-01<small>各論</small></a>
+          <a data-groups="positive" href="flaura.html" data-key="EGFR オシメルチニブ osimertinib">FLAURA<small>各論</small></a>
+          <a data-groups="positive" href="flaura2.html" data-key="EGFR オシメルチニブ osimertinib ペメトレキセド PEM 白金製剤">FLAURA2<small>各論</small></a>
+          <a data-groups="positive" href="harmoni-global.html" data-key="ivonescimab PD-1 VEGF EGFR">HARMONi（国際試験）<small>各論</small></a>
+          <a data-groups="negative" href="harmoni-2.html" data-key="ivonescimab PD-1 VEGF">HARMONi-2<small>各論</small></a>
+          <a data-groups="negative" href="harmoni-6.html" data-key="ivonescimab PD-1 VEGF">HARMONi-6<small>各論</small></a>
+          <a data-groups="positive" href="harmoni-a.html" data-key="ivonescimab PD-1 VEGF EGFR">HARMONi-A<small>各論</small></a>
+          <a data-groups="positive adc" href="adc-herthena-lung01.html" data-key="ADC HER3-DXd EGFR patritumab deruxtecan">HERTHENA-Lung01<small>各論</small></a>
+          <a data-groups="sclc" href="sclc-ed.html#imforte" data-key="進展型 維持療法">IMforte<small>総論内解説</small></a>
+          <a data-groups="periop" href="adjuvant.html#p-impower" data-key="術後補助療法 PD-L1">IMpower010<small>総論内解説</small></a>
+          <a data-groups="sclc" href="sclc-ed.html#impower133" data-key="進展型">IMpower133<small>総論内解説</small></a>
+          <a data-groups="positive" href="egfr-resistance-impress.html" data-key="EGFR ゲフィチニブ gefitinib">IMPRESS<small>各論</small></a>
+          <a data-groups="positive" href="egfr-resistance-insight-2.html" data-key="EGFR MET テポチニブ tepotinib オシメルチニブ">INSIGHT 2<small>各論</small></a>
+          <a data-groups="negative" href="keynote-024.html" data-key="KN024 ドライバー陰性 ICI単剤 ペムブロリズマブ pembrolizumab PD-L1 TPS 50%以上 高発現">KEYNOTE-024<small>各論</small></a>
+          <a data-groups="negative" href="keynote-042.html" data-key="KN042 ドライバー陰性 ICI単剤 ペムブロリズマブ pembrolizumab PD-L1 TPS 1%以上 1–49%">KEYNOTE-042<small>各論</small></a>
+          <a data-groups="negative" href="keynote-189.html" data-key="KN189 ドライバー陰性 非扁平上皮癌 ペムブロリズマブ ペメトレキセド pembrolizumab">KEYNOTE-189<small>各論</small></a>
+          <a data-groups="negative" href="keynote-407.html" data-key="KN407 ドライバー陰性 扁平上皮癌 ペムブロリズマブ パクリタキセル pembrolizumab">KEYNOTE-407<small>各論</small></a>
+          <a data-groups="periop" href="kn671.html" data-key="周術期 ペムブロリズマブ pembrolizumab">KEYNOTE-671<small>各論</small></a>
+          <a data-groups="positive local" href="chemoradiation.html#laura" data-key="EGFR 化学放射線療法後">LAURA<small>総論内解説</small></a>
+          <a data-groups="adc" href="adc-luminosity.html" data-key="ADC c-Met telisotuzumab vedotin">LUMINOSITY<small>各論</small></a>
+          <a data-groups="positive" href="mariposa.html" data-key="EGFR アミバンタマブ ラゼルチニブ amivantamab lazertinib">MARIPOSA<small>各論</small></a>
+          <a data-groups="positive" href="egfr-resistance-mariposa-2.html" data-key="EGFR アミバンタマブ amivantamab">MARIPOSA-2<small>各論</small></a>
+          <a data-groups="positive adc" href="adc-optitrop-lung04.html" data-key="ADC TROP2 Sac-TMT EGFR sacituzumab tirumotecan">OptiTROP-Lung04<small>各論</small></a>
+          <a data-groups="negative adc" href="adc-optitrop-lung05.html" data-key="ADC TROP2 Sac-TMT sacituzumab tirumotecan ペムブロリズマブ">OptiTROP-Lung05<small>各論</small></a>
+          <a data-groups="local" href="chemoradiation.html#pacific-design" data-key="化学放射線療法">PACIFIC<small>総論内解説</small></a>
+          <a data-groups="local" href="chemoradiation.html#pacific2" data-key="化学放射線療法">PACIFIC-2<small>総論内解説</small></a>
+          <a data-groups="local" href="chemoradiation.html#pacific5" data-key="化学放射線療法">PACIFIC-5<small>総論内解説</small></a>
+          <a data-groups="negative" href="persee.html" data-key="GFPC 01-2020 ドライバー陰性 NSCLC 一次治療 PD-L1 TPS 50%以上 高発現 ペムブロリズマブ pembrolizumab ICI単剤 化学療法併用">PERSEE<small>各論</small></a>
+          <a data-groups="positive" href="egfr-resistance-sachi.html" data-key="EGFR MET サボリチニブ savolitinib オシメルチニブ">SACHI<small>各論</small></a>
+          <a data-groups="positive" href="egfr-resistance-savannah.html" data-key="EGFR MET サボリチニブ savolitinib オシメルチニブ">SAVANNAH<small>各論</small></a>
+          <a data-groups="positive" href="her2-soho-01.html" data-key="HER2 セバベルチニブ sevabertinib">SOHO-01<small>各論</small></a>
+          <a data-groups="negative" href="necitumumab.html#sec2" data-key="扁平上皮癌 ネシツムマブ ポートラーザ necitumumab">SQUIRE・JFCM<small>総論内解説</small></a>
+          <a data-groups="negative" href="tasuki-52.html" data-key="ドライバー陰性 非扁平上皮癌 ニボルマブ ベバシズマブ nivolumab">TASUKI-52<small>各論</small></a>
+          <a data-groups="adc" href="adc-tropion-lung01.html" data-key="ADC TROP2 Dato-DXd datopotamab deruxtecan ダトポタマブ デルクステカン">TROPION-Lung01<small>各論</small></a>
+          <a data-groups="positive adc" href="adc-tropion-lung05.html" data-key="ADC TROP2 Dato-DXd datopotamab deruxtecan ダトポタマブ デルクステカン">TROPION-Lung05<small>各論</small></a>
+          <a data-groups="negative" href="necitumumab.html#sec3" data-key="扁平上皮癌 ネシツムマブ ポートラーザ necitumumab ICI後 NESSIE">WJOG14120L・NINJA<small>総論内解説</small></a>
+        </div>
       </div>
     </section>
     <section class="chapter" id="scraps">
       <h2><span>08</span>Scraps<small>正誤確認前のAI草稿</small></h2>
       <div class="entries">
         <a href="scraps/crown.html" data-key="ALK">CROWN</a>
-        <a href="scraps/laura.html" data-article="chemoradiation.html#laura" data-title="LAURA｜EGFR変異陽性例の化学放射線療法後" data-key="EGFR">LAURA</a>
+        <a href="scraps/laura.html" data-key="EGFR">LAURA</a>
         <a href="scraps/papillon.html" data-key="EGFR exon 20">PAPILLON</a>
         <a href="scraps/index.html">Scraps 一覧</a>
       </div>
