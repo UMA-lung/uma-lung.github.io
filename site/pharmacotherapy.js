@@ -50,12 +50,13 @@
       }
     }
     for (const [href, page] of ordered) {
-      // FLAURA と LAURA、NSCLC と SCLC は区別する。
+      // FLAURA、FLAURA2、LAURA は独立した試験名として照合する。
       const matches = terms.every(term => {
+        if (['laura','flaura','flaura2'].includes(term)) return page.terms.split(' ').includes(term);
         if (term === 's1' || term === 'ts1') return page.terms.split(' ').includes(term);
         if (term === 'metex14') return page.terms.includes('metexon14') || page.terms.includes('metex14');
         if (term === 'pem') return page.terms.split(' ').some(word => word === 'pem' || word.includes('ペメトレキセド'));
-        if (term === 'laura' || term === 'sclc') return page.terms.includes(' ' + term);
+        if (term === 'sclc') return page.terms.includes(' ' + term);
         if (term === '小細胞肺癌') return page.terms.replaceAll('非小細胞肺癌', '').includes(term);
         return page.terms.includes(term);
       });

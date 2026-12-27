@@ -568,6 +568,90 @@ const drugIndex = (() => {
       trials: {"PACIFICで許容された化学療法":"chemoradiation.html#pacific-regimen"},
       label: "530191_4240407A1036_1_06",
       version: "2024年9月 第2版"
+    },
+    {
+      name: "ゲフィチニブ",
+      brand: "ゲフィチニブ錠250mg「NK」",
+      en: "Gefitinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "EGFR",
+      target: "EGFR-TKI",
+      mechanism: "EGFRのチロシンキナーゼ活性を選択的に阻害し、腫瘍細胞の増殖を抑える。",
+      regimens: [["EGFR遺伝子変異陽性の手術不能または再発非小細胞肺癌","EGFR遺伝子変異検査を実施し、1日1回経口投与する。日本人高齢者では食後投与が望ましい。術後補助療法の有効性・安全性は未確立。"],["投与時の注意","少なくとも投与開始後4週間は入院またはそれに準ずる管理下で、急性肺障害・間質性肺炎などを観察する。"]],
+      trials: {"EGFR変異別レジメン":"driver-positive.html#p-egfr","FLAURA（対照群）":"flaura.html#trial-overview","IMPRESS":"egfr-resistance-impress.html"},
+      label: "530191_4291013F1051_1_04",
+      version: "2023年12月 第1版"
+    },
+    {
+      name: "エルロチニブ",
+      brand: "タルセバ",
+      en: "Erlotinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "EGFR",
+      target: "EGFR-TKI",
+      mechanism: "EGFRのチロシンキナーゼ活性を選択的に阻害する。",
+      regimens: [["切除不能な再発・進行性非小細胞肺癌","がん化学療法未治療例ではEGFR遺伝子変異陽性が対象。臨床試験で対象となった変異の種類などを確認する。","がん化学療法後に増悪した例。","1日1回、食事の1時間以上前または食後2時間以降に経口投与する。術後補助化学療法の有効性・安全性は未確立。"],["投与時の注意","治療初期は入院またはそれに準ずる管理下で、間質性肺疾患などの重篤な副作用を観察する。"]],
+      trials: {"EGFR変異別レジメン":"driver-positive.html#p-egfr","FLAURA（対照群）":"flaura.html#trial-overview"},
+      label: "450900_4291016F1020_2_01",
+      version: "2025年4月 第6版"
+    },
+    {
+      name: "アファチニブ",
+      brand: "ジオトリフ",
+      en: "Afatinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "EGFR uncommon",
+      target: "EGFR-TKI",
+      mechanism: "EGFR、HER2、HER4のチロシンキナーゼ活性を不可逆的に阻害する。",
+      regimens: [["EGFR遺伝子変異陽性の手術不能または再発非小細胞肺癌","EGFR遺伝子変異検査を実施し、化学療法歴を踏まえて患者を選択する。1日1回、空腹時に経口投与し、食事の1時間前から食後3時間までの服用を避ける。術後補助化学療法および他の抗悪性腫瘍薬との併用の有効性・安全性は未確立。"],["投与時の注意","治療初期は入院またはそれに準ずる管理下で、間質性肺疾患などの重篤な副作用を観察する。"]],
+      trials: {"EGFR変異別レジメン":"driver-positive.html#p-egfr","EGFRのまれな変異（Uncommon mutation）":"driver-positive.html#egfr-uncommon"},
+      label: "650168_4291030F1020_1_11",
+      version: "2025年7月 第4版"
+    },
+    {
+      name: "セリチニブ",
+      brand: "ジカディア",
+      en: "Ceritinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "ALK",
+      target: "ALK阻害薬",
+      mechanism: "ALK融合タンパクのチロシンキナーゼ活性を阻害する。",
+      regimens: [["ALK融合遺伝子陽性の切除不能な進行・再発非小細胞肺癌","承認された体外診断用医薬品または医療機器で融合遺伝子を確認する。錠剤を1日1回、食後に経口投与する。術後補助化学療法の有効性・安全性は未確立。"],["投与時の注意","治療初期は入院またはそれに準ずる管理下で、間質性肺疾患などの重篤な副作用を観察する。"]],
+      trials: {"ALK陽性肺癌の治療順序":"driver-positive.html#alk-sequence"},
+      label: "300242_4291044F1022_1_04",
+      version: "2026年3月 第3版"
+    },
+    {
+      name: "ラロトレクチニブ",
+      brand: "ヴァイトラックビ",
+      en: "Larotrectinib",
+      category: "分子標的薬",
+      diseases: "NSCLC",
+      keywords: "NTRK TRK",
+      target: "TRK阻害薬",
+      mechanism: "TRK融合タンパクのリン酸化と下流のシグナル伝達を阻害する。",
+      regimens: [["NTRK融合遺伝子陽性の進行・再発固形癌","承認された検査で融合遺伝子を確認し、試験対象のがん種を踏まえて他の治療も慎重に検討する。成人は1日2回経口投与する。手術の補助療法および他の抗悪性腫瘍薬との併用の有効性・安全性は未確立。"],["投与時の注意","内用液は原則としてカプセルの投与が難しい場合に使用する。剤形の切り替え時は患者の状態を慎重に観察する。"]],
+      trials: {"NTRK融合遺伝子陽性肺癌":"driver-positive.html#p-ntrk"},
+      label: "630004_4291071M1029_1_11",
+      version: "2026年8月 第11版"
+    },
+    {
+      name: "ノギテカン",
+      brand: "ハイカムチン",
+      en: "Nogitecan",
+      category: "細胞傷害性抗がん薬",
+      diseases: "SCLC",
+      keywords: "トポテカン Topotecan",
+      target: "トポイソメラーゼⅠ阻害薬",
+      mechanism: "DNAとⅠ型トポイソメラーゼの複合体を安定化し、DNAの断片化を引き起こす。",
+      regimens: [["小細胞肺癌","成人では通常、1日1回、5日間連日点滴静注し、少なくとも16日間休薬する。これを1コースとして繰り返す。"],["投与時の注意","重度の血液毒性に注意し、血液検査の推移を踏まえて次コースの投与量を調整する。クレアチニンクリアランス20～39 mL/minでは初回投与量を通常の半量とし、20 mL/min未満では十分な成績が得られていない。"]],
+      trials: {"進展型SCLC・二次治療以降":"sclc-ed.html#second-line","DeLLphi-304（対照群の選択肢）":"dll3-304.html#design"},
+      label: "530191_4240408A1022_1_02",
+      version: "2025年8月 第1版"
     }
   ];
   const categories = ["細胞傷害性抗がん薬","分子標的薬","免疫療法薬","ADC","血管新生阻害薬"];
@@ -600,6 +684,7 @@ const drugIndex = (() => {
   };
   function searchTerms(query) {
     return query.normalize('NFKC')
+      .replace(/\bFLAURA[\s‐‑–−-]*2\b/gi, 'FLAURA2')
       .replace(/MET[\s‐‑–−ー-]*(?:ex(?:on)?|エクソン)[\s‐‑–−ー-]*14(?:\s*(?:スキッピング|skipping))?/gi, 'METex14')
       .trim().split(/\s+/).map(normalize).filter(Boolean);
   }
@@ -615,7 +700,9 @@ const drugIndex = (() => {
       return terms.every(q => {
         if (diseases[code].includes(q) || aliases.includes(q)) return true;
         if (['pem','ptx','ami','s1','ts1','metex14','ici'].includes(q)) return false;
-        if (q === 'laura') return trials.includes(q);
+        if (['laura','flaura','flaura2'].includes(q)) {
+          return trials.some(t => t === q || t.startsWith(q + '('));
+        }
         return fields.concat(trials).some(f => f.includes(q));
       });
     });
