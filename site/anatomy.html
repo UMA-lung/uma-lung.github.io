@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -278,8 +278,11 @@ body {
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="clinical-handbook.css">
+<script defer src="clinical-handbook.js"></script>
 </head>
-<body>
+<body class="handbook">
 
 <div id="nav-placeholder"></div>
 <script>
@@ -317,14 +320,21 @@ fetch('/lungatlas/nav.html')
 </aside>
 
 <main class="main">
-  <div class="crumb"><a href="/lungatlas/index.html#anatomy">胸腔内解剖</a> › <span>肺の外科解剖</span></div>
+  <div class="crumb"><a href="/lungatlas/index.html#anatomy">肺の解剖</a> › <span>肺の外科解剖</span></div>
   <div class="updated">2026年6月24日更新</div>
   <h1 class="art-h1">肺の外科解剖</h1>
   <p class="art-sub">葉・区域・肺門構造・葉間裂 ― 術野を理解するための解剖学的基盤</p>
   <p class="lead">肺の区域解剖の理解は、<strong>肺葉切除・区域切除の安全な遂行と術前 CT 読影</strong>の基盤となる。区域の詳細な CT 画像やインタラクティブな図解は、質の高い外部サイトで参照できる。本ページでは、<strong>外科的文脈に絞った概説</strong>と、それらの外部リソースへの導線を提供する。</p>
 
+  <details class="toc"><summary>このページの内容</summary>
+    <a href="#lobes">肺葉と区域</a>
+    <a href="#external">外部リソース（図解）</a>
+    <a href="#hilum">肺門の外科解剖</a>
+    <a href="#fissures">葉間裂・肺靭帯</a>
+    <a href="#references">参考文献</a>
+  </details>
   <section id="lobes">
-    <h2 class="sec-h2">1. 肺葉と区域の概観</h2>
+    <h2 class="sec-h2"><span>1.</span> 肺葉と区域の概観</h2>
 
     <h3 class="sec-h3">肺葉の構成</h3>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">右肺は<strong>3葉（上葉・中葉・下葉）</strong>、左肺は<strong>2葉（上葉・下葉）</strong>からなる。左上葉の<strong>舌区（lingula）</strong>は右の中葉に相当する部位だが、解剖学的には上葉の一部である。葉を単位とした切除（肺葉切除）が、肺癌に対して長く標準術式とされてきた。</p>
@@ -384,7 +394,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="external">
-    <h2 class="sec-h2">2. 外部リソース（区域の詳細図・CT画像）</h2>
+    <h2 class="sec-h2"><span>2.</span> 外部リソース（区域の詳細図・CT画像）</h2>
     <div class="note-box">
       区域解剖の詳細な CT 画像・インタラクティブ図解は以下の外部サイトで参照できる。いずれも無料・高品質。
       <ul style="margin:6px 0 0;padding-left:20px;line-height:1.85">
@@ -396,7 +406,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="hilum">
-    <h2 class="sec-h2">3. 肺門の外科解剖</h2>
+    <h2 class="sec-h2"><span>3.</span> 肺門の外科解剖</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">肺門（hilum）は肺動脈・肺静脈・気管支・リンパ節が集合する領域で、肺葉切除・区域切除における血管・気管支処理の場である。右と左で主要構造の位置関係が異なるため、それぞれを別に理解する必要がある。</p>
 
     <h3 class="sec-h3">右肺門</h3>
@@ -411,7 +421,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="fissures">
-    <h2 class="sec-h2">4. 葉間裂・肺靭帯</h2>
+    <h2 class="sec-h2"><span>4.</span> 葉間裂・肺靭帯</h2>
 
     <h3 class="sec-h3">葉間裂（fissures）</h3>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">右は、<strong>斜裂（oblique fissure：上葉＋中葉／下葉）</strong>と<strong>水平裂（horizontal fissure：上葉／中葉）</strong>の2裂をもつ。左は<strong>斜裂（oblique fissure：上葉／下葉）の1裂のみ</strong>である。葉間裂の完成度（complete／incomplete fissure）は術式選択に影響する。不完全裂（incomplete fissure）では葉間の組織を切離する必要があり、<strong>fissureless technique</strong>（先に気管支・血管を処理してから葉間を分ける手法）が選択されることがある。</p>
@@ -422,7 +432,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="references">
-    <h2 class="sec-h2">5. 参考文献</h2>
+    <h2 class="sec-h2"><span>5.</span> 参考文献</h2>
     <div class="ref-list">
       <ol>
         <li>Mets O, Heineman D, Smithuis R. Lung Segments and Bronchi. Radiology Assistant. Amsterdam UMC / Alrijne Hospital. 2024. URL: <a href="https://radiologyassistant.nl/chest/lung-anatomy/lung-segments" target="_blank" rel="noopener">https://radiologyassistant.nl/chest/lung-anatomy/lung-segments</a></li>

@@ -221,7 +221,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .opening strong{font-variant-numeric:tabular-nums;font-weight:600;color:#183e30}
 .opening a{text-decoration-thickness:1px;text-decoration-color:#8ca398}
 @media(max-width:600px){.alt .main .opening p{font-size:15px!important}.alt .main .opening{margin-bottom:16px}}
-</style></head><body>
+</style><link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="clinical-handbook.css">
+<script defer src="clinical-handbook.js"></script>
+</head><body class="handbook">
 <div id="nav-placeholder"></div>
 <script>
 fetch('nav.html').then(response => {
@@ -864,11 +867,6 @@ let wrap=t.closest('.table-scroll')||t;wrap.classList.add('wide');wrap.after(mob
 all('.table-scroll').forEach(e=>{e.tabIndex=0});
 let back=mk('button','back','↑ 先頭へ');back.onclick=()=>d.defaultView.scrollTo(0,0);d.body.append(back);d.defaultView.addEventListener('scroll',()=>back.classList.toggle('show',d.defaultView.scrollY>650));
 
-const mark=()=>{let id=all('.sec-h2').filter(h=>h.getBoundingClientRect().top<140).pop()?.id;all('.sb-item').forEach(a=>a.classList.toggle('active',a.hash==='#'+id))};window.addEventListener('scroll',mark,{passive:true});mark()
-
-document.addEventListener('click', event => {
-  if (event.target.closest('.toc a')) q('.toc').open = false;
-});
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -278,8 +278,11 @@ body {
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="clinical-handbook.css">
+<script defer src="clinical-handbook.js"></script>
 </head>
-<body>
+<body class="handbook">
 
 <div id="nav-placeholder"></div>
 <script>
@@ -328,8 +331,20 @@ fetch('/lungatlas/nav.html')
   <p class="art-sub">肺癌手術における耐術能評価 ― 日本呼吸器外科学会2021 / ACCP 2013 / ERS/ESTS 2009</p>
   <p class="lead">肺癌患者は喫煙に関連した肺機能障害や動脈硬化性の心血管疾患を合併しやすく、術前の耐術能評価は完全切除と残存肺機能温存の両立、および周術期リスクの予測に不可欠である。本ページは、<strong>日本呼吸器外科学会2021・ACCP 2013・ERS/ESTS 2009</strong> の三ガイドラインを軸に、各検査が「何を測るか」という基礎から、スパイロメトリー・DLCO・PPO 算出・運動負荷試験・心血管評価・術前禁煙/呼吸リハビリまでのステップワイズ評価を整理する。なお、<strong>間質性肺炎合併肺癌の呼吸機能評価（日本GL 2021 CQ12-13）は本ページでは扱わず、別ページに分離する。</strong></p>
 
+  <details class="toc"><summary>このページの内容</summary>
+    <a href="#principles">評価の原則</a>
+    <a href="#algorithm">アルゴリズム全体像</a>
+    <a href="#spirometry">スパイロメトリー・DLCO</a>
+    <a href="#ppo">PPO の算出</a>
+    <a href="#risk">PPO リスク層別化</a>
+    <a href="#exercise">運動負荷試験</a>
+    <a href="#cardiac">心血管リスク評価</a>
+    <a href="#rehab">術前禁煙・呼吸リハビリ</a>
+    <a href="#comparison">三ガイドライン比較</a>
+    <a href="#references">参考文献</a>
+  </details>
   <section id="principles">
-    <h2 class="sec-h2">1. 評価の原則</h2>
+    <h2 class="sec-h2"><span>1.</span> 評価の原則</h2>
     <!-- 出典: 日本呼吸器外科学会『肺癌手術症例に対する術前呼吸機能評価のガイドライン』2021 CQ1, CQ2, CQ3。推奨度・エビデンスの質・合意率はPDF原文と照合済み。 -->
     <div class="info-box">
       <strong>年齢単独では手術を断念しない（CQ1）：</strong>年齢単独では肺癌根治術を断念する要因にはならない。高齢者であっても、心肺機能を含む耐術能評価を十分に行ったうえで総合的に評価・検討することが推奨される。
@@ -346,7 +361,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="algorithm">
-    <h2 class="sec-h2">2. 評価アルゴリズム全体像</h2>
+    <h2 class="sec-h2"><span>2.</span> 評価アルゴリズム全体像</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">日本GL 2021（図1）は、スパイロメトリーを起点に PPO 算出 → リスク層別化 → 運動負荷試験へと進むステップワイズアルゴリズムを示す。以下にその流れをテキスト分岐で再現する（将来 SVG 図に差し替え予定）。</p>
     <!-- TODO: 将来このテキスト分岐をSVG図に差し替える -->
     <!-- 注: 日本GL 2021 図1は閾値を「≧60%」「≧30%」で表記し、CQ6-8の推奨文は「>60%」「<60%」「<30%」を用いる。本ページはCQ本文の表記に揃えて「>60% / <60% / <30%」で記載している。 -->
@@ -408,7 +423,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="spirometry">
-    <h2 class="sec-h2">3. スパイロメトリーと DLCO</h2>
+    <h2 class="sec-h2"><span>3.</span> スパイロメトリーと DLCO</h2>
 
     <h3 class="sec-h3">3.5 呼吸機能検査の基礎</h3>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">評価アルゴリズムに入る前に、各検査が「何を測る検査か」を整理する。</p>
@@ -463,7 +478,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="ppo">
-    <h2 class="sec-h2">4. PPO の算出</h2>
+    <h2 class="sec-h2"><span>4.</span> PPO の算出</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">PPO FEV1 の算出は全例に推奨（推奨1／C／100%）。PPO DLCO はリスク因子あり例に推奨1、全例に推奨2である（日本GL 2021 CQ5）。</p>
     <div class="note-box" style="font-family:var(--mono);font-size:12px;line-height:1.9">
       【肺葉切除・区域切除（区域カウント法）】<br>
@@ -484,7 +499,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="risk">
-    <h2 class="sec-h2">5. PPO によるリスク層別化</h2>
+    <h2 class="sec-h2"><span>5.</span> PPO によるリスク層別化</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">PPO 値から周術期リスクを三段階に層別化し、次のステップを決定する。</p>
     <table class="surgery-table">
       <thead>
@@ -519,7 +534,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="exercise">
-    <h2 class="sec-h2">6. 運動負荷試験</h2>
+    <h2 class="sec-h2"><span>6.</span> 運動負荷試験</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">安静時の呼吸機能評価だけでは、耐術能の境界領域症例の判断が難しい。心肺運動負荷試験（CPET）と簡易型運動負荷試験は、心肺両機能を含む全身機能を動的に評価できるため、境界領域症例での追加情報として推奨される（日本GL 2021 CQ9、推奨1／C／86%）。</p>
 
     <h3 class="sec-h3">VO2max 三段階基準</h3>
@@ -552,7 +567,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="cardiac">
-    <h2 class="sec-h2">7. 心血管リスク評価</h2>
+    <h2 class="sec-h2"><span>7.</span> 心血管リスク評価</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">肺癌患者は喫煙による動脈硬化性疾患を合併しやすく、AHA/ACC ガイドライン（2014）に基づくステップワイズ評価が推奨される（日本GL 2021 CQ3）。肺切除症例には、肺切除術用に修正された <strong>ThRCRI（Thoracic Revised Cardiac Risk Index）</strong> の使用が推奨される。</p>
     <div class="flow" style="grid-template-columns:1fr">
       <div class="flow-step"><div class="flow-label">Step 1</div><div class="flow-title">緊急手術か否か</div><div class="flow-body">緊急を要する場合は、有する心血管合併症に応じた適切な監視・管理下に手術を行う。</div></div>
@@ -571,7 +586,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="rehab">
-    <h2 class="sec-h2">8. 術前禁煙・呼吸リハビリテーション</h2>
+    <h2 class="sec-h2"><span>8.</span> 術前禁煙・呼吸リハビリテーション</h2>
     <div class="info-box">
       <strong>禁煙（CQ14）：</strong>非小細胞肺癌の術前・術後の患者に対して、禁煙を行うよう推奨する。術前禁煙期間が長いほど術後呼吸器合併症の発生率が低い傾向があるが、最適な禁煙期間を一律に定めるエビデンスは現時点で不十分とされる。非燃焼・加熱式タバコ・電子タバコも、従来のタバコと同様に周術期の使用を控えるべきとされる。
       <div class="tag-row"><span class="tag green">推奨の強さ 1</span><span class="tag blue">エビデンス C</span><span class="tag amber">合意率 100%</span><span class="tag purple">日本GL 2021 CQ14</span></div>
@@ -584,7 +599,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="comparison">
-    <h2 class="sec-h2">9. 三ガイドライン比較</h2>
+    <h2 class="sec-h2"><span>9.</span> 三ガイドライン比較</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">三ガイドラインの主要な相違点を以下に整理する。</p>
     <table class="surgery-table">
       <thead>
@@ -610,7 +625,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="references">
-    <h2 class="sec-h2">10. 参考文献</h2>
+    <h2 class="sec-h2"><span>10.</span> 参考文献</h2>
     <div class="ref-list">
       <ol>
         <li>日本呼吸器外科学会ガイドライン検討委員会. 肺癌手術症例に対する術前呼吸機能評価のガイドライン. 2021年5月. CQ1–11、CQ14–15、図1、表3・4。</li>

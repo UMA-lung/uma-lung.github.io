@@ -1,0 +1,68 @@
+html.journal.alt.v1:has(.handbook),body.handbook{background:#fcfaf4!important;color:#232e29}
+html .handbook .layout{max-width:1080px;gap:clamp(22px,4vw,58px)}
+html .handbook .main .art-h1{font:600 clamp(32px,4vw,48px)/1.14 Georgia,serif!important;letter-spacing:-.035em;color:#133f34;border-bottom:3px double #53806c;padding-bottom:12px;margin:9px 0 17px}
+html .handbook .main .opening{border:none;padding:0}
+html .handbook .main .opening>p{line-height:1.82!important;margin:12px 0}
+html .handbook .main .lung-note{gap:12px;margin:0 0 16px}
+html .handbook .main .speech{border-radius:2px;background:#eaf0e6;padding:10px 14px;border:none}
+html .handbook .main .speech:before{border-right-color:#eaf0e6}
+html .handbook .sidebar{background:none!important}
+html .handbook .sidebar .sb-item{border:0!important;border-bottom:1px solid #d7dfd7!important;background:none!important;padding:11px 5px!important;border-radius:0!important}
+html .handbook .sidebar .sb-item[aria-current]{color:#12533c!important;font-weight:bold;box-shadow:inset 0 -2px #226b52}
+html .handbook .main .sec-h2{font:600 clamp(19px,2.2vw,24px)/1.45 "Hiragino Mincho ProN","Yu Mincho",serif!important;border:0!important;border-top:1px solid #729784!important;padding:13px 0 0!important;margin:28px 0 13px!important;color:#134d3c}
+html .handbook .sec-h2 span{font:italic 21px Georgia!important;color:#597462;margin-right:10px}
+html .handbook .main .toc{border-radius:0;background:none;border-block:1px solid #b5c6ba;padding:10px 0}
+html .handbook .main .comp-table{font-variant-numeric:tabular-nums;border-collapse:collapse;border-block:1px solid #416958!important}
+html .handbook .main .comp-table thead th{background:#e5ede4!important;color:#153d2e!important;border-bottom:1px solid #769784!important}
+html .handbook .main .comp-table tbody :is(td,th){border-color:#d0d9d1!important}
+html .handbook .main .comp-table tr:hover td{background:#eef3ea!important}
+html .handbook .main .refs li{padding:9px 0;border-bottom:1px solid #d9dfd8;line-height:1.65;overflow-wrap:anywhere}
+@media(max-width:600px){html .handbook .main .speech{padding:8px 10px}html .handbook .main .lung-note{gap:8px}}
+
+html .handbook .main{min-width:0}
+html .handbook .main .art-h1{font:600 clamp(26px,4vw,43px)/1.4 Georgia,"Yu Mincho",serif!important;letter-spacing:.01em}
+.staging .art-h1 br{display:none}.staging .art-h1 br+span{margin-left:.35em}
+html .handbook .main .lead{background:none;border:0;padding:0}
+.handbook .main{counter-reset:chapter}
+html .handbook .main .sec-h2{counter-increment:chapter;scroll-margin-top:68px}
+html .handbook.staging .main .sec-h2:before{content:counter(chapter,decimal-leading-zero);font:italic 20px Georgia;color:#577968;margin-right:12px;background:none;width:auto;height:auto;display:inline;position:static}
+html .handbook .main .comp-table :is(td,th){padding:8px 12px!important;line-height:1.55;text-align:left}
+html .handbook .main .comp-table tbody td[class*=stage-band]{width:14%;min-width:64px;color:#164a38!important;background:#edf1e8!important;border-left:0!important;font:600 16px Georgia!important}
+html .handbook .main .comp-table tbody tr:has(td[class*=stage-band]) td+td{background:transparent;font-variant-numeric:tabular-nums}
+html .handbook .main .comp-table:has(.stage-band-1){min-width:0!important}
+.handbook :is(.sf-wrap,.sf-cell,.sf-result,.sf-surv-block,.sf-sel-group select){border-radius:0;box-shadow:none;transform:none}
+.handbook select,.handbook summary{min-height:44px;cursor:pointer}
+.handbook .toc a{display:block;padding:10px}
+@media(max-width:600px){.handbook .sf-selects,.handbook .sf-surv-grid{display:grid;grid-template-columns:1fr}.handbook .sf-grid{grid-template-columns:repeat(3,1fr)}}
+@media print{.handbook .main .table-scroll{break-inside:auto}.handbook tr{break-inside:avoid}}
+
+.handbook .layout>.sidebar{overflow:auto;max-height:calc(100dvh - 56px)}
+.handbook .main .toc summary{padding:9px 0}
+.handbook .main .toc a{min-height:44px}
+.handbook .main .table-scroll{max-width:100%;overflow:auto}
+.handbook .main .surgery-table{width:100%;border-collapse:collapse;margin:0;font-variant-numeric:tabular-nums;border-block:1px solid #527664}
+.handbook .main .surgery-table :is(th,td){padding:9px 12px;font-size:14px;line-height:1.65;text-align:left;vertical-align:top;border:0;border-bottom:1px solid #d0d9d1;background:transparent}
+.handbook .main .surgery-table th{background:#e5ede4;color:#153d2e}
+.handbook .main .surgery-table td:first-child{color:#174d39;font-weight:600;background:#eef2e9}
+.handbook .main .surgery-table tr:hover td{background:#e4eee5}
+.handbook .main .flow{display:block;border-bottom:1px solid #bdcfc2}
+.handbook .flow-step{display:grid;grid-template-columns:5em 1fr;gap:3px 10px;padding:13px 0;background:none;border:0;border-radius:0;border-top:1px solid #bdcfc2}
+.handbook .flow-label{grid-row:1/3;color:#346450;font:italic 14px/1.7 Georgia,serif}
+.handbook .flow-title{font-size:16px;color:#163f33}
+.handbook .flow-body{grid-column:2;font-size:14px;line-height:1.8;margin:0}
+.handbook .ref-list{border:0;border-radius:0;background:none;padding:0;overflow-wrap:anywhere}
+.handbook .ref-list li{padding:9px 0;border-bottom:1px solid #d9dfd8}
+.handbook .sf-select{width:100%;max-width:100%;font-size:16px}
+.handbook .sf-sel-group{min-width:0}
+.handbook .sf-cell.sf-active{box-shadow:none;transform:none;text-decoration:underline}
+@media screen and (max-width:650px){
+ .handbook .main .surgery-table{min-width:490px}
+ .handbook .flow-step{display:block}
+ .handbook .sf-wrap{padding:12px}
+ .handbook .sf-selects{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+ html .handbook .main table:is(.comp-table,.surgery-table) :is(th,td){padding:4px!important;white-space:normal!important;overflow-wrap:anywhere;font-size:9pt!important}
+ .handbook .main .toc,.handbook .sidebar{display:none!important}
+ .handbook .main .table-scroll{overflow:visible;break-inside:auto}
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -278,8 +278,11 @@ body {
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="clinical-handbook.css">
+<script defer src="clinical-handbook.js"></script>
 </head>
-<body>
+<body class="handbook">
 
 <div id="nav-placeholder"></div>
 <script>
@@ -327,8 +330,17 @@ fetch('/lungatlas/nav.html')
   <p class="art-sub">外科を志す専攻医・若手向け。術前評価から術後管理までの基礎と手技の総論</p>
   <p class="lead">このページは、肺癌外科の<strong>手技と基礎の総論</strong>を扱う。術前呼吸機能評価、外科解剖、アプローチ・開胸、基本手技と術式、ドレーン・術後早期管理、術後合併症を、専攻医が術野で必要とする範囲で整理する。<strong>手術適応の判断、縮小手術（区域・楔状切除）の適応とエビデンス比較、リンパ節マップ、病期別の治療戦略は、本ページでは扱わず別ページに分離する。</strong>各セクションは現時点では大枠であり、本文は章ごとに段階的に充実させる。</p>
 
+  <details class="toc"><summary>このページの内容</summary>
+    <a href="#assessment">術前評価</a>
+    <a href="#anatomy">外科解剖</a>
+    <a href="#approach">アプローチ・開胸</a>
+    <a href="#procedures">基本手技と術式</a>
+    <a href="#drainage">ドレーン管理</a>
+    <a href="#postop">術後合併症</a>
+    <a href="#references">参考文献</a>
+  </details>
   <section id="assessment">
-    <h2 class="sec-h2">1. 術前評価（サマリ）</h2>
+    <h2 class="sec-h2"><span>1.</span> 術前評価（サマリ）</h2>
     <!-- 出典: 日本呼吸器外科学会『肺癌手術症例に対する術前呼吸機能評価のガイドライン』2021、図1, CQ1-11。ACCP 2013 (Brunelli, Chest 2013;143(5 Suppl):e166S-e190S, GL引用[3]) / ERS/ESTS 2009 (Brunelli, Eur Respir J 2009;34(1):17-41, GL引用[18])。数値はGL図1・CQ6-11と照合済み。 -->
     <p style="font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:6px">耐術能評価の目的は、<strong>完全切除と残存肺機能温存の両立、および周術期リスクの予測</strong>にある。評価は <strong>日本呼吸器外科学会2021・ACCP 2013・ERS/ESTS 2009</strong> の三ガイドラインを軸に進める。以下は評価の流れの要約で、数値・閾値の詳細は術前呼吸機能評価ページで扱う。</p>
     <div class="flow">
@@ -360,7 +372,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="anatomy">
-    <h2 class="sec-h2">2. 外科解剖</h2>
+    <h2 class="sec-h2"><span>2.</span> 外科解剖</h2>
     <!-- 出典: Shields' General Thoracic Surgery, 8th ed Ch.8 Surgical Anatomy of the Lungs, Ch.28 Technical Aspects of Lobectomy, Ch.39 Management of Air Leaks。 -->
     <p style="font-size:13px;color:var(--text2);line-height:1.75">本ページでは、<strong>術野で必要な範囲の解剖</strong>に絞る。すなわち、葉・区域の概観、肺門での肺動脈・肺静脈・気管支の位置関係、葉間裂、肺靭帯など、肺門展開と血管・気管支処理に直結する構造を扱う。系統的・詳細な解剖は将来の別ページで扱う。</p>
 
@@ -378,7 +390,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="approach">
-    <h2 class="sec-h2">3. アプローチ・体位・開胸</h2>
+    <h2 class="sec-h2"><span>3.</span> アプローチ・体位・開胸</h2>
     <!-- 出典: Shields' General Thoracic Surgery, 8th ed Ch.27 Thoracic Incisions, Ch.33 Robotic-Assisted Surgery, Ch.34 VATS, Ch.35 Uniportal VATS Lobectomy。要確認：ロボット支援の国内保険適用・施設基準。 -->
     <p style="font-size:13px;color:var(--text2);line-height:1.75">肺切除のアプローチには開胸・鏡視下・ロボット支援があり、皮切や切離する筋層、肋間、体位が異なる。ここでは種類の網羅を目的とし、優劣の比較は最小限にとどめる。</p>
     <table class="surgery-table">
@@ -431,7 +443,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="procedures">
-    <h2 class="sec-h2">4. 基本手技と術式</h2>
+    <h2 class="sec-h2"><span>4.</span> 基本手技と術式</h2>
     <!-- 出典: Shield's General Thoracic Surgery, 8th ed Ch.28 Technical Aspects of Lobectomy（肺門剥離による肺葉切除）, Ch.29 Pneumonectomy and Its Modifications（一側肺全切除＝空となる胸腔）, Ch.30 Sleeve Lobectomy（主気管支＋葉気管支の環状切除・肺全摘の代替）, Ch.32 Segmentectomy and Lesser Pulmonary Resections（区域＝解剖学的縮小切除／楔状＝非解剖学的、辺縁的心肺機能・小型末梢・GGO・転移）。術式の種類と概念の骨子をShieldsで照合済み。手順の具体ステップは未記載。 -->
     <p style="font-size:13px;color:var(--text2);line-height:1.75">切除は、肺の解剖単位に沿って行う<strong>解剖学的切除</strong>（肺葉切除・区域切除・袖状切除・肺全摘）と、解剖単位に依らない<strong>非解剖学的切除</strong>（楔状切除）に大別される。ここでは各術式の<strong>種類と概念</strong>を総論として示す。具体的な手順のステップ、および縮小手術の適応の優劣・エビデンス比較は本ページでは扱わない。</p>
     <table class="surgery-table">
@@ -475,7 +487,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="drainage">
-    <h2 class="sec-h2">5. ドレーン・術後早期管理</h2>
+    <h2 class="sec-h2"><span>5.</span> ドレーン・術後早期管理</h2>
     <!-- 出典: Shields' General Thoracic Surgery, 8th ed Ch.40 General Principles of Postoperative Care（Table 40.1）、Ch.39 Management of Air Leaks。 -->
     <p style="font-size:13px;color:var(--text2);line-height:1.75">肺切除後は胸腔ドレーンを留置し、排液・air leak・肺の再膨張を管理する。本数・位置・吸引圧、air leak評価、抜去基準、術後早期離床が早期管理の骨子となる。</p>
     <div class="flow">
@@ -503,7 +515,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="postop">
-    <h2 class="sec-h2">6. 術後合併症</h2>
+    <h2 class="sec-h2"><span>6.</span> 術後合併症</h2>
     <!-- 出典: Shield's General Thoracic Surgery, 8th ed Ch.42 Complications of Thoracic Surgical Procedures, Ch.40 Table 40.1（肺瘻/遷延air leak・心房性不整脈・無気肺/肺炎の頻度）。骨子をShieldsで照合済み。 -->
     <div class="flow">
       <div class="flow-step">
@@ -532,7 +544,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="references">
-    <h2 class="sec-h2">7. 参考文献</h2>
+    <h2 class="sec-h2"><span>7.</span> 参考文献</h2>
     <div class="ref-list">
       <ol>
         <li>Shields' General Thoracic Surgery, 8th ed. Wolters Kluwer, 2019. ISBN: 9781451195224. Ch.8（外科解剖）, Ch.27（開胸・体位）, Ch.28–30・32（肺葉・肺全摘・袖状・区域・楔状切除）, Ch.33-35（ロボット・VATS・uniportal VATS）, Ch.39（air leak管理・遷延air leakの定義）, Ch.40・42（術後管理・合併症）。</li>

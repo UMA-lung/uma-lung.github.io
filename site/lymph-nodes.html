@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -278,8 +278,11 @@ body {
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="clinical-handbook.css">
+<script defer src="clinical-handbook.js"></script>
 </head>
-<body>
+<body class="handbook">
 
 <div id="nav-placeholder"></div>
 <script>
@@ -323,8 +326,15 @@ fetch('/lungatlas/nav.html')
   <p class="art-sub">肺癌 TNM 病期分類における N 因子の解剖学的基盤（IASLC 2009）</p>
   <p class="lead">IASLCリンパ節マップは、肺癌の<strong>病期分類・手術郭清・放射線治療計画</strong>を結ぶ共通言語であり、リンパ節の所在を統一された番号と境界で記述する。2009年に Rusch らが提案した統一マップは、それ以前の日本（Naruke）マップと MD-ATS マップの間にあった<strong>命名上の不一致を解消</strong>し、ステーション番号とゾーン区分を国際的に標準化した。本ページでは、ゾーンとステーションの一覧、N分類との対応、外科的含意の概論を順に整理する。</p>
 
+  <details class="toc"><summary>このページの内容</summary>
+    <a href="#zones">ゾーンとステーション</a>
+    <a href="#n-classification">N分類との対応</a>
+    <a href="#surgical-implication">外科的含意</a>
+    <a href="#external-map">外部図リンク</a>
+    <a href="#references">参考文献</a>
+  </details>
   <section id="zones">
-    <h2 class="sec-h2">1. ゾーンとステーション一覧</h2>
+    <h2 class="sec-h2"><span>1.</span> ゾーンとステーション一覧</h2>
     <!-- 出典: Rusch VW, Asamura H, Watanabe H, Giroux DJ, Rami-Porta R, Goldstraw P; Members of IASLC Staging Committee. The IASLC Lung Cancer Staging Project: a proposal for a new international lymph node map in the forthcoming seventh edition of the TNM classification for lung cancer. J Thorac Oncol 2009;4(5):568-577. PMID:19357537 / DOI:10.1097/JTO.0b013e3181a0d82e。表データはChat側で原典に基づき確認済み。 -->
     <p style="font-size:13px;color:var(--text2);line-height:1.75">IASLC マップは<strong>14ステーションを7ゾーン</strong>に分類する。各ステーションは解剖学的境界で定義され、CT・術中所見・病理標本に一貫して適用する。</p>
     <table class="surgery-table">
@@ -445,7 +455,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="n-classification">
-    <h2 class="sec-h2">2. N分類との対応</h2>
+    <h2 class="sec-h2"><span>2.</span> N分類との対応</h2>
     <!-- 出典: Rusch VW et al. J Thorac Oncol 2009;4(5):568-577（N1/N2/N3とステーション・ゾーンの対応）。N記述子はTNM分類に準拠。 -->
     <p style="font-size:13px;color:var(--text2);line-height:1.75">ステーション番号とゾーンは TNM 分類の N 記述子に直接対応する。<strong>同側縦隔（N2）と対側縦隔・鎖骨上（N3）の区別</strong>が治療方針決定に直結する。</p>
     <table class="surgery-table">
@@ -483,7 +493,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="surgical-implication">
-    <h2 class="sec-h2">3. 外科的含意</h2>
+    <h2 class="sec-h2"><span>3.</span> 外科的含意</h2>
     <p style="font-size:13px;color:var(--text2);line-height:1.75">リンパ節マップは、郭清・サンプリングの範囲を記述し、病理での病期確定（pN）を支える枠組みとなる。以下に概論を示す（郭清範囲の詳細・エビデンスは別ページで扱う）。</p>
     <ul style="font-size:13px;color:var(--text2);line-height:1.85;margin:8px 0 4px;padding-left:20px">
       <li>系統的リンパ節郭清（systematic nodal dissection: SND）では、切除肺葉に応じた縦隔ステーション（ゾーン）を <strong>en bloc</strong> で郭清する。</li>
@@ -498,7 +508,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="external-map">
-    <h2 class="sec-h2">4. 外部図へのリンク</h2>
+    <h2 class="sec-h2"><span>4.</span> 外部図へのリンク</h2>
     <div class="note-box">
       IASLCリンパ節マップの図解は以下の外部リソースを参照（本サイトは将来独自図を追加予定）：
       <ul style="margin:6px 0 0;padding-left:20px;line-height:1.85">
@@ -512,7 +522,7 @@ fetch('/lungatlas/nav.html')
   </section>
 
   <section id="references">
-    <h2 class="sec-h2">5. 参考文献</h2>
+    <h2 class="sec-h2"><span>5.</span> 参考文献</h2>
     <div class="ref-list">
       <ol>
         <li>Rusch VW, Asamura H, Watanabe H, Giroux DJ, Rami-Porta R, Goldstraw P; Members of IASLC Staging Committee. The IASLC Lung Cancer Staging Project: a proposal for a new international lymph node map in the forthcoming seventh edition of the TNM classification for lung cancer. J Thorac Oncol. 2009;4(5):568–577. DOI: <a href="https://doi.org/10.1097/JTO.0b013e3181a0d82e" target="_blank" rel="noopener">10.1097/JTO.0b013e3181a0d82e</a> | <a href="https://pubmed.ncbi.nlm.nih.gov/19357537/" target="_blank" rel="noopener">PubMed (PMID: 19357537)</a></li>

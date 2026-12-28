@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -160,8 +160,40 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); font
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="clinical-handbook.css">
+<script defer src="clinical-handbook.js"></script>
+
+<style>
+html .handbook.ppo .layout{max-width:1260px;gap:3vw}
+html .handbook.ppo .main{max-width:1000px}
+html .handbook.ppo .main .art-h1{font:600 clamp(24px,3vw,35px)/1.4 system-ui,sans-serif!important}
+.ppo .tool-grid{grid-template-columns:minmax(0,1fr) 300px;gap:24px}
+.ppo .result-col{position:sticky;top:68px;min-width:0}
+.ppo .result-sticky{position:static}
+.ppo .result-card,.ppo .lung-panel{background:#fffefa;border-radius:6px;box-shadow:none}
+.ppo .lung-title,.ppo .input-label,.ppo .ppo-label,.ppo .result-empty{font-size:14px;color:#304b40}
+.ppo .input-field{width:100%;min-width:0;background:white;font-size:16px}
+.ppo .input-group,.ppo .lung-panel{min-width:0}
+.ppo .input-group{justify-content:space-between}
+.ppo :is(button,.lobe-toggle,.seg-chip,.input-field){min-height:44px;border-radius:5px}
+.ppo .method-btn{padding-inline:16px;font-size:14px}
+.ppo .method-btn.active{background:#175640;color:white;box-shadow:none;text-decoration:underline;text-underline-offset:4px}
+.ppo .seg-area{padding:6px 0 12px;gap:6px}
+.ppo .seg-chip{min-width:44px;justify-content:center;font-size:14px}
+.ppo .seg-chip.sel{background:#18563f;color:white;font-weight:bold;text-decoration:underline}
+.ppo .ppo-val{font-size:19px;font-variant-numeric:tabular-nums}
+.ppo .result-card-head,.ppo .lobe-name{font-size:15px}
+.ppo .result-caption,.ppo .risk-banner,.ppo .pneu-btn{font-size:13px}
+.ppo .seg-chip:focus-visible{outline:3px solid #26785b;outline-offset:2px}
+@media(max-width:1120px),print{
+ .ppo .tool-grid{grid-template-columns:minmax(0,1fr)}
+ .ppo .result-col{position:static}
+}
+@media(max-width:580px){.ppo .input-grid,.ppo .lung-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
-<body>
+<body class="handbook ppo">
 
 <div id="nav-placeholder"></div>
 <script>
@@ -202,6 +234,11 @@ fetch('/lungatlas/nav.html')
   <p class="art-sub">区域カウント法による PPO FEV1・PPO DLCO の概算</p>
   <p class="lead">区域カウント法（segment counting method）を用いた PPO（predicted postoperative）呼吸機能の概算ツール。日本呼吸器外科学会GL 2021（CQ5）に記載された算出式を使用する。<strong>教育・概算用であり、臨床判断の代替ではない。</strong>詳細な評価や境界領域症例は<a href="/lungatlas/preop-pulmonary.html" style="color:var(--green-dark)">術前呼吸機能評価ページ</a>を参照のこと。</p>
 
+  <details class="toc"><summary>このページの内容</summary>
+    <a href="#calculator">計算ツール</a>
+    <a href="#caveats">計算方法の注意</a>
+    <a href="#references">参考文献</a>
+  </details>
   <section id="calculator">
     <h2 class="sec-h2">計算ツール</h2>
 

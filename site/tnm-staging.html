@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja" class="journal alt v1">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -195,8 +195,11 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
   <link rel="stylesheet" href="/lungatlas/mobile.css">
   <script src="/lungatlas/mobile.js" defer></script>
   <link rel="stylesheet" href="/lungatlas/article-journal.css">
+<link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="clinical-handbook.css">
+<script defer src="clinical-handbook.js"></script>
 </head>
-<body>
+<body class="handbook staging">
 
 <div id="nav-placeholder"></div>
 <script>
@@ -234,11 +237,22 @@ fetch('/lungatlas/nav.html')
   <main class="main">
     <div class="crumb"><a href="/lungatlas/index.html#basics">疫学・病期分類</a> › <span>TNM分類 第9版</span></div>
     <div class="updated">最終更新 2026年7月 — IASLC第9版原著論文・肺癌取扱い規約第9版 基準</div>
-    <h1 class="art-h1">肺癌 TNM分類<br>第9版</h1>
+    <h1 class="art-h1">肺癌 TNM分類<br><span>第9版</span></h1>
     <p class="lead">第9版TNM病期分類（ステージグルーピング・T/N/M記述子）を、IASLC原著論文と肺癌取扱い規約第9版に基づき整理する。第9版のT/N/M記述子提案論文はいずれもNSCLCを解析対象としており、SCLCへの適用範囲については本ページ内で個別に注記する。</p>
 
     <!-- ① ステージグルーピング -->
-    <h2 class="sec-h2" id="stage-groups">ステージグルーピング（第9版）</h2>
+    <details class="toc"><summary>このページの内容</summary>
+    <a href="#stage-groups">ステージグルーピング</a>
+    <a href="#stage-finder">病期早見表</a>
+    <a href="#t-descriptor">T分類</a>
+    <a href="#n-descriptor">N分類（N2細分化）</a>
+    <a href="#m-descriptor">M分類（M1c細分化）</a>
+    <a href="#database">データベース概要</a>
+    <a href="#changes-from-8th">第8版からの変更点</a>
+    <a href="#sclc">SCLCへの適用</a>
+    <a href="#references">出典・参考文献</a>
+  </details>
+  <h2 class="sec-h2" id="stage-groups">ステージグルーピング（第9版）</h2>
     <!-- 出典: Rami-Porta R, et al. J Thorac Oncol. 2024;19(7):1007-1027. PMID: 38447919 -->
 
     <table class="comp-table">
