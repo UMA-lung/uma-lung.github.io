@@ -133,8 +133,37 @@ input[type=range]{accent-color:#a7e2d0;width:clamp(120px,18vw,260px);cursor:poin
 
 </style>
 <style>.info{margin:16px 0}.info>summary{cursor:pointer;color:var(--green-dark);padding:10px 0;font-weight:600}.stage:focus-within canvas:focus-visible{outline:2px solid #9cebd6;outline-offset:-3px}@media(max-width:680px){.bar{flex-wrap:nowrap}.bar .ctrl{width:auto}.side-switch{margin:0}.side-switch label{padding-inline:9px}.bar .brand{font-size:17px}}</style>
+<style>
+body.atlas{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;background:#f4f7f5;color:#173a32}
+.atlas .head h1{font-family:inherit;letter-spacing:-.04em;color:#104c3e;font-weight:750}
+.atlas .stage{border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #113c3520}
+.atlas .panel{grid-template-columns:minmax(0,1fr) 290px}
+.atlas .stage aside,.atlas .stage .bar,.atlas .stage .nodebar{background:#142f35}
+.atlas .stage label{cursor:pointer}
+.atlas .layers label,.atlas .side-switch label,.atlas .cluster>label{border-radius:12px;min-height:44px;padding:7px;display:flex;align-items:center}
+.atlas .layers label:has(:checked){background:#24494b}
+.atlas .drawer{display:none}
+@media(max-width:890px){
+.atlas .stage #view{order:0;height:clamp(300px,52dvh,600px)}
+.atlas .stage .bar{order:1;padding:8px 12px}
+.atlas .stage .bottom{order:2}
+.atlas .stage .drawer{display:block;order:3;margin:8px 12px;min-height:44px;background:#d2efe4;color:#114c40;border:0;border-radius:12px;font-weight:700}
+.atlas .stage .nodebar{order:4}
+.atlas .stage aside{order:5}
+.atlas .stage aside{display:contents}
+.atlas .stage #read{order:1;padding:10px 14px;background:#142f35;overflow-wrap:anywhere}
+.atlas .stage .bar{flex-wrap:wrap}
+.atlas .stage .layers,.atlas .stage .side,.atlas .stage #clear{order:5;margin:0 14px 12px}
+.atlas .stage #clear{min-height:44px}
+.atlas .stage:not(.expanded) :is(.nodebar,.layers,.side,#clear){display:none}
+.atlas .drawer::after{content:'＋';margin-left:12px}
+.atlas .drawer[aria-expanded=true]::after{content:'−'}
+.atlas .stage .row button{min-height:40px;min-width:40px}
+.atlas .stage .cluster{min-width:0}
+}
+</style>
 </head>
-<body>
+<body class="atlas">
 <div id="nav-placeholder"></div>
 <script>
 if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(text=>{
@@ -156,7 +185,8 @@ if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(
       <path d="M18 23q3 4 6 0" stroke="#fff" stroke-width="1.4" stroke-linecap="round" fill="none"/>
     </svg> 肺と縦隔 <small>THORAX</small></div><div class="ctrl">
 <div class="side-switch" role="group" aria-label="左右の肺"><label><input id="showR" type="checkbox" checked>右肺</label><label><input id="showL" type="checkbox" checked>左肺</label></div></div></div>
-<div class="nodebar">
+<button type="button" class="drawer" aria-expanded="false" aria-controls="structureOptions layerOptions rightSegments leftSegments clear">表示設定</button>
+<div class="nodebar" id="structureOptions">
 <div class="cluster"><label class="red"><input id="paOn" type="checkbox" checked>肺動脈</label><label class="blue"><input id="pvOn" type="checkbox" checked>肺静脈・左房</label><label><input id="airwayOn" type="checkbox" checked>気管支</label></div>
 <div class="cluster"><label class="lymph"><input type="checkbox" id="nodesOn" aria-controls="nodeOptions">リンパ節</label><div id="nodeOptions" hidden><label class="zoneSwitch"><input type="checkbox" id="guideOn" checked>領域ガイド</label><label class="fat"><input type="checkbox" id="fatOn" checked>周囲脂肪</label><div class="nodeFilter" role="group" aria-label="リンパ節の表示対象"><select id="lnSide" aria-label="リンパ節の左右"><option value="">左右</option><option value="R">右</option><option value="L">左</option></select><select id="lnArea" aria-label="リンパ節の部位"><option value="">全部位</option><option value="M">縦隔</option><option value="H">肺門・肺内</option></select><select id="lnNumber" aria-label="リンパ節の番号" hidden></select></div></div></div>
 </div><div class="panel"><div id="view">
@@ -164,12 +194,23 @@ if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(
 <canvas id="zoneCanvas" hidden aria-hidden="true"></canvas><div id="zoneNote" hidden aria-live="polite"><strong id="zoneTitle"></strong><span id="zoneLegend"></span><div id="zoneText"></div></div>
 <div id="anchor" hidden></div><div id="hint" hidden></div>
 </div>
-<aside aria-label="縦隔の表示と気管支の選択"><div class="layers"><label><input type="checkbox" id="sac" checked>心嚢</label><label><input type="checkbox" id="vessels" checked>大血管</label><label><input type="checkbox" id="esophagus" checked>食道</label><label title="迷走神経・横隔神経・反回神経"><input type="checkbox" id="nerves" checked>神経</label><label><input type="checkbox" id="domeOn">横隔膜</label><label><input type="checkbox" id="pleura" checked>縦隔胸膜</label><label><input type="checkbox" id="ligamentOn" checked>肺靱帯</label></div><div id="read"  aria-live="polite"><strong id="focusName">肺と縦隔を観察する</strong><div id="trail">構造を選ぶと名称を、区域支を選ぶと亜区域支を表示します。</div><div id="subs" class="row" hidden></div></div>
+<aside aria-label="縦隔の表示と気管支の選択"><div class="layers" id="layerOptions"><label><input type="checkbox" id="sac" checked>心嚢</label><label><input type="checkbox" id="vessels" checked>大血管</label><label><input type="checkbox" id="esophagus" checked>食道</label><label title="迷走神経・横隔神経・反回神経"><input type="checkbox" id="nerves" checked>神経</label><label><input type="checkbox" id="domeOn">横隔膜</label><label><input type="checkbox" id="pleura" checked>縦隔胸膜</label><label><input type="checkbox" id="ligamentOn" checked>肺靱帯</label></div><div id="read"  aria-live="polite"><strong id="focusName">肺と縦隔を観察する</strong><div id="trail">構造を選ぶと名称を、区域支を選ぶと亜区域支を表示します。</div><div id="subs" class="row" hidden></div></div>
 <div class="side" id="rightSegments"><div class="side-title">右肺<small class="micro">RIGHT</small></div></div>
 <div class="side" id="leftSegments"><div class="side-title">左肺<small class="micro">LEFT</small></div></div>
 <button id="clear">選択を解除</button></aside></div>
 <div class="bottom"><label>肺の濃さ<input type="range" min="0" max="100" value="30" id="opacity"><output id="amount">30%</output></label><span>ドラッグで回転　·　スクロールまたはピンチで拡大　·　右ドラッグで移動</span></div>
 </section>
+<script>
+{
+  const stage = document.getElementById('right');
+  const drawer = stage.querySelector('.drawer');
+  drawer.addEventListener('click', () => {
+    const open = stage.classList.toggle('expanded');
+    drawer.setAttribute('aria-expanded', String(open));
+    drawer.textContent = open ? '表示設定を閉じる' : '表示設定';
+  });
+}
+</script>
 <p class="credit">この3DモデルはAstraを使って生成しました。教育用の模式図で、手術計画には使用できません。</p>
 <details class="info"><summary>使い方と主な参考文献</summary>
 <div class="notes">
