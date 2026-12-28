@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EGFR変異陽性肺癌の新たな治療戦略 — LungAtlas</title>
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.main .unit{white-space:nowrap}
+.alt .main .art-h1{line-height:1.35}
+.main .related{display:flex;flex-wrap:wrap;gap:0 1.25em;padding:0 0 10px}
+.main .related a{display:inline-block;font-weight:600;padding:6px 0}
+.main .points{padding-left:1.25em;margin:.6em 0 1em;list-style:disc}
+.main .points li{line-height:1.8;margin:.5em 0}
+.main .points strong,.main .points li::marker{color:#16553d}
+.main .stage{margin:1em 0;border-block:1px solid var(--border)}
+.main .stage div{display:grid;grid-template-columns:9em 1fr;gap:1em;padding:12px 0}
+.main .stage div+div{border-top:1px solid var(--border)}
+.main .stage dt{font-weight:600;color:#16553d}
+.main .stage dd{margin:0}
+.main .refs a{display:inline;margin:0}
+.main .refs{line-height:1.75}
+.main h2,.main h3{scroll-margin-top:72px}
+@media(max-width:600px){
+.alt .main .art-h1{font-size:25px}
+.main .stage div{display:block}
+.main .stage dt{margin-bottom:4px}
+.main .related{gap:0 1em}
+.main .related a{padding:10px 0}
+}
+@media print{
+.alt .main .toc,.alt .sidebar,.main .related,#nav-placeholder{display:none!important}
+.main li,.stage,.main p{break-inside:avoid}
+.main :is(h1,h2,h3),.main .refs{break-after:avoid}
+.alt .main .sec-h2{margin-top:18px}
+.alt .main :is(p,li,dt,dd){font-size:10pt!important;line-height:1.55!important}
+}
+</style>
+<style>
+.main .refs li{margin:.65em 0;overflow-wrap:anywhere}
+.main sup{font:500 11px var(--mono);white-space:nowrap}
+.main sup a{text-decoration:none}
+.main .route{margin:1.3em 0 1.6em;break-inside:avoid}
+.route figcaption{text-align:center;color:#154e39;font-weight:600;border-block:1px solid #89a995;padding:10px;background:#edf3ea}
+.route .paths{display:flex;align-items:stretch}
+.route .paths>div{flex:1;min-width:0;text-align:center;padding:0 12px 12px;border-bottom:1px solid #b0c4b6}
+.route .paths>div+div{border-left:1px solid var(--border)}
+.route .paths>div::before{content:"↓";display:block;color:#467b62;padding:6px 0}
+.route strong,.route span,.route a{display:block}
+.route strong{color:#16553d}
+.route span{font-size:14px;line-height:1.6;margin:6px 0 10px}
+.route a{font-size:14px;padding:5px 0;text-underline-offset:4px}
+.main .comp-table{min-width:0;border-collapse:collapse;width:100%}
+.main .comp-table :is(td,th){white-space:normal;overflow-wrap:anywhere}
+.main .comp-table th:first-child{width:27%}
+.main .stage div{break-inside:avoid}
+.main [id]{scroll-margin-top:80px}
+.main .related{margin:12px 0}
+.main .related a{font-size:14px}
+.main .moa-link{display:inline-block;border-left:2px solid #66957d;padding:5px 12px}
+@media(max-width:600px){
+ .route .paths{display:block}
+ .route .paths>div{position:relative;text-align:left;padding:12px 0 10px 24px}
+ .route .paths>div::before{position:absolute;left:1px;top:6px;content:"↳"}
+ .route .paths>div+div{border-left:none}
+ .route span{margin:3px 0}
+ .route a{display:inline-block;margin-right:12px;padding:8px 0}
+ .main .comp-table th:first-child{width:30%}
+}
+@page{size:A4;margin:13mm}
+@media print{
+ .main .stage{break-inside:auto}
+ .main .refs li,.main tr{break-inside:avoid}
+ .alt .main .refs li{font-size:9pt!important;line-height:1.4!important}
+ .main .route :is(span,a){font-size:9pt}
+ .main .route a{padding:1px}
+}
+.route .fork{text-align:center;padding:8px;color:#154e39;font-weight:600;border-bottom:1px solid #89a995;background:#f2f5ee}
+@media(max-width:600px){#next-treatment a{padding:11px 0}}
+@media print{.comp-table tr{break-inside:avoid}}
+.bibliography>summary{cursor:pointer;color:var(--green-dark);font-weight:600;padding:12px 0;border-bottom:1px solid var(--border)}
+.bibliography[open] .when-closed,.bibliography:not([open]) .when-open{display:none}
+.bibliography li:target{background:#edf3ea}
+@media print{.bibliography>summary{display:none}}
+.main .trial-index{margin:14px 0 18px;table-layout:fixed}
+.main .trial-index th:first-child{width:31%}
+.main .trial-index th a{display:block;text-underline-offset:4px}
+.main .trial-index small{display:block;font-size:13px;font-weight:400;color:#505c55;margin-top:5px}
+.main .trial-index td strong{display:block;color:var(--green-dark);margin-bottom:4px}
+.main .trial-index tr{break-inside:avoid}
+.main .related a{min-height:44px;display:inline-flex;align-items:center}
+.main .trial-index th,.main .trial-index td{vertical-align:top;text-align:left;padding:12px}
+@media screen and (max-width:600px){
+.main .trial-index,.main .trial-index tbody,.main .trial-index tr,.main .trial-index th:first-child,.main .trial-index td{display:block;width:100%;box-sizing:border-box}
+.main .trial-index thead{display:none}
+.main .trial-index th:first-child{border-top:1px solid #9ab4a3;background:#eef4ef;padding:0 10px;line-height:1.5}
+.main .trial-index th a{display:inline-flex;align-items:center;min-height:44px}
+.main .trial-index small{display:inline;margin-left:10px}
+.main .trial-index td{padding:10px 10px 16px}
+}
+</style></head><body>
+<div id="nav-placeholder"><a href="pharmacotherapy.html">LungAtlas　薬物療法</a></div>
+<script>
+if (location.protocol !== 'file:') fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+  <aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#met">01　MET増幅・高発現</a><a class="sb-item" href="#continue-osi">02　既承認薬を用いた新たな治療戦略</a><a class="sb-item" href="#bispecific">03　二重特異性抗体</a><a class="sb-item" href="#adc">04　抗体薬物複合体</a><a class="sb-item" href="#refs">05　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="driver-positive.html#p-egfr">EGFR変異陽性</a></div>
+<h1 class="art-h1">EGFR変異陽性肺癌の新たな治療戦略</h1>
+<div class="opening"><p>オシメルチニブ（Osi）投与中の増悪後に、MET増幅を確認して併用薬を選ぶ試験と、耐性機序を限定せずにOsiを続ける意義を調べた試験がある。抗体薬物複合体では、白金製剤をすでに使ったかどうかで、参照する試験が変わる。</p>
+<p class="fine">国内承認は2026年12月時点。EGFR変異陽性の進行・再発非小細胞肺癌で、EGFRチロシンキナーゼ阻害薬（EGFR-TKI）後の治療を検討した10試験を掲載。試験名から各論を開ける。治験の募集状況は示していない。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#met">01　MET増幅・高発現</a><a class="sb-item" href="#continue-osi">02　既承認薬を用いた新たな治療戦略</a><a class="sb-item" href="#bispecific">03　二重特異性抗体</a><a class="sb-item" href="#adc">04　抗体薬物複合体</a><a class="sb-item" href="#refs">05　参考文献</a></details>
+<nav class="related"><a href="egfr-firstline.html">EGFR一次治療</a><a href="egfr-resistance.html">EGFR-TKI耐性後治療</a><a href="driver-positive.html#p-egfr">変異別の治療</a></nav><h2 class="sec-h2" id="met"><span aria-hidden="true">01</span> MET増幅・高発現</h2><p>MET遺伝子の増幅はFISHで、MET蛋白の発現は免疫組織化学染色で評価する。SAVANNAHでは、増幅がなくても蛋白の高発現で主要解析の対象になり得た。</p><table class="comp-table trial-index"><thead><tr><th scope="col">試験名・相</th><th scope="col">対象・治療と主な結果</th></tr></thead><tbody><tr><th scope="row"><a href="egfr-resistance-insight-2.html">INSIGHT 2</a><small>第Ⅱ相</small></th><td><strong>テポチニブ（Tep）＋Osi</strong>一次Osi後に中央FISHでMET増幅を確認した併用群98例で、独立判定による確認奏効率（ORR）は50.0%。<sup>[<a href="#ref-1">1</a>]</sup></td></tr>
+<tr><th scope="row"><a href="egfr-resistance-savannah.html">SAVANNAH</a><small>第Ⅱ相</small></th><td><strong>サボリチニブ（Savo）＋Osi</strong>一次Osi後、変更後のMET高発現または増幅の基準を満たした主要解析80例で、担当医判定のORRは56.3%。INSIGHT 2とは選択基準も判定者も異なる。<sup>[<a href="#ref-2">2</a>]</sup></td></tr>
+<tr><th scope="row"><a href="egfr-resistance-sachi.html">SACHI</a><small>第Ⅲ相</small></th><td><strong>Savo＋Osi と白金製剤＋ペメトレキセド（PEM）</strong>中国のMET増幅例を対象に、第3世代EGFR-TKI未使用例、次いで全割付例で無増悪生存期間（PFS）の延長を確認した。全例が一次Osi後ではない。<sup>[<a href="#ref-3">3</a>]</sup></td></tr>
+</tbody></table><p><strong>国内適応</strong>　Tepの対象はMETエクソン14スキッピング変異陽性例。EGFR-TKI後のMET増幅に対するTep＋Osiは国内適応外。Savo＋Osiもこの適応では国内未承認。<a href="#regulatory">承認資料</a></p><h2 class="sec-h2" id="continue-osi"><span aria-hidden="true">02</span> 既承認薬を用いた新たな治療戦略</h2><h3 class="sec-h3">COMPEL　一次Osiで頭蓋外増悪を認めたとき</h3>
+<p>白金製剤＋PEMを開始する際、Osiを中止するか、継続するか。COMPELは一次Osiで6か月以上の病勢制御が得られた後、中枢神経系（CNS）以外で増悪した98例を対象に、この点を検討した。</p>
+<table class="comp-table trial-index"><thead><tr><th scope="col">試験名・相</th><th scope="col">治療と主な結果</th></tr></thead><tbody>
+<tr><th scope="row"><a href="egfr-resistance-compel.html">COMPEL</a><small>第Ⅲ相</small></th><td><strong>Osi継続群とプラセボ群に同じ化学療法を併用</strong>担当医判定のPFS中央値は8.4対4.4か月（HR 0.43、95% CI 0.27–0.70）。登録目標の縮小に伴い、正式な仮説検定は行っていない。<sup>[<a href="#ref-4">4</a>]</sup></td></tr></tbody></table>
+<p><a href="flaura2.html">FLAURA2</a>では、一次治療の開始時からOsiに白金製剤＋PEMを併用し、Osi単剤に比べてPFSが延長した。COMPELでは、一次治療のOsi単剤で頭蓋外増悪を認めた後に、Osiを継続しながら白金製剤＋PEMを追加した。<sup>[<a href="#ref-12">12</a>,<a href="#ref-4">4</a>]</sup></p>
+<nav class="related"><a href="egfr-resistance.html#post-osi">MARIPOSA-2とCOMPELの対象・治療を比較する</a></nav>
+<h2 class="sec-h2" id="bispecific"><span aria-hidden="true">03</span> 二重特異性抗体</h2><p>PD-1とVEGFを標的とするivonescimab（国内未承認）を、カルボプラチン＋PEMに追加する効果をプラセボ対照で検討した。</p><table class="comp-table trial-index"><thead><tr><th scope="col">試験名・相</th><th scope="col">対象・治療と主な結果</th></tr></thead><tbody><tr><th scope="row"><a href="harmoni-a.html">HARMONi-A</a><small>第Ⅲ相</small></th><td><strong>中国で実施したEGFR-TKI後の試験</strong>主要評価項目のPFSが延長し、最終解析では全生存期間（OS）も延長した。<sup>[<a href="#ref-5">5</a>,<a href="#ref-6">6</a>]</sup></td></tr>
+<tr><th scope="row"><a href="harmoni-global.html">HARMONi</a><small>第Ⅲ相</small></th><td><strong>第3世代EGFR-TKI後の国際試験</strong>主要評価項目のうちPFSは延長したが、OSの主解析では有意差を認めなかった。<sup>[<a href="#ref-7">7</a>]</sup></td></tr>
+</tbody></table><p>HARMONi-Aのうち273例は国際試験にも含まれる。<a href="harmoni.html#overview">両試験の解析集団</a>には重複がある。</p><h2 class="sec-h2" id="adc"><span aria-hidden="true">04</span> 抗体薬物複合体</h2><p>抗体薬物複合体（ADC）を白金製剤と比較した試験と、白金製剤を使用した後の試験に分けて読む。以下の3剤はいずれも国内で非小細胞肺癌に対して未承認。</p><table class="comp-table trial-index"><thead><tr><th scope="col">試験名・相</th><th scope="col">対象・治療と主な結果</th></tr></thead><tbody><tr><th scope="row"><a href="adc-optitrop-lung04.html">OptiTROP-Lung04</a><small>第Ⅲ相</small></th><td><strong>TROP2標的　白金製剤との比較</strong>EGFR-TKI後にsacituzumab tirumotecan（Sac-TMT）と白金製剤＋PEMを比較した。PFS中央値は8.3対4.3か月。中間解析でOSも延長した。<sup>[<a href="#ref-8">8</a>]</sup></td></tr>
+<tr><th scope="row"><a href="adc-herthena-lung01.html#lung02">HERTHENA-Lung02</a><small>第Ⅲ相</small></th><td><strong>HER3標的　白金製剤との比較</strong>EGFR-TKI後にpatritumab deruxtecan（HER3-DXd）と白金製剤併用療法を比較した。中央判定PFS中央値は5.8対5.4か月。中間解析のOS中央値は16.0対15.9か月だった。<sup>[<a href="#ref-9">9</a>]</sup></td></tr>
+<tr><th scope="row"><a href="adc-herthena-lung01.html">HERTHENA-Lung01</a><small>第Ⅱ相</small></th><td><strong>白金製剤後のHER3-DXd</strong>EGFR-TKIと白金製剤の既治療例で、中央判定のORRは29.8%。95%信頼区間は23.9～36.2%で、事前に設定した26.4%を含む。<sup>[<a href="#ref-10">10</a>]</sup></td></tr>
+<tr><th scope="row"><a href="adc-tropion-lung05.html">TROPION-Lung05</a><small>第Ⅱ相</small></th><td><strong>白金製剤後のTROP2標的薬</strong>分子標的薬と白金製剤の既治療例でダトポタマブ デルクステカン（Dato-DXd）を評価した。中央判定のORRは全体で35.8%、EGFR変異陽性の部分集団で43.6%。<sup>[<a href="#ref-11">11</a>]</sup></td></tr>
+</tbody></table><p>Dato-DXdの国内適応は乳癌。<a href="adc.html">ADC総覧</a>では標的分子と国内適応を薬剤別に確認できる。</p><h2 class="sec-h2" id="refs"><span aria-hidden="true">05</span> 参考文献</h2><p id="regulatory" class="fine">国内承認の確認資料　<a href="https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0010.html">PMDA 新医薬品の承認品目一覧</a>・電子添文（<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/380079_4291065F1024_1_06">テプミトコ</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">タグリッソ</a>、<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/430574_4291474D1025_1_03">ダトロウェイ</a>）</p>
+<details class="bibliography"><summary>原著・追加解析12件を<span class="when-closed">開く</span><span class="when-open">閉じる</span></summary><ol class="refs"><li id="ref-1">Wu YL, Guarneri V, Voon PJ, et al. Tepotinib plus osimertinib in patients with EGFR-mutated non-small-cell lung cancer with MET amplification following progression on first-line osimertinib (INSIGHT 2): a multicentre, open-label, phase 2 trial. <em>Lancet Oncol. 2024;25:989–1002.</em> <a href="https://doi.org/10.1016/S1470-2045(24)00270-5">DOI 10.1016/S1470-2045(24)00270-5</a> <a href="https://pubmed.ncbi.nlm.nih.gov/39089305/">PMID 39089305</a></li>
+<li id="ref-2">de Marinis F, Kim TM, Bonanno L, et al. Savolitinib plus osimertinib in epidermal growth factor receptor (EGFR)-mutated advanced non-small cell lung cancer with MET overexpression and/or amplification following disease progression on osimertinib: primary results from the phase II SAVANNAH study. <em>Ann Oncol. 2025;36:920–933.</em> <a href="https://doi.org/10.1016/j.annonc.2025.04.003">DOI 10.1016/j.annonc.2025.04.003</a> <a href="https://pubmed.ncbi.nlm.nih.gov/40461383/">PMID 40461383</a></li>
+<li id="ref-3">Lu S, Wang J, Yang N, et al. Savolitinib plus osimertinib versus chemotherapy for advanced, EGFR mutation-positive, MET-amplified non-small-cell lung cancer in China (SACHI): interim analysis of a multicentre, open-label, phase 3 randomised controlled trial. <em>Lancet. 2026;407:375–387.</em> <a href="https://doi.org/10.1016/S0140-6736(25)01811-2">DOI 10.1016/S0140-6736(25)01811-2</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/41544643/">PMID 41544643</a></li>
+<li id="ref-4">Peled N, Tufman A, Sequist LV, et al. COMPEL: osimertinib plus platinum-based chemotherapy in patients with EGFR-mutated advanced NSCLC and progression on first-line osimertinib. <em>ESMO Open. 2025;10:105807.</em> <a href="https://doi.org/10.1016/j.esmoop.2025.105807">DOI 10.1016/j.esmoop.2025.105807</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/41139117/">PMID 41139117</a></li>
+<li id="ref-5">HARMONi-A Study Investigators. Ivonescimab Plus Chemotherapy in Non–Small Cell Lung Cancer With EGFR Variant: A Randomized Clinical Trial. <i>JAMA. 2024;332:561–570.</i> 2026年1月15日訂正版<br><a href="https://doi.org/10.1001/jama.2024.10613">DOI 10.1001/jama.2024.10613</a> <a href="https://pubmed.ncbi.nlm.nih.gov/38820549/">PMID 38820549</a> <a href="https://clinicaltrials.gov/study/NCT05184712">NCT05184712</a></li>
+<li id="ref-6">HARMONi-A Study Investigators. Bispecific Antibody Ivonescimab Added to Chemotherapy in EGFR-Variant Non–Small Cell Lung Cancer: The HARMONi-A Randomized Clinical Trial. <i>JAMA. 2026;336:306–314.</i> <br><a href="https://doi.org/10.1001/jama.2026.7745">DOI 10.1001/jama.2026.7745</a> <a href="https://pubmed.ncbi.nlm.nih.gov/42307937/">PMID 42307937</a> <a href="https://clinicaltrials.gov/study/NCT05184712">NCT05184712</a></li>
+<li id="ref-7">Le X, Passaro A, Zhao Y, et al. Ivonescimab plus chemotherapy versus placebo plus chemotherapy in patients with advanced EGFR-mutated non-small-cell lung cancer after disease progression on EGFR tyrosine kinase inhibitor therapy (HARMONi): a multicentre, randomised, double-blind, phase 3 trial. <i>Lancet Oncol. 2026;27:1094–1109.</i> 2026年9月28日訂正版<br><a href="https://doi.org/10.1016/S1470-2045(26)00282-2">DOI 10.1016/S1470-2045(26)00282-2</a> <a href="https://pubmed.ncbi.nlm.nih.gov/42636833/">PMID 42636833</a> <a href="https://clinicaltrials.gov/study/NCT06396065">NCT06396065</a></li>
+<li id="ref-8">Fang W, Wu L, Meng X, et al. Sacituzumab Tirumotecan in EGFR-TKI-Resistant, EGFR-Mutated Advanced NSCLC. <i>N Engl J Med. 2026;394:13–26.</i><br><a href="https://doi.org/10.1056/NEJMoa2512071">DOI 10.1056/NEJMoa2512071</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/41124220/">PMID 41124220</a>　<a href="https://clinicaltrials.gov/study/NCT05870319">NCT05870319</a></li>
+<li id="ref-9">Passaro A, Yu HA, Lim SM, et al. Patritumab deruxtecan (HER3-DXd) versus platinum-based chemotherapy in EGFR-mutated non-small cell lung cancer previously treated with EGFR tyrosine kinase inhibitor therapy: a randomized phase 3 trial (HERTHENA-Lung02). Ann Oncol. オンライン先行版． <a href="https://pubmed.ncbi.nlm.nih.gov/43211985/">PMID 43211985</a>　<a href="https://doi.org/10.1016/j.annonc.2026.12.005">DOI 10.1016/j.annonc.2026.12.005</a></li>
+<li id="ref-10">Yu HA, Goto Y, Hayashi H, et al. HERTHENA-Lung01, a Phase II Trial of Patritumab Deruxtecan (HER3-DXd) in Epidermal Growth Factor Receptor-Mutated Non-Small-Cell Lung Cancer After Epidermal Growth Factor Receptor Tyrosine Kinase Inhibitor Therapy and Platinum-Based Chemotherapy. <i>J Clin Oncol. 2023;41:5363–5375.</i><br><a href="https://doi.org/10.1200/JCO.23.01476">DOI 10.1200/JCO.23.01476</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/37689979/">PMID 37689979</a>　<a href="https://clinicaltrials.gov/study/NCT04619004">NCT04619004</a></li>
+<li id="ref-11">Sands J, Ahn MJ, Cho BC, et al. Datopotamab Deruxtecan in Advanced or Metastatic Non-Small Cell Lung Cancer With Actionable Genomic Alterations: Results From the Phase II TROPION-Lung05 Study. <i>J Clin Oncol. 2025;43:1254–1265.</i><br><a href="https://doi.org/10.1200/JCO-24-01349">DOI 10.1200/JCO-24-01349</a>　<a href="https://pubmed.ncbi.nlm.nih.gov/39761483/">PMID 39761483</a>　<a href="https://clinicaltrials.gov/study/NCT04484142">NCT04484142</a></li>
+<li id="ref-12">Planchard D, Jänne PA, Cheng Y, et al. Osimertinib with or without Chemotherapy in EGFR-Mutated Advanced NSCLC. <em>N Engl J Med.</em> 2023;389:1935–1948. <a href="https://doi.org/10.1056/NEJMoa2306434">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37937763/">PMID 37937763</a></li></ol></details><p class="fine">最終更新　2026年12月28日</p></main></div><script>
+const bibliography=document.querySelector('.bibliography');
+function revealReference(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target && bibliography.contains(target)){
+  bibliography.open=true;
+  target.scrollIntoView();
+ }
+}
+document.addEventListener('click',event=>{
+ if(event.target.closest('a[href^="#ref-"]') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) bibliography.open=true;
+});
+addEventListener('hashchange',revealReference);
+revealReference();
+let wasOpen;
+addEventListener('beforeprint',()=>{wasOpen=bibliography.open; bibliography.open=true});
+addEventListener('afterprint',()=>{bibliography.open=wasOpen});
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
