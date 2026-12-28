@@ -224,6 +224,15 @@ body.book{background:#fbfaf5;color:#202f2b}
 .book .home-section-head{font-size:19px}
 }
 </style>
+<style>
+.study-row{display:flex;align-items:baseline;gap:0 18px;flex-wrap:wrap;padding:6px 0;border-top:1px dotted #bdc9bf;font-size:14px;line-height:1.6}
+.study-row strong{font-weight:600;color:#33483e}
+.study-row>div{display:flex;flex-wrap:wrap;gap:0 20px;min-width:0}
+.study-row a{display:inline-flex;align-items:center;min-height:36px;color:#12563e!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9eb7a8!important}
+.study-row a:hover,.study-row a:focus-visible{text-decoration-color:currentColor!important}
+.chapter>.study-row{grid-column:2;margin-top:9px}
+@media(max-width:850px){.chapter>.study-row{grid-column:1/-1}.study-row strong{width:100%}.study-row a{min-height:44px}}
+</style>
 </head>
 <body class="book">
 
@@ -324,6 +333,7 @@ body.book{background:#fbfaf5;color:#202f2b}
       <div class="chapter-entries">
         <div class="therapy-links">
           <a href="pharmacotherapy.html" class="moa-title">薬物療法ポータル →</a>
+          <a href="pharmacotherapy.html#trials" class="moa-title">臨床試験索引 →</a>
           <a href="mechanisms/index.html" class="moa-title">作用機序（かんたん） →</a>
         </div>
         <h3 class="therapy-head">NSCLC　非小細胞肺癌</h3>
@@ -347,6 +357,7 @@ body.book{background:#fbfaf5;color:#202f2b}
             </div>
           </a>
         </div>
+<div class="study-row"><strong>PD-L1陰性・一次治療の臨床試験</strong><div><a href="optitrop-lung06.html">非扁平上皮癌｜OptiTROP-Lung06</a></div></div><div class="study-row"><strong>EGFR-TKI耐性後の臨床試験</strong><div><a href="saffron.html">MET｜SAFFRON</a><a href="panku-lung01.html">EGFR×HER3｜PANKU-Lung01</a><a href="heron-lung01.html">HER3｜HERON-Lung01</a></div></div>
         <h3 class="therapy-head">SCLC　小細胞肺癌</h3>
         <div class="card-grid">
           <a class="map-card" href="sclc-overview.html">
@@ -368,7 +379,9 @@ body.book{background:#fbfaf5;color:#202f2b}
             </div>
           </a>
         </div>
+<div class="study-row"><strong>進展型SCLC・維持療法の臨床試験</strong><div><a href="dellphi-305.html">タルラタマブ＋Durva｜DeLLphi-305</a></div></div>
         <h3 class="therapy-head" id="perioperative"><a href="perioperative.html">周術期薬物療法</a></h3>
+<div class="study-row"><strong>周術期・根治治療後の臨床試験</strong><div><a href="neoadaura.html">EGFR術前｜NeoADAURA</a><a href="alneo.html">ALK周術期｜ALNEO</a><a href="libretto-432.html">RET根治治療後｜LIBRETTO-432</a></div></div>
       </div>
     </section>
 

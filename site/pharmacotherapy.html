@@ -12,6 +12,15 @@
 <link rel="stylesheet" href="pharmacotherapy.css">
 <script defer src="drug-index.js"></script>
 <script defer src="pharmacotherapy.js"></script>
+<style>
+.study-row{display:flex;align-items:baseline;gap:0 18px;flex-wrap:wrap;padding:6px 0;border-top:1px dotted #bdc9bf;font-size:14px;line-height:1.6}
+.study-row strong{font-weight:600;color:#33483e}
+.study-row>div{display:flex;flex-wrap:wrap;gap:0 20px;min-width:0}
+.study-row a{display:inline-flex;align-items:center;min-height:36px;color:#12563e!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9eb7a8!important}
+.study-row a:hover,.study-row a:focus-visible{text-decoration-color:currentColor!important}
+.chapter>.study-row{grid-column:2;margin-top:9px}
+@media(max-width:850px){.chapter>.study-row{grid-column:1/-1}.study-row strong{width:100%}.study-row a{min-height:44px}}
+</style>
 </head>
 <body>
 <div id="nav-placeholder" data-nav="nav.html"></div>
@@ -58,6 +67,7 @@
         <a href="driver-negative.html" data-key="NSCLC PD-L1 免疫療法 一次治療 非扁平上皮癌 扁平上皮癌">ドライバー陰性の一次治療</a>
         <a href="#genes">ドライバー陽性の治療</a>
       </div>
+      <div class="study-row"><strong>PD-L1陰性・一次治療の臨床試験</strong><div><a href="optitrop-lung06.html">非扁平上皮癌｜OptiTROP-Lung06</a></div></div>
     </section>
     <section class="chapter" id="genes">
       <h2><span>02</span>ドライバー陽性</h2>
@@ -68,6 +78,7 @@
           <strong>Major mutation</strong>
           <a href="egfr-firstline.html" data-key="EGFR major mutation FLAURA MARIPOSA L858R exon 19 欠失">EGFR一次治療</a>
           <a href="egfr-resistance.html" data-overview data-key="EGFR 再生検 MET 脳転移">EGFR-TKI耐性後治療</a>
+          <a href="egfr-development.html">新たな治療戦略</a>
           <strong>Uncommon mutation（まれな変異）</strong>
           <a href="driver-positive.html#egfr-uncommon" data-key="EGFR uncommon minor mutation">EGFRのまれな変異の一次治療</a>
           <strong>T790M</strong>
@@ -85,10 +96,11 @@
         <a href="her2.html" data-overview data-key="ERBB2 ゾンゲルチニブ セバベルチニブ トラスツズマブ デルクステカン">HER2変異陽性肺癌<small>総覧</small></a>
         <a href="driver-positive.html#p-kras" data-key="ソトラシブ">KRAS G12C<small>総論内解説</small></a>
         <a href="driver-positive.html#met-trials" data-key="テポチニブ カプマチニブ グマロンチニブ">MET exon 14 スキッピング<small>総論内解説</small></a>
-        <a href="driver-positive.html#p-ret" data-key="セルペルカチニブ LIBRETTO-431">RET<small>総論内解説</small></a>
+        <div class="ret-links"><a href="driver-positive.html#p-ret" data-key="セルペルカチニブ LIBRETTO-431">RET<small>総論内解説</small></a><a href="libretto-432.html" data-key="RET セルペルカチニブ 根治治療後">LIBRETTO-432<small>根治治療後の試験</small></a></div>
         <a href="driver-positive.html#p-braf" data-key="ダブラフェニブ トラメチニブ">BRAF V600E<small>総論内解説</small></a>
         <a href="driver-positive.html#p-ntrk" data-key="エヌトレクチニブ ラロトレクチニブ レポトレクチニブ">NTRK<small>総論内解説</small></a>
       </div>
+      <div class="study-row"><strong>EGFR-TKI耐性後の臨床試験</strong><div><a href="saffron.html">MET｜SAFFRON</a><a href="panku-lung01.html">EGFR×HER3｜PANKU-Lung01</a><a href="heron-lung01.html">HER3｜HERON-Lung01</a></div></div>
     </section>
     <section class="chapter" id="sclc">
       <h2><span>03</span>小細胞肺癌</h2>
@@ -101,6 +113,7 @@
         <a href="sclc-ed.html#second-line" data-key="SCLC 小細胞肺癌">進展型 SCLC・二次治療以降</a>
         <a href="dll3.html" data-overview data-key="SCLC 小細胞肺癌 tarlatamab DeLLphi BiTE タルラタマブ">DLL3標的治療</a>
       </div>
+      <div class="study-row"><strong>進展型SCLC・維持療法の臨床試験</strong><div><a href="dellphi-305.html">タルラタマブ＋Durva｜DeLLphi-305</a></div></div>
     </section>
     <section class="chapter" id="local">
       <h2><span>04</span>周術期・局所進行</h2>
@@ -121,6 +134,7 @@
           <a href="chemoradiation.html#laura">LAURA</a>
         </details>
       </div>
+      <div class="study-row"><strong>周術期・根治治療後の臨床試験</strong><div><a href="neoadaura.html">EGFR術前｜NeoADAURA</a><a href="alneo.html">ALK周術期｜ALNEO</a><a href="libretto-432.html">RET根治治療後｜LIBRETTO-432</a></div></div>
     </section>
     <section class="chapter" id="mechanisms">
       <h2><span>05</span>薬剤・作用機序</h2>
