@@ -107,6 +107,13 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
  .main .route :is(span,a){font-size:9pt}
  .main .route a{padding:1px}
 }
+.route .fork{text-align:center;padding:8px;color:#154e39;font-weight:600;border-bottom:1px solid #89a995;background:#f2f5ee}
+@media(max-width:600px){#next-treatment a{padding:11px 0}}
+@media print{.comp-table tr{break-inside:avoid}}
+.bibliography>summary{cursor:pointer;color:var(--green-dark);font-weight:600;padding:12px 0;border-bottom:1px solid var(--border)}
+.bibliography[open] .when-closed,.bibliography:not([open]) .when-open{display:none}
+.bibliography li:target{background:#edf3ea}
+@media print{.bibliography>summary{display:none}}
 </style></head><body>
 <div id="nav-placeholder"><a href="pharmacotherapy.html">LungAtlas　薬物療法</a></div>
 <script>
@@ -137,9 +144,10 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 <a class="sb-item" href="#diagnosis">03　診断と病期評価</a>
 <a class="sb-item" href="#biomarker">04　バイオマーカー検査</a>
 <a class="sb-item" href="#treatment-map">05　病期別の治療体系</a>
-<a class="sb-item" href="#advanced">06　進行・再発例の薬物療法</a>
-<a class="sb-item" href="#background">07　治療選択と患者背景</a>
-<a class="sb-item" href="#refs">08　参考文献</a>
+<a class="sb-item" href="#advanced">06　進行・再発例の一次治療</a>
+<a class="sb-item" href="#progression">07　増悪後の治療戦略</a>
+<a class="sb-item" href="#background">08　治療選択と患者背景</a>
+<a class="sb-item" href="#refs">09　参考文献</a>
 </aside>
 <main class="main">
 <div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　NSCLC</div>
@@ -153,9 +161,10 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 <a class="sb-item" href="#diagnosis">03　診断と病期評価</a>
 <a class="sb-item" href="#biomarker">04　バイオマーカー検査</a>
 <a class="sb-item" href="#treatment-map">05　病期別の治療体系</a>
-<a class="sb-item" href="#advanced">06　進行・再発例の薬物療法</a>
-<a class="sb-item" href="#background">07　治療選択と患者背景</a>
-<a class="sb-item" href="#refs">08　参考文献</a>
+<a class="sb-item" href="#advanced">06　進行・再発例の一次治療</a>
+<a class="sb-item" href="#progression">07　増悪後の治療戦略</a>
+<a class="sb-item" href="#background">08　治療選択と患者背景</a>
+<a class="sb-item" href="#refs">09　参考文献</a>
 </details>
 <nav class="related" aria-label="治療から読む"><a href="#treatment-map">病期別の治療へ ↓</a><a href="#advanced">進行・再発例へ ↓</a></nav>
 <h2 class="sec-h2" id="epidemiology"><span aria-hidden="true">01</span> 疫学と組織型</h2>
@@ -166,7 +175,7 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 <p>2010年の全国肺癌手術登録18,973例のうち、組織型を集計した18,806例では腺癌が13,175例（70.1%）、扁平上皮癌が3,776例（20.1%）であった。分母には小細胞癌も含まれ、手術を受けなかった患者は含まれない。<sup>[<a href="#ref-7">7</a>]</sup></p>
 <nav class="related" aria-label="疫学"><a href="epidemiology.html">肺癌の疫学と危険因子</a><a href="epidemiology.html#histology">手術例の組織型分布</a></nav>
 <h2 class="sec-h2" id="biology"><span aria-hidden="true">02</span> 分子生物学的特徴</h2>
-<p>2004年、Lynchらはゲフィチニブが奏効した肺癌患者9例のうち8例に、EGFRのチロシンキナーゼ領域の体細胞変異を見いだした。これは奏効した患者の腫瘍を調べた結果であり、変異陽性患者に投与したときの奏効率を示す数字ではない。<sup>[<a href="#ref-8">8</a>]</sup></p>
+<p>2004年、Lynchらはゲフィチニブ（Gef）が奏効した肺癌患者9例のうち8例に、EGFRのチロシンキナーゼ領域の体細胞変異を見いだした。これは奏効した患者の腫瘍を調べた結果であり、変異陽性患者に投与したときの奏効率を示す数字ではない。<sup>[<a href="#ref-8">8</a>]</sup></p>
 <p>腫瘍の増殖や生存を支える遺伝子異常をドライバー遺伝子異常という。治療標的となるかを判断するときは、遺伝子名に加えて、どのような異常が検出されたかを確認する。<sup>[<a href="#ref-9">9</a>]</sup></p>
 <table class="comp-table"><caption>主な遺伝子異常と関連する解説</caption><thead><tr><th scope="col">遺伝子</th><th scope="col">異常の例</th></tr></thead><tbody>
 <tr><th scope="row"><a href="egfr-firstline.html">EGFR</a></th><td>エクソン19欠失、L858R変異など</td></tr>
@@ -200,9 +209,9 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 <nav class="related"><a href="tnm-staging.html">TNM分類 第9版と病期表 →</a></nav>
 <h2 class="sec-h2" id="biomarker"><span aria-hidden="true">04</span> バイオマーカー検査</h2>
 <h3 class="sec-h3">患者選択を変えたEGFR変異</h3>
-<p>IPASSでは、東アジアの肺腺癌患者を非喫煙者または軽喫煙歴のある既喫煙者に絞り、ゲフィチニブとカルボプラチン＋パクリタキセルを比較した。登録1,217例のうち、EGFR変異を評価できたのは437例（35.9%）であった。<sup>[<a href="#ref-4">4</a>]</sup></p>
-<p>この集団では、化学療法を対照としたゲフィチニブの無増悪生存期間（PFS）のハザード比は、変異陽性261例で<strong>0.48</strong>（95% CI 0.36–0.64）、陰性176例で<strong>2.85</strong>（2.05–3.98）と、治療効果の方向が逆になった。喫煙歴と組織型が似ていても、両群の患者を臨床背景だけで見分けるのは難しい。<sup>[<a href="#ref-4">4</a>]</sup></p>
-<p>国内のNEJ002では、登録時点でEGFR変異陽性を確認して同じ二つの治療を比較した。PFS中央値はゲフィチニブ群10.8か月、化学療法群5.4か月であった。IPASSの部分集団解析で見えた差を、変異陽性を参加条件に組み込んだ試験からも読み取れる。<sup>[<a href="#ref-15">15</a>]</sup></p>
+<p>IPASSでは、東アジアの肺腺癌患者を非喫煙者または軽喫煙歴のある既喫煙者に絞り、Gefとカルボプラチン（CBDCA）＋パクリタキセルを比較した。登録1,217例のうち、EGFR変異を評価できたのは437例（35.9%）であった。<sup>[<a href="#ref-4">4</a>]</sup></p>
+<p>この集団では、化学療法を対照としたGefの無増悪生存期間（PFS）のハザード比は、変異陽性261例で<strong>0.48</strong>（95% CI 0.36–0.64）、陰性176例で<strong>2.85</strong>（2.05–3.98）と、治療効果の方向が逆になった。喫煙歴と組織型が似ていても、両群の患者を臨床背景だけで見分けるのは難しい。<sup>[<a href="#ref-4">4</a>]</sup></p>
+<p>国内のNEJ002では、登録時点でEGFR変異陽性を確認して同じ二つの治療を比較した。PFS中央値はGef群10.8か月、化学療法群5.4か月であった。IPASSの部分集団解析で見えた差を、変異陽性を参加条件に組み込んだ試験からも読み取れる。<sup>[<a href="#ref-15">15</a>]</sup></p>
 <h3 class="sec-h3">一つの検体から複数の情報を得る</h3>
 <p>現在、国内で薬物療法を考慮するNSCLCでは、EGFR、ALK、ROS1、BRAF、MET、RET、KRAS、HER2の遺伝子検査とPD-L1 IHCを並行して進める。NTRK融合など、固形癌を横断して治療標的を探す検査もある。<sup>[<a href="#ref-5">5</a>,<a href="#ref-9">9</a>]</sup></p>
 <p>組織・細胞検体の腫瘍細胞割合や核酸の品質を確認し、複数の異常を一度に調べるマルチプレックス検査を活用する。検査法ごとに検出できる異常とコンパニオン診断として対応する薬剤が異なる。<sup>[<a href="#ref-9">9</a>]</sup></p>
@@ -236,10 +245,10 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 <p>全生存割合は3年で55.8%、5年で40.0%であった。長期報告では治療関連のGrade 3、4の有害事象をそれぞれ15例、2例に認め、Grade 5は報告されなかった。手術との比較群はなく、手術可能例での優劣は判断できない。<sup>[<a href="#ref-24">24</a>,<a href="#ref-25">25</a>]</sup></p>
 <h3 class="sec-h3" id="unresectable">切除不能Ⅲ期</h3>
 <p>PS 0～1では化学放射線療法（CRT）を中心に、化学療法と放射線治療の同時併用が可能かを評価する。逐次併用との違いは<a href="chemoradiation.html#regimen">併用時期の選択</a>を参照。化学療法を併用できない場合には放射線単独療法を検討する。<sup>[<a href="#ref-16">16</a>]</sup></p>
-<p>根治的CRT後に増悪がない場合、次の治療を考えるうえでEGFR変異の情報が重要になる。<a href="chemoradiation.html#pacific-design">PACIFIC</a>は同時CRT後のデュルバルマブを評価した。<a href="chemoradiation.html#laura">LAURA</a>はEGFRエクソン19欠失またはL858R変異を有する患者を対象とし、同時または逐次CRT後のオシメルチニブを評価した。いずれもプラセボ対照で、両薬を直接比較した試験ではない。<sup>[<a href="#ref-26">26</a>,<a href="#ref-27">27</a>]</sup></p>
-<p>日本肺癌学会の2026年版では、同時CRT後のデュルバルマブによる地固め療法は強い推奨、EGFR変異陽性例での同時CRT後のオシメルチニブ維持療法は弱い推奨である。治療開始前には肺臓炎などの有害事象も確認する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<p>根治的CRT後に増悪がない場合、次の治療を考えるうえでEGFR変異の情報が重要になる。<a href="chemoradiation.html#pacific-design">PACIFIC</a>は同時CRT後のデュルバルマブ（Durva）を評価した。<a href="chemoradiation.html#laura">LAURA</a>はEGFRエクソン19欠失またはL858R変異を有する患者を対象とし、同時または逐次CRT後のオシメルチニブ（Osi）を評価した。いずれもプラセボ対照で、両薬を直接比較した試験ではない。<sup>[<a href="#ref-26">26</a>,<a href="#ref-27">27</a>]</sup></p>
+<p>日本肺癌学会の2026年版では、同時CRT後のDurvaによる地固め療法は強い推奨、EGFR変異陽性例での同時CRT後のOsi維持療法は弱い推奨である。治療開始前には肺臓炎などの有害事象も確認する。<sup>[<a href="#ref-16">16</a>]</sup></p>
 <nav class="related"><a href="chemoradiation.html">Ⅲ期の化学放射線療法 →</a></nav>
-<h2 class="sec-h2" id="advanced"><span aria-hidden="true">06</span> 進行・再発例の薬物療法</h2>
+<h2 class="sec-h2" id="advanced"><span aria-hidden="true">06</span> 進行・再発例の一次治療</h2>
 <p>Ⅳ期や再発時には、病変の分布と症状を確認し、局所治療の必要性も検討する。全身治療を選ぶ際には、組織型とPSに加え、周術期の治療を含む既治療、効果、副作用を確認する。<sup>[<a href="#ref-16">16</a>]</sup></p>
 <figure class="route" id="drugs"><figcaption>全身治療を考えるときの検査結果の読み方</figcaption>
 <div class="paths">
@@ -249,10 +258,10 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 </div></figure>
 <h3 class="sec-h3">一次治療の試験で何を比較したか</h3>
 <table class="comp-table"><thead><tr><th scope="col">対象の特徴</th><th scope="col">比較した治療</th></tr></thead><tbody>
-<tr><th scope="row">EGFR変異<br>エクソン19欠失・L858R</th><td><a href="flaura.html">FLAURA</a>ではオシメルチニブと第一世代EGFR阻害薬を比較した。<a href="flaura2.html">FLAURA2</a>では化学療法の追加を、<a href="mariposa.html">MARIPOSA</a>ではアミバンタマブ＋ラゼルチニブを、いずれもオシメルチニブ単剤と比較した。<sup>[<a href="#ref-28">28</a>,<a href="#ref-29">29</a>,<a href="#ref-30">30</a>]</sup></td></tr>
-<tr><th scope="row">ALK融合</th><td><a href="driver-positive.html#p-alk">ALEXとCROWN</a>の対照薬はともにクリゾチニブである。アレクチニブとロルラチニブを直接比較した成績はこの2試験からは得られない。<sup>[<a href="#ref-31">31</a>,<a href="#ref-32">32</a>]</sup></td></tr>
-<tr><th scope="row">PD-L1 TPS 50%以上</th><td><a href="keynote-024.html">KEYNOTE-024</a>は感受性EGFR変異やALK転座のない患者で、ペムブロリズマブ単剤と化学療法を比較した。<sup>[<a href="#ref-33">33</a>]</sup></td></tr>
-<tr><th scope="row">PD-L1発現を問わず登録</th><td>非扁平上皮癌の<a href="keynote-189.html">KEYNOTE-189</a>と扁平上皮癌の<a href="keynote-407.html">KEYNOTE-407</a>では、それぞれの組織型に合わせた化学療法にペムブロリズマブを追加する効果を調べた。<sup>[<a href="#ref-34">34</a>,<a href="#ref-35">35</a>]</sup></td></tr>
+<tr><th scope="row">EGFR変異<br>エクソン19欠失・L858R</th><td><a href="flaura.html">FLAURA</a>ではOsiと第一世代EGFR阻害薬を比較した。<a href="flaura2.html">FLAURA2</a>では化学療法の追加を、<a href="mariposa.html">MARIPOSA</a>ではアミバンタマブ（Ami）＋ラゼルチニブを、いずれもOsi単剤と比較した。<sup>[<a href="#ref-28">28</a>,<a href="#ref-29">29</a>,<a href="#ref-30">30</a>]</sup></td></tr>
+<tr><th scope="row">ALK融合</th><td><a href="driver-positive.html#p-alk">ALEXとCROWN</a>の対照薬はともにクリゾチニブ（Criz）である。アレクチニブとロルラチニブ（Lor）を直接比較した成績はこの2試験からは得られない。<sup>[<a href="#ref-31">31</a>,<a href="#ref-32">32</a>]</sup></td></tr>
+<tr><th scope="row">PD-L1 TPS 50%以上</th><td><a href="keynote-024.html">KEYNOTE-024</a>は感受性EGFR変異やALK転座のない患者で、ペムブロリズマブ（Pembro）単剤と化学療法を比較した。<sup>[<a href="#ref-33">33</a>]</sup></td></tr>
+<tr><th scope="row">PD-L1発現を問わず登録</th><td>非扁平上皮癌の<a href="keynote-189.html">KEYNOTE-189</a>と扁平上皮癌の<a href="keynote-407.html">KEYNOTE-407</a>では、それぞれの組織型に合わせた化学療法にPembroを追加する効果を調べた。<sup>[<a href="#ref-34">34</a>,<a href="#ref-35">35</a>]</sup></td></tr>
 </tbody></table>
 <h3 class="sec-h3">ドライバー遺伝子異常陽性</h3>
 <p>同じ遺伝子でも変異の種類や治療歴で選択肢が変わる。例えばEGFRでは、エクソン19欠失・L858R変異とエクソン20挿入変異を区別する。異常によっては二次治療以降に分子標的薬を検討する。<sup>[<a href="#ref-16">16</a>]</sup></p>
@@ -260,15 +269,49 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 <h3 class="sec-h3">ドライバー遺伝子異常陰性</h3>
 <p>PS 0～1ではPD-L1 TPSを50%以上、1～49%、1%未満に分け、免疫チェックポイント阻害薬（ICI）単剤の適応や化学療法との併用を検討する。併用する細胞傷害性抗癌薬は組織型によって異なる。PS 2とPS 3～4は別に評価する。<sup>[<a href="#ref-16">16</a>]</sup></p>
 <nav class="related"><a href="driver-negative.html#p-mono">ICI単剤</a><a href="driver-negative.html#p-nonsq">非扁平上皮癌</a><a href="driver-negative.html#p-sq">扁平上皮癌</a></nav>
-<h3 class="sec-h3">二次治療以降</h3>
-<p>増悪時には、どの部位が増悪したか、白金製剤やICIを使用したか、前治療の毒性が残っているかを再評価する。ドライバー陰性例では、PSや既治療に応じてドセタキセル単剤やラムシルマブ併用などを検討する。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<h2 class="sec-h2" id="progression"><span aria-hidden="true">07</span> 増悪後の治療戦略</h2>
+<p>Pembro単剤後と白金製剤＋ICI併用後では、同じ二次治療でも選択肢が異なる。再発例では周術期に使った薬剤も含め、白金製剤とICIの使用歴を確認する。画像を経時的に比較して増悪した部位を特定し、症状、PS、前治療から残る毒性を評価する。<sup>[<a href="#ref-16">16</a>,<a href="#ref-45">45</a>,<a href="#ref-47">47</a>]</sup></p>
+<figure class="route" id="next-treatment"><figcaption>増悪部位と治療歴からみた治療選択</figcaption>
+<div class="paths">
+<div><strong>一部の病変だけが増大</strong><span>ほかの病変の制御と照射可能な範囲を確認</span><a href="#oligoprogression">局所治療の検討</a></div>
+<div><strong>複数の部位で広く進行</strong><span>遺伝子検査の結果と標的薬の使用歴を確認</span><a href="#retest">検体と耐性機序の再評価</a></div>
+</div>
+<div class="fork">全身治療を選び直す場合</div>
+<div class="paths">
+<div><strong>ドライバー陽性</strong><span>遺伝子異常の種類と既治療薬を照合</span><a href="#targeted-next">分子標的薬の治療歴別に検討</a></div>
+<div><strong>ドライバー陰性</strong><span>白金製剤・ICIの使用歴を確認</span><a href="#prior-therapy">前治療別の選択肢</a></div>
+<div><strong>結果不明・判定不能</strong><span>未検査の項目と検体の適否を確認</span><a href="#biomarker">追加検査の検討</a></div>
+</div></figure>
+<h3 class="sec-h3" id="oligoprogression">一部の病変に限られた増悪（oligoprogression）</h3>
+<p>CURB試験で数えたのは転移の総数ではなく、増悪した病変の数である。増悪が5病変以内の乳癌・NSCLCを対象に、通常治療に体幹部定位放射線治療（SBRT）を加える意義を検討した。<sup>[<a href="#ref-38">38</a>]</sup></p>
+<p>事前に規定したNSCLCの解析（59例）では、無増悪生存期間（PFS）中央値は通常治療群2.2か月、SBRT追加群10か月だった。第Ⅱ相試験の部分集団であり、増悪が5病変以内という条件だけで照射の適否や薬物療法の継続は決められない。<sup>[<a href="#ref-38">38</a>]</sup></p>
+<h3 class="sec-h3" id="retest">耐性機序と再生検</h3>
+<p>血漿中の腫瘍由来DNAから耐性に関わる遺伝子異常を検索できる。血漿検査で有用な情報が得られなければ、組織採取が可能かを検討する。EGFR変異陽性肺腺癌で小細胞癌への転化を疑う場合、増大した病変の組織型を確認するには<a href="egfr-resistance-biopsy.html">組織再生検</a>が必要になる。<sup>[<a href="#ref-39">39</a>,<a href="#ref-40">40</a>]</sup></p>
+<h3 class="sec-h3" id="targeted-next">ドライバー陽性例の治療歴</h3>
+<p><strong>EGFR変異陽性例</strong>では、Osi後に増悪したエクソン19欠失・L858R変異例を対象に、<a href="egfr-resistance-mariposa-2.html">MARIPOSA-2</a>でCBDCA＋ペメトレキセド（PEM）にAmiを加えた群のPFSが化学療法単独群より延長した。一次治療から白金製剤を併用した場合とは治療歴が異なる。<sup>[<a href="#ref-41">41</a>]</sup></p>
+<p><strong>ALK融合陽性例</strong>では、Crizのみを使用した例と、第2世代ALK阻害薬を使用した例を区別する。Lorの第Ⅱ相試験では、前治療薬の種類と数に応じて集団を分けており、薬剤の投与順序を無作為に比較した試験ではない。<sup>[<a href="#ref-42">42</a>]</sup></p>
+<nav class="related"><a href="egfr-resistance.html">EGFR-TKI耐性後</a><a href="driver-positive.html#p-alk">ALK融合陽性例</a><a href="pharmacotherapy.html#genes">遺伝子別索引</a></nav>
+<h3 class="sec-h3" id="prior-therapy">ドライバー陰性例の前治療と次の選択肢</h3>
+<table class="comp-table"><thead><tr><th scope="col">前治療</th><th scope="col">増悪後に検討する治療</th></tr></thead><tbody>
+<tr><th scope="row">ICI単剤</th><td>白金製剤の使用歴と適応を確認する。Pembro単剤後の報告には、PD-L1 TPS 50%以上の患者を対象とした後ろ向き研究があり、白金製剤併用療法や単剤化学療法が用いられた。<sup>[<a href="#ref-16">16</a>,<a href="#ref-45">45</a>]</sup></td></tr>
+<tr><th scope="row">白金製剤＋ICI</th><td>ドセタキセル（DOC）単剤、DOC＋ラムシルマブ（RAM）、S-1、ナブパクリタキセル（nab-PTX）などを検討する。PEMは非扁平上皮癌に限り、導入・維持療法での使用歴を確認する。<sup>[<a href="#ref-16">16</a>,<a href="#ref-43">43</a>,<a href="#ref-44">44</a>,<a href="#ref-46">46</a>,<a href="#ref-47">47</a>,<a href="#ref-48">48</a>]</sup></td></tr>
+<tr><th scope="row">白金製剤を含む化学療法<br>ICI未使用</th><td>PS 0～1では抗PD-1抗体または抗PD-L1抗体の単剤療法を検討する。PS 2では有効性の情報が限られる。<sup>[<a href="#ref-16">16</a>]</sup></td></tr>
+</tbody></table>
+<h3 class="sec-h3">ICI治療後のDOC＋RAM</h3>
+<p>国内ガイドラインでは、RAM併用の検討対象はRAMの適応があるPS 0～1の患者である。75歳以上またはPS 2では、併用を控える方向の弱い推奨となっている。<sup>[<a href="#ref-16">16</a>]</sup></p>
+<p>白金製剤による治療後のREVELでは、DOCにRAMを加えると、DOC＋プラセボに比べて全生存期間（OS）が延長した。一方、国内のSCORPIONは、白金製剤とICIの併用後にDOC＋RAMを投与し、奏効率を主要評価項目とした単群第Ⅱ相試験である。ICI併用後にRAMを加える効果の大きさは、この試験からは分からない。<sup>[<a href="#ref-46">46</a>,<a href="#ref-47">47</a>]</sup></p>
+<h3 class="sec-h3" id="later-lines">三次治療以降と残存毒性</h3>
+<p>二次治療を終えた時点で、導入・維持療法を含めた既治療薬と、前治療から残る有害事象を整理する。EAST-LCのS-1とJ-AXELのnab-PTXは、それぞれDOCに対するOSの非劣性を示した。両剤の直接比較や、三次治療に限った比較ではない。<sup>[<a href="#ref-16">16</a>,<a href="#ref-43">43</a>,<a href="#ref-44">44</a>]</sup></p>
+<p>J-AXELでGrade 3以上の有害事象を比較すると、nab-PTX群でDOC群より発熱性好中球減少症が少なく、末梢感覚ニューロパチーが多かった。Hannaらの試験では、PEM群でDOC群より発熱性好中球減少症が少なかった。治療を重ねるたびに、症状が日常生活に及ぼす影響と患者が治療に望むことを確認する。<sup>[<a href="#ref-44">44</a>,<a href="#ref-48">48</a>,<a href="#ref-37">37</a>]</sup></p>
 <nav class="related" aria-label="関連する解説と試験"><a href="adc.html">抗体薬物複合体（ADC）</a><a href="harmoni.html">HARMONiシリーズ</a><a href="pharmacotherapy.html#genes">遺伝子別索引</a><a href="pharmacotherapy.html#trials">臨床試験索引</a></nav>
-<h2 class="sec-h2" id="background"><span aria-hidden="true">07</span> 治療選択と患者背景</h2>
+<h2 class="sec-h2" id="background"><span aria-hidden="true">08</span> 治療選択と患者背景</h2>
 <p>免疫療法の主要試験に参加した患者の多くはPS 0～1であった。高齢者やPS 2以上の患者、間質性肺疾患や自己免疫疾患を伴う患者については、試験から得られる情報が限られる。PSが低下しているときは、腫瘍による症状と、もともとの併存疾患がそれぞれ日常生活にどう影響しているかを確認する。<sup>[<a href="#ref-16">16</a>,<a href="#ref-36">36</a>]</sup></p>
 <h3 class="sec-h3">抗癌治療と並行して症状を和らげる</h3>
 <p>Temelらは、新たに診断された転移性NSCLCの患者151例を、通常の腫瘍診療に早期から緩和ケアを組み込む群と通常診療群に無作為に割り付けた。12週時点の生活の質（FACT-L）は早期緩和ケア群で良好だった。治療開始時から患者の生活に目を向ける意義を示した試験である。<sup>[<a href="#ref-37">37</a>]</sup></p>
 <nav class="related"><a href="ae-management.html">副作用管理</a><a href="irae.html">免疫関連有害事象</a><a href="pharmacotherapy.html">薬物療法ポータルへ戻る</a></nav>
-<h2 class="sec-h2" id="refs"><span aria-hidden="true">08</span> 参考文献</h2>
+<h2 class="sec-h2" id="refs"><span aria-hidden="true">09</span> 参考文献</h2>
+<details class="bibliography">
+<summary>参考文献48件を<span class="when-closed">開く</span><span class="when-open">閉じる</span></summary>
 <ol class="refs">
 <li id="ref-1">Zhang C, Gu X, Wang P, et al. Early stage non–small cell lung cancer: Toward a risk-adaptive paradigm in the era of biologic precision. <em>CA Cancer J Clin.</em> 2026;e70100. <a href="https://doi.org/10.3322/caac.70100">DOI</a></li>
 <li id="ref-2">Suzuki K, Watanabe S, Wakabayashi M, et al. A single-arm study of sublobar resection for ground-glass opacity dominant peripheral lung cancer. <em>J Thorac Cardiovasc Surg.</em> 2022;163:289–301. <a href="https://doi.org/10.1016/j.jtcvs.2020.09.146">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33487427/">PMID 33487427</a></li>
@@ -307,9 +350,37 @@ if (location.protocol !== 'file:') fetch('nav.html').then(response => {
 <li id="ref-35">Paz-Ares L, Luft A, Vicente D, et al. Pembrolizumab plus Chemotherapy for Squamous Non-Small-Cell Lung Cancer. <em>N Engl J Med.</em> 2018;379:2040–2051. <a href="https://doi.org/10.1056/NEJMoa1810865">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30280635/">PMID 30280635</a></li>
 <li id="ref-36">Meyers DE, Rittberg R, Dawe DE, et al. Immunotherapy in Patients with Advanced Non-Small-Cell Lung Cancer Under-Represented by Clinical Trials. <em>Curr Oncol.</em> 2024;31:5498–5515. <a href="https://doi.org/10.3390/curroncol31090407">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39330035/">PMID 39330035</a></li>
 <li id="ref-37">Temel JS, Greer JA, Muzikansky A, et al. Early palliative care for patients with metastatic non-small-cell lung cancer. <em>N Engl J Med.</em> 2010;363:733–742. <a href="https://doi.org/10.1056/NEJMoa1000678">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/20818875/">PMID 20818875</a></li>
+<li id="ref-38">Tsai CJ, et al. Standard-of-care systemic therapy with or without stereotactic body radiotherapy in patients with oligoprogressive breast cancer or non-small-cell lung cancer (Consolidative Use of Radiotherapy to Block (CURB) oligoprogression): an open-label, randomised, controlled, phase 2 study. Lancet. 2024;403:171–182. <a href="https://doi.org/10.1016/S0140-6736(23)01857-3">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38104577/">PMID 38104577</a></li>
+<li id="ref-39">Rolfo C, et al. Liquid Biopsy for Advanced NSCLC: A Consensus Statement From the International Association for the Study of Lung Cancer. J Thorac Oncol. 2021;16:1647–1662. <a href="https://doi.org/10.1016/j.jtho.2021.06.017">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34246791/">PMID 34246791</a></li>
+<li id="ref-40">Marcoux N, et al. EGFR-Mutant Adenocarcinomas That Transform to Small-Cell Lung Cancer and Other Neuroendocrine Carcinomas: Clinical Outcomes. J Clin Oncol. 2019;37:278–285. <a href="https://doi.org/10.1200/JCO.18.01585">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30550363/">PMID 30550363</a></li>
+<li id="ref-41">Passaro A, et al. Amivantamab plus chemotherapy with and without lazertinib in EGFR-mutant advanced NSCLC after disease progression on osimertinib: primary results from the phase III MARIPOSA-2 study. Ann Oncol. 2024;35:77–90. <a href="https://doi.org/10.1016/j.annonc.2023.10.117">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/37879444/">PMID 37879444</a></li>
+<li id="ref-42">Solomon BJ, et al. Lorlatinib in patients with ALK-positive non-small-cell lung cancer: results from a global phase 2 study. Lancet Oncol. 2018;19:1654–1667. <a href="https://doi.org/10.1016/S1470-2045(18)30649-1">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30413378/">PMID 30413378</a></li>
+<li id="ref-43">Nokihara H, et al. Randomized controlled trial of S-1 versus docetaxel in patients with non-small-cell lung cancer previously treated with platinum-based chemotherapy (East Asia S-1 Trial in Lung Cancer). Ann Oncol. 2017;28:2698–2706. <a href="https://doi.org/10.1093/annonc/mdx419">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29045553/">PMID 29045553</a></li>
+<li id="ref-44">Yoneshima Y, et al. Phase 3 Trial Comparing Nanoparticle Albumin-Bound Paclitaxel With Docetaxel for Previously Treated Advanced NSCLC. J Thorac Oncol. 2021;16:1523–1532. <a href="https://doi.org/10.1016/j.jtho.2021.03.027">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/33915251/">PMID 33915251</a></li>
+<li id="ref-45">Metro G, et al. Outcomes from salvage chemotherapy or pembrolizumab beyond progression with or without local ablative therapies for advanced non-small cell lung cancers with PD-L1 ≥50% who progress on first-line immunotherapy: real-world data from a European cohort. J Thorac Dis. 2019;11:4972–4981. <a href="https://doi.org/10.21037/jtd.2019.12.23">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/32030213/">PMID 32030213</a></li>
+<li id="ref-46">Garon EB, et al. Ramucirumab plus docetaxel versus placebo plus docetaxel for second-line treatment of stage IV non-small-cell lung cancer after disease progression on platinum-based therapy (REVEL): a multicentre, double-blind, randomised phase 3 trial. Lancet. 2014;384:665–673. <a href="https://doi.org/10.1016/S0140-6736(14)60845-X">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/24933332/">PMID 24933332</a></li>
+<li id="ref-47">Matsuzawa R, et al. Efficacy and safety of second-line therapy of docetaxel plus ramucirumab after first-line platinum-based chemotherapy plus immune checkpoint inhibitors in non-small cell lung cancer (SCORPION): a multicenter, open-label, single-arm, phase 2 trial. EClinicalMedicine. 2023;66:102303. <a href="https://doi.org/10.1016/j.eclinm.2023.102303">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38034077/">PMID 38034077</a></li>
+<li id="ref-48">Hanna N, et al. Randomized phase III trial of pemetrexed versus docetaxel in patients with non-small-cell lung cancer previously treated with chemotherapy. J Clin Oncol. 2004;22:1589–1597. <a href="https://doi.org/10.1200/JCO.2004.08.163">DOI</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15117980/">PMID 15117980</a></li>
 </ol>
-<p class="fine">最終更新　2026年12月27日</p></main></div>
+</details>
+<p class="fine">最終更新　2026年12月28日</p></main></div>
 <script>
+const bibliography=document.querySelector('.bibliography');
+function revealReference(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target && bibliography.contains(target)){
+  bibliography.open=true;
+  target.scrollIntoView();
+ }
+}
+document.addEventListener('click',event=>{
+ if(event.target.closest('a[href^="#ref-"]') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) bibliography.open=true;
+});
+addEventListener('hashchange',revealReference);
+revealReference();
+let wasOpen;
+addEventListener('beforeprint',()=>{wasOpen=bibliography.open; bibliography.open=true});
+addEventListener('afterprint',()=>{bibliography.open=wasOpen});
 const items=[...document.querySelectorAll('.sidebar .sb-item')];
 function chapter(){
  const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
