@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoADAURA｜EGFR変異陽性肺癌の術前治療 — LungAtlas</title>
+
+
+
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+ .main{min-width:0;overflow-wrap:anywhere}.main .points strong{color:#17543f}.main .points li{margin:.45em 0}.main .points{padding-left:1.25em}.main h3{color:#15503d;font-size:1.08em}.table-scroll{overflow-x:auto}.main .table-scroll table.comp-table{min-width:0;width:100%;font-size:clamp(12px,2vw,15px);table-layout:fixed}.main .table-scroll .comp-table :is(th,td){white-space:normal;padding:8px 4px;text-align:center;line-height:1.55}.main .comp-table :is(th,td):first-child{text-align:left;width:33%}.fine{font-size:13px}.main .refs{padding-left:1.4em} @media print{.main .table-scroll{overflow:visible}h2,h3{break-after:avoid}} 
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main .methods summary{cursor:pointer;font-weight:600}
+.main .methods{margin:1em 0}
+.main .refs li{overflow-wrap:anywhere}
+@media(max-width:600px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.main .lung-note .speech:before{display:none}.main .table-scroll{overflow:visible}}</style><link rel="stylesheet" href="trial-folio.css"><style>html .folio .main .table-scroll .comp-table{min-width:0!important;width:100%;table-layout:fixed}html .folio .main .comp-table :is(td,th){white-space:normal!important;overflow-wrap:anywhere;font-size:clamp(12px,1.4vw,15px);padding:9px 3px}html .folio .main .opening>p a{color:inherit;text-decoration:underline;text-decoration-color:#8ba998;text-underline-offset:4px}html .folio .main h1.art-h1{overflow-wrap:anywhere}@media(max-width:410px){html .folio .main h1.art-h1{font-size:27px!important}}@media print{.sidebar,.toc,#nav-placeholder{display:none!important}}</style>
+<style>
+ html .folio .main .opening>p a{text-decoration:none;color:inherit}
+ .main .sec-h2{scroll-margin-top:76px}.main .table-scroll{break-inside:avoid}
+ html .folio .sidebar .sb-item{white-space:normal;line-height:1.55;display:block;padding:9px 4px}
+ html .folio .main .toc a{padding:10px 0;display:block}
+ html .folio .main .comp-table th[scope=row]{font-weight:500;background:transparent;color:#213e32}
+ .main .points strong{font-weight:650}
+ @media print{html .folio .main .comp-table th,html .folio .main .comp-table td{font-size:10pt!important}html .folio .main .sec-h2{break-after:avoid}html .folio .main li{break-inside:avoid}}
+ </style></head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　術前Osiと術後Osiの切り分け</a><a class="sb-item" href="#sec2">03　病理学的奏効と手術</a><a class="sb-item" href="#analysis">04　原発巣と縦隔リンパ節</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　MPRとEFSの関係</a><a class="sb-item" href="#sec4">07　参考文献</a></aside><main class="main"><div class="crumb"><a href="perioperative.html#guide">周術期治療</a>　/　EGFR変異陽性肺癌の術前治療</div><h1 class="art-h1">NeoADAURA</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>術前にオシメルチニブを使うと、切除標本に残るがんはどう変わるかな。化学療法に比べて病理学的奏効は増えたけれど、化学療法を省けるかは別の問いなんだ。</p></div></aside><p>切除可能なⅡ～ⅢB期、EGFR Ex19del／L858R陽性NSCLC 358例の第Ⅲ相試験。オシメルチニブ（Osi）＋化学療法（chemo）、Osi単独、プラセボ＋chemoに等確率で割り付けた。</p><p>主要評価項目の病理学的奏効（<a href="#sec2">MPR</a>）の割合は順に26%、25%、2%。Osiの両群で対照群を有意に上回った。EFS追跡中央値は順に14.3、18.3、14.3か月で、EFSイベントの成熟度は15%だった。</p></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　術前Osiと術後Osiの切り分け</a><a class="sb-item" href="#sec2">03　病理学的奏効と手術</a><a class="sb-item" href="#analysis">04　原発巣と縦隔リンパ節</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　MPRとEFSの関係</a><a class="sb-item" href="#sec4">07　参考文献</a></details><h2 class="sec-h2" id="sec1"><span aria-hidden="true">01</span> 対象と治療</h2><ul class="points"><li><strong>術前</strong>　Osi 80 mgを1日1回、9週以上。併用群と対照群では以下のchemoを3週ごとに3コース行った。</li><li><strong>ペメトレキセド（PEM）</strong>　500 mg/m²</li><li><strong>白金製剤</strong>　次のいずれか1剤</li><li><strong>カルボプラチン（CBDCA）</strong>　AUC 5</li><li><strong>シスプラチン（CDDP）</strong>　75 mg/m²</li><li><strong>術後</strong>　適格例には割付群を問わずOsiを提示した。</li></ul><p>病理中央判定で原発巣の生存腫瘍細胞が10%以下、かつR0切除ならMPR。手術に至らず病理評価できない例も、非奏効として分母に残した。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="design"><span aria-hidden="true">02</span> 術前Osiと術後Osiの切り分け</h2><p>手術が可能なEGFR変異陽性例で、術後にOsiを使う機会があるとき、術前からの投与で何が変わるか。手術時に評価できる効果と、その後の再発を含む効果は分けて考える。</p><ul class="points"><li><strong>治療の順序</strong>　原発巣の病理学的奏効は術後治療の前に判定できる。一方、EFSには術前の増悪も術後の再発も含まれ、術後治療の影響も受ける。</li><li><strong>術後治療</strong>　試験から供給された術後Osiを受けた割合は、併用群82%、単独群86%、対照群80%。別途、市販薬で開始した患者も5例いた。</li><li><strong>対照群の意味</strong>　対照群にも術後Osiを使う機会があった。術前にOsiを用いた2群の成績を、周術期を通じてEGFR-TKIを一度も使わない場合との比較にはできない。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec2"><span aria-hidden="true">03</span> 病理学的奏効と手術</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">割付例</th><th scope="col">Osi＋chemo</th><th scope="col">Osi単独</th><th scope="col">対照</th></tr></thead><tbody><tr><th scope="row">例数</th><td>121</td><td>117</td><td>120</td></tr><tr><th scope="row">MPR</th><td>26%</td><td>25%</td><td>2%</td></tr><tr><th scope="row">根治目的の手術</th><td>92%</td><td>97%</td><td>89%</td></tr><tr><th scope="row">手術例中のR0</th><td>91%</td><td>95%</td><td>93%</td></tr><tr><th scope="row">12か月EFS</th><td>93%</td><td>95%</td><td>83%</td></tr></tbody></table></div><ul class="points"><li><strong>MPRの比較</strong>　対照群に対するオッズ比は併用群19.82（95.002% CI 4.60–85.33）、単独群19.28（99.9% CI 1.71–217.39）。いずれもP＜0.0001。</li><li><strong>chemoの寄与</strong>　26%と25%が近くても、Osi単独の併用群に対する非劣性は示されていない。</li><li><strong>EFS中間解析</strong>　併用群対対照群のHRは0.50（99.8% CI 0.17–1.41）。P＝0.04は規定の0.002に届かなかった。単独群対対照群のHRは0.73（95% CI 0.40–1.35）で正式検定は行っていない。OSへの効果も未確定。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="analysis"><span aria-hidden="true">04</span> 原発巣と縦隔リンパ節</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">病理評価</th><th scope="col">Osi＋chemo</th><th scope="col">Osi単独</th><th scope="col">対照</th></tr></thead><tbody><tr><th scope="row">病理学的完全奏効</th><td>4%</td><td>9%</td><td>0%</td></tr><tr><th scope="row">術前N2・手術時評価可能</th><td>47例</td><td>38例</td><td>34例</td></tr><tr><th scope="row">N2からN0・N1へ</th><td>53%</td><td>53%</td><td>21%</td></tr></tbody></table></div><ul class="points"><li><strong>原発巣</strong>　MPRは少量の生存腫瘍を許容する。完全奏効に限ると、最も割合が高いOsi単独群でも9%だった。</li><li><strong>縦隔リンパ節</strong>　N2からN0またはN1への移行割合の95% CIは順に38–68%、36–69%、9–38%。N1が残る場合も含み、縦隔以外も含む全リンパ節の陰性化を表す数値ではない。</li><li><strong>評価できた患者</strong>　手術時にリンパ節を評価できた人に絞ると、術前に増悪して手術を受けられなかった人は集計から外れる。割付全例で評価したMPRと分母が違う。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec3"><span aria-hidden="true">05</span> 安全性</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">術前・因果関係を問わず</th><th scope="col">Osi＋chemo</th><th scope="col">Osi単独</th><th scope="col">対照</th></tr></thead><tbody><tr><th scope="row">投与例</th><td>119</td><td>117</td><td>120</td></tr><tr><th scope="row">Grade 3以上</th><td>36%</td><td>13%</td><td>33%</td></tr><tr><th scope="row">悪心（全Grade）</th><td>33例（28%）</td><td>8例（7%）</td><td>30例（25%）</td></tr></tbody></table></div><ul class="points"><li><strong>周術期</strong>　全群で術後30日以内の死亡はなかった。術後90日以内にOsi単独群の1例が病勢進行と敗血症で死亡した。</li><li><strong>手術への影響</strong>　手術施行例のうち手術に関連する重篤な有害事象は順に10%、5%、7%。併用群の1例はchemo関連と判断されたGrade 3の血栓塞栓症のため手術に至らなかった。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="discussion"><span aria-hidden="true">06</span> MPRとEFSの関係</h2><p>3群を合わせると、MPR達成例のEFSイベントは62例中1例、非達成例では296例中52例だった。術後の見通しを考えるうえで興味深い差だが、ここで患者を分ける基準は治療後の病理所見である。</p><p>無作為化で比較できるのは割り付けた治療戦略だ。MPRを達成するかどうかには腫瘍の性質や手術に到達できたかも関わる。この集計だけから、MPRを増やせば同じ割合で再発も減るとは言えない。術前chemoを省く判断には、単独群と併用群を直接比較した長期成績が必要になる。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec4"><span aria-hidden="true">07</span> 参考文献</h2><ol class="refs"><li id="r1">He J, Tsuboi M, Weder W, et al. Neoadjuvant Osimertinib for Resectable EGFR-Mutated Non–Small Cell Lung Cancer. J Clin Oncol. 2025;43:2875–2887. <a href="https://doi.org/10.1200/JCO-25-00883">DOI 10.1200/JCO-25-00883</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40454705/">PMID 40454705</a></li></ol><p class="fine">研究支援・COI　AstraZenecaの支援。著者ごとの開示は原著を参照。</p><p class="fine">最終更新　2026年12月28日</p><p><a href="perioperative.html#guide">周術期治療</a></p></main></div><script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

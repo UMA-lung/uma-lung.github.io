@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFFRON｜Osi耐性後のMET異常 — LungAtlas</title>
+
+
+
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+ .main{min-width:0;overflow-wrap:anywhere}.main .points strong{color:#17543f}.main .points li{margin:.45em 0}.main .points{padding-left:1.25em}.main h3{color:#15503d;font-size:1.08em}.table-scroll{overflow-x:auto}.main .table-scroll table.comp-table{min-width:0;width:100%;font-size:clamp(12px,2vw,15px);table-layout:fixed}.main .table-scroll .comp-table :is(th,td){white-space:normal;padding:8px 4px;text-align:center;line-height:1.55}.main .comp-table :is(th,td):first-child{text-align:left;width:33%}.fine{font-size:13px}.main .refs{padding-left:1.4em} @media print{.main .table-scroll{overflow:visible}h2,h3{break-after:avoid}} 
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main .methods summary{cursor:pointer;font-weight:600}
+.main .methods{margin:1em 0}
+.main .refs li{overflow-wrap:anywhere}
+@media(max-width:600px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.main .lung-note .speech:before{display:none}.main .table-scroll{overflow:visible}}</style><link rel="stylesheet" href="trial-folio.css"><style>html .folio .main .table-scroll .comp-table{min-width:0!important;width:100%;table-layout:fixed}html .folio .main .comp-table :is(td,th){white-space:normal!important;overflow-wrap:anywhere;font-size:clamp(12px,1.4vw,15px);padding:9px 3px}html .folio .main .opening>p a{color:inherit;text-decoration:underline;text-decoration-color:#8ba998;text-underline-offset:4px}html .folio .main h1.art-h1{overflow-wrap:anywhere}@media(max-width:410px){html .folio .main h1.art-h1{font-size:27px!important}}@media print{.sidebar,.toc,#nav-placeholder{display:none!important}}</style>
+<style>
+ html .folio .main .opening>p a{text-decoration:none;color:inherit}
+ .main .sec-h2{scroll-margin-top:76px}.main .table-scroll{break-inside:avoid}
+ html .folio .sidebar .sb-item{white-space:normal;line-height:1.55;display:block;padding:9px 4px}
+ html .folio .main .toc a{padding:10px 0;display:block}
+ html .folio .main .comp-table th[scope=row]{font-weight:500;background:transparent;color:#213e32}
+ .main .points strong{font-weight:650}
+ @media print{html .folio .main .comp-table th,html .folio .main .comp-table td{font-size:10pt!important}html .folio .main .sec-h2{break-after:avoid}html .folio .main li{break-inside:avoid}}
+ </style></head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　増悪時のMET評価と検定順序</a><a class="sb-item" href="#sec2">03　MET選択集団のPFSとOS</a><a class="sb-item" href="#analysis">04　METの判定法別にみた効果</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　全体のOSと治療選択</a><a class="sb-item" href="#sec4">07　参考文献</a></aside><main class="main"><div class="crumb"><a href="egfr-resistance.html">EGFR-TKI耐性後の治療</a>　/　Osi耐性後のMET異常</div><h1 class="art-h1">SAFFRON</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>オシメルチニブで増悪したら、どんな患者でMETを狙うのかな。METの強い発現や増幅を確認した集団で、サボリチニブとの併用が化学療法よりPFSとOSを延ばしたよ。</p></div></aside><p>直前のオシメルチニブ（Osi）投与中に増悪し、MET過剰発現または増幅を伴うEGFR変異陽性進行NSCLC 338例の第Ⅲ相試験。Osi＋サボリチニブ（Sav）と白金製剤＋ペメトレキセド（PEM）を比較した。</p><p>中央判定<a href="#sec2">PFS中央値</a>は7.6対5.4か月、HR 0.55（95% CI 0.42–0.72）。OS追跡中央値14.2対10.2か月で、OS中央値も17.8対12.9か月と延長した。</p></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　増悪時のMET評価と検定順序</a><a class="sb-item" href="#sec2">03　MET選択集団のPFSとOS</a><a class="sb-item" href="#analysis">04　METの判定法別にみた効果</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　全体のOSと治療選択</a><a class="sb-item" href="#sec4">07　参考文献</a></details><h2 class="sec-h2" id="sec1"><span aria-hidden="true">01</span> 対象と治療</h2><ul class="points"><li><strong>併用群</strong>　Osi 80 mgを1日1回。</li><li><strong>Sav</strong>　300 mgを1日2回。</li><li><strong>対照群</strong>　3週ごとのday 1に以下を4コース。以降はPEMを3週ごとに維持。</li><li><strong>ペメトレキセド（PEM）</strong>　500 mg/m²</li><li><strong>白金製剤</strong>　次のいずれか1剤</li><li><strong>カルボプラチン（CBDCA）</strong>　AUC 5</li><li><strong>シスプラチン（CDDP）</strong>　75 mg/m²</li></ul><p>METの判定には、免疫染色で腫瘍細胞の90%以上が3＋、またはFISHでMET遺伝子コピー数10以上のいずれかを求めた。両群の84%は前治療が1ラインだった。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="design"><span aria-hidden="true">02</span> 増悪時のMET評価と検定順序</h2><p>Osiが効かなくなったとき、EGFRを抑えたまま別の増殖経路であるMETを同時に抑える戦略を、白金＋PEMへの切り替えと比較した。選別の鍵は腫瘍組織で確認したMET異常である。</p><ul class="points"><li><strong>対象の絞り込み</strong>　スクリーニング1,746例から338例を割り付けた。適格性にはMET以外の条件もあり、この比率をOsi耐性例におけるMET異常の頻度と解釈できない。</li><li><strong>検査の違い</strong>　IHCは蛋白発現、FISHは遺伝子コピー数を評価する。両方の条件を満たす人も含むため、過剰発現集団と増幅集団を足し合わせることはできない。</li><li><strong>検定順序</strong>　全体のPFSに続き、過剰発現集団のPFSと全体のOS、さらに過剰発現集団のOSを検定する計画だった。増幅集団の解析は探索的に位置づけられた。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec2"><span aria-hidden="true">03</span> MET選択集団のPFSとOS</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">割付例</th><th scope="col">Osi＋Sav 171例</th><th scope="col">白金＋PEM 167例</th></tr></thead><tbody><tr><th scope="row">PFS中央値</th><td>7.6か月</td><td>5.4か月</td></tr><tr><th scope="row">12か月PFS</th><td>36%</td><td>10%</td></tr><tr><th scope="row">OS中央値</th><td>17.8か月</td><td>12.9か月</td></tr><tr><th scope="row">1年生存率</th><td>70%</td><td>53%</td></tr></tbody></table></div><ul class="points"><li><strong>主要評価項目</strong>　独立中央判定のPFSで有意差を認めた（P＜0.001）。</li><li><strong>OS最終解析</strong>　HR 0.68（95% CI 0.50–0.91）、P＝0.01。生存曲線からハザード比が経時的に変化する可能性があり、HRは観察期間全体の平均として読む。</li><li><strong>比較の範囲</strong>　Osi単独継続群はない。Osiを続けること自体の効果と、Savを加える効果は切り分けられない。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="analysis"><span aria-hidden="true">04</span> METの判定法別にみた効果</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">中央判定PFS</th><th scope="col">Osi＋Sav</th><th scope="col">白金＋PEM</th></tr></thead><tbody><tr><th scope="row">過剰発現・例数</th><td>124例</td><td>118例</td></tr><tr><th scope="row">中央値</th><td>8.5か月</td><td>5.6か月</td></tr><tr><th scope="row">増幅・例数</th><td>129例</td><td>116例</td></tr><tr><th scope="row">中央値</th><td>7.6か月</td><td>4.2か月</td></tr></tbody></table></div><ul class="points"><li><strong>過剰発現</strong>　PFSのHRは0.51（95% CI 0.37–0.71、P＜0.001）。一方、OSのHRは0.74（95% CI 0.51–1.08、P＝0.12）だった。</li><li><strong>増幅</strong>　PFSのHRは0.48（95% CI 0.35–0.66）、OSのHRは0.55（95% CI 0.38–0.77）。いずれも多重性を制御した正式な検定の対象外。</li><li><strong>予測因子としての限界</strong>　2集団は一部重複し、対照群のPFS中央値も異なる。HRの大小からFISHとIHCのどちらが治療効果をより正確に予測するかは決められない。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec3"><span aria-hidden="true">05</span> 安全性</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">投与例</th><th scope="col">Osi＋Sav 170例</th><th scope="col">白金＋PEM 145例</th></tr></thead><tbody><tr><th scope="row">因果関係を問わず Grade 3以上</th><td>64%</td><td>63%</td></tr><tr><th scope="row">重篤</th><td>41%</td><td>28%</td></tr><tr><th scope="row">有害事象で中止</th><td>14%</td><td>8%</td></tr><tr><th scope="row">死亡に至った事象</th><td>12例</td><td>0例</td></tr><tr><th scope="row">治療関連の死亡</th><td>1例</td><td>0例</td></tr></tbody></table></div><ul class="points"><li><strong>末梢浮腫</strong>　Osi＋Sav群の49%にみられた。</li><li><strong>死亡の内訳</strong>　死亡に至った有害事象12例のうち9例では、死亡前に増悪を確認したか、増悪または肺癌が死因に含まれた。治療との関連が疑われた死亡は1例。</li><li><strong>投与例の偏り</strong>　割付後に未投与だったのは1例対22例。全割付例を用いた有効性と投与例だけの安全性では、特に対照群で分母が異なる。治療関連Grade 3以上は40%対52%だった。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="discussion"><span aria-hidden="true">06</span> 全体のOSと治療選択</h2><p>全体のOSは事前に規定した有意水準P＜0.03047を満たした。一方、MET過剰発現集団だけのOSでは有意差がなかった。全体で得た結論と、検査でさらに絞った集団の推定精度を区別したい。</p><p>もう一つの論点は、対照が白金＋PEMだったことだ。Osiを継続しながら白金＋PEMを追加する戦略との優劣は評価していない。組織の採取が難しく、血液検査だけでMET異常を疑った場合も、試験の選択条件と一致するかを吟味する必要がある。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec4"><span aria-hidden="true">07</span> 参考文献</h2><ol class="refs"><li id="r1">Lu S, Girard N, Yang JC-H, et al. Osimertinib–Savolitinib in Advanced NSCLC after Progression during EGFR-TKI Therapy. N Engl J Med. Published online October 25, 2026. <a href="https://doi.org/10.1056/NEJMoa2611335">DOI 10.1056/NEJMoa2611335</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42929693/">PMID 42929693</a></li></ol><p class="fine">研究支援・COI　AstraZenecaの資金提供。著者ごとの開示は原著を参照。</p><p class="fine">最終更新　2026年12月28日</p><p><a href="egfr-resistance.html">EGFR-TKI耐性後の治療</a></p></main></div><script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

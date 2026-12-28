@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeLLphi-305｜進展型SCLCの一次維持療法 — LungAtlas</title>
+
+
+
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+ .main{min-width:0;overflow-wrap:anywhere}.main .points strong{color:#17543f}.main .points li{margin:.45em 0}.main .points{padding-left:1.25em}.main h3{color:#15503d;font-size:1.08em}.table-scroll{overflow-x:auto}.main .table-scroll table.comp-table{min-width:0;width:100%;font-size:clamp(12px,2vw,15px);table-layout:fixed}.main .table-scroll .comp-table :is(th,td){white-space:normal;padding:8px 4px;text-align:center;line-height:1.55}.main .comp-table :is(th,td):first-child{text-align:left;width:33%}.fine{font-size:13px}.main .refs{padding-left:1.4em} @media print{.main .table-scroll{overflow:visible}h2,h3{break-after:avoid}} 
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main .methods summary{cursor:pointer;font-weight:600}
+.main .methods{margin:1em 0}
+.main .refs li{overflow-wrap:anywhere}
+@media(max-width:600px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.main .lung-note .speech:before{display:none}.main .table-scroll{overflow:visible}}</style><link rel="stylesheet" href="trial-folio.css"><style>html .folio .main .table-scroll .comp-table{min-width:0!important;width:100%;table-layout:fixed}html .folio .main .comp-table :is(td,th){white-space:normal!important;overflow-wrap:anywhere;font-size:clamp(12px,1.4vw,15px);padding:9px 3px}html .folio .main .opening>p a{color:inherit;text-decoration:underline;text-decoration-color:#8ba998;text-underline-offset:4px}html .folio .main h1.art-h1{overflow-wrap:anywhere}@media(max-width:410px){html .folio .main h1.art-h1{font-size:27px!important}}@media print{.sidebar,.toc,#nav-placeholder{display:none!important}}</style>
+<style>
+ html .folio .main .opening>p a{text-decoration:none;color:inherit}
+ .main .sec-h2{scroll-margin-top:76px}.main .table-scroll{break-inside:avoid}
+ html .folio .sidebar .sb-item{white-space:normal;line-height:1.55;display:block;padding:9px 4px}
+ html .folio .main .toc a{padding:10px 0;display:block}
+ html .folio .main .comp-table th[scope=row]{font-weight:500;background:transparent;color:#213e32}
+ .main .points strong{font-weight:650}
+ @media print{html .folio .main .comp-table th,html .folio .main .comp-table td{font-size:10pt!important}html .folio .main .sec-h2{break-after:avoid}html .folio .main li{break-inside:avoid}}
+ </style></head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　維持療法に到達した患者の選択</a><a class="sb-item" href="#sec2">03　維持療法開始時からのOS</a><a class="sb-item" href="#analysis">04　中央値を補う時点別の成績</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　初回治療のどこにタルラタマブを置くか</a><a class="sb-item" href="#sec4">07　参考文献</a></aside><main class="main"><div class="crumb"><a href="sclc-ed.html#maintenance">進展型SCLC</a>　/　進展型SCLCの一次維持療法</div><h1 class="art-h1">DeLLphi-305</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>タルラタマブをいつから加えた試験かな。導入療法で増悪しなかった人に維持療法から加えると、デュルバルマブ単独よりOSが延びたんだ。</p></div></aside><p>進展型SCLCの導入療法後に増悪を認めなかった563例を対象とした第Ⅲ相試験。維持療法としてタルラタマブ＋デュルバルマブ（Durva）とDurva単独を比較した。</p><p>追跡中央値15.9対16.1か月の中間解析で、維持療法の割付からの<a href="#sec2">OS中央値</a>は21.1対12.7か月。HR 0.42（95% CI 0.32–0.54）、P＜0.001。</p></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　維持療法に到達した患者の選択</a><a class="sb-item" href="#sec2">03　維持療法開始時からのOS</a><a class="sb-item" href="#analysis">04　中央値を補う時点別の成績</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　初回治療のどこにタルラタマブを置くか</a><a class="sb-item" href="#sec4">07　参考文献</a></details><h2 class="sec-h2" id="sec1"><span aria-hidden="true">01</span> 対象と治療</h2><ul class="points"><li><strong>導入</strong>　白金製剤＋エトポシドを4コース。うち3コース以上でDurvaを併用。</li><li><strong>維持・両群</strong>　Durva 1,500 mgを4週ごと（体重30 kg以上）。</li><li><strong>併用群のみ</strong>　タルラタマブを初回day 1に1 mg、day 8、15に各10 mg。以後は10 mgを2週ごと。</li></ul><p>導入中に増悪した人は割付に進んでいない。再発してからタルラタマブを開始する場合との直接比較も行っていない。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="design"><span aria-hidden="true">02</span> 維持療法に到達した患者の選択</h2><p>初回治療を開始した全員にタルラタマブを加える設計ではない。導入4コース後に奏効または安定を得た患者を、その時点で無作為に割り付けた。ここがOSを読むうえで最も重要な条件になる。</p><ul class="points"><li><strong>層別因子</strong>　脳または肝転移の既往・現症、導入療法の効果（完全・部分奏効か安定か）、最初に使用した白金製剤で層別した。</li><li><strong>患者背景</strong>　脳転移の既往・現症は19.5%対19.9%、肝転移は31.2%対33.8%。割付時に測定可能病変を残していない患者もOS解析には含まれる。</li><li><strong>検定計画</strong>　死亡のHR 0.72、検出力90%で計画。予定した中間解析でのOSの有効中止境界はP＜0.008、主要な副次評価項目であるPFSはP＜0.046。両評価とも基準を満たした。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec2"><span aria-hidden="true">03</span> 維持療法開始時からのOS</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">割付例</th><th scope="col">タルラタマブ＋Durva 282例</th><th scope="col">Durva 281例</th></tr></thead><tbody><tr><th scope="row">OS中央値</th><td>21.1か月</td><td>12.7か月</td></tr><tr><th scope="row">PFS中央値</th><td>7.4か月</td><td>1.9か月</td></tr></tbody></table></div><ul class="points"><li><strong>時間の起点</strong>　主要評価項目のOSは維持療法の無作為割付から死亡まで。診断日や一次治療の初日から数えた生存期間とは起点が違う。</li><li><strong>OSの精度</strong>　併用群のOS中央値の95% CIは20.8か月～上限推定不能。中間解析のため中央値は追跡で変わりうる。</li><li><strong>主な副次評価項目</strong>　医師判定PFSのHRは0.34（95% CI 0.28–0.42）、P＜0.001。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="analysis"><span aria-hidden="true">04</span> 中央値を補う時点別の成績</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">維持開始後</th><th scope="col">タルラタマブ＋Durva</th><th scope="col">Durva</th></tr></thead><tbody><tr><th scope="row">死亡数／割付例</th><td>87／282</td><td>156／281</td></tr><tr><th scope="row">6か月生存率</th><td>91.5%</td><td>74.6%</td></tr><tr><th scope="row">1年生存率</th><td>79.4%</td><td>53.3%</td></tr><tr><th scope="row">6か月PFS</th><td>53.4%</td><td>17.2%</td></tr><tr><th scope="row">12か月PFS</th><td>38.4%</td><td>9.5%</td></tr><tr><th scope="row">測定可能病変のある例</th><td>235例</td><td>244例</td></tr><tr><th scope="row">維持開始後の確定奏効率</th><td>26.4%</td><td>4.1%</td></tr></tbody></table></div><ul class="points"><li><strong>OSの推定</strong>　243例の死亡で中間解析を行った。併用群ではOS中央値に達する前の打ち切りが多く、中央値だけで延長幅を固定的に見積もるには不確実性が残る。1年生存率も合わせて比較したい。</li><li><strong>新たな奏効</strong>　導入後にも測定可能病変のある人で、維持開始時からさらに縮小した割合を示す。奏効のリスク比は6.4（95% CI 3.4–12.2）。導入から通算した奏効率とは異なる。</li><li><strong>病勢制御</strong>　PFSは医師判定。非盲検のため評価時の判断が影響する余地がある。主要評価のOSは死亡をイベントとし、画像評価とは別に検証された。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec3"><span aria-hidden="true">05</span> 安全性</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">維持中・因果関係を問わず</th><th scope="col">タルラタマブ＋Durva 282例</th><th scope="col">Durva 278例</th></tr></thead><tbody><tr><th scope="row">Grade 3以上</th><td>46.8%</td><td>40.6%</td></tr><tr><th scope="row">重篤</th><td>41.8%</td><td>31.7%</td></tr><tr><th scope="row">Durva中止</th><td>5.7%</td><td>5.8%</td></tr><tr><th scope="row">死亡に至った事象</th><td>4.6%</td><td>4.7%</td></tr></tbody></table></div><ul class="points"><li><strong>サイトカイン放出症候群（CRS）</strong>　併用群の49.6%。主にタルラタマブの初回と2回目の投与後に発現し、Grade 3は1例。</li><li><strong>神経毒性</strong>　併用群の1.1%で免疫エフェクター細胞関連神経毒性症候群（ICANS）を認め、Grade 3以上はなかった。</li><li><strong>タルラタマブ中止</strong>　有害事象により16例（5.7%）がタルラタマブを中止した。</li><li><strong>CRSの時間経過</strong>　発現直前のタルラタマブ投与から発症までの中央値は22.5時間（四分位範囲17.9–31.0時間）。投与直後だけで把握できる事象ではない。併用群で副腎皮質ステロイドを21.6%、トシリズマブを3.9%に使用した。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="discussion"><span aria-hidden="true">06</span> 初回治療のどこにタルラタマブを置くか</h2><p>「維持からタルラタマブを加えるか」と「再発時までタルラタマブを温存するか」は異なる問いだ。対照群では維持中にDurvaを単独投与したが、全員に再発時のタルラタマブを確約する割付ではない。</p><p>また、導入中に増悪した患者は含まれない。維持開始からのOS中央値に導入期間を足して、診断時から登録した別試験のOS中央値と比較すると、導入を完遂できた患者を選んだ影響が残る。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec4"><span aria-hidden="true">07</span> 参考文献</h2><ol class="refs"><li id="r1">Pérol M, Yoshida T, Ahn MJ, et al. Tarlatamab–Durvalumab Maintenance for Extensive-Stage Small-Cell Lung Cancer. N Engl J Med. Published online October 24, 2026. <a href="https://doi.org/10.1056/NEJMoa2609482">DOI 10.1056/NEJMoa2609482</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42929702/">PMID 42929702</a></li></ol><p class="fine">研究支援・COI　AmgenおよびAstraZenecaの資金提供。著者ごとの開示は原著を参照。</p><p class="fine">最終更新　2026年12月28日</p><p><a href="sclc-ed.html#maintenance">進展型SCLC</a></p></main></div><script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>

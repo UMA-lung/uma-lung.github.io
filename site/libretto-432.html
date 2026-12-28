@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIBRETTO-432｜RET融合遺伝子陽性肺癌の根治治療後 — LungAtlas</title>
+
+
+
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<style>
+.alt{--bg:#fbf9f2;--surface:#fbf9f2;--surface2:#efeee5;--border:#d4d4c8;--text2:#293a33}
+.alt body{background:var(--bg);font:15px/1.82 Inter,"Hiragino Sans",sans-serif;color:var(--text2)}
+.alt .layout{max-width:1120px;gap:4vw;align-items:flex-start}
+.alt .layout>.main{padding:27px 0 76px;max-width:848px;overflow-wrap:break-word}
+.alt .layout>.sidebar{border-right:0;top:54px;width:206px}
+.alt .sidebar a{font-size:13px;padding:9px 8px}.alt .sb-head{padding:8px}
+.alt .main .art-h1{font-size:36px;letter-spacing:.01em;margin:6px 0 20px}
+.alt .main .crumb{font-size:13px;letter-spacing:.04em;color:#53665d}
+.alt .main :is(p,dd,dt,.note-box,.info-box,.warn-box){font-size:15px!important;line-height:1.85!important}
+.alt .main :is(.note-box,.info-box){color:var(--text2);background:transparent;border:0;border-left:2px solid #81988a;border-radius:0;padding:4px 16px;margin:18px 0}
+.alt .main .sec-h2{font-size:23px;line-height:1.5;margin:38px 0 14px;padding-top:13px;display:block;text-wrap:pretty}
+.alt .main .sec-h3{font-size:17px;margin:23px 0 10px}
+.alt .main .table-scroll{overflow:auto;margin:14px 0;border:0}
+.alt .main .comp-table{margin:0;font-variant-numeric:tabular-nums}
+.alt .main .comp-table :is(th,td){font-size:14px!important;padding:10px;line-height:1.65;border-inline:0}
+.alt .main .comp-table tbody th{background:transparent;font-weight:500}
+.alt summary{font-weight:500;cursor:pointer;color:var(--green-dark)}
+.alt .extra,.alt .toc{font-size:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.alt .extra[open]>summary{margin-bottom:13px}
+.alt .policy{font-size:11px;text-align:right;padding:4px max(4vw,calc((100% - 1160px)/2))}
+.main a,.toc a{color:var(--green-dark)}
+.main p{margin:0 0 13px}
+.main h2,.main li{scroll-margin-top:84px}
+.main .sec-h2 span{font:500 14px var(--mono);color:var(--green-mid);margin-right:15px}
+.main .sec-h3{color:var(--green-dark)}
+.comp-table{width:100%;text-align:left;min-width:620px}
+.comp-table caption{text-align:left;color:var(--green-mid);font-weight:600;padding:5px 0}
+.comp-table :is(th,td){border-bottom:1px solid var(--border);vertical-align:top}
+.comp-table th{color:var(--green-dark)}
+.comp-table tbody tr:hover{background:var(--green-pale)}
+.comp-table tbody th{white-space:nowrap}
+.main .table-scroll:focus-visible{outline:2px solid var(--green-mid)}
+.main .fine,.refs,.main p.fine{font-size:13px!important;color:var(--text3)}
+.refs{padding-left:22px;overflow-wrap:anywhere}
+.refs li{margin:12px 0}
+.refs a{display:inline-block;margin-right:12px}
+.toc{display:none}
+.opening{border-bottom:3px double var(--border);padding-bottom:6px}
+.sb-item.active{background:var(--green-light)}
+@media(max-width:850px){.alt .layout{display:block}.alt .sidebar{display:none}.alt .toc{display:block}.alt .layout>.main{padding-top:19px}.alt .main .art-h1{font-size:29px}.alt .main .sec-h2{font-size:20px}.alt .main .comp-table :is(th,td){font-size:13px!important;padding:8px}.main .table-scroll{border-right:1px solid var(--border)}}
+@media print{.sidebar,#nav-placeholder,.toc{display:none}.alt .layout{display:block;width:100%}.comp-table{min-width:0}.table-scroll{break-inside:avoid}.sec-h2{break-after:avoid}}
+
+ .main{min-width:0;overflow-wrap:anywhere}.main .points strong{color:#17543f}.main .points li{margin:.45em 0}.main .points{padding-left:1.25em}.main h3{color:#15503d;font-size:1.08em}.table-scroll{overflow-x:auto}.main .table-scroll table.comp-table{min-width:0;width:100%;font-size:clamp(12px,2vw,15px);table-layout:fixed}.main .table-scroll .comp-table :is(th,td){white-space:normal;padding:8px 4px;text-align:center;line-height:1.55}.main .comp-table :is(th,td):first-child{text-align:left;width:33%}.fine{font-size:13px}.main .refs{padding-left:1.4em} @media print{.main .table-scroll{overflow:visible}h2,h3{break-after:avoid}} 
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main .methods summary{cursor:pointer;font-weight:600}
+.main .methods{margin:1em 0}
+.main .refs li{overflow-wrap:anywhere}
+@media(max-width:600px){.main .lung-note{gap:10px;align-items:flex-start}.lung-note svg{width:39px;margin-top:14px}.lung-note .speech{padding:10px 12px}.alt .main .lung-note p{font-size:14px!important;line-height:1.7!important}}
+@media print{.main .lung-note .speech:before{display:none}.main .table-scroll{overflow:visible}}</style><link rel="stylesheet" href="trial-folio.css"><style>html .folio .main .table-scroll .comp-table{min-width:0!important;width:100%;table-layout:fixed}html .folio .main .comp-table :is(td,th){white-space:normal!important;overflow-wrap:anywhere;font-size:clamp(12px,1.4vw,15px);padding:9px 3px}html .folio .main .opening>p a{color:inherit;text-decoration:underline;text-decoration-color:#8ba998;text-underline-offset:4px}html .folio .main h1.art-h1{overflow-wrap:anywhere}@media(max-width:410px){html .folio .main h1.art-h1{font-size:27px!important}}@media print{.sidebar,.toc,#nav-placeholder{display:none!important}}</style>
+<style>
+ html .folio .main .opening>p a{text-decoration:none;color:inherit}
+ .main .sec-h2{scroll-margin-top:76px}.main .table-scroll{break-inside:avoid}
+ html .folio .sidebar .sb-item{white-space:normal;line-height:1.55;display:block;padding:9px 4px}
+ html .folio .main .toc a{padding:10px 0;display:block}
+ html .folio .main .comp-table th[scope=row]{font-weight:500;background:transparent;color:#213e32}
+ .main .points strong{font-weight:650}
+ @media print{html .folio .main .comp-table th,html .folio .main .comp-table td{font-size:10pt!important}html .folio .main .sec-h2{break-after:avoid}html .folio .main li{break-inside:avoid}}
+ </style></head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar"><div class="sb-head">このページの内容</div><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　根治治療後の集団と検出力</a><a class="sb-item" href="#sec2">03　病期別のEFS</a><a class="sb-item" href="#analysis">04　再発部位と中央判定</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　再発後の治療とOS</a><a class="sb-item" href="#sec4">07　参考文献</a></aside><main class="main"><div class="crumb"><a href="adjuvant.html#guide">術後補助療法</a>　/　RET融合遺伝子陽性肺癌の根治治療後</div><h1 class="art-h1">LIBRETTO-432</h1><div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>根治治療を終えた後、セルペルカチニブで再発を減らせるかな。まずⅡ～ⅢA期で再発・増悪・死亡までの期間が延び、次にⅠB期を含めた全体でも確認されたよ。</p></div></aside><p>RET融合遺伝子陽性のⅠB～ⅢA期NSCLC 151例を対象とした第Ⅲ相試験。根治治療後にセルペルカチニブ（Sel）とプラセボを比較した。</p><p>追跡中央値24対27か月で、主要解析集団の<a href="#sec2">2年EFS</a>は92%対61%。HR 0.17（95% CI 0.06–0.51）。死亡は対照群の3例のみで、OSの差を判断するには早い。</p></div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#sec1">01　対象と治療</a><a class="sb-item" href="#design">02　根治治療後の集団と検出力</a><a class="sb-item" href="#sec2">03　病期別のEFS</a><a class="sb-item" href="#analysis">04　再発部位と中央判定</a><a class="sb-item" href="#sec3">05　安全性</a><a class="sb-item" href="#discussion">06　再発後の治療とOS</a><a class="sb-item" href="#sec4">07　参考文献</a></details><h2 class="sec-h2" id="sec1"><span aria-hidden="true">01</span> 対象と治療</h2><ul class="points"><li><strong>開始時点</strong>　手術または根治的放射線治療を終え、必要に応じて術後薬物療法も完了後に割付。</li><li><strong>Sel</strong>　1回160 mgを1日2回。体重50 kg未満では1回120 mgを1日2回。</li><li><strong>対照</strong>　プラセボ。両群とも最長3年で、再発・増悪や継続困難な毒性で終了。</li></ul><p>主要解析集団ではSel群54例中50例、対照群55例中50例が術後化学療法を受けていた。術後化学療法をSelで置き換える設計ではない。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="design"><span aria-hidden="true">02</span> 根治治療後の集団と検出力</h2><p>再発した時点でRET阻害薬を開始する機会があっても、画像上再発がないうちから投与すると、再発せずに過ごせる期間は延びるか。二重盲検でSelとプラセボを比較した。</p><ul class="points"><li><strong>層別因子</strong>　病期と先行する根治治療の種類で層別した。手術例が中心だが、根治的放射線治療例も適格だった。</li><li><strong>計画変更</strong>　盲検解除前に計画を変更。主要集団でHR 0.24という大きな効果を想定し、20イベント以上、片側α 0.025で検出力約88%とした。</li><li><strong>解析時期</strong>　必要イベント数に加え、最初の割付から4年以上が経過する条件を置いた。全員に4年分の追跡があるという意味ではない。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec2"><span aria-hidden="true">03</span> 病期別のEFS</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">医師判定</th><th scope="col">Sel</th><th scope="col">プラセボ</th></tr></thead><tbody><tr><th scope="row">Ⅱ～ⅢA期</th><td>54例</td><td>55例</td></tr><tr><th scope="row">2年EFS</th><td>92%</td><td>61%</td></tr><tr><th scope="row">ⅠB～ⅢA期</th><td>75例</td><td>76例</td></tr><tr><th scope="row">2年EFS</th><td>94%</td><td>70%</td></tr></tbody></table></div><ul class="points"><li><strong>検定順序</strong>　Ⅱ～ⅢA期で有意差を確認後、全体を検定した。全体のHRは0.16（95% CI 0.06–0.48）。いずれもP＜0.001。</li><li><strong>ⅠB期の解釈</strong>　全体151例のうち109例が主要解析にも含まれる。全体での有意差から、ⅠB期だけで同程度の効果があるとは結論できない。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="analysis"><span aria-hidden="true">04</span> 再発部位と中央判定</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">Ⅱ～ⅢA期</th><th scope="col">Sel 54例</th><th scope="col">プラセボ 55例</th></tr></thead><tbody><tr><th scope="row">再発</th><td>4例</td><td>19例</td></tr><tr><th scope="row">うちⅢA期</th><td>2例</td><td>16例</td></tr><tr><th scope="row">脳再発</th><td>1例</td><td>3例</td></tr><tr><th scope="row">2年EFS・中央判定</th><td>96%</td><td>71%</td></tr></tbody></table></div><ul class="points"><li><strong>判定の一致</strong>　盲検独立中央判定のEFSもHR 0.13（95% CI 0.03–0.55）。主要評価の医師判定と効果の方向が一致する。</li><li><strong>病期別の精度</strong>　ⅢA期の再発が多く、他の病期で再発した人数は限られる。病期ごとの効果の大小を推定するには不確実性が大きい。</li><li><strong>脳再発</strong>　両群を合わせても4例。脳再発だけを防ぐ効果の大きさは判断できない。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec3"><span aria-hidden="true">05</span> 安全性</h2><div class="table-scroll" tabindex="0"><table class="comp-table"><thead><tr><th scope="col">治療中・因果関係を問わず</th><th scope="col">Sel 75例</th><th scope="col">プラセボ 76例</th></tr></thead><tbody><tr><th scope="row">Grade 3以上</th><td>67%</td><td>24%</td></tr><tr><th scope="row">ALT上昇 Grade 3以上</th><td>17%</td><td>1%</td></tr><tr><th scope="row">AST上昇 Grade 3以上</th><td>19%</td><td>3%</td></tr><tr><th scope="row">有害事象で中止</th><td>17%</td><td>1%</td></tr></tbody></table></div><ul class="points"><li><strong>治療継続</strong>　Grade 3以上の有害事象と永続的な中止は区別する。Sel中止に至った13例のうち9例では、解析時点までに原因となった事象が消失した。</li><li><strong>重篤な有害事象</strong>　23%対13%。治療中に死亡に至った有害事象はなかった。</li></ul><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="discussion"><span aria-hidden="true">06</span> 再発後の治療とOS</h2><p>プラセボ群では再発・増悪後にSelへの切り替えを許容した。切り替えた16例では完全奏効2例、部分奏効3例、安定9例、評価不能または未評価2例だった。</p><p>切り替えは最初の再発より後に起きるため、すでに発生したEFSイベントは変わらない。一方、再発後の生存期間には影響しうる。現時点では、最長3年の投与を終えた後にも再発抑制が続くか、早期開始でOSが延びるかは別々に追跡する必要がある。</p><p class="fine"><a href="#r1">［1］</a></p><h2 class="sec-h2" id="sec4"><span aria-hidden="true">07</span> 参考文献</h2><ol class="refs"><li id="r1">Wu YL, Hochmair M, Yang Y, et al. Selpercatinib in Early-Stage RET Fusion–Positive Non–Small-Cell Lung Cancer. N Engl J Med. 2026;395:660–670. <a href="https://doi.org/10.1056/NEJMoa2602628">DOI 10.1056/NEJMoa2602628</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42223087/">PMID 42223087</a></li></ol><p class="fine">研究支援・COI　Lillyの資金提供。著者ごとの開示は原著を参照。</p><p class="fine">最終更新　2026年12月28日</p><p><a href="adjuvant.html#guide">術後補助療法</a></p></main></div><script>
+const items=[...document.querySelectorAll('.sidebar .sb-item')];
+function chapter(){
+ const active=items.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<120).pop();
+ items.forEach(a=>{a.classList.toggle('active',a===active);if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+}
+addEventListener('scroll',chapter,{passive:true});chapter();
+</script></body></html>
