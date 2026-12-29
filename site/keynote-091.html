@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEYNOTE-091（PEARLS）｜非小細胞肺癌の術後ペムブロリズマブ療法 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="trial-folio.css">
+<style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main{min-width:0}
+.main .art-h1 .alias{font-size:.72em;white-space:nowrap}
+.main .art-h1{overflow-wrap:normal}
+@media(max-width:520px){html.alt .main .art-h1{font-size:clamp(29px,8.1vw,37px)!important}.main .art-h1 .alias{display:block;font-size:.64em;margin:.15em 0 0 -.4em}}
+.main :is(h2,h3,li,details){scroll-margin-top:92px}
+.main .crumb a,.main .opening a,.main .points a{text-underline-offset:.23em}
+.main .refs a{display:inline;overflow-wrap:anywhere;margin:0}
+.main .comp-table{width:100%;min-width:0;table-layout:fixed}
+.main .comp-table th:first-child{width:42%}
+.main .comp-table :is(th,td){white-space:normal;overflow-wrap:break-word}
+.main .comp-table tr>:not(:first-child){text-align:right}
+.main .comp-table td{font-variant-numeric:tabular-nums}
+.main .nowrap{white-space:nowrap}
+.main .comp-table td small{display:block;color:var(--text2);font-size:.91em}
+.main .table-scroll{border:0}
+.main .points .regimen+.regimen{margin-top:10px}
+.main .regimen .when{white-space:nowrap}
+.main li .regimen{list-style-type:none!important}
+.main .points .regimen li{padding-left:0}
+.main .points .regimen li::before{content:none}
+.main .points .regimen li::marker{content:''}
+.main .comp-table caption{color:#254c40}
+.main .regimen{list-style:none;margin:.25em 0 .5em;padding:0 0 0 .85em;border-left:1px solid #9db5a8}
+.main .regimen li{margin:0 0 .1em}
+.main .fine,.main p.fine{color:#495e53}
+.main .next{display:flex;flex-wrap:wrap;column-gap:1.35rem;border-top:1px solid #9cb2a3;margin-top:1.3em}
+.main .next a,.main summary{display:flex;align-items:center;min-height:44px}
+.main summary{display:list-item;line-height:1.55;padding-top:10px}
+.main .toc a{min-height:44px}
+.main .extra summary{font-weight:600}
+.main .extra{break-inside:avoid}
+.main .extra[open]{padding-bottom:5px}
+.main .extra p:last-child{margin-bottom:8px}
+.main .sec-h3{break-after:avoid;line-height:1.5}
+.main .sec-h3 + .table-scroll{margin-top:6px}
+.main .lung-note .speech p{font-size:15px!important}
+@media(max-width:850px){
+ .alt .layout>.main{margin-inline:auto;padding-inline:0}
+ .main .lung-note{align-items:flex-start}
+ .main .lung-note svg{width:39px;margin-top:12px}
+ .main .lung-note .speech p{font-size:14px!important;line-height:1.72!important}
+ .main ul.points>li{margin:7px 0}
+}
+@media(max-width:600px){
+ html.alt.v1 .main .comp-table :is(th,td){padding:7px 4px!important;font-size:13px!important;line-height:1.52!important}
+ .main .comp-table th:first-child{width:36%}
+ .main .comp-table td .nowrap,.main .comp-table td small{font-size:12px;letter-spacing:-.025em}
+ .main .comp-table td{letter-spacing:-.025em}
+ .main .table-scroll{margin-inline:0!important;width:100%}
+ .main .regimen li{font-size:14px!important}
+}
+@media(max-width:540px){
+ .main .regimen .when{display:block}
+ .main .regimen li{margin-bottom:.4em}
+ .main .regimen li .when{color:var(--text2);font-size:13px}
+}
+.main .sec-h2:focus-visible{outline:2px solid #2d7357;outline-offset:2px}
+.main .ref-section>summary{display:block;cursor:pointer;padding:0;scroll-margin-top:92px}
+.main .ref-section>summary::-webkit-details-marker{display:none}
+.main #references::after{content:"";float:right;width:.48em;height:.48em;margin:.35em .45em 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.main .ref-section[open] #references::after{transform:rotate(225deg);margin-top:.58em}
+.main .refs li:target{outline:2px solid #729784;outline-offset:3px}
+@media print{
+ .main #references::after{display:none}
+ .main .refs li:target{outline:0}
+ .main .ref-section::details-content{content-visibility:visible}
+ @page{margin:14mm}
+ html.alt .layout>.main{padding:0!important;max-width:100%!important;width:100%!important}
+ html.alt .layout{padding:0!important;display:block!important}
+ .main .next,.main .toc,.sidebar,#nav-placeholder,.lung-note .speech:before{display:none!important}
+ html.alt .main .table-scroll{overflow:visible!important;break-inside:avoid}
+ html.alt .main .comp-table{min-width:0!important;width:100%!important}
+ html.alt .main .comp-table :is(td,th){padding:4px!important;font-size:9pt!important}
+ html.alt .main :is(p,li){font-size:10pt!important}
+ .main li{break-inside:avoid}
+ .main .refs li{font-size:9pt!important;margin:2px 0}
+}
+</style>
+</head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar" aria-label="目次"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　対象と術後治療</a><a class="sb-item" href="#efficacy">02　二つの主要評価項目</a><a class="sb-item" href="#survival">03　全生存期間と長期追跡</a><a class="sb-item" href="#subgroups">04　術後化学療法とPD-L1</a><a class="sb-item" href="#events">05　再発と死亡の内訳</a><a class="sb-item" href="#safety">06　安全性と治療完遂</a><a class="sb-item" href="#references">07　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="adjuvant.html">術後補助療法</a>　/　完全切除後の非小細胞肺癌</div>
+<h1 class="art-h1">KEYNOTE-091<wbr><span class="alias">（PEARLS）</span></h1>
+<div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>完全切除後にペムブロリズマブを始めると、試験全体では無病生存期間が延びたんだ。もう一つの主要な解析対象だったPD-L1高発現例では、有意な差がつかなかったよ。</p></div></aside>
+<p>病理病期ⅠB（腫瘍径<span class="nowrap">4 cm</span>以上）～ⅢA期の非小細胞肺癌を完全切除した患者を対象とする<a href="#design">三重盲検第Ⅲ相試験</a>。PD-L1発現を問わず、術後にペムブロリズマブ（Pembro）とプラセボを比較した。解析対象<span class="nowrap">1177例</span>のうち<span class="nowrap">1010例</span>（<span class="nowrap">86%</span>）が割付前に術後化学療法を受けた。<strong>術後からPembro単剤を開始する本試験の治療法は国内未承認</strong>である（2026年12月時点）。<a href="#ref7" aria-label="参考文献7">［7］</a></p>
+<p>全体の<a href="#efficacy">無病生存期間（DFS）</a>は第2回中間解析で有意に延長した。追跡期間中央値<span class="nowrap">51.7か月</span>のDFS最終解析では、DFS中央値は<strong>Pembro群<span class="nowrap">53.8か月</span>、プラセボ群<span class="nowrap">43.0か月</span></strong>（調整<span class="nowrap">HR 0.81</span>、<span class="nowrap">95%</span> CI <span class="nowrap">0.68–0.96</span>）だった。PD-L1腫瘍細胞陽性割合（TPS）<span class="nowrap">50%</span>以上では最終解析でも有意差を認めず、全体の<a href="#survival">全生存期間（OS）</a>の延長も確認されていない。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と術後治療</a><a class="sb-item" href="#efficacy">02　二つの主要評価項目</a><a class="sb-item" href="#survival">03　全生存期間と長期追跡</a><a class="sb-item" href="#subgroups">04　術後化学療法とPD-L1</a><a class="sb-item" href="#events">05　再発と死亡の内訳</a><a class="sb-item" href="#safety">06　安全性と治療完遂</a><a class="sb-item" href="#references">07　参考文献</a></details>
+<h2 class="sec-h2" tabindex="-1" id="design"><span aria-hidden="true">01</span> 対象と術後治療</h2>
+<ul class="points">
+<li><strong>Pembro群（590例）</strong>　<span class="nowrap">200 mg</span>を3週ごとに点滴静注。最大18回、約1年間投与した。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>プラセボ群（587例）</strong>　生理食塩液を同じ日程で投与した。試験内でPembroへの切り替えは認めなかった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>国内承認との違い</strong>　本試験は手術後にPembro単剤を開始した。日本で承認された<a href="kn671.html">KEYNOTE-671の周術期療法</a>は、術前に化学療法と併用し、術後に単剤で継続する。3週ごとの投与では術前4回、術後13回が上限で、<strong>術後のみの18回投与は国内未承認</strong>である（2026年12月時点）。<a href="#ref7" aria-label="参考文献7">［7］</a></li>
+</ul>
+<h3 class="sec-h3">切除から割付まで</h3>
+<ul class="points">
+<li><strong>適格条件</strong>　18歳以上、ECOG PS 0～1、AJCC第7版の病理病期ⅠB（腫瘍径<span class="nowrap">4 cm</span>以上）～ⅢA期。肺葉切除、スリーブ肺葉切除、二葉切除または肺全摘で断端陰性（R0）を確認した。N2陰性の判定には、少なくとも気管分岐下と切除肺葉に応じたリンパ節の評価を要した。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>術後化学療法</strong>　ⅠB期では実施を考慮し、Ⅱ～ⅢA期では強く勧めた。実施例では術後12週以内に開始し、最大4コースとした。白金製剤はシスプラチン（CDDP）のみが<span class="nowrap">608例</span>、カルボプラチン（CBDCA）のみが<span class="nowrap">355例</span>、両方を使用した患者が<span class="nowrap">47例</span>だった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>試験治療の開始</strong>　化学療法ありでは最終コース第1日から3～12週、なしでは手術から12週以内。無作為化後7日以内に投与を開始する計画だった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>割付と盲検化</strong>　病期、術後化学療法の有無、中央検査（22C3）によるTPS、地域を層別因子とし、1対1に無作為化した。患者、担当医、解析担当者に割付を伏せた。誤って割り付けた<span class="nowrap">1例</span>を除く<span class="nowrap">1177例</span>を有効性解析の対象（ITT）とした。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="efficacy"><span aria-hidden="true">02</span> 二つの主要評価項目</h2>
+<p><strong>全体とTPS <span class="nowrap">50%</span>以上のDFSを別々に検証した。</strong>当初の片側有意水準0.025を両集団に0.0125ずつ配分し、それぞれに中間解析と最終解析の判定基準を設けた。いずれかの集団で基準を満たせば、その集団で有効と判定する設計だった。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<p>DFSは無作為化を起点とし、局所・領域再発、遠隔転移、第二原発肺癌や他の悪性腫瘍の発生、原因を問わない死亡のうち最初のイベントまでとした。再発は担当医がRECIST 1.1で判定した。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<h3 class="sec-h3">第2回中間解析</h3>
+<p>追跡期間中央値<span class="nowrap">35.6か月</span>。全体ではDFSイベントがPembro群212/<span class="nowrap">590例</span>、プラセボ群260/<span class="nowrap">587例</span>で、3年DFSは<span class="nowrap">58%</span>対<span class="nowrap">50%</span>。<span class="nowrap">HR 0.76</span>（<span class="nowrap">95%</span> CI <span class="nowrap">0.63–0.91</span>）で、片側P＝0.00143は判定基準の0.00564を満たした。TPS <span class="nowrap">50%</span>以上では<span class="nowrap">HR 0.82</span>（<span class="nowrap">95%</span> CI <span class="nowrap">0.57–1.18</span>）、片側P＝0.14で検証を継続した。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<h3 class="sec-h3">DFS最終解析</h3>
+<p>第3回中間解析がDFSの最終解析に当たる（ESMO IO報告の追跡期間中央値<span class="nowrap">51.7か月</span>）。以下、群別の数値はPembro群、プラセボ群の順に示す。<a href="#ref2" aria-label="参考文献2">［2］</a><a href="#ref3" aria-label="参考文献3">［3］</a><a href="#ref6" aria-label="参考文献6">［6］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="DFS最終解析"><table class="comp-table"><thead><tr><th scope="col">解析集団</th><th scope="col">DFS中央値<br>（か月）</th><th scope="col">調整HR<br>（95% CI）</th></tr></thead>
+<tbody>
+<tr><th scope="row">全体<br>1177例</th><td>53.8／43.0</td><td>0.81<small><span class="nowrap">0.68–0.96</span></small></td></tr>
+<tr><th scope="row">TPS 50%以上<br>333例</th><td>67.0／47.6</td><td>0.83<small><span class="nowrap">0.59–1.16</span></small></td></tr>
+<tr><th scope="row">TPS 1%以上<br>712例</th><td>58.7／42.8</td><td>0.78<small><span class="nowrap">0.62–0.97</span></small></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>全体</strong>　第2回中間解析で検証を終えており、最終解析では成績を更新した。再検定は行っていない。</li>
+<li><strong>TPS 50%以上</strong>　140件のイベントで再検定した。中央値の差は<span class="nowrap">19.4か月</span>だが、片側P＝0.135は判定基準の0.01038に達しなかった。</li>
+<li><strong>TPS 1%以上</strong>　副次評価項目。<span class="nowrap">95%</span> CIの上限は1未満でも、検定の前提となるTPS <span class="nowrap">50%</span>以上のDFS延長を示せず、正式な検定には進めなかった。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="survival"><span aria-hidden="true">03</span> 全生存期間と長期追跡</h2>
+<p>全体でDFS延長を検証できたため、OSの検定に進んだ。DFS最終解析時点では全体で<span class="nowrap">290例</span>が死亡し、OS中央値は両群とも未到達だった（<span class="nowrap">HR 0.87</span>、<span class="nowrap">95%</span> CI <span class="nowrap">0.69–1.10</span>）。肺癌特異的生存期間も副次評価項目とした。こちらは肺癌死だけをイベントとし、他因死は死亡時点で打ち切る。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<p>OS最終解析はESMO 2026で発表された。上記はDFS最終解析時点のOS中間成績である。<a href="#ref5" aria-label="参考文献5">［5］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="subgroups"><span aria-hidden="true">04</span> 術後化学療法とPD-L1</h2>
+<h3 class="sec-h3">化学療法の有無</h3>
+<p>術後化学療法の有無は割付時の層別因子で、実施するかどうかは無作為化の前に決めた。表はDFS最終解析で、各集団内のPembroとプラセボを比較した未調整HRを示す。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="化学療法の有無"><table class="comp-table"><thead><tr><th scope="col">術後化学療法</th><th scope="col">イベント数<br>／症例数</th><th scope="col">DFSのHR<br>（95% CI）</th></tr></thead>
+<tbody>
+<tr><th scope="row">あり</th><td>487／1010</td><td>0.80<small><span class="nowrap">0.67–0.96</span></small></td></tr>
+<tr><th scope="row">なし</th><td>74／167</td><td>1.16<small><span class="nowrap">0.73–1.84</span></small></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>化学療法あり</strong>　DFS中央値は<span class="nowrap">53.8か月</span>対<span class="nowrap">40.5か月</span>。同じ<span class="nowrap">1010例</span>で病期、TPS、地域、組織型、喫煙歴を調整するとHRは0.76（<span class="nowrap">95%</span> CI <span class="nowrap">0.64–0.91</span>）となる。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>化学療法なし</strong>　対象は全体の<span class="nowrap">14%</span>に限られ、信頼区間も広い。この比較から、Pembroで術後化学療法を省略できるか、化学療法がPembroの効果を増強するかは判断できない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h3 class="sec-h3">高発現例の対照群</h3>
+<p>第2回中間解析で、プラセボ群のDFS中央値はTPS <span class="nowrap">1%</span>未満で<span class="nowrap">34.9か月</span>、1～<span class="nowrap">49%</span>で<span class="nowrap">31.3か月</span>、<span class="nowrap">50%</span>以上では未到達だった。<strong>高発現例ではPembro群に加え、プラセボ群でも無病期間が長かった</strong>。群間差が明瞭にならなかった一因として著者らが挙げた所見で、原因は特定されていない。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<p>DFS最終解析の調整HR（<span class="nowrap">95%</span> CI）を、全体と術後化学療法を受けた集団で比較する。両集団には同じ患者が含まれる。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="高発現例の対照群"><table class="comp-table"><thead><tr><th scope="col">TPS</th><th scope="col">全体</th><th scope="col">化学療法<br>あり</th></tr></thead>
+<tbody>
+<tr><th scope="row">1%未満</th><td>0.84<small><span class="nowrap">0.64–1.09</span></small></td><td>0.75<small><span class="nowrap">0.56–0.99</span></small></td></tr>
+<tr><th scope="row">1～49%</th><td>0.74<small><span class="nowrap">0.55–0.98</span></small></td><td>0.70<small><span class="nowrap">0.51–0.96</span></small></td></tr>
+<tr><th scope="row">50%以上</th><td>0.83<small><span class="nowrap">0.59–1.16</span></small></td><td>0.83<small><span class="nowrap">0.57–1.19</span></small></td></tr>
+</tbody></table></div>
+<p>術後化学療法を受けた<span class="nowrap">1010例</span>の探索的解析で、TPSの3区分と治療の交互作用はP＝0.497だった。1～<span class="nowrap">49%</span>でHRが最も低いという並びだけでは、発現率により効果が異なるとはいえない。<a href="#ref4" aria-label="参考文献4">［4］</a></p>
+<h3 class="sec-h3">EGFR変異陽性例</h3>
+<p>全体のうちEGFR変異陽性は<span class="nowrap">73例</span>で、DFSの未調整HRは0.55（<span class="nowrap">95%</span> CI <span class="nowrap">0.31–0.99</span>）だった。検査は必須でなく、<span class="nowrap">1177例</span>中<span class="nowrap">670例</span>（<span class="nowrap">57%</span>）で変異の有無が不明だった。少数の検査陽性例における探索的所見であり、術後の分子標的療法との直接比較もない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="events"><span aria-hidden="true">05</span> 再発と死亡の内訳</h2>
+<p>術後化学療法を受けた<span class="nowrap">1010例</span>で、DFS最終解析までの最初のイベントを示す。割合の分母は各群の全例である。<a href="#ref4" aria-label="参考文献4">［4］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="再発と死亡の内訳"><table class="comp-table"><thead><tr><th scope="col">初回イベント</th><th scope="col">Pembro群<br>506例</th><th scope="col">プラセボ群<br>504例</th></tr></thead>
+<tbody>
+<tr><th scope="row">局所・領域再発のみ</th><td><span class="nowrap">51例</span><small><span class="nowrap">10.1%</span></small></td><td><span class="nowrap">72例</span><small><span class="nowrap">14.3%</span></small></td></tr>
+<tr><th scope="row">遠隔転移のみ</th><td><span class="nowrap">74例</span><small><span class="nowrap">14.6%</span></small></td><td><span class="nowrap">96例</span><small><span class="nowrap">19.0%</span></small></td></tr>
+<tr><th scope="row">局所・領域再発と遠隔転移</th><td><span class="nowrap">31例</span><small><span class="nowrap">6.1%</span></small></td><td><span class="nowrap">40例</span><small><span class="nowrap">7.9%</span></small></td></tr>
+<tr><th scope="row">新たな悪性腫瘍</th><td><span class="nowrap">34例</span><small><span class="nowrap">6.7%</span></small></td><td><span class="nowrap">32例</span><small><span class="nowrap">6.3%</span></small></td></tr>
+<tr><th scope="row">死亡</th><td><span class="nowrap">30例</span><small><span class="nowrap">5.9%</span></small></td><td><span class="nowrap">18例</span><small><span class="nowrap">3.6%</span></small></td></tr>
+<tr><th scope="row">割付時にすでに病変あり</th><td><span class="nowrap">5例</span><small><span class="nowrap">1.0%</span></small></td><td><span class="nowrap">4例</span><small><span class="nowrap">0.8%</span></small></td></tr>
+</tbody></table></div>
+<p>局所・領域再発と遠隔転移は、いずれもPembro群で少なかった。一方、死亡が最初のイベントだった患者はPembro群で多かった。この死亡数には再発後の死亡を含まず、OSの死亡数や治療関連死亡数とは定義が異なる。</p>
+<details class="extra"><summary>割付前の再発に関する感度分析</summary>
+<p>第2回中間解析では、全体のうち<span class="nowrap">7例</span>対<span class="nowrap">4例</span>で、割付前に再発していたことが後から判明した。主解析では割付日のイベントとした。割付日で打ち切る事前規定の感度分析でも、全体のDFSのHRは0.74（<span class="nowrap">95%</span> CI <span class="nowrap">0.62–0.89</span>）で、主解析の0.76と近かった。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+</details>
+<h2 class="sec-h2" tabindex="-1" id="safety"><span aria-hidden="true">06</span> 安全性と治療完遂</h2>
+<p>投与を開始したPembro群<span class="nowrap">580例</span>、プラセボ群<span class="nowrap">581例</span>のうち、18回を完遂したのは<span class="nowrap">300例</span>（<span class="nowrap">52%</span>）対<span class="nowrap">381例</span>（<span class="nowrap">66%</span>）。中止理由で最も多かったのは、Pembro群で有害事象、プラセボ群で病勢進行だった。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<h3 class="sec-h3">DFS最終解析時の有害事象<a href="#ref6" aria-label="参考文献6">［6］</a></h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="DFS最終解析時の有害事象"><table class="comp-table"><thead><tr><th scope="col">有害事象</th><th scope="col">Pembro群<br>580例</th><th scope="col">プラセボ群<br>581例</th></tr></thead>
+<tbody>
+<tr><th scope="row">Grade 3以上<br>全因</th><td><span class="nowrap">198例</span><small><span class="nowrap">34.1%</span></small></td><td><span class="nowrap">150例</span><small><span class="nowrap">25.8%</span></small></td></tr>
+<tr><th scope="row">投与中止<br>全因</th><td><span class="nowrap">116例</span><small><span class="nowrap">20.0%</span></small></td><td><span class="nowrap">34例</span><small><span class="nowrap">5.9%</span></small></td></tr>
+<tr><th scope="row">死亡に至った有害事象<br>全因</th><td><span class="nowrap">11例</span><small><span class="nowrap">1.9%</span></small></td><td><span class="nowrap">6例</span><small><span class="nowrap">1.0%</span></small></td></tr>
+<tr><th scope="row">Grade 3以上<br>治療関連</th><td><span class="nowrap">89例</span><small><span class="nowrap">15.3%</span></small></td><td><span class="nowrap">25例</span><small><span class="nowrap">4.3%</span></small></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>重篤な有害事象</strong>　第2回中間解析では因果関係を問わず<span class="nowrap">142例</span>（<span class="nowrap">24%</span>）対<span class="nowrap">90例</span>（<span class="nowrap">15%</span>）。治療関連の肺臓炎で投与を中止したのは<span class="nowrap">21例</span>対<span class="nowrap">4例</span>だった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>治療関連死亡</strong>　Pembro群<span class="nowrap">4例</span>、プラセボ群<span class="nowrap">0例</span>。<span class="nowrap">2例</span>は心筋炎を発症し、それぞれ心原性ショック、敗血症性ショックを併発した。ほかに肺炎と突然死が各<span class="nowrap">1例</span>あった。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref6" aria-label="参考文献6">［6］</a></li>
+</ul>
+<details class="ref-section">
+<summary><h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献</h2></summary>
+<ol class="refs">
+<li id="ref1">O’Brien M, Paz-Ares L, Marreaud S, et al. Pembrolizumab versus placebo as adjuvant therapy for completely resected stage IB–IIIA non-small-cell lung cancer (PEARLS/KEYNOTE-091): an interim analysis of a randomised, triple-blind, phase 3 trial. <em>Lancet Oncol. 2022;23:1274–1286.</em> <a href="https://doi.org/10.1016/S1470-2045(22)00518-6">DOI 10.1016/S1470-2045(22)00518-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36108662/">PMID 36108662</a> · <a href="https://cdn.clinicaltrials.gov/large-docs/72/NCT02504372/Prot_SAP_000.pdf">Protocol and statistical analysis plan, version 5.0</a></li>
+<li id="ref2">European Medicines Agency, CHMP. <a href="https://www.ema.europa.eu/en/documents/variation-report/keytruda-h-c-003820-ii-0121-epar-assessment-report-variation_en.pdf">Assessment report: Keytruda. EMEA/H/C/003820/II/0121.</a> EMA/451876/2023. 14 September 2023.</li>
+<li id="ref3">Besse B, Havel L, Peters S, et al. 120MO Adjuvant pembrolizumab versus placebo for early-stage NSCLC after resection and optional chemotherapy: Updated results from PEARLS/KEYNOTE-091. <em>Immuno Oncol Technol. 2023;20:100592.</em> ESMO Immuno-Oncology 2023（学会抄録）. <a href="https://doi.org/10.1016/j.iotech.2023.100592">DOI 10.1016/j.iotech.2023.100592</a></li>
+<li id="ref4">MSD Sharp &amp; Dohme GmbH. <a href="https://www.g-ba.de/downloads/92-975-7658/2024_04_19_Modul4A_Pembrolizumab.pdf">Dossier zur Nutzenbewertung gemäß § 35a SGB V. Pembrolizumab (KEYTRUDA®). Modul 4A. Adjuvante Behandlung von Erwachsenen mit NSCLC mit hohem Rezidivrisiko nach vollständiger Resektion und Platin-basierter Chemotherapie.</a> 19 April 2024.</li>
+<li id="ref5">O’Brien MER, Paz-Ares L, Marreaud SI, et al. 2511O Final analysis of adjuvant pembrolizumab (pembro) in resected early-stage non–small-cell lung cancer (NSCLC): Phase 3 PEARLS/KEYNOTE-091 study. <em>Ann Oncol. 2026;37:S1453–S1454.</em> ESMO 2026（学会抄録）. <a href="https://doi.org/10.1016/j.annonc.2026.08.2774">DOI 10.1016/j.annonc.2026.08.2774</a> · <a href="https://www.eortc.org/blog/2026/10/27/eortc-at-esmo-2026/">EORTC公式報告（2026年10月27日）</a></li>
+<li id="ref6">MSD New Zealand. <a href="https://www.msdconnect.co.nz/wp-content/uploads/sites/65/2025/06/KEYNOTE-091-Clinical-Summary.pdf">KEYNOTE-091 Clinical Trial Summary.</a> NZ-LAM-00092v10.0. May 2026.</li>
+<li id="ref7">MSD株式会社．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/170050_4291435A2025_1_30">キイトルーダ点滴静注100 mg 電子添文</a>．2026年12月改訂（第29版）．</li>
+</ol>
+</details>
+<p class="fine">最終更新　2026年12月29日</p>
+<nav class="next" aria-label="術後補助療法の関連記事"><a href="adjuvant.html">術後補助療法に戻る</a><a href="impower010.html">IMpower010</a><a href="kn671.html">KEYNOTE-671</a></nav>
+</main></div>
+<script>
+(() => {
+ const items = [...document.querySelectorAll('.sidebar .sb-item')];
+ const sections = items.map(a => document.getElementById(a.hash.slice(1)));
+ function chapter() {
+   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+   const active = atEnd ? items.length - 1 : Math.max(0,sections.filter(s => s.getBoundingClientRect().top <= 120).length - 1);
+   items.forEach((a,i) => {
+     a.classList.toggle('active',i === active);
+     if (i === active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ const toc = document.querySelector('.toc');
+ toc.addEventListener('click', e => {
+   const a = e.target.closest('a[href^="#"]');
+   if (!a) return;
+   toc.open = false;
+   const target = document.getElementById(a.hash.slice(1));
+   (target.closest('summary') || target).focus({preventScroll:true});
+ });
+ const refs = document.querySelector('.ref-section');
+ function revealReference(hash) {
+   const target = document.getElementById(hash.slice(1));
+   if (target && refs.contains(target)) refs.open = true;
+ }
+ document.addEventListener('click', e => {
+   const link = e.target.closest('a[href^="#ref"]');
+   if (link && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) revealReference(link.hash);
+ });
+ addEventListener('hashchange', () => revealReference(location.hash));
+ revealReference(location.hash);
+ refs.addEventListener('toggle', chapter);
+ let closed = [];
+ addEventListener('beforeprint', () => {
+   closed = [...document.querySelectorAll(':is(.extra,.ref-section):not([open])')];
+   closed.forEach(d => d.open = true);
+ });
+ addEventListener('afterprint', () => closed.forEach(d => d.open = false));
+ addEventListener('scroll',chapter,{passive:true});
+ addEventListener('resize',chapter);
+ addEventListener('load',chapter);
+ chapter();
+})();
+</script>
+</body></html>
