@@ -1,64 +1,296 @@
-<!doctype html>
-<html lang="ja">
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex">
-<title>このページは現在作成中です | LungAtlas</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAURA試験｜切除不能Ⅲ期EGFR変異陽性非小細胞肺癌のCRT後オシメルチニブ維持療法 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <style>
-* {box-sizing:border-box}
-body {margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#f7f3e9;color:#183e30;font:14px/1.7 Inter,"Hiragino Kaku Gothic ProN",sans-serif}
-#nav-placeholder {position:sticky;top:0;z-index:10}
-.brand {display:block;background:white;padding:10px 5%;font-size:19px;font-weight:600;text-decoration:none;color:#0d5c3a}
-main {flex:1;display:grid;place-items:center;padding:clamp(36px,7vh,88px) 16px}
-article {text-align:center;padding-bottom:5vh}
-.mascot {display:block;width:clamp(104px,29vw,138px);height:auto;margin:0 auto;filter:saturate(.82)}
-h1 {font:500 clamp(18px,4.9vw,26px)/1.65 "Source Serif 4","Noto Serif JP","Hiragino Mincho ProN",serif;margin:26px 0 20px;letter-spacing:.025em;text-wrap:balance}
-.home {display:inline-flex;align-items:center;gap:10px;color:#0d5c3a;padding:10px 4px;text-decoration:underline;text-decoration-color:#9bb3a5;text-underline-offset:6px}
-.home:hover {text-decoration-color:currentColor}
-a:focus-visible {outline:3px solid #b57819;outline-offset:4px}
-@media (prefers-reduced-motion:no-preference) {
-  .pencil {transform-origin:0 0;animation:write 2s ease-in-out 2}
-  @keyframes write {0%,60%,100% {transform:translate(131px,146px) rotate(37deg)} 15%,45% {transform:translate(128px,147px) rotate(40deg)} 30% {transform:translate(130px,145px) rotate(36deg)}}
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="trial-folio.css">
+<style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main{min-width:0}
+.main :is(h2,h3,li,details){scroll-margin-top:92px}
+.main .crumb a,.main .opening a,.main .points a{text-underline-offset:.23em}
+.main .refs a{display:inline;overflow-wrap:anywhere;margin:0}
+.main .comp-table{width:100%;min-width:0;table-layout:fixed}
+
+.main .comp-table :is(th,td){white-space:normal;overflow-wrap:break-word}
+.main .comp-table tr>:not(:first-child){text-align:right}
+.main .comp-table td{font-variant-numeric:tabular-nums}
+.main .nowrap{white-space:nowrap}
+.main .comp-table td small{display:block;color:var(--text2);font-size:.91em}
+.main .table-scroll{border:0}
+.main .comp-table caption{color:#254c40}
+.main .fine,.main p.fine{color:#495e53}
+.main .next{display:flex;flex-wrap:wrap;column-gap:1.35rem;border-top:1px solid #9cb2a3;margin-top:1.3em}
+.main .next a,.main summary{display:flex;align-items:center;min-height:44px}
+.main summary{display:list-item;line-height:1.55;padding-top:10px}
+.main .toc a{min-height:44px}
+.main .extra summary{font-weight:600}
+.main .extra{break-inside:avoid}
+.main .extra[open]{padding-bottom:5px}
+.main .extra p:last-child{margin-bottom:8px}
+.main .sec-h3{break-after:avoid;line-height:1.5}
+.main .sec-h3 + .table-scroll{margin-top:6px}
+.main .lung-note .speech p{font-size:15px!important}
+@media(max-width:850px){
+ .alt .layout>.main{margin-inline:auto;padding-inline:0}
+ .main .lung-note{align-items:flex-start}
+ .main .lung-note svg{width:39px;margin-top:12px}
+ .main .lung-note .speech p{font-size:14px!important;line-height:1.72!important}
+ .main ul.points>li{margin:7px 0}
+}
+@media(max-width:600px){
+ html.alt.v1 .main .comp-table :is(th,td){padding:7px 4px!important;font-size:13px!important;line-height:1.52!important}
+
+ .main .table-scroll{margin-inline:0!important;width:100%}
+}
+
+.main .comp-table td[colspan]{text-align:center}
+.main .comp-table .subhead th{background:#eef3ea;color:#254c40}
+.main .comp-table tr>:not(:first-child){vertical-align:middle}
+.main .comp-table th:first-child{width:38%}
+@media(max-width:359px){html.alt.v1 .main .comp-table .subhead th:first-child{font-size:12px!important;padding-inline:1px!important}}
+.main .sec-h2:focus-visible{outline:2px solid #2d7357;outline-offset:2px}
+.main .ref-section>summary{display:block;cursor:pointer;padding:0;scroll-margin-top:92px}
+.main .ref-section>summary::-webkit-details-marker{display:none}
+.main #references::after{content:"";float:right;width:.48em;height:.48em;margin:.35em .45em 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.main .ref-section[open] #references::after{transform:rotate(225deg);margin-top:.58em}
+.main .refs li:target{outline:2px solid #729784;outline-offset:3px}
+@media print{
+ .main #references::after{display:none}
+ .main .refs li:target{outline:0}
+ .main .ref-section::details-content{content-visibility:visible}
+ @page{margin:14mm}
+ .main .sec-h2,.main #cns+p,.main #safety+p{break-after:avoid}
+ .main .sec-h3+p{break-inside:avoid}
+ html.alt.v1 .main :is(p,li){line-height:1.55!important}
+ html.alt.v1 .main ul.points{margin-block:7px 10px!important}
+ html.alt.v1 .main ul.points>li{margin-block:3px!important}
+ .main .ref-section>summary{break-after:avoid}
+ html.alt .layout>.main{padding:0!important;max-width:100%!important;width:100%!important}
+ html.alt .layout{padding:0!important;display:block!important}
+ .main .next,.main .toc,.sidebar,#nav-placeholder,.lung-note .speech:before{display:none!important}
+ html.alt .main .table-scroll{overflow:visible!important;break-inside:avoid}
+ html.alt .main .comp-table{min-width:0!important;width:100%!important}
+ html.alt .main .comp-table :is(td,th){padding:4px!important;font-size:9pt!important}
+ html.alt .main :is(p,li){font-size:10pt!important}
+ .main li{break-inside:avoid}
+ .main .refs li{font-size:9pt!important;margin:2px 0}
 }
 </style>
-</head>
-<body>
+</head><body class="folio">
 <div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
-<main>
-  <article>
-    <svg aria-hidden="true" class="mascot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 164" width="200" height="164"><g stroke-linecap="round" stroke-linejoin="round"><ellipse cx="100" cy="144" rx="68" ry="6" fill="#253d53" opacity=".09"/>
- <g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar" aria-label="目次"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　試験設計と維持療法</a><a class="sb-item" href="#efficacy">02　PFSと集団別解析</a><a class="sb-item" href="#cns">03　CNS進行と遠隔転移</a><a class="sb-item" href="#survival">04　OSと増悪後の治療</a><a class="sb-item" href="#safety">05　安全性と肺臓炎</a><a class="sb-item" href="#references">06　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="chemoradiation.html#laura">化学放射線療法</a>　/　切除不能Ⅲ期非小細胞肺癌</div>
+<h1 class="art-h1">LAURA</h1>
+<div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
  <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
  <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
  <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
- <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><ellipse cx="68" cy="96" rx="5" ry="6" fill="#223e4c"/><circle cx="67" cy="94" r="1.6" fill="white"/><path d="M125 95q7 8 14 0" stroke="#223e4c" stroke-width="4" fill="none"/><path d="M93 104q7 10 14 0" fill="none" stroke="#223e4c" stroke-width="3.8"/><g class="pencil" transform="translate(131 146) rotate(37)" stroke="#79553e" stroke-width="2.5"><rect x="-9" y="-79" width="18" height="65" rx="4" fill="#ffcc51"/><rect x="-9" y="-85" width="18" height="15" rx="4" fill="#ff9893"/><path d="M-9-69H9v6H-9Z" fill="#fff"/><path d="M-9-15H9L0 1Z" fill="#ffedce"/><path d="M-3-5H3L0 0Z" fill="#473b37"/></g><ellipse cx="144" cy="116" rx="10" ry="8" fill="#ace3f8" stroke="#559bb8" stroke-width="2"/><path d="M127 149q-12-6-22 0t-21 0" fill="none" stroke="#536874" stroke-width="3"/></g></svg>
-    <h1>このページは現在作成中です</h1>
-    <a class="home" href="index.html"><span aria-hidden="true">←</span> LungAtlasのトップへ</a>
-    <small style="display:block;margin-top:18px;color:#62675d">最終更新日：<time datetime="2026-12-20">2026年12月20日</time></small>
-  </article>
-</main>
-<footer></footer>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>EGFR変異陽性の切除不能Ⅲ期肺癌で、化学放射線療法後にOsiとプラセボを比べた試験だよ。Osiで無増悪生存期間が延び、中枢神経系での増悪も少なかったんだ。</p></div></aside>
+<p>根治的化学放射線療法（CRT）中・終了後に増悪のない切除不能Ⅲ期非小細胞肺癌（NSCLC）<span class="nowrap">216例</span>が対象。EGFR exon 19欠失またはL858R変異を適格条件とし、CRT終了後<span class="nowrap">6週</span>以内にOsi群とプラセボ群に<span class="nowrap">2：1</span>で無作為に割り付けた<a href="#design">二重盲検第Ⅲ相試験</a>である。</p>
+<p>無増悪生存期間（PFS）の追跡期間中央値はOsi群<span class="nowrap">22.0か月</span>、プラセボ群<span class="nowrap">5.6か月</span>。主要評価項目の<a href="#efficacy">PFS中央値</a>は<strong><span class="nowrap">39.1か月</span>対<span class="nowrap">5.6か月</span></strong>とOsi群で有意に延長した（<span class="nowrap">HR 0.16</span>、<span class="nowrap">95%</span> CI <span class="nowrap">0.10–0.24</span>）。<a href="#cns">中枢神経系（CNS）での増悪</a>も少なかったが、<a href="#survival">全生存期間（OS）</a>の延長は第<span class="nowrap">2回</span>中間解析でも確立していない。</p></div>
+<details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　試験設計と維持療法</a><a class="sb-item" href="#efficacy">02　PFSと集団別解析</a><a class="sb-item" href="#cns">03　CNS進行と遠隔転移</a><a class="sb-item" href="#survival">04　OSと増悪後の治療</a><a class="sb-item" href="#safety">05　安全性と肺臓炎</a><a class="sb-item" href="#references">06　参考文献</a></details>
+<h2 class="sec-h2" tabindex="-1" id="design"><span aria-hidden="true">01</span> 試験設計と維持療法</h2>
+<ul class="points">
+<li><strong>先行CRT</strong>　白金併用化学療法<span class="nowrap">2コース</span>以上（同時併用の週<span class="nowrap">1回</span>法では<span class="nowrap">5回</span>以上）と胸部照射<span class="nowrap">54～66 Gy</span>。同時併用のほか、化学療法後に照射する逐次併用も許容した。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>維持療法</strong>　Osi群<span class="nowrap">143例</span>、プラセボ群<span class="nowrap">73例</span>。Osi <span class="nowrap">80 mg</span>またはプラセボを1日<span class="nowrap">1回</span>経口投与。画像上の増悪または中止基準に該当するまで継続した。デュルバルマブとの直接比較は行っていない。</li>
+<li><strong>国内の適応</strong>　EGFR変異陽性の切除不能な局所進行NSCLCで、根治的CRT後に病勢進行のない患者への維持療法として承認されている。術後補助療法の<span class="nowrap">36か月</span>という投与上限は、この適応にはない。<a href="#ref5" aria-label="参考文献5">［5］</a></li>
+</ul>
+<h3 class="sec-h3">適格条件と患者背景</h3>
+<ul class="points">
+<li><strong>対象</strong>　病期はAJCC第8版、WHO PS 0～1。CRT前に間質性肺疾患（ILD）の既往がある患者、CRT後に症候性肺臓炎を認める患者は除外した。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>背景</strong>　Osi群、プラセボ群の順に年齢中央値は<span class="nowrap">62歳</span>、<span class="nowrap">64歳</span>。アジア人は<span class="nowrap">81%</span>対<span class="nowrap">85%</span>、腺癌は<span class="nowrap">97%</span>対<span class="nowrap">95%</span>。PS 0の割合は<span class="nowrap">56%</span>対<span class="nowrap">42%</span>とOsi群で高かった。</li>
+<li><strong>画像評価</strong>　CRT後の割付前に胸腹部CTまたはMRIと脳MRIを実施。割付後<span class="nowrap">48週</span>までは<span class="nowrap">8週</span>ごと、以降は<span class="nowrap">12週</span>ごとに増悪まで評価した。</li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="efficacy"><span aria-hidden="true">02</span> PFSと集団別解析</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="BICRによる有効性"><table class="comp-table"><thead><tr><th scope="col">BICR</th><th scope="col">Osi群<br><span class="nowrap">143例</span></th><th scope="col">プラセボ群<br><span class="nowrap">73例</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">増悪または死亡</th><td><span class="nowrap">57例</span>（<span class="nowrap">40%</span>）</td><td><span class="nowrap">63例</span>（<span class="nowrap">86%</span>）</td></tr>
+<tr><th scope="row">PFS中央値</th><td><span class="nowrap">39.1か月</span></td><td><span class="nowrap">5.6か月</span></td></tr>
+<tr><th scope="row">2年PFS</th><td><span class="nowrap">65%</span></td><td><span class="nowrap">13%</span></td></tr>
+<tr><th scope="row">奏効率</th><td><span class="nowrap">57%</span></td><td><span class="nowrap">33%</span></td></tr>
+<tr class="subhead"><th scope="row">奏効例</th><th scope="col">82例</th><th scope="col">24例</th></tr>
+<tr><th scope="row">奏効期間中央値</th><td><span class="nowrap">36.9か月</span></td><td><span class="nowrap">6.5か月</span></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>主要解析</strong>　割付からRECIST 1.1による盲検下独立中央判定（BICR）での増悪または死亡までを評価。120イベントで規定の解析を行い、Osi群でPFSが延長した（<span class="nowrap">HR 0.16</span>、<span class="nowrap">95%</span> CI <span class="nowrap">0.10–0.24</span>、<span class="nowrap">P＜0.001</span>）。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>EGFR変異別</strong>　PFSのHR（<span class="nowrap">95%</span> CI）はexon 19欠失で0.17（<span class="nowrap">0.10–0.29</span>）、L858Rで0.32（<span class="nowrap">0.19–0.56</span>）。いずれもOsi群に有利だったが、変異型間の効果差は検証していない。</li>
+<li><strong>同時・逐次併用</strong>　同時併用<span class="nowrap">193例</span>のHRは0.25（<span class="nowrap">95%</span> CI <span class="nowrap">0.17–0.36</span>）。逐次併用<span class="nowrap">23例</span>では増悪・死亡が<span class="nowrap">4/12例</span>対<span class="nowrap">9/11例</span>で、両群計20イベント以上という解析条件を満たさず、HRは算出されなかった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<details class="extra"><summary>全体集団のPFSのHR　0.16と0.23の違い</summary>
+<p>主解析の<span class="nowrap">HR 0.16</span>は層別ログランク検定の統計量から推定した。割付時の層別因子はCRTの方法、CRT前の病期、中国コホートへの該当の有無。イベントの少ない層を計画に従って統合し、解析では病期（ⅢA対ⅢB・ⅢC）のみで層別した。同じ120イベントでも、無調整のCoxモデルでは<span class="nowrap">HR 0.23</span>（<span class="nowrap">95%</span> CI <span class="nowrap">0.16–0.33</span>）となる。<a href="#ref1" aria-label="参考文献1">［1］</a></p></details>
+<details class="extra"><summary>CRT前のPETによる病期診断</summary>
+<p>病期診断にPETは必須ではなく、CRT前の実施は<span class="nowrap">79/143例</span>対<span class="nowrap">33/73例</span>にとどまった。PET実施例のPFSのHRは0.24（<span class="nowrap">95%</span> CI <span class="nowrap">0.14–0.40</span>）、未実施例では0.23（<span class="nowrap">95%</span> CI <span class="nowrap">0.13–0.38</span>）で、いずれもOsi群に有利だった。<a href="#ref2" aria-label="参考文献2">［2］</a></p></details>
+<h2 class="sec-h2" tabindex="-1" id="cns"><span aria-hidden="true">03</span> CNS進行と遠隔転移</h2>
+<p>CNSの画像は全身のBICRとは別に神経放射線科医が判定した。CNS-PFSはCNS進行または死亡まで、TTDMは遠隔転移または死亡までの期間で、いずれも割付日を起点とした。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="CNS・遠隔進行の中央判定と競合リスク解析"><table class="comp-table"><thead><tr><th scope="col">全割付例</th><th scope="col">Osi群<br><span class="nowrap">143例</span></th><th scope="col">プラセボ群<br><span class="nowrap">73例</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">CNS-PFS中央値</th><td>未到達</td><td><span class="nowrap">14.9か月</span></td></tr>
+<tr><th scope="row">HR（<span class="nowrap">95%</span> CI）</th><td colspan="2">0.17（<span class="nowrap">0.09–0.32</span>）</td></tr>
+<tr><th scope="row">TTDM中央値</th><td>未到達</td><td><span class="nowrap">13.0か月</span></td></tr>
+<tr><th scope="row">HR（<span class="nowrap">95%</span> CI）</th><td colspan="2">0.21（<span class="nowrap">0.11–0.38</span>）</td></tr>
+<tr class="subhead"><th scope="row"><span class="nowrap">12か月</span>累積発生率</th><th scope="col">Osi群</th><th scope="col">プラセボ群</th></tr>
+<tr><th scope="row">CNS進行</th><td><span class="nowrap">9%</span></td><td><span class="nowrap">36%</span></td></tr>
+<tr><th scope="row">遠隔転移</th><td><span class="nowrap">11%</span></td><td><span class="nowrap">37%</span></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>検定の順序</strong>　PFS、OS、CNS-PFSの順に検証する設計で、当時のOS中間解析は有意差を示さなかった。CNS-PFSの正式な検定には進めず、CNS-PFSとTTDMのP値はいずれも名目上の値である（各<span class="nowrap">P＜0.001</span>）。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>競合リスク</strong>　この解析の画像追跡は全身のBICRで最初の増悪を確認するまでだった。CNS進行には先行するCNS外進行と死亡、遠隔転移には先行する局所進行と死亡を競合イベントとして扱った。<span class="nowrap">12か月</span>累積発生率は、初回増悪後に生じた転移まで含めた割合ではない。</li>
+<li><strong>遠隔転移の範囲</strong>　肺・所属リンパ節以外の新病変を遠隔転移とし、胸水は含めなかった。初回イベントの内訳は局所進行<span class="nowrap">30例</span>対<span class="nowrap">35例</span>、遠隔転移<span class="nowrap">23例</span>対<span class="nowrap">27例</span>、増悪前の死亡<span class="nowrap">4例</span>対<span class="nowrap">1例</span>だった。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h3 class="sec-h3">新規脳病変とCNS進行</h3>
+<p>主報で全身のBICRが捉えた新規脳病変は<span class="nowrap">12例</span>（<span class="nowrap">8%</span>）対<span class="nowrap">21例</span>（<span class="nowrap">29%</span>）。これに対し、脳MRIの専門判定では、割付前から<span class="nowrap">14例</span>対<span class="nowrap">5例</span>にCNS転移を認めた。割付後のCNS進行は<span class="nowrap">18例</span>対<span class="nowrap">26例</span>で、これにCNS進行前の死亡<span class="nowrap">11例</span>対<span class="nowrap">4例</span>を加えたのがCNS-PFSのイベントである。既存病変の増悪も含むため、CNS-PFSを脳転移の新規発症だけを測る指標とは解釈できない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="survival"><span aria-hidden="true">04</span> OSと増悪後の治療</h2>
+<ul class="points">
+<li><strong>第<span class="nowrap">2回</span>OS中間解析</strong>　死亡は<span class="nowrap">40/143例</span>対<span class="nowrap">26/73例</span>（成熟度<span class="nowrap">31%</span>）。OS中央値は<span class="nowrap">58.8か月</span>対<span class="nowrap">54.0か月</span>、<span class="nowrap">HR 0.67</span>（<span class="nowrap">95%</span> CI <span class="nowrap">0.40–1.14</span>、<span class="nowrap">P＝0.14</span>）で有意差を認めなかった。当初計画に追加した解析で、名目上の両側有意水準は<span class="nowrap">0.000001</span>だった。<a href="#ref3" aria-label="参考文献3">［3］</a></li>
+<li><strong>増悪後のOsi</strong>　両群で増悪後に非盲検のOsi投与を許容した。PFS主解析時、プラセボ群で画像上の増悪を認めた<span class="nowrap">62例</span>のうち<span class="nowrap">50例</span>（<span class="nowrap">81%</span>）が後治療でOsiを受けた。OSには増悪後の治療も反映される。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref3" aria-label="参考文献3">［3］</a></li>
+</ul>
+<details class="extra"><summary>後治療の開始とPFS2</summary>
+<p>PFS主解析時、割付から最初の後治療開始または死亡までの中央値は<span class="nowrap">43.8か月</span>対<span class="nowrap">9.5か月</span>（<span class="nowrap">HR 0.13</span>、<span class="nowrap">95%</span> CI <span class="nowrap">0.08–0.21</span>）。割付から、後治療開始後の再増悪または死亡までの期間（PFS2）は成熟度<span class="nowrap">27%</span>で、群間差は確立していない（<span class="nowrap">HR 0.62</span>、<span class="nowrap">95%</span> CI <span class="nowrap">0.35–1.08</span>）。Osi群の<span class="nowrap">1例</span>では後治療開始前の再増悪が誤ってPFS2イベントに含まれた。<a href="#ref3" aria-label="参考文献3">［3］</a></p></details>
+<h2 class="sec-h2" tabindex="-1" id="safety"><span aria-hidden="true">05</span> 安全性と肺臓炎</h2>
+<p>PFS主解析時、<span class="nowrap">1回</span>以上投与した全例で、初回投与から最終投与<span class="nowrap">28日</span>後までの有害事象を因果関係を問わず集計した。後治療をそれ以前に開始した場合、主報の補足資料では開始日まで、追加解析では開始前までと記載されている。休薬を含む投与期間中央値は<span class="nowrap">24.0か月</span>対<span class="nowrap">8.3か月</span>だった。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref4" aria-label="参考文献4">［4］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="因果関係を問わない有害事象"><table class="comp-table"><thead><tr><th scope="col">安全性解析集団</th><th scope="col">Osi群<br><span class="nowrap">143例</span></th><th scope="col">プラセボ群<br><span class="nowrap">73例</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="nowrap">Grade 3</span>以上</th><td><span class="nowrap">50例</span>（<span class="nowrap">35%</span>）</td><td><span class="nowrap">9例</span>（<span class="nowrap">12%</span>）</td></tr>
+<tr><th scope="row">重篤</th><td><span class="nowrap">55例</span>（<span class="nowrap">38%</span>）</td><td><span class="nowrap">11例</span>（<span class="nowrap">15%</span>）</td></tr>
+<tr><th scope="row">休薬</th><td><span class="nowrap">80例</span>（<span class="nowrap">56%</span>）</td><td><span class="nowrap">18例</span>（<span class="nowrap">25%</span>）</td></tr>
+<tr><th scope="row">減量</th><td><span class="nowrap">12例</span>（<span class="nowrap">8%</span>）</td><td><span class="nowrap">1例</span>（<span class="nowrap">1%</span>）</td></tr>
+<tr><th scope="row">投与中止</th><td><span class="nowrap">18例</span>（<span class="nowrap">13%</span>）</td><td><span class="nowrap">4例</span>（<span class="nowrap">5%</span>）</td></tr>
+<tr><th scope="row">死亡に至った事象</th><td><span class="nowrap">3例</span>（<span class="nowrap">2%</span>）</td><td><span class="nowrap">2例</span>（<span class="nowrap">3%</span>）</td></tr>
+<tr><th scope="row">放射線肺臓炎</th><td><span class="nowrap">69例</span>（<span class="nowrap">48%</span>）</td><td><span class="nowrap">28例</span>（<span class="nowrap">38%</span>）</td></tr>
+<tr><th scope="row">ILD</th><td><span class="nowrap">11例</span>（<span class="nowrap">8%</span>）</td><td><span class="nowrap">1例</span>（<span class="nowrap">1%</span>）</td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>投与期間の影響</strong>　<span class="nowrap">Grade 3</span>以上の有害事象を経験した患者数を総投与人年で補正すると、<span class="nowrap">100人年</span>あたり<span class="nowrap">18人</span>対<span class="nowrap">13人</span>だった。放射線肺臓炎の多くは両群とも投与開始後<span class="nowrap">18週</span>以内に発生し、同じ補正は行っていない。<a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>放射線肺臓炎</strong>　表の発現数には放射線肺線維症を含む。<span class="nowrap">Grade 3</span>は<span class="nowrap">3例</span>対<span class="nowrap">0例</span>で、<span class="nowrap">Grade 4</span>以上はなかった。有害事象名が「放射線肺臓炎」の症例に限ると、休薬は<span class="nowrap">46例</span>対<span class="nowrap">10例</span>、中止は<span class="nowrap">7例</span>対<span class="nowrap">2例</span>だった。<a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>日本人<span class="nowrap">30例</span></strong>　放射線肺臓炎は<span class="nowrap">19/23例</span>（<span class="nowrap">83%</span>）対<span class="nowrap">4/7例</span>（<span class="nowrap">57%</span>）。うち<span class="nowrap">Grade 1</span>は<span class="nowrap">13例</span>対<span class="nowrap">3例</span>で、<span class="nowrap">Grade 3</span>はOsi群の<span class="nowrap">1例</span>だった。対照群が<span class="nowrap">7例</span>に限られる記述的解析である。<a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>ILD</strong>　放射線肺臓炎とは別に、ILD、肺臓炎、肺線維症をまとめて集計した。Osi群の死亡に至った有害事象は肺臓炎、肺炎、交通事故が各<span class="nowrap">1例</span>で、肺臓炎はこのILD集計に含まれる。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref4" aria-label="参考文献4">［4］</a></li>
+</ul>
+<h3 class="sec-h3">国内電子添文の休薬・中止基準</h3>
+<p>ILD・肺臓炎ではOsiを中止する。放射線肺臓炎では<span class="nowrap">Grade 1</span>は状態に応じて継続または休薬、<span class="nowrap">Grade 2</span>は休薬し、<span class="nowrap">4週</span>以内に<span class="nowrap">Grade 1</span>以下に回復すれば減量も考慮して再開する。<span class="nowrap">4週</span>以内に<span class="nowrap">Grade 1</span>以下に回復しない場合、再開後の再発、<span class="nowrap">Grade 3</span>以上では中止する。<a href="#ref5" aria-label="参考文献5">［5］</a></p>
+<details class="ref-section">
+<summary><h2 class="sec-h2" id="references"><span aria-hidden="true">06</span> 参考文献</h2></summary>
+<ol class="refs">
+<li id="ref1">Lu S, Kato T, Dong X, et al. Osimertinib after Chemoradiotherapy in Stage III EGFR-Mutated NSCLC. <em>N Engl J Med. 2024;391:585–597.</em> <a href="https://doi.org/10.1056/NEJMoa2402614">DOI 10.1056/NEJMoa2402614</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38828946/">PMID 38828946</a></li>
+<li id="ref2">Lu S, Ahn MJ, Reungwetwattana T, et al. Osimertinib after definitive chemoradiotherapy in unresectable stage III epidermal growth factor receptor-mutated non-small-cell lung cancer: analyses of central nervous system efficacy and distant progression from the phase III LAURA study. <em>Ann Oncol. 2024;35:1116–1125.</em> <a href="https://doi.org/10.1016/j.annonc.2024.08.2243">DOI 10.1016/j.annonc.2024.08.2243</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39289145/">PMID 39289145</a></li>
+<li id="ref3">Özgüroğlu M, Ahn MJ, Dong X, et al. Osimertinib after Definitive Chemoradiotherapy in Unresectable Stage III EGFR-Mutated NSCLC: Subsequent Treatments and Post-progression Outcomes from the Phase III LAURA Study. <em>Clin Cancer Res. 2026 Oct 6:OF1–OF9.</em> <a href="https://doi.org/10.1158/1078-0432.CCR-25-4523">DOI 10.1158/1078-0432.CCR-25-4523</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42714840/">PMID 42714840</a></li>
+<li id="ref4">Kato T, Dong X, Takahashi T, et al. Osimertinib after definitive CRT in unresectable stage III EGFR-mutated NSCLC: safety outcomes from the phase III LAURA study. <em>Lung Cancer. 2026;218:109486.</em> <a href="https://doi.org/10.1016/j.lungcan.2026.109486">DOI 10.1016/j.lungcan.2026.109486</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42296617/">PMID 42296617</a></li>
+<li id="ref5">タグリッソ錠40 mg・80 mg 電子添文（2026年12月改訂、第10版）。<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/670227_4291045F1027_1_17">PMDA</a></li>
+</ol>
+</details>
+<p class="fine">最終更新　2026年12月30日</p>
+<nav class="next" aria-label="関連する解説"><a href="chemoradiation.html#laura">化学放射線療法に戻る</a><a href="chemoradiation.html#pacific-design">PACIFIC</a><a href="adaura.html">ADAURA</a></nav>
+</main></div>
 <script>
-if (location.protocol !== 'file:') {
-  fetch('nav.html').then(response => {
-    if (!response.ok) throw new Error('Navigation unavailable');
-    return response.text();
-  }).then(markup => {
-    const header = document.getElementById('nav-placeholder');
-    header.innerHTML = markup;
-    header.querySelectorAll('a[href^="/lungatlas/"]').forEach(link => {
-      link.href = link.getAttribute('href').slice('/lungatlas/'.length);
-    });
-    const disclaimer = header.querySelector('.disclaimer-footer');
-    if (disclaimer) document.querySelector('footer').append(disclaimer);
-    const script = document.createElement('script');
-    script.src = 'mobile.js';
-    document.body.append(script);
-  }).catch(error => console.warn(error));
-}
+(() => {
+ const items = [...document.querySelectorAll('.sidebar .sb-item')];
+ const sections = items.map(a => document.getElementById(a.hash.slice(1)));
+ function chapter() {
+   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+   const active = atEnd ? items.length - 1 : Math.max(0,sections.filter(s => s.getBoundingClientRect().top <= 120).length - 1);
+   items.forEach((a,i) => {
+     a.classList.toggle('active',i === active);
+     if (i === active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ const toc = document.querySelector('.toc');
+ toc.addEventListener('click', e => {
+   const a = e.target.closest('a[href^="#"]');
+   if (!a) return;
+   toc.open = false;
+   const target = document.getElementById(a.hash.slice(1));
+   (target.closest('summary') || target).focus({preventScroll:true});
+ });
+ const refs = document.querySelector('.ref-section');
+ function revealReference(hash) {
+   const target = document.getElementById(hash.slice(1));
+   if (target && refs.contains(target)) refs.open = true;
+ }
+ document.addEventListener('click', e => {
+   const link = e.target.closest('a[href^="#ref"]');
+   if (link && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) revealReference(link.hash);
+ });
+ addEventListener('hashchange', () => revealReference(location.hash));
+ revealReference(location.hash);
+ refs.addEventListener('toggle', chapter);
+ let closed = [];
+ addEventListener('beforeprint', () => {
+   closed = [...document.querySelectorAll(':is(.extra,.ref-section):not([open])')];
+   closed.forEach(d => d.open = true);
+ });
+ addEventListener('afterprint', () => closed.forEach(d => d.open = false));
+ addEventListener('scroll',chapter,{passive:true});
+ addEventListener('resize',chapter);
+ addEventListener('load',chapter);
+ chapter();
+})();
 </script>
-</body>
-</html>
+</body></html>
