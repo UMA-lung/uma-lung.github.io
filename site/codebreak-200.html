@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeBreaK 200試験｜既治療KRAS G12C変異陽性非小細胞肺癌 — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="trial-folio.css">
+<style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main{min-width:0}
+.main :is(h2,h3,li,details){scroll-margin-top:92px}
+.main .crumb a,.main .opening a,.main .points a{text-underline-offset:.23em}
+.main .refs a{display:inline;overflow-wrap:anywhere;margin:0}
+.main .comp-table{width:100%;min-width:0;table-layout:fixed}
+
+.main .comp-table :is(th,td){white-space:normal;overflow-wrap:break-word}
+.main .comp-table tr>:not(:first-child){text-align:right}
+.main .comp-table td{font-variant-numeric:tabular-nums}
+.main .nowrap{white-space:nowrap}
+.main .comp-table td small{display:block;color:var(--text2);font-size:.91em}
+.main .table-scroll{border:0}
+.main .comp-table caption{color:#254c40}
+.main .fine,.main p.fine{color:#495e53}
+.main .next{display:flex;flex-wrap:wrap;column-gap:1.35rem;border-top:1px solid #9cb2a3;margin-top:1.3em}
+.main .next a,.main summary{display:flex;align-items:center;min-height:44px}
+.main summary{display:list-item;line-height:1.55;padding-top:10px}
+.main .toc a{min-height:44px}
+.main .extra summary{font-weight:600}
+.main .extra{break-inside:avoid}
+.main .extra[open]{padding-bottom:5px}
+.main .extra p:last-child{margin-bottom:8px}
+.main .sec-h3{break-after:avoid;line-height:1.5}
+.main .sec-h3 + .table-scroll{margin-top:6px}
+.main .lung-note .speech p{font-size:15px!important}
+@media(max-width:850px){
+ .alt .layout>.main{margin-inline:auto;padding-inline:0}
+ .main .lung-note{align-items:flex-start}
+ .main .lung-note svg{width:39px;margin-top:12px}
+ .main .lung-note .speech p{font-size:14px!important;line-height:1.72!important}
+ .main ul.points>li{margin:7px 0}
+}
+@media(max-width:600px){
+ html.alt.v1 .main .comp-table :is(th,td){padding:7px 4px!important;font-size:13px!important;line-height:1.52!important}
+
+ .main .table-scroll{margin-inline:0!important;width:100%}
+}
+
+.main .comp-table td[colspan]{text-align:center}
+.main .comp-table tr>:not(:first-child){vertical-align:middle}
+.main .comp-table th:first-child{width:38%}
+.main .comp-table .subhead th{background:#eef3ea;color:#254c40}
+.main .comp-table.qol th:first-child{width:31%}
+.main .comp-table.qol th:nth-child(2){width:45%}
+.main .comp-table.qol th:last-child{width:24%}
+.main .comp-table tr.estimate td{color:#365246;text-align:center}
+.main .comp-table tr.estimate th{font-weight:400}
+.main .comp-table tr.estimate :is(th,td){padding-top:3px}
+@media(max-width:390px){
+ html.alt.v1 .main .comp-table :is(td,th){font-size:12px!important}
+ .main .comp-table.qol th:first-child{width:28%}
+ .main .comp-table.qol th:nth-child(2){width:48%}
+}
+.main .sec-h2:focus-visible{outline:2px solid #2d7357;outline-offset:2px}
+.main .ref-section>summary{display:block;cursor:pointer;padding:0;scroll-margin-top:92px}
+.main .ref-section>summary::-webkit-details-marker{display:none}
+.main #references::after{content:"";float:right;width:.48em;height:.48em;margin:.35em .45em 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.main .ref-section[open] #references::after{transform:rotate(225deg);margin-top:.58em}
+.main .refs li:target{outline:2px solid #729784;outline-offset:3px}
+@media print{
+ .main #references::after{display:none}
+ .main .refs li:target{outline:0}
+ .main .ref-section::details-content{content-visibility:visible}
+ @page{margin:14mm}
+ .main .sec-h2,.main .sec-h2+p,.main .sec-h3+p{break-after:avoid}
+ .main .sec-h3+p{break-inside:avoid}
+ html.alt.v1 .main :is(p,li){line-height:1.55!important}
+ html.alt.v1 .main ul.points{margin-block:7px 10px!important}
+ html.alt.v1 .main ul.points>li{margin-block:3px!important}
+ .main .ref-section>summary{break-after:avoid}
+ html.alt .layout>.main{padding:0!important;max-width:100%!important;width:100%!important}
+ html.alt .layout{padding:0!important;display:block!important}
+ .main .next,.main .toc,.sidebar,#nav-placeholder,.lung-note .speech:before{display:none!important}
+ html.alt .main .table-scroll{overflow:visible!important;break-inside:avoid}
+ html.alt .main .comp-table{min-width:0!important;width:100%!important}
+ html.alt .main .comp-table :is(td,th){padding:4px!important;font-size:9pt!important}
+ html.alt .main :is(p,li){font-size:10pt!important}
+ .main li{break-inside:avoid}
+ .main .refs li{font-size:9pt!important;margin:2px 0}
+}
+</style>
+</head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar" aria-label="目次"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#efficacy">02　PFS・奏効・OS</a><a class="sb-item" href="#assessment">03　増悪判定と打ち切り</a><a class="sb-item" href="#cns">04　頭蓋内病変</a><a class="sb-item" href="#qol">05　QOLと症状</a><a class="sb-item" href="#safety">06　安全性と肝障害</a><a class="sb-item" href="#references">07　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="driver-positive.html#p-kras">ドライバー遺伝子別の治療</a>　/　KRAS G12C変異</div>
+<h1 class="art-h1">CodeBreaK 200</h1>
+<div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>既治療のKRAS G12C変異陽性非小細胞肺癌で、ソトラシブとDOCを比べた試験だよ。ソトラシブで無増悪生存期間が延び、奏効率も高かったけれど、全生存期間に有意差はなかったんだ。</p></div></aside>
+<p>切除不能な局所進行・転移性のKRAS G12C変異陽性非小細胞肺癌（NSCLC）<span class="nowrap">345例</span>を対象とした<a href="#design">無作為化非盲検第Ⅲ相試験</a>。原則として白金併用化学療法と免疫チェックポイント阻害薬（ICI）の両方を受けた後に増悪した患者を、ソトラシブ群とDOC群に<span class="nowrap">1：1</span>で割り付けた。</p>
+<p>追跡期間中央値<span class="nowrap">17.7か月</span>で、主要評価項目の<a href="#efficacy">無増悪生存期間（PFS）</a>中央値は<strong><span class="nowrap">5.6か月</span>対<span class="nowrap">4.5か月</span></strong>、<span class="nowrap">HR 0.66</span>（<span class="nowrap">95% CI</span> <span class="nowrap">0.51–0.86</span>）。全生存期間（OS）中央値は<span class="nowrap">10.6か月</span>対<span class="nowrap">11.3か月</span>、<span class="nowrap">HR 1.01</span>（<span class="nowrap">95% CI</span> <span class="nowrap">0.77–1.33</span>）だった。DOC群に多かった<a href="#assessment">早期脱落や治療変更に伴う打ち切り</a>が、PFSの推定に影響した可能性がある。</p>
+</div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#efficacy">02　PFS・奏効・OS</a><a class="sb-item" href="#assessment">03　増悪判定と打ち切り</a><a class="sb-item" href="#cns">04　頭蓋内病変</a><a class="sb-item" href="#qol">05　QOLと症状</a><a class="sb-item" href="#safety">06　安全性と肝障害</a><a class="sb-item" href="#references">07　参考文献</a></details>
+<h2 class="sec-h2" tabindex="-1" id="design"><span aria-hidden="true">01</span> 対象と治療</h2>
+<ul class="points">
+<li><strong>適格条件</strong>　ECOG PS 0～1、RECIST 1.1で測定可能病変があり、KRAS G12C変異を中央検査で確認。白金併用療法とICIは同時・逐次を問わず、禁忌の8例を除く<span class="nowrap">337例</span>が両方を受けていた。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>前治療による除外</strong>　直接作用型KRAS G12C阻害薬の既治療例と、切除不能・転移性病変に対するDOC既治療例を除外した。術前・術後補助療法でのDOC使用は、治療終了後<span class="nowrap">6か月</span>以内に増悪がなければ許容した。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>層別因子</strong>　進行期の前治療数（1、2、3以上）、アジア人か否か、中枢神経系（CNS）転移歴の有無。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>ソトラシブ群</strong>　<span class="nowrap">171例</span>。<span class="nowrap">960 mg</span>を1日1回、連日経口投与。</li>
+<li><strong>DOC群</strong>　<span class="nowrap">174例</span>。<span class="nowrap">75 mg/m²</span>を<span class="nowrap">3週</span>ごとに点滴静注。</li>
+<li><strong>投与期間</strong>　両群とも画像上の増悪確認または中止基準に該当するまで。臨床的利益があれば、規定の条件下で増悪後の継続を許容した。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>国内適応</strong>　ソトラシブは、がん化学療法後に増悪したKRAS G12C変異陽性の切除不能な進行・再発NSCLCに対して承認されている。<a href="#ref6" aria-label="参考文献6">［6］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="efficacy"><span aria-hidden="true">02</span> PFS・奏効・OS</h2>
+<p>全割付例を対象とし、割付から盲検下独立中央判定（BICR）による増悪または死亡までをPFSとした。奏効率（ORR）は確認された完全・部分奏効の割合。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="全割付例の有効性と奏効例の経過"><table class="comp-table"><thead><tr><th scope="col">全割付例</th><th scope="col">ソトラシブ<br><span class="nowrap">171例</span></th><th scope="col">DOC<br><span class="nowrap">174例</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">増悪または死亡</th><td>122例</td><td>101例</td></tr>
+<tr><th scope="row">PFS中央値</th><td>5.6か月</td><td>4.5か月</td></tr>
+<tr><th scope="row">12か月PFS</th><td>24.8%</td><td>10.1%</td></tr>
+<tr><th scope="row">ORR</th><td>28.1%</td><td>13.2%</td></tr>
+<tr><th scope="row">OS中央値</th><td>10.6か月</td><td>11.3か月</td></tr>
+<tr class="subhead"><th scope="row">奏効例</th><th scope="col">48例</th><th scope="col">23例</th></tr>
+<tr><th scope="row">奏効までの期間<br>（中央値）</th><td>1.4か月</td><td>2.8か月</td></tr>
+<tr><th scope="row">奏効期間中央値</th><td>8.6か月</td><td>6.8か月</td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>検定順序</strong>　PFSで優越性を示し（<span class="nowrap">片側P＝0.0017</span>）、ORRも割り当てられた片側有意水準0.005を満たした（<span class="nowrap">P＜0.001</span>）。OSは有意差を認めず（<span class="nowrap">片側P＝0.53</span>）、患者報告アウトカム（PRO）の検証には進めなかった。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref3" aria-label="参考文献3">［3］</a></li>
+<li><strong>症例数の変更</strong>　当初はPFSとOSの両方を検証するため<span class="nowrap">650例</span>を予定した。2021年2月の計画変更で約<span class="nowrap">330例</span>に縮小し、PFSの想定HR 0.65に対して検出力90%を確保する設計とした。変更後の症例数ではOSの検出力が不足し、非有意でも両剤の同等性は示せない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a><a href="#ref3" aria-label="参考文献3">［3］</a></li>
+<li><strong>クロスオーバー</strong>　計画変更により、DOC群で増悪後にソトラシブへの移行を認めた。全患者の<span class="nowrap">99%</span>は、各施設でこの変更が適用される前に登録されていた。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>後治療</strong>　DOC群で後治療にKRAS G12C阻害薬を使用した<span class="nowrap">59例</span>（34%）のうち、<span class="nowrap">46例</span>が試験内でソトラシブに移行した。OSはこれらの後治療を含む割付群間の比較である。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="assessment"><span aria-hidden="true">03</span> 増悪判定と打ち切り</h2>
+<p>画像評価は<span class="nowrap">49週</span>まで<span class="nowrap">5～7週</span>ごと、以降は<span class="nowrap">8～10週</span>ごと。PFS中央値の差は約5週で、初期の予定撮影間隔（6週）より短い。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref4" aria-label="参考文献4">［4］</a></p>
+<ul class="points">
+<li><strong>撮影間隔の影響</strong>　米国食品医薬品局（FDA）は、前回の画像評価から増悪確認までの間に進行したとみなす区間打ち切り解析を行った。PFS中央値は<span class="nowrap">4.2か月</span>対<span class="nowrap">4.3か月</span>だった。一方、<span class="nowrap">HR 0.71</span>（<span class="nowrap">95% CI</span> <span class="nowrap">0.54–0.95</span>）と、追跡期間全体でみた効果の方向は変わらなかった。<a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>投与前の脱落</strong>　割付薬を一度も受けなかったのは<span class="nowrap">2例</span>対<span class="nowrap">23例</span>。PFSの打ち切りは全体で<span class="nowrap">49例</span>対<span class="nowrap">73例</span>あり、DOC群では<span class="nowrap">20例</span>が割付日に打ち切られた。脱落例の予後が追跡例と異なる場合、割付による群間の均衡が崩れ得る。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>移行時の判定</strong>　DOCからソトラシブへの移行に用いた増悪確認（COP）と、主要評価項目のBICRは別の読影手順だった。移行した<span class="nowrap">46例</span>中<span class="nowrap">19例</span>はBICRでの増悪確定前に移行し、直前のBICR評価でPFSが打ち切られた。<a href="#ref2" aria-label="参考文献2">［2］</a><a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>中間解析時の再読影</strong>　DOC群の<span class="nowrap">13例</span>を選択的に再読影すると、<span class="nowrap">11例</span>の判定が非増悪から増悪に変更された。これにより、中間解析でのPFSの群間差は非有意から有意に変わった。FDAの指摘を受け、主解析では全画像を再読影した。<a href="#ref4" aria-label="参考文献4">［4］</a></li>
+</ul>
+<details class="extra"><summary>早期脱落の感度分析</summary>
+<p>FDAは割付日に打ち切られたDOC群の<span class="nowrap">20例</span>について、両群を合わせたPFSの長い上位半数から値を補うと<span class="nowrap">HR 0.77</span>（<span class="nowrap">95% CI</span> <span class="nowrap">0.58–1.01</span>）、DOC群だけの上位半数から補うと<span class="nowrap">HR 0.73</span>（<span class="nowrap">95% CI</span> <span class="nowrap">0.56–0.96</span>）と推定した。脱落例の実際の予後は不明で、仮定により信頼区間が1を含むかどうかが変わる。<a href="#ref4" aria-label="参考文献4">［4］</a></p></details>
+<h2 class="sec-h2" tabindex="-1" id="cns"><span aria-hidden="true">04</span> 頭蓋内病変</h2>
+<p>脳転移がある場合は治療後に安定していることが条件で、症候性病変は除外した。主報のCNS転移歴あり<span class="nowrap">118例</span>と、追加解析で開始時の画像にCNS病変を認めた<span class="nowrap">69例</span>は区別する。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref5" aria-label="参考文献5">［5］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="開始時にCNS病変のある患者の探索的解析"><table class="comp-table"><thead><tr><th scope="col">CNS病変あり</th><th scope="col">ソトラシブ<br><span class="nowrap">40例</span></th><th scope="col">DOC<br><span class="nowrap">29例</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">CNS-PFS中央値</th><td>9.6か月</td><td>4.5か月</td></tr>
+<tr class="estimate"><th scope="row">HR（95% CI）</th><td colspan="2"><span class="nowrap">0.43（0.20–0.92）</span></td></tr>
+<tr><th scope="row">CNS増悪までの<br>期間中央値</th><td>11.6か月</td><td>6.0か月</td></tr>
+<tr class="estimate"><th scope="row">HR（95% CI）</th><td colspan="2"><span class="nowrap">0.63（0.25–1.62）</span></td></tr>
+<tr class="subhead"><th scope="row">病変径<span class="nowrap">10 mm以上</span></th><th scope="col">18例</th><th scope="col">13例</th></tr>
+<tr><th scope="row">30%以上の縮小を確認</th><td>6例（33.3%）</td><td>2例（15.4%）</td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>追跡期間</strong>　開始時にCNS病変を認めた<span class="nowrap">69例</span>の追跡期間中央値は<span class="nowrap">20.0か月</span>。CNS増悪までの期間を評価した解析では、追跡期間中央値はソトラシブ群<span class="nowrap">8.64か月</span>、DOC群<span class="nowrap">4.04か月</span>だった。<a href="#ref5" aria-label="参考文献5">［5］</a></li>
+<li><strong>死亡の扱い</strong>　CNS-PFSのイベント（CNS増悪または死亡）は<span class="nowrap">22例</span>対<span class="nowrap">16例</span>。死亡をイベントに含めずCNS増悪だけをみると<span class="nowrap">15例</span>対<span class="nowrap">10例</span>で、HRの95% CIは1をまたいだ。<a href="#ref5" aria-label="参考文献5">［5］</a></li>
+<li><strong>画像判定</strong>　神経放射線科医による盲検下中央判定。照射済み病変も測定対象とし、ステロイド使用と臨床症状を判定に含めない試験独自の修正RANO-BM基準を用いた。<a href="#ref5" aria-label="参考文献5">［5］</a></li>
+<li><strong>適用範囲</strong>　少数例の探索的な事後解析で、未治療脳転移への効果は評価できない。開始時にCNS病変のない患者には脳画像の定期撮影が必須でなく、新規脳転移の予防効果も判断できない。<a href="#ref5" aria-label="参考文献5">［5］</a></li>
+</ul>
+<details class="extra"><summary>主報のCNS転移歴別解析</summary>
+<p>CNS転移歴のある<span class="nowrap">58例</span>対<span class="nowrap">60例</span>で、治験医師判定によるCNS再発までの期間中央値は<span class="nowrap">15.8か月</span>対<span class="nowrap">10.5か月</span>、<span class="nowrap">HR 0.518</span>（<span class="nowrap">95% CI</span> <span class="nowrap">0.260–1.033</span>）。事前に計画された探索的解析で、上表とは対象、評価者、データ締切が異なる。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref5" aria-label="参考文献5">［5］</a></p></details>
+<h2 class="sec-h2" tabindex="-1" id="qol"><span aria-hidden="true">05</span> QOLと症状</h2>
+<p>EORTC QLQ-C30とQLQ-LC13で、開始時から12週までの変化を評価した。呼吸困難は両質問票の計4項目を用いた。OSで階層検定が止まったため、以下は記述的な結果である。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref3" aria-label="参考文献3">［3］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="12週時点の最小二乗平均変化量の群間差と臨床的な差の目安"><table class="comp-table qol"><thead><tr><th scope="col">12週時点</th><th scope="col">群間差（95% CI）</th><th scope="col">差の目安</th></tr></thead>
+<tbody>
+<tr><th scope="row">全般的健康状態／QOL</th><td>＋6.93<small><span class="nowrap">3.66–10.19</span></small></td><td>7点</td></tr>
+<tr><th scope="row">身体機能</th><td>＋8.78<small><span class="nowrap">5.39–12.17</span></small></td><td>7点</td></tr>
+<tr><th scope="row">呼吸困難</th><td>−10.09<small><span class="nowrap">−13.39–−6.78</span></small></td><td>11点</td></tr>
+</tbody></table></div>
+<p>群間差は反復測定モデルで推定した変化量の差（点、ソトラシブ群－DOC群）。全般的健康状態と身体機能では正、呼吸困難では負がソトラシブ群に有利。上表の点推定値では、盲検解除前に定めた臨床的な差の目安を超えたのは身体機能のみだった。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<ul class="points">
+<li><strong>全般的健康状態／QOL</strong>　12週の変化量は<span class="nowrap">＋0.03点</span>対<span class="nowrap">−6.90点</span>。ソトラシブ群でほぼ維持され、DOC群で低下した。悪化までの期間は<span class="nowrap">HR 0.69</span>（<span class="nowrap">95% CI</span> <span class="nowrap">0.53–0.91</span>）だった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>副作用による負担</strong>　追加解析では、FACT-G GP5の5段階評価で、12週時点に負担が軽い側の回答を選ぶオッズ比は<span class="nowrap">5.7</span>（<span class="nowrap">95% CI</span> <span class="nowrap">3.0–10.9</span>）だった。<a href="#ref7" aria-label="参考文献7">［7］</a></li>
+<li><strong>回答者の偏り</strong>　全般的健康状態／QOLを12週時点で評価できたのは<span class="nowrap">106/171例</span>対<span class="nowrap">69/174例</span>。非盲検試験であり、回答予定者の回答率が高くても、早期脱落や治療終了後の患者の状態は十分に反映されない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref4" aria-label="参考文献4">［4］</a></li>
+<li><strong>背景因子の追加調整</strong>　12週時点の全般的健康状態／QOLの群間差は<span class="nowrap">＋6.93点</span>から<span class="nowrap">＋7.1点</span>（<span class="nowrap">95% CI</span> <span class="nowrap">3.9–10.4</span>）に変わった。調整前後とも<span class="nowrap">95% CI</span>は<span class="nowrap">7点</span>を含み、群間差がこの目安を超えたとは断定できない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref7" aria-label="参考文献7">［7］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="safety"><span aria-hidden="true">06</span> 安全性と肝障害</h2>
+<p>1回以上投与した<span class="nowrap">320例</span>で、初回投与から最終投与30日後までの有害事象を集計した。試験終了またはクロスオーバーが先の場合はそこで区切った。投与期間中央値は<span class="nowrap">19.9週</span>対<span class="nowrap">12.0週</span>。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="投与例における治療関連有害事象"><table class="comp-table adverse"><thead><tr><th scope="col">治療関連</th><th scope="col">ソトラシブ<br><span class="nowrap">169例</span></th><th scope="col">DOC<br><span class="nowrap">151例</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">全Grade</th><td>119例（70%）</td><td>130例（86%）</td></tr>
+<tr><th scope="row">Grade 3以上</th><td>56例（33%）</td><td>61例（40%）</td></tr>
+<tr><th scope="row">重篤</th><td>18例（11%）</td><td>34例（23%）</td></tr>
+<tr><th scope="row">休薬</th><td>60例（36%）</td><td>23例（15%）</td></tr>
+<tr><th scope="row">減量</th><td>26例（15%）</td><td>40例（27%）</td></tr>
+<tr><th scope="row">投与中止</th><td>16例（10%）</td><td>17例（11%）</td></tr>
+<tr><th scope="row">死亡</th><td>1例（＜1%）</td><td>2例（1%）</td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>Grade 3以上</strong>　ソトラシブ群では下痢12%、ALT上昇8%、AST上昇5%。DOC群では好中球減少12%、疲労6%、発熱性好中球減少症5%が多かった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>治療関連死</strong>　ソトラシブ群は間質性肺疾患1例。DOC群はイレウスと多臓器不全が各1例だった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>ICI後の肝障害</strong>　ソトラシブ群の<span class="nowrap">149例</span>で、免疫療法の最終投与からソトラシブ開始までの間隔と肝障害を事後解析した。因果関係を問わず、Grade 3以上の肝障害は間隔が最も短い群（<span class="nowrap">1.58か月</span>未満）で<span class="nowrap">12/36例</span>（33%）、最も長い群（<span class="nowrap">6.21～48.39か月</span>）で<span class="nowrap">3/39例</span>（8%）だった。四分位別の集計から安全な休薬期間は決められない。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>肝機能検査</strong>　ソトラシブによるGrade 3以上のALT、AST上昇の初発までの中央値はそれぞれ61日、63日。国内電子添文では投与開始前と投与中の定期的な肝機能検査を求めている。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref6" aria-label="参考文献6">［6］</a></li>
+</ul>
+<details class="extra"><summary>因果関係を問わない死亡に至った有害事象</summary>
+<p>死亡に至った有害事象は<span class="nowrap">37例（22%）</span>対<span class="nowrap">18例（12%）</span>。投与期間を考慮した事後解析では、100人年あたり<span class="nowrap">35.4件</span>対<span class="nowrap">36.0件</span>だった。投与期間の異なる2群の粗割合と、人年あたりの発生率では分母が異なる。<a href="#ref1" aria-label="参考文献1">［1］</a></p></details>
+<details class="ref-section"><summary><h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献</h2></summary>
+<ol class="refs">
+<li id="ref1">de Langen AJ, Johnson ML, Mazieres J, et al. Sotorasib versus docetaxel for previously treated non-small-cell lung cancer with KRAS<sup>G12C</sup> mutation: a randomised, open-label, phase 3 trial. <em>Lancet. 2023;401:733–746.</em> <a href="https://doi.org/10.1016/S0140-6736(23)00221-0">DOI 10.1016/S0140-6736(23)00221-0</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36764316/">PMID 36764316</a></li>
+<li id="ref2">Amgen Inc. <a href="https://cdn.clinicaltrials.gov/large-docs/80/NCT04303780/Prot_000.pdf">CodeBreaK 200. Study protocol 20190009.</a> 2022 Jan 6.</li>
+<li id="ref3">Amgen Inc. <a href="https://cdn.clinicaltrials.gov/large-docs/80/NCT04303780/SAP_001.pdf">CodeBreaK 200. Statistical analysis plan, protocol 20190009.</a> 2022 Jul 21.</li>
+<li id="ref4">U.S. Food and Drug Administration. <a href="https://www.fda.gov/media/172696/download">FDA Briefing Document. Oncologic Drugs Advisory Committee Meeting. NDA 214665 s005, Sotorasib.</a> 2023 Oct 5.</li>
+<li id="ref5">Dingemans AMC, Syrigos K, Livi L, et al. Intracranial activity of sotorasib vs docetaxel in pretreated KRAS G12C-mutated advanced non-small cell lung cancer from a global, phase 3, randomized controlled trial. <em>Lung Cancer. 2025;207:108683.</em> <a href="https://doi.org/10.1016/j.lungcan.2025.108683">DOI 10.1016/j.lungcan.2025.108683</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40774040/">PMID 40774040</a></li>
+<li id="ref6">アムジェン株式会社．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/112292_4291076F1022_1_06">ルマケラス錠120 mg 電子添文</a>（2026年7月改訂、第7版）。</li>
+<li id="ref7">Waterhouse DM, Rothschild S, Dooms C, et al. Patient-reported outcomes in CodeBreaK 200: Sotorasib versus docetaxel for previously treated advanced NSCLC with KRAS G12C mutation. <em>Lung Cancer. 2024;196:107921.</em> <a href="https://doi.org/10.1016/j.lungcan.2024.107921">DOI 10.1016/j.lungcan.2024.107921</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39303400/">PMID 39303400</a></li>
+</ol></details>
+<p class="fine">最終更新　2026年12月30日</p>
+<nav class="next" aria-label="関連する解説"><a href="driver-positive.html#p-kras">ドライバー遺伝子別の治療</a><a href="mechanisms/chapter11.html#topic-2">KRAS G12C阻害薬の作用機序</a></nav>
+</main></div>
+<script>
+(() => {
+ const items = [...document.querySelectorAll('.sidebar .sb-item')];
+ const sections = items.map(a => document.getElementById(a.hash.slice(1)));
+ function chapter() {
+   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+   const active = atEnd ? items.length - 1 : Math.max(0,sections.filter(s => s.getBoundingClientRect().top <= 120).length - 1);
+   items.forEach((a,i) => {
+     a.classList.toggle('active',i === active);
+     if (i === active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ const toc = document.querySelector('.toc');
+ toc.addEventListener('click', e => {
+   const a = e.target.closest('a[href^="#"]');
+   if (!a) return;
+   toc.open = false;
+   const target = document.getElementById(a.hash.slice(1));
+   (target.closest('summary') || target).focus({preventScroll:true});
+ });
+ const refs = document.querySelector('.ref-section');
+ function revealReference(hash) {
+   const target = document.getElementById(hash.slice(1));
+   if (target && refs.contains(target)) refs.open = true;
+ }
+ document.addEventListener('click', e => {
+   const link = e.target.closest('a[href^="#ref"]');
+   if (link && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) revealReference(link.hash);
+ });
+ addEventListener('hashchange', () => revealReference(location.hash));
+ revealReference(location.hash);
+ refs.addEventListener('toggle', chapter);
+ let closed = [];
+ addEventListener('beforeprint', () => {
+   closed = [...document.querySelectorAll(':is(.extra,.ref-section):not([open])')];
+   closed.forEach(d => d.open = true);
+ });
+ addEventListener('afterprint', () => closed.forEach(d => d.open = false));
+ addEventListener('scroll',chapter,{passive:true});
+ addEventListener('resize',chapter);
+ addEventListener('load',chapter);
+ chapter();
+})();
+</script>
+</body></html>
