@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRUST-I／II試験｜ROS1融合遺伝子陽性肺癌に対するタレトレクチニブ — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="trial-folio.css">
+<style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main{min-width:0}
+.main :is(h2,h3,li,details){scroll-margin-top:92px}
+.main .crumb a,.main .opening a,.main .points a{text-underline-offset:.23em}
+.main .refs a{display:inline;overflow-wrap:anywhere;margin:0}
+.main .comp-table{width:100%;min-width:0;table-layout:fixed}
+
+.main .comp-table :is(th,td){white-space:normal;overflow-wrap:break-word}
+.main .comp-table tr>:not(:first-child){text-align:center}
+.main .comp-table td{font-variant-numeric:tabular-nums}
+.main .nowrap{white-space:nowrap}
+.main .comp-table td small{display:block;color:var(--text2);font-size:.91em}
+.main .table-scroll{border:0}
+.main .comp-table caption{color:#254c40}
+.main .fine,.main p.fine{color:#495e53}
+.main .next{display:flex;flex-wrap:wrap;column-gap:1.35rem;border-top:1px solid #9cb2a3;margin-top:1.3em}
+.main .next a,.main summary{display:flex;align-items:center;min-height:44px}
+.main summary{display:list-item;line-height:1.55;padding-top:10px}
+.main .toc a{min-height:44px}
+.main .sec-h3{break-after:avoid;line-height:1.5}
+.main .sec-h3 + .table-scroll{margin-top:6px}
+.main .lung-note .speech p{font-size:15px!important}
+@media(max-width:850px){
+ .alt .layout>.main{margin-inline:auto;padding-inline:0}
+ .main .lung-note{align-items:flex-start}
+ .main .lung-note svg{width:39px;margin-top:12px}
+ .main .lung-note .speech p{font-size:14px!important;line-height:1.72!important}
+ .main ul.points>li{margin:7px 0}
+}
+@media(max-width:600px){
+ html.alt.v1 .main .comp-table :is(th,td){padding:7px 4px!important;font-size:13px!important;line-height:1.52!important}
+
+ .main .table-scroll{margin-inline:0!important;width:100%}
+}
+
+.main .comp-table td[colspan]{text-align:center}
+.main .comp-table tr>:not(:first-child){vertical-align:middle}
+.main .comp-table th:first-child{width:38%}
+
+.main .comp-table th small{display:block;font-size:.93em;font-weight:400}
+.main .comp-table .estimate td,.main .comp-table .estimate th{color:#315246;font-size:.93em}
+.main .comp-table .estimate td{text-align:center}
+.main .comp-table thead th:not(:first-child){text-align:center}
+.main .comp-table tr>:first-child{vertical-align:middle}
+.main .comp-table .estimate td{line-height:1.6}
+.main .comp-table .estimate td span{white-space:nowrap}
+.main .comp-table .estimate td span+span{margin-left:.85em}
+@media(max-width:540px){
+ .main .comp-table .estimate td span+span{display:block;margin:0}
+
+}
+@media print{
+ .main .ref-section{break-inside:avoid}
+ .main .table-scroll + p{break-before:avoid}
+}
+.main .points a[href^="#ref"],.main p a[href^="#ref"]{font-size:.82em;white-space:nowrap;text-decoration:none}
+.main a[href^="#ref"]:hover{text-decoration:underline}
+@media(max-width:410px){
+ html.alt.v1 .main .comp-table :is(th,td){font-size:12px!important;padding-inline:2px!important}
+ .main .comp-table th:first-child{width:35%}
+}
+.main .sec-h2:focus-visible{outline:2px solid #2d7357;outline-offset:2px}
+.main .comp-table tr.group th{background:#edf2e9;color:#234c3a;font-weight:600}
+.main .comp-table td small,.main .comp-table th small{font-variant-numeric:tabular-nums}
+.main .comp-table .group th:first-child{text-align:left}
+.main .ref-section>summary{display:block;cursor:pointer;padding:0;scroll-margin-top:92px}
+.main .ref-section>summary::-webkit-details-marker{display:none}
+.main #references::after{content:"";float:right;width:.48em;height:.48em;margin:.35em .45em 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.main .ref-section[open] #references::after{transform:rotate(225deg);margin-top:.58em}
+.main .refs li:target{outline:2px solid #729784;outline-offset:3px}
+@media print{
+ .main #references::after{display:none}
+ .main .refs li:target{outline:0}
+ .main .ref-section::details-content{content-visibility:visible}
+ @page{margin:14mm}
+ .main .sec-h2,.main .sec-h2+p,.main .sec-h3+p{break-after:avoid}
+ .main .sec-h3+p,.main .sec-h2+p{break-inside:avoid}
+ html.alt.v1 .main :is(p,li){line-height:1.55!important}
+ html.alt.v1 .main ul.points{margin-block:7px 10px!important}
+ html.alt.v1 .main ul.points>li{margin-block:3px!important}
+ .main .ref-section>summary{break-after:avoid}
+ html.alt .layout>.main{padding:0!important;max-width:100%!important;width:100%!important}
+ html.alt .layout{padding:0!important;display:block!important}
+ .main .next,.main .toc,.sidebar,#nav-placeholder,.lung-note .speech:before{display:none!important}
+ html.alt .main .table-scroll{overflow:visible!important;break-inside:avoid}
+ html.alt .main .comp-table{min-width:0!important;width:100%!important}
+ html.alt .main .comp-table :is(td,th){padding:4px!important;font-size:9pt!important}
+ html.alt .main :is(p,li){font-size:10pt!important}
+ .main li{break-inside:avoid}
+ .main .refs li{font-size:9pt!important;margin:2px 0}
+}
+</style>
+</head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar" aria-label="目次"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　対象と投与法</a><a class="sb-item" href="#efficacy">02　全身の奏効と持続期間</a><a class="sb-item" href="#section3">03　先行治療とG2032R</a><a class="sb-item" href="#section4">04　脳転移と画像評価</a><a class="sb-item" href="#safety">05　安全性と投与中止</a><a class="sb-item" href="#practice">06　国内での位置づけ</a><a class="sb-item" href="#references">07　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="driver-positive.html#p-ros1">ROS1融合遺伝子陽性NSCLC</a></div>
+<h1 class="art-h1">TRUST-I／II</h1>
+<div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>2つの試験を合わせて、<span class="nowrap">ROS1-TKI</span>の治療歴別にタレトレクチニブの効果を調べたんだ。未治療例の約9割、既治療例の半数以上で奏効し、脳転移の縮小もみられたよ。</p></div></aside>
+<p>ROS1融合遺伝子陽性の局所進行・転移性非小細胞肺癌（NSCLC）を対象とする<a href="#design">単群第Ⅱ相試験2件の統合解析</a>。測定可能病変を有するECOG <span class="nowrap">PS 0～1</span>の<span class="nowrap">273例</span>を、<span class="nowrap">ROS1-TKI</span>未治療<span class="nowrap">160例</span>と1剤既治療<span class="nowrap">113例</span>に分けて解析した。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<p>追跡期間中央値はそれぞれ<span class="nowrap">21.2か月</span>、<span class="nowrap">21.0か月</span>。主要評価項目の<a href="#efficacy">確定奏効率</a>は<strong><span class="nowrap">88.8%</span>、<span class="nowrap">55.8%</span></strong>、無増悪生存期間（PFS）中央値は<span class="nowrap">45.6か月</span>、<span class="nowrap">9.7か月</span>だった。全生存期間（OS）中央値は両集団とも未到達だった。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+</div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と投与法</a><a class="sb-item" href="#efficacy">02　全身の奏効と持続期間</a><a class="sb-item" href="#section3">03　先行治療とG2032R</a><a class="sb-item" href="#section4">04　脳転移と画像評価</a><a class="sb-item" href="#safety">05　安全性と投与中止</a><a class="sb-item" href="#practice">06　国内での位置づけ</a><a class="sb-item" href="#references">07　参考文献</a></details>
+<h2 class="sec-h2" tabindex="-1" id="design"><span aria-hidden="true">01</span> 対象と投与法</h2>
+<ul class="points">
+<li><strong>タレトレクチニブ</strong>　<span class="nowrap">600 mg</span>を1日1回連日内服し、21日を<span class="nowrap">1コース</span>とした。増悪または許容できない毒性などで中止するまで継続した。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>TRUST-I</strong>　中国で実施した非盲検試験。未治療<span class="nowrap">106例</span>とクリゾチニブ既治療<span class="nowrap">66例</span>が統合解析に入った。</li>
+<li><strong>TRUST-II</strong>　国際共同非盲検試験。未治療<span class="nowrap">54例</span>と、クリゾチニブまたはエヌトレクチニブのいずれか1剤による治療歴がある<span class="nowrap">47例</span>を含めた。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+<li><strong>共通の条件</strong>　化学療法は1レジメンまで許容した。QTcFは470 ms以内とし、肺臓炎・間質性肺疾患の既往がある患者は除外した。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="efficacy"><span aria-hidden="true">02</span> 全身の奏効と持続期間</h2>
+<p>独立判定委員会がRECIST 1.1で評価した。投与を受け、開始時に測定可能病変を確認できた患者を分母とし、治療効果を評価できなかった未治療<span class="nowrap">3例</span>と既治療<span class="nowrap">6例</span>も含めた。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="ROS1阻害薬の治療歴別の全身効果"><table class="comp-table"><thead><tr><th scope="col"><span class="nowrap">ROS1-TKI</span>歴</th><th scope="col">未治療<small><span class="nowrap">160例</span></small></th><th scope="col">1剤既治療<small><span class="nowrap">113例</span></small></th></tr></thead>
+<tbody>
+<tr><th scope="row">奏効率<small><span class="nowrap">95%</span> CI</small></th><td><span class="nowrap">88.8%</span><small>82.8–<span class="nowrap">93.2%</span></small></td><td><span class="nowrap">55.8%</span><small>46.1–<span class="nowrap">65.1%</span></small></td></tr>
+<tr><th scope="row">奏効例</th><td><span class="nowrap">142例</span></td><td><span class="nowrap">63例</span></td></tr>
+<tr><th scope="row">完全奏効</th><td><span class="nowrap">8例</span></td><td><span class="nowrap">5例</span></td></tr>
+<tr><th scope="row">奏効までの期間中央値</th><td><span class="nowrap">1.4か月</span></td><td><span class="nowrap">1.4か月</span></td></tr>
+<tr><th scope="row">奏効期間中央値</th><td><span class="nowrap">44.2か月</span></td><td><span class="nowrap">16.6か月</span></td></tr>
+<tr><th scope="row">PFS中央値</th><td><span class="nowrap">45.6か月</span></td><td><span class="nowrap">9.7か月</span></td></tr>
+</tbody></table></div>
+<p>未治療例ではPFSイベントが<span class="nowrap">54/160例</span>（<span class="nowrap">33.8%</span>）の時点で、中央値の<span class="nowrap">95%</span>信頼区間は<span class="nowrap">29.0か月</span>から上限未到達だった。経過の長い患者が限られ、中央値の推定には幅がある。既治療例では<span class="nowrap">70/113例</span>（<span class="nowrap">61.9%</span>）にイベントが生じた。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="section3"><span aria-hidden="true">03</span> 先行治療とG2032R</h2>
+<h3 class="sec-h3">化学療法歴別の奏効率</h3>
+<p><span class="nowrap">ROS1-TKI</span>未治療例の<span class="nowrap">20.0%</span>、既治療例の<span class="nowrap">37.2%</span>が化学療法を受けていた。各集団で化学療法の有無にかかわらず奏効がみられたが、投与順序を無作為に割り付けた試験ではない。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="化学療法歴とROS1阻害薬歴を分けた奏効率"><table class="comp-table"><thead><tr><th scope="col">化学療法歴</th><th scope="col">TKI未治療</th><th scope="col">TKI既治療</th></tr></thead>
+<tbody>
+<tr><th scope="row">なし</th><td><span class="nowrap">89.1%</span><small><span class="nowrap">114/128例</span></small></td><td><span class="nowrap">53.5%</span><small><span class="nowrap">38/71例</span></small></td></tr>
+<tr><th scope="row">あり</th><td><span class="nowrap">87.5%</span><small><span class="nowrap">28/32例</span></small></td><td><span class="nowrap">59.5%</span><small><span class="nowrap">25/42例</span></small></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>先行した<span class="nowrap">ROS1-TKI</span></strong>　クリゾチニブ後<span class="nowrap">103例</span>での奏効率は<span class="nowrap">53.4%</span>、エヌトレクチニブ後<span class="nowrap">10例</span>では<span class="nowrap">80.0%</span>だった。後者は特に少数で、先行薬による差を結論できない。</li>
+<li><strong>耐性変異</strong>　先行TKIの治療後に再生検試料を得られた<span class="nowrap">32例</span>中<span class="nowrap">13例</span>でG2032Rを検出し、<span class="nowrap">8例</span>が奏効した（<span class="nowrap">61.5%</span>、<span class="nowrap">95% CI 31.6–86.1</span>%）。13/32という頻度を既治療<span class="nowrap">113例</span>全体に当てはめることはできない。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="section4"><span aria-hidden="true">04</span> 脳転移と画像評価</h2>
+<p>無症候性または局所治療後に安定した脳転移を許容した。放射線治療を受けた場合は終了から初回投与まで14日以上を要した。開始時は全例で造影脳MRIを行った。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="独立判定による頭蓋内効果"><table class="comp-table"><thead><tr><th scope="col"><span class="nowrap">ROS1-TKI</span>歴</th><th scope="col">未治療</th><th scope="col">1剤既治療</th></tr></thead>
+<tbody>
+<tr><th scope="row">脳転移あり</th><td><span class="nowrap">37例</span></td><td><span class="nowrap">55例</span></td></tr>
+<tr><th scope="row">測定可能な脳転移</th><td><span class="nowrap">17例</span></td><td><span class="nowrap">32例</span></td></tr>
+<tr><th scope="row">頭蓋内奏効率</th><td><span class="nowrap">76.5%</span><small><span class="nowrap">13/17例</span></small></td><td><span class="nowrap">65.6%</span><small><span class="nowrap">21/32例</span></small></td></tr>
+<tr><th scope="row">頭蓋内奏効期間中央値</th><td><span class="nowrap">14.7か月</span></td><td><span class="nowrap">11.9か月</span></td></tr>
+</tbody></table></div>
+<p>頭蓋内奏効は測定可能病変がある患者で修正RECIST 1.1を用いて評価した。脳転移があれば全身評価と同じ間隔で脳画像を撮影した一方、脳転移がなければ臨床上必要な場合に限った。新規脳転移の抑制効果を判断するには制約がある。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="safety"><span aria-hidden="true">05</span> 安全性と投与中止</h2>
+<p>統合時点の安全性解析は、<span class="nowrap">600 mg</span>を1日1回投与した<span class="nowrap">352例</span>を対象とした。TRUST-I／IIに加え、中国のNTRK陽性腫瘍の第Ⅱ相試験と日本の第Ⅰ相試験も含む。表は因果関係を問わない投与開始後の有害事象である。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="安全性解析352例の有害事象"><table class="comp-table"><thead><tr><th scope="col">有害事象</th><th scope="col">全Grade</th><th scope="col"><span class="nowrap">Grade 3以上</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">AST上昇</th><td><span class="nowrap">71.9%</span></td><td><span class="nowrap">7.4%</span></td></tr>
+<tr><th scope="row">ALT上昇</th><td><span class="nowrap">67.6%</span></td><td><span class="nowrap">9.9%</span></td></tr>
+<tr><th scope="row">下痢</th><td><span class="nowrap">63.6%</span></td><td><span class="nowrap">2.0%</span></td></tr>
+<tr><th scope="row">浮動性めまい</th><td><span class="nowrap">21.3%</span></td><td><span class="nowrap">0.3%</span></td></tr>
+<tr><th scope="row">QT延長</th><td><span class="nowrap">18.5%</span></td><td><span class="nowrap">3.4%</span></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>重症度</strong>　<span class="nowrap">Grade 3以上</span>は<span class="nowrap">51.4%</span>、治療関連に限ると<span class="nowrap">33.0%</span>。重篤な有害事象は<span class="nowrap">30%</span>、治療関連の重篤な有害事象は<span class="nowrap">7.7%</span>だった。</li>
+<li><strong>投与の変更</strong>　有害事象による減量は<span class="nowrap">29.0%</span>、中止は<span class="nowrap">6.5%</span>だった。減量の主な理由はALT上昇とAST上昇だった。</li>
+<li><strong>死亡に至った事象</strong>　Grade 5は<span class="nowrap">28例</span>で、うち治療関連死は<span class="nowrap">3例</span>だった。肝不全、肺炎、肝機能異常が各<span class="nowrap">1例</span>で、いずれもTRUST-Iで報告された。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="practice"><span aria-hidden="true">06</span> 国内での位置づけ</h2>
+<ul class="points">
+<li><strong>国内適応と食事</strong>　タレトレクチニブはROS1融合遺伝子陽性の切除不能な進行・再発NSCLCに国内で承認されている。電子添文では空腹時に投与し、食事の前後2時間の服用を避ける。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>比較の限界</strong>　国内ガイドラインが挙げる<span class="nowrap">ROS1-TKI</span>の一つである。レポトレクチニブとの直接比較はなく、既治療集団の化学療法歴や安全性の解析対象も試験ごとに異なる。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref3" aria-label="参考文献3">［3］</a></li>
+</ul>
+<details class="ref-section">
+<summary><h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献</h2></summary>
+<ol class="refs">
+<li id="ref1">Pérol M, Li W, Pennell NA, et al. Taletrectinib in ROS1+ Non–Small Cell Lung Cancer: TRUST. <em>J Clin Oncol. 2025;43:1920–1929.</em> <a href="https://doi.org/10.1200/JCO-25-00275">DOI 10.1200/JCO-25-00275</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40179330/">PMID 40179330</a></li>
+<li id="ref2">イブトロジーカプセル200mg．2026年12月改訂（第4版）．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/530191_4291095M1024_1_03">医薬品医療機器総合機構 電子添文</a></li>
+<li id="ref3">日本肺癌学会編．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#cq55">ROS1融合遺伝子陽性肺癌</a>．</li>
+</ol>
+</details>
+<p class="fine">最終更新　2026年12月30日</p>
+<nav class="next" aria-label="関連する解説"><a href="driver-positive.html#p-ros1">ROS1融合遺伝子陽性NSCLCの治療</a><a href="pharmacotherapy.html#trials">臨床試験索引</a></nav>
+</main></div>
+<script>
+(() => {
+ const items = [...document.querySelectorAll('.sidebar .sb-item')];
+ const sections = items.map(a => document.getElementById(a.hash.slice(1)));
+ function chapter() {
+   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+   const current = sections.findLastIndex(s => s.getBoundingClientRect().top <= 120);
+   const last = sections.length - 1;
+   const onPractice = location.hash === '#practice' && sections[last - 1].getBoundingClientRect().top >= 80;
+   const active = atEnd ? (refs.open && !onPractice ? last : last - 1) : Math.max(0,current);
+   items.forEach((a,i) => {
+     a.classList.toggle('active',i === active);
+     if (i === active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ const toc = document.querySelector('.toc');
+ toc.addEventListener('click', e => {
+   const a = e.target.closest('a[href^="#"]');
+   if (!a) return;
+   toc.open = false;
+   const target = document.getElementById(a.hash.slice(1));
+   (target.closest('summary') || target).focus({preventScroll:true});
+ });
+ const refs = document.querySelector('.ref-section');
+ function revealReference(hash) {
+   const target = document.getElementById(hash.slice(1));
+   if (target && refs.contains(target)) refs.open = true;
+ }
+ document.addEventListener('click', e => {
+   const link = e.target.closest('a[href^="#ref"]');
+   if (link && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) revealReference(link.hash);
+ });
+ addEventListener('hashchange', () => {
+   revealReference(location.hash);
+   requestAnimationFrame(chapter);
+ });
+ revealReference(location.hash);
+ refs.addEventListener('toggle', chapter);
+ let closed = [];
+ addEventListener('beforeprint', () => {
+   closed = [...document.querySelectorAll('.ref-section:not([open])')];
+   closed.forEach(d => d.open = true);
+ });
+ addEventListener('afterprint', () => closed.forEach(d => d.open = false));
+ addEventListener('scroll',chapter,{passive:true});
+ addEventListener('resize',chapter);
+ addEventListener('load',chapter);
+ chapter();
+})();
+</script>
+</body></html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEOMETRY mono-1試験｜MET遺伝子異常を有する肺癌に対するカプマチニブ — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="trial-folio.css">
+<style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main{min-width:0}
+.main :is(h2,h3,li,details){scroll-margin-top:92px}
+.main .crumb a,.main .opening a,.main .points a{text-underline-offset:.23em}
+.main .refs a{display:inline;overflow-wrap:anywhere;margin:0}
+.main .comp-table{width:100%;min-width:0;table-layout:fixed}
+
+.main .comp-table :is(th,td){white-space:normal;overflow-wrap:break-word}
+.main .comp-table tr>:not(:first-child){text-align:center}
+.main .comp-table td{font-variant-numeric:tabular-nums}
+.main .nowrap{white-space:nowrap}
+.main .comp-table td small{display:block;color:var(--text2);font-size:.91em}
+.main .table-scroll{border:0}
+.main .comp-table caption{color:#254c40}
+.main .fine,.main p.fine{color:#495e53}
+.main .next{display:flex;flex-wrap:wrap;column-gap:1.35rem;border-top:1px solid #9cb2a3;margin-top:1.3em}
+.main .next a,.main summary{display:flex;align-items:center;min-height:44px}
+.main summary{display:list-item;line-height:1.55;padding-top:10px}
+.main .toc a{min-height:44px}
+.main .sec-h3{break-after:avoid;line-height:1.5}
+.main .sec-h3 + .table-scroll{margin-top:6px}
+.main .lung-note .speech p{font-size:15px!important}
+@media(max-width:850px){
+ .alt .layout>.main{margin-inline:auto;padding-inline:0}
+ .main .lung-note{align-items:flex-start}
+ .main .lung-note svg{width:39px;margin-top:12px}
+ .main .lung-note .speech p{font-size:14px!important;line-height:1.72!important}
+ .main ul.points>li{margin:7px 0}
+}
+@media(max-width:600px){
+ html.alt.v1 .main .comp-table :is(th,td){padding:7px 4px!important;font-size:13px!important;line-height:1.52!important}
+
+ .main .table-scroll{margin-inline:0!important;width:100%}
+}
+
+.main .comp-table td[colspan]{text-align:center}
+.main .comp-table tr>:not(:first-child){vertical-align:middle}
+.main .comp-table th:first-child{width:38%}
+
+.main .comp-table th small{display:block;font-size:.93em;font-weight:400}
+.main .comp-table .estimate td,.main .comp-table .estimate th{color:#315246;font-size:.93em}
+.main .comp-table .estimate td{text-align:center}
+.main .comp-table thead th:not(:first-child){text-align:center}
+.main .comp-table tr>:first-child{vertical-align:middle}
+.main .comp-table .estimate td{line-height:1.6}
+.main .comp-table .estimate td span{white-space:nowrap}
+.main .comp-table .estimate td span+span{margin-left:.85em}
+@media(max-width:540px){
+ .main .comp-table .estimate td span+span{display:block;margin:0}
+
+}
+@media print{
+ .main .ref-section{break-inside:avoid}
+ .main .table-scroll + p{break-before:avoid}
+}
+.main .points a[href^="#ref"],.main p a[href^="#ref"]{font-size:.82em;white-space:nowrap;text-decoration:none}
+.main a[href^="#ref"]:hover{text-decoration:underline}
+@media(max-width:410px){
+ html.alt.v1 .main .comp-table :is(th,td){font-size:12px!important;padding-inline:2px!important}
+ .main .comp-table th:first-child{width:35%}
+}
+.main .sec-h2:focus-visible{outline:2px solid #2d7357;outline-offset:2px}
+.main .comp-table tr.group th{background:#edf2e9;color:#234c3a;font-weight:600}
+.main .comp-table td small,.main .comp-table th small{font-variant-numeric:tabular-nums}
+.main .comp-table .group th:first-child{text-align:left}
+.main .ref-section>summary{display:block;cursor:pointer;padding:0;scroll-margin-top:92px}
+.main .ref-section>summary::-webkit-details-marker{display:none}
+.main #references::after{content:"";float:right;width:.48em;height:.48em;margin:.35em .45em 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.main .ref-section[open] #references::after{transform:rotate(225deg);margin-top:.58em}
+.main .refs li:target{outline:2px solid #729784;outline-offset:3px}
+@media print{
+ .main #references::after{display:none}
+ .main .refs li:target{outline:0}
+ .main .ref-section::details-content{content-visibility:visible}
+ @page{margin:14mm}
+ .main .sec-h2,.main .sec-h2+p,.main .sec-h3+p{break-after:avoid}
+ .main .sec-h3+p,.main .sec-h2+p{break-inside:avoid}
+ html.alt.v1 .main :is(p,li){line-height:1.55!important}
+ html.alt.v1 .main ul.points{margin-block:7px 10px!important}
+ html.alt.v1 .main ul.points>li{margin-block:3px!important}
+ .main .ref-section>summary{break-after:avoid}
+ html.alt .layout>.main{padding:0!important;max-width:100%!important;width:100%!important}
+ html.alt .layout{padding:0!important;display:block!important}
+ .main .next,.main .toc,.sidebar,#nav-placeholder,.lung-note .speech:before{display:none!important}
+ html.alt .main .table-scroll{overflow:visible!important;break-inside:avoid}
+ html.alt .main .comp-table{min-width:0!important;width:100%!important}
+ html.alt .main .comp-table :is(td,th){padding:4px!important;font-size:9pt!important}
+ html.alt .main :is(p,li){font-size:10pt!important}
+ .main li{break-inside:avoid}
+ .main .refs li{font-size:9pt!important;margin:2px 0}
+}
+</style>
+</head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar" aria-label="目次"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　対象と投与法</a><a class="sb-item" href="#efficacy">02　<span class="nowrap">METex14</span>陽性例の有効性</a><a class="sb-item" href="#section3">03　頭蓋内効果とPD-L1</a><a class="sb-item" href="#section4">04　MET増幅とコピー数</a><a class="sb-item" href="#safety">05　安全性と投与中止</a><a class="sb-item" href="#practice">06　国内での位置づけ</a><a class="sb-item" href="#references">07　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="driver-positive.html#p-met">MET遺伝子異常陽性NSCLC</a></div>
+<h1 class="art-h1">GEOMETRY mono-1</h1>
+<div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>METエクソン14スキッピングとMET増幅に分けて、カプマチニブの効果を調べたんだ。スキッピング陽性例では未治療でも既治療でも奏効がみられたけれど、増幅だけの集団では目標を満たさなかったよ。</p></div></aside>
+<p>MET遺伝子異常を有する進行非小細胞肺癌（NSCLC）を対象とした複数のコホートからなる国際共同非盲検単群第Ⅱ相試験。カプマチニブを投与した<span class="nowrap">373例</span>のうち、<a href="#design">METエクソン14スキッピング（<span class="nowrap">METex14</span>）</a>陽性の未治療<span class="nowrap">60例</span>、既治療<span class="nowrap">100例</span>を最終有効性解析の対象とした。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<p>追跡期間中央値はそれぞれ<span class="nowrap">46.4か月</span>、<span class="nowrap">66.9か月</span>。主要評価項目の<a href="#efficacy">奏効率</a>は<strong><span class="nowrap">68%</span>、<span class="nowrap">44%</span></strong>、無増悪生存期間（PFS）中央値は<span class="nowrap">12.5か月</span>、<span class="nowrap">5.5か月</span>、全生存期間（OS）中央値は<span class="nowrap">21.4か月</span>、<span class="nowrap">16.8か月</span>だった。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+</div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と投与法</a><a class="sb-item" href="#efficacy">02　<span class="nowrap">METex14</span>陽性例の有効性</a><a class="sb-item" href="#section3">03　頭蓋内効果とPD-L1</a><a class="sb-item" href="#section4">04　MET増幅とコピー数</a><a class="sb-item" href="#safety">05　安全性と投与中止</a><a class="sb-item" href="#practice">06　国内での位置づけ</a><a class="sb-item" href="#references">07　参考文献</a></details>
+<h2 class="sec-h2" tabindex="-1" id="design"><span aria-hidden="true">01</span> 対象と投与法</h2>
+<ul class="points">
+<li><strong>カプマチニブ</strong>　<span class="nowrap">400 mg</span>を1日2回連日内服し、21日を<span class="nowrap">1コース</span>とした。減量時は1回<span class="nowrap">300 mg</span>、次いで<span class="nowrap">200 mg</span>とし、1日2回の投与を続けた。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>適格条件</strong>　<span class="nowrap">18歳</span>以上、ⅢB・Ⅳ期、ECOG <span class="nowrap">PS 0～1</span>で、測定可能病変を有するEGFR変異陰性、ALK融合遺伝子陰性の患者。無症候性または神経学的に安定した脳転移を許容した。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>分子診断</strong>　腫瘍組織のRT-PCRで<span class="nowrap">METex14</span>を判定した。MET増幅は別に腫瘍組織のFISHによる遺伝子コピー数で集団を分けた。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>治療歴</strong>　<span class="nowrap">METex14</span>陽性の一次治療はコホート5bと7、二次・三次治療はコホート4、二次治療に限った追加集団はコホート6だった。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="efficacy"><span aria-hidden="true">02</span> <span class="nowrap">METex14</span>陽性例の有効性</h2>
+<p>奏効はRECIST 1.1に基づき盲検独立判定委員会が評価した。表は<span class="nowrap">METex14</span>陽性の4コホートを治療歴別にまとめた最終解析で、既治療例のうち効果を評価できなかった<span class="nowrap">12例</span>も分母に含む。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="METex14陽性160例における最終解析"><table class="comp-table"><thead><tr><th scope="col">評価項目</th><th scope="col">未治療<small><span class="nowrap">60例</span></small></th><th scope="col">既治療<small><span class="nowrap">100例</span></small></th></tr></thead>
+<tbody>
+<tr><th scope="row">奏効率<small><span class="nowrap">95%</span> CI</small></th><td><span class="nowrap">68%</span><small>55.0–<span class="nowrap">79.7%</span></small></td><td><span class="nowrap">44%</span><small>34.1–<span class="nowrap">54.3%</span></small></td></tr>
+<tr><th scope="row">奏効例</th><td><span class="nowrap">41例</span></td><td><span class="nowrap">44例</span></td></tr>
+<tr><th scope="row">完全奏効</th><td><span class="nowrap">3例</span></td><td><span class="nowrap">1例</span></td></tr>
+<tr><th scope="row">奏効期間中央値</th><td><span class="nowrap">16.6か月</span></td><td><span class="nowrap">9.7か月</span></td></tr>
+<tr><th scope="row">PFS中央値</th><td><span class="nowrap">12.5か月</span></td><td><span class="nowrap">5.5か月</span></td></tr>
+<tr><th scope="row">OS中央値</th><td><span class="nowrap">21.4か月</span></td><td><span class="nowrap">16.8か月</span></td></tr>
+</tbody></table></div>
+<h3 class="sec-h3">コホートごとの判定基準</h3>
+<ul class="points">
+<li><strong>未治療</strong>　奏効率<span class="nowrap">55%</span>以上かつ<span class="nowrap">95%</span>信頼区間下限が<span class="nowrap">35%</span>を超えることを条件とした。5bは<span class="nowrap">28例</span>中<span class="nowrap">19例</span>、7は<span class="nowrap">32例</span>中<span class="nowrap">22例</span>が奏効し、両コホートで基準を満たした。</li>
+<li><strong>既治療</strong>　コホート4では奏効率<span class="nowrap">35%</span>以上かつ<span class="nowrap">95%</span>信頼区間下限が<span class="nowrap">25%</span>を超えることを条件とした。<span class="nowrap">69例</span>中<span class="nowrap">28例</span>が奏効し（<span class="nowrap">41%</span>、<span class="nowrap">95% CI 28.9–53.1</span>%）、基準を満たした。コホート6の<span class="nowrap">31例</span>中<span class="nowrap">16例</span>の奏効は補足的な結果である。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="section3"><span aria-hidden="true">03</span> 頭蓋内効果とPD-L1</h2>
+<ul class="points">
+<li><strong>頭蓋内病変</strong>　ベースラインに脳転移を有する患者を対象とした神経放射線画像の事後解析で、評価可能な<span class="nowrap">28例</span>中<span class="nowrap">16例</span>（<span class="nowrap">57%</span>）に頭蓋内奏効を認めた。うち<span class="nowrap">9例</span>は完全奏効で、<span class="nowrap">5例</span>では<span class="nowrap">6か月</span>を超えて持続した。</li>
+<li><strong>脳照射歴</strong>　頭蓋内への照射歴がなかった<span class="nowrap">15例</span>でも<span class="nowrap">10例</span>が奏効し、<span class="nowrap">5例</span>は完全奏効だった。脳転移例全体を前向きに評価した奏効率とは区別する。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+<li><strong>PD-L1</strong>　探索的解析でPD-L1遺伝子発現量とカプマチニブへの奏効に関連を認めなかった。免疫染色による腫瘍細胞陽性割合（TPS）とは測定法が異なり、免疫療法との比較も行っていない。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="section4"><span aria-hidden="true">04</span> MET増幅とコピー数</h2>
+<p><span class="nowrap">METex14</span>を伴わない増幅例では、既治療でコピー数10未満の3コホートを中間解析で無効と判断し、早期に登録を終了した。コピー数10以上でも、未治療・既治療とも事前の有効性基準には達しなかった。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="MET増幅例のFISHコピー数別の奏効"><table class="comp-table"><thead><tr><th scope="col">コピー数</th><th scope="col">治療歴</th><th scope="col">奏効率</th></tr></thead>
+<tbody>
+<tr><th scope="row">10以上</th><td>未治療</td><td><span class="nowrap">40%</span><small><span class="nowrap">6/15例</span></small></td></tr>
+<tr><th scope="row">10以上</th><td>既治療</td><td><span class="nowrap">29%</span><small><span class="nowrap">20/69例</span></small></td></tr>
+<tr><th scope="row">6以上10未満</th><td>既治療</td><td><span class="nowrap">12%</span><small><span class="nowrap">5/42例</span></small></td></tr>
+<tr><th scope="row">4以上6未満</th><td>既治療</td><td><span class="nowrap">9%</span><small><span class="nowrap">5/54例</span></small></td></tr>
+<tr><th scope="row">4未満</th><td>既治療</td><td><span class="nowrap">7%</span><small><span class="nowrap">2/30例</span></small></td></tr>
+</tbody></table></div>
+<h3 class="sec-h3">同じコピー数でも異なる増幅の範囲</h3>
+<p>コピー数10以上の既治療<span class="nowrap">69例</span>のうち、血漿中の遊離DNAで増幅の範囲を解析できたのは<span class="nowrap">29例</span>だった。局所的なMET増幅では<span class="nowrap">14例</span>中<span class="nowrap">8例</span>、非局所的な増幅では<span class="nowrap">15例</span>中<span class="nowrap">2例</span>が奏効した。解析に必要な腫瘍由来DNA量が得られた少数例の探索的所見で、薬剤の適応を決める基準としては未確立である。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="safety"><span aria-hidden="true">05</span> 安全性と投与中止</h2>
+<p>最終解析ではMET増幅例も含む全投与例<span class="nowrap">373例</span>で安全性を集計した。治療関連の主な有害事象は末梢性浮腫<span class="nowrap">47%</span>、悪心<span class="nowrap">35%</span>、血中クレアチニン上昇<span class="nowrap">21%</span>、嘔吐<span class="nowrap">20%</span>だった。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="全投与例373例における安全性"><table class="comp-table"><thead><tr><th scope="col">有害事象</th><th scope="col">因果関係を問わず</th><th scope="col">治療関連</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="nowrap">Grade 3–4</span></th><td><span class="nowrap">71%</span><small><span class="nowrap">263例</span></small></td><td><span class="nowrap">41%</span><small><span class="nowrap">153例</span></small></td></tr>
+<tr><th scope="row">投与中止</th><td><span class="nowrap">18%</span><small><span class="nowrap">68例</span></small></td><td><span class="nowrap">12%</span><small><span class="nowrap">46例</span></small></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>重篤な有害事象</strong>　<span class="nowrap">Grade 3–4</span>の重篤な有害事象は<span class="nowrap">164例</span>（<span class="nowrap">44%</span>）にみられ、最も多かったのは呼吸困難<span class="nowrap">18例</span>（<span class="nowrap">5%</span>）だった。</li>
+<li><strong>治療関連死</strong>　投与中または最終投与後30日以内の死亡のうち、心停止、肝炎、器質化肺炎、肺臓炎の各<span class="nowrap">1例</span>が治療関連と判定された。<a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="practice"><span aria-hidden="true">06</span> 国内での位置づけ</h2>
+<ul class="points">
+<li><strong>国内適応</strong>　カプマチニブの適応は<span class="nowrap">METex14</span>陽性の切除不能な進行・再発NSCLCである。コピー数が多くても、MET増幅単独は国内承認の対象外である。<a href="#ref3" aria-label="参考文献3">［3］</a></li>
+<li><strong>比較の範囲</strong>　国内ガイドラインが挙げるMET阻害薬の一つである。テポチニブ、グマロンチニブとの直接比較はなく、未治療例と既治療例の数値の差から投与順序の優劣も判断できない。<a href="#ref2" aria-label="参考文献2">［2］</a><a href="#ref4" aria-label="参考文献4">［4］</a></li>
+</ul>
+<details class="ref-section">
+<summary><h2 class="sec-h2" id="references"><span aria-hidden="true">07</span> 参考文献</h2></summary>
+<ol class="refs">
+<li id="ref1">Wolf J, Seto T, Han JY, et al. Capmatinib in MET Exon 14-Mutated or MET-Amplified Non–Small-Cell Lung Cancer. <em>N Engl J Med. 2020;383:944–957.</em> <a href="https://doi.org/10.1056/NEJMoa2002787">DOI 10.1056/NEJMoa2002787</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/32877583/">PMID 32877583</a></li>
+<li id="ref2">Wolf J, Hochmair M, Han JY, et al. Capmatinib in MET exon 14-mutated non-small-cell lung cancer: final results from the open-label, phase 2 GEOMETRY mono-1 trial. <em>Lancet Oncol. 2024;25:1357–1370.</em> <a href="https://doi.org/10.1016/S1470-2045(24)00441-8">DOI 10.1016/S1470-2045(24)00441-8</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39362249/">PMID 39362249</a><br>訂正　Correction to Lancet Oncol 2024; 25: 1357–70. <em>Lancet Oncol. 2024;25:e542.</em> <a href="https://doi.org/10.1016/S1470-2045(24)00560-6">DOI 10.1016/S1470-2045(24)00560-6</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/39366396/">PMID 39366396</a></li>
+<li id="ref3">タブレクタ錠150mg・200mg．2026年6月改訂（第5版）．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/300242_4291067F1023_1_04">医薬品医療機器総合機構 電子添文</a></li>
+<li id="ref4">日本肺癌学会編．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#cq57">MET遺伝子変異陽性肺癌</a>．</li>
+</ol>
+</details>
+<p class="fine">最終更新　2026年12月30日</p>
+<nav class="next" aria-label="関連する解説"><a href="driver-positive.html#p-met">MET遺伝子異常陽性NSCLCの治療</a><a href="pharmacotherapy.html#trials">臨床試験索引</a></nav>
+</main></div>
+<script>
+(() => {
+ const items = [...document.querySelectorAll('.sidebar .sb-item')];
+ const sections = items.map(a => document.getElementById(a.hash.slice(1)));
+ function chapter() {
+   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+   const current = sections.findLastIndex(s => s.getBoundingClientRect().top <= 120);
+   const last = sections.length - 1;
+   const onPractice = location.hash === '#practice' && sections[last - 1].getBoundingClientRect().top >= 80;
+   const active = atEnd ? (refs.open && !onPractice ? last : last - 1) : Math.max(0,current);
+   items.forEach((a,i) => {
+     a.classList.toggle('active',i === active);
+     if (i === active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ const toc = document.querySelector('.toc');
+ toc.addEventListener('click', e => {
+   const a = e.target.closest('a[href^="#"]');
+   if (!a) return;
+   toc.open = false;
+   const target = document.getElementById(a.hash.slice(1));
+   (target.closest('summary') || target).focus({preventScroll:true});
+ });
+ const refs = document.querySelector('.ref-section');
+ function revealReference(hash) {
+   const target = document.getElementById(hash.slice(1));
+   if (target && refs.contains(target)) refs.open = true;
+ }
+ document.addEventListener('click', e => {
+   const link = e.target.closest('a[href^="#ref"]');
+   if (link && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) revealReference(link.hash);
+ });
+ addEventListener('hashchange', () => {
+   revealReference(location.hash);
+   requestAnimationFrame(chapter);
+ });
+ revealReference(location.hash);
+ refs.addEventListener('toggle', chapter);
+ let closed = [];
+ addEventListener('beforeprint', () => {
+   closed = [...document.querySelectorAll('.ref-section:not([open])')];
+   closed.forEach(d => d.open = true);
+ });
+ addEventListener('afterprint', () => closed.forEach(d => d.open = false));
+ addEventListener('scroll',chapter,{passive:true});
+ addEventListener('resize',chapter);
+ addEventListener('load',chapter);
+ chapter();
+})();
+</script>
+</body></html>

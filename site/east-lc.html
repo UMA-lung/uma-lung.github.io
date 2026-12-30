@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ja" class="journal alt v1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAST-LC試験｜白金製剤既治療の非小細胞肺癌に対するS-1とDOC — LungAtlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf9f6;--surface:#ffffff;--surface2:#f4f2ec;--border:#e3e1da;--border2:#d3d1c7;
+  --green-dark:#0d5c3a;--green-mid:#1a7a4e;--green-light:#e4f0e8;--green-pale:#f0f7f2;
+  --blue-dark:#0c3d6e;--blue-light:#e3edf8;--purple-dark:#3b2d7a;--purple-light:#eeebfb;
+  --amber-dark:#6b3d00;--amber-light:#fdf0d8;--red-dark:#6b1c1c;--red-light:#fce8e8;
+  --teal-dark:#085041;--teal-light:#e1f5ee;
+  --text:#1a1a18;--text2:#57564f;--text3:#8a8880;
+  --font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+  --radius:10px;--radius-lg:14px;
+  --rule:#ece9e0;--ink:#1a1a18;--text-faint:#b4b2a9;--accent:#0d5c3a;--accent-soft:#eef4ef;
+  --serif:'Source Serif 4','Noto Serif JP',serif;
+}
+/* 見出しserif（第2段階） */
+.art-h1,.sec-h2{font-family:var(--serif)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14px;line-height:1.6}
+
+/* LAYOUT */
+.layout{display:flex;min-height:calc(100vh - 52px)}
+.sidebar{width:220px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);padding:20px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
+.sb-head{font-size:10px;font-weight:600;letter-spacing:.07em;color:var(--text3);padding:8px 18px 4px;text-transform:uppercase}
+.sb-item{display:block;padding:8px 18px;font-size:12.5px;color:var(--text2);text-decoration:none;border-left:2px solid transparent;transition:all .15s;cursor:pointer;line-height:1.4}
+.sb-item:hover{background:var(--green-pale);color:var(--green-dark)}
+.sb-item.active{background:var(--green-light);color:var(--green-dark);font-weight:500;border-left-color:var(--green-mid)}
+.sb-sub{display:block;padding:5px 18px 5px 30px;font-size:11.5px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .15s}
+.sb-sub:hover,.sb-sub.active{color:var(--green-dark);font-weight:500}
+
+/* MAIN */
+.main{flex:1;padding:28px 36px 60px;max-width:900px}
+.crumb{font-size:11.5px;color:var(--text3);margin-bottom:10px}
+</style><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="article-journal.css"><link rel="stylesheet" href="article-journal-v1.css">
+<link rel="stylesheet" href="trial-folio.css">
+<style>
+.main .lung-note{display:flex;align-items:center;gap:16px;margin:0 0 18px;break-inside:avoid}
+.lung-note svg{width:56px;height:auto;flex:none}
+.lung-note .speech{position:relative;background:#edf3ea;color:#213e32;padding:12px 18px;border-radius:12px}
+.lung-note .speech:before{content:"";position:absolute;right:100%;top:22px;border:8px solid transparent;border-right-color:#edf3ea}
+.main .lung-note p{margin:0}
+.main ul.points{margin:12px 0 18px;padding-left:1.25em;list-style:disc}
+.main ul.points>li{line-height:1.75;margin:5px 0;padding:0;overflow-wrap:anywhere}
+.main ul.points>li::marker,.main ul.points strong,.main .methods summary{color:#16553d}
+.main{min-width:0}
+.main :is(h2,h3,li,details){scroll-margin-top:92px}
+.main .crumb a,.main .opening a,.main .points a{text-underline-offset:.23em}
+.main .refs a{display:inline;overflow-wrap:anywhere;margin:0}
+.main .comp-table{width:100%;min-width:0;table-layout:fixed}
+
+.main .comp-table :is(th,td){white-space:normal;overflow-wrap:break-word}
+.main .comp-table tr>:not(:first-child){text-align:center}
+.main .comp-table td{font-variant-numeric:tabular-nums}
+.main .nowrap{white-space:nowrap}
+.main .comp-table td small{display:block;color:var(--text2);font-size:.91em}
+.main .table-scroll{border:0}
+.main .comp-table caption{color:#254c40}
+.main .fine,.main p.fine{color:#495e53}
+.main .next{display:flex;flex-wrap:wrap;column-gap:1.35rem;border-top:1px solid #9cb2a3;margin-top:1.3em}
+.main .next a,.main summary{display:flex;align-items:center;min-height:44px}
+.main summary{display:list-item;line-height:1.55;padding-top:10px}
+.main .toc a{min-height:44px}
+.main .sec-h3{break-after:avoid;line-height:1.5}
+.main .sec-h3 + .table-scroll{margin-top:6px}
+.main .lung-note .speech p{font-size:15px!important}
+@media(max-width:850px){
+ .alt .layout>.main{margin-inline:auto;padding-inline:0}
+ .main .lung-note{align-items:flex-start}
+ .main .lung-note svg{width:39px;margin-top:12px}
+ .main .lung-note .speech p{font-size:14px!important;line-height:1.72!important}
+ .main ul.points>li{margin:7px 0}
+}
+@media(max-width:600px){
+ html.alt.v1 .main .comp-table :is(th,td){padding:7px 4px!important;font-size:13px!important;line-height:1.52!important}
+
+ .main .table-scroll{margin-inline:0!important;width:100%}
+}
+
+.main .comp-table td[colspan]{text-align:center}
+.main .comp-table tr>:not(:first-child){vertical-align:middle}
+.main .comp-table th:first-child{width:38%}
+
+.main .comp-table th small{display:block;font-size:.93em;font-weight:400}
+.main .comp-table .estimate td,.main .comp-table .estimate th{color:#315246;font-size:.93em}
+.main .comp-table .estimate td{text-align:center}
+.main .comp-table thead th:not(:first-child){text-align:center}
+.main .comp-table tr>:first-child{vertical-align:middle}
+.main .comp-table .estimate td{line-height:1.6}
+.main .comp-table .estimate td span{white-space:nowrap}
+.main .comp-table .estimate td span+span{margin-left:.85em}
+@media(max-width:540px){
+ .main .comp-table .estimate td span+span{display:block;margin:0}
+
+}
+@media print{
+ .main .ref-section{break-inside:avoid}
+ .main .table-scroll + p{break-before:avoid}
+}
+.main .points a[href^="#ref"],.main p a[href^="#ref"]{font-size:.82em;white-space:nowrap;text-decoration:none}
+.main a[href^="#ref"]:hover{text-decoration:underline}
+@media(max-width:410px){
+ html.alt.v1 .main .comp-table :is(th,td){font-size:12px!important;padding-inline:2px!important}
+ .main .comp-table th:first-child{width:35%}
+}
+.main .sec-h2:focus-visible{outline:2px solid #2d7357;outline-offset:2px}
+.main .comp-table tr.group th{background:#edf2e9;color:#234c3a;font-weight:600}
+.main .comp-table td small,.main .comp-table th small{font-variant-numeric:tabular-nums}
+.main .comp-table .group th:first-child{text-align:left}
+.main .ref-section>summary{display:block;cursor:pointer;padding:0;scroll-margin-top:92px}
+.main .ref-section>summary::-webkit-details-marker{display:none}
+.main #references::after{content:"";float:right;width:.48em;height:.48em;margin:.35em .45em 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.main .ref-section[open] #references::after{transform:rotate(225deg);margin-top:.58em}
+.main .refs li:target{outline:2px solid #729784;outline-offset:3px}
+@media print{
+ .main #references::after{display:none}
+ .main .refs li:target{outline:0}
+ .main .ref-section::details-content{content-visibility:visible}
+ @page{margin:14mm}
+ .main .sec-h2,.main .sec-h2+p,.main .sec-h3+p{break-after:avoid}
+ .main .sec-h3+p,.main .sec-h2+p{break-inside:avoid}
+ html.alt.v1 .main :is(p,li){line-height:1.55!important}
+ html.alt.v1 .main ul.points{margin-block:7px 10px!important}
+ html.alt.v1 .main ul.points>li{margin-block:3px!important}
+ .main .ref-section>summary{break-after:avoid}
+ html.alt .layout>.main{padding:0!important;max-width:100%!important;width:100%!important}
+ html.alt .layout{padding:0!important;display:block!important}
+ .main .next,.main .toc,.sidebar,#nav-placeholder,.lung-note .speech:before{display:none!important}
+ html.alt .main .table-scroll{overflow:visible!important;break-inside:avoid}
+ html.alt .main .comp-table{min-width:0!important;width:100%!important}
+ html.alt .main .comp-table :is(td,th){padding:4px!important;font-size:9pt!important}
+ html.alt .main :is(p,li){font-size:10pt!important}
+ .main li{break-inside:avoid}
+ .main .refs li{font-size:9pt!important;margin:2px 0}
+}
+</style>
+</head><body class="folio">
+<div id="nav-placeholder"><a class="brand" href="index.html">lungatlas</a></div>
+<script>
+fetch('nav.html').then(response => {
+  if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+  return response.text();
+}).then(html => {
+  const nav = document.getElementById('nav-placeholder');
+  nav.innerHTML = html;
+  nav.querySelector('#nav-chemo')?.classList.add('active');
+  const notice = nav.querySelector('.disclaimer-footer');
+  if (notice) {
+    const details = document.createElement('details');
+    details.className = 'policy';
+    details.innerHTML = '<summary>医療情報の利用・AI使用方針</summary>';
+    notice.replaceWith(details);
+    details.append(notice);
+  }
+  const mobile = document.createElement('script');
+  mobile.src = 'mobile.js';
+  document.body.append(mobile);
+});
+</script>
+<div class="layout">
+<aside class="sidebar" aria-label="目次"><div class="sb-head">このページの内容</div><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#efficacy">02　OS・PFS・奏効</a><a class="sb-item" href="#safety">03　安全性と治療中止</a><a class="sb-item" href="#qol">04　患者報告QOL</a><a class="sb-item" href="#japan">05　日本人と高齢者の成績</a><a class="sb-item" href="#subgroups">06　組織型とEGFR変異</a><a class="sb-item" href="#practice">07　二次治療以降の位置づけ</a><a class="sb-item" href="#references">08　参考文献</a></aside>
+<main class="main"><div class="crumb"><a href="pharmacotherapy.html">薬物療法</a>　/　<a href="nsclc-overview.html#progression">NSCLCの増悪後治療</a></div>
+<h1 class="art-h1">EAST-LC</h1>
+<div class="opening"><aside class="lung-note" aria-label="試験結果の要点"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="160" height="128.0" viewBox="20 20 160 128"><g stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#78cbb4" stroke-width="12"><path d="M100 32V77L77 94M100 77L123 94"/></g>
+ <path d="M96 33v26" stroke="#b3eed9" stroke-width="3"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" fill="#fa9e9b"/>
+ <path d="M80 44C58 41 24 89 25 121Q26 151 63 139L79 133Q94 128 92 105L91 60Q91 46 80 44" transform="translate(200 0) scale(-1 1)" fill="#87cfea"/>
+ <path d="M54 73Q63 59 72 56M128 56Q136 59 141 66" stroke="white" stroke-opacity=".52" stroke-width="6" fill="none"/>
+ <ellipse cx="55" cy="109" rx="10" ry="5" fill="#f17883"/><ellipse cx="145" cy="109" rx="10" ry="5" fill="#fc9dad"/><path d="M59 98q9-15 18 0M123 98q9-15 18 0" fill="none" stroke="#223e4c" stroke-width="5"/><path d="M90 103h20c-1 18-19 18-20 0" fill="#223e4c"/><path d="M94 112q6-6 12 0q-6 7-12 0" fill="#ff9993"/></g></svg><div class="speech"><p>白金製剤による治療後に、内服の<span class="nowrap">S-1</span>と点滴のDOCを単剤で比べたんだ。<span class="nowrap">S-1</span>は全生存期間でDOCに対する非劣性を示し、発熱性好中球減少は少なく、下痢は多かったよ。</p></div></aside>
+<p>白金製剤を含む治療歴があり、直近の治療後に増悪・再発した進行非小細胞肺癌（NSCLC）1,<span class="nowrap">154例</span>を対象とした<a href="#design">国際共同非盲検第Ⅲ相試験</a>。ECOG <span class="nowrap">PS 0～2</span>の患者を<span class="nowrap">S-1</span>群とDOC群に1対1で無作為に割り付けた。</p>
+<p>追跡期間中央値<span class="nowrap">30.75か月</span>で、主要評価項目の<a href="#efficacy">全生存期間（OS）</a>中央値は<span class="nowrap">12.75か月</span>対<span class="nowrap">12.52か月</span>。HRは0.945（<span class="nowrap">95% CI 0.833–1.073</span>）で、<strong><span class="nowrap">S-1</span>の非劣性を確認した</strong>。無増悪生存期間（PFS）と奏効率（ORR）に有意差はなく、両群で<a href="#safety">有害事象の傾向</a>が異なった。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+</div><details class="toc"><summary>このページの目次</summary><a class="sb-item" href="#design">01　対象と治療</a><a class="sb-item" href="#efficacy">02　OS・PFS・奏効</a><a class="sb-item" href="#safety">03　安全性と治療中止</a><a class="sb-item" href="#qol">04　患者報告QOL</a><a class="sb-item" href="#japan">05　日本人と高齢者の成績</a><a class="sb-item" href="#subgroups">06　組織型とEGFR変異</a><a class="sb-item" href="#practice">07　二次治療以降の位置づけ</a><a class="sb-item" href="#references">08　参考文献</a></details>
+<h2 class="sec-h2" tabindex="-1" id="design"><span aria-hidden="true">01</span> 対象と治療</h2>
+<ul class="points">
+<li><strong><span class="nowrap">S-1</span>群（<span class="nowrap">577例</span>）</strong>　朝夕食後に1日2回、28日間内服し、14日間休薬。体表面積が<span class="nowrap">1.25 m²</span>未満、<span class="nowrap">1.25 m²</span>以上<span class="nowrap">1.5 m²</span>未満、<span class="nowrap">1.5 m²</span>以上の順に、初回の1回量を<span class="nowrap">40 mg</span>、<span class="nowrap">50 mg</span>、<span class="nowrap">60 mg</span>とした。</li>
+<li><strong>DOC群（<span class="nowrap">577例</span>）</strong>　<span class="nowrap">3週</span>ごとの第1日に点滴静注した。日本では<span class="nowrap">60 mg/m²</span>、日本以外では<span class="nowrap">75 mg/m²</span>を用いた。</li>
+<li><strong>投与日程の変更</strong>　<span class="nowrap">S-1</span>群では<span class="nowrap">第15～29日</span>に<span class="nowrap">Grade 2以上</span>の下痢、食欲低下、口腔粘膜炎などが生じた場合、14日間内服・7日間休薬への変更を認めた。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a></li>
+</ul>
+<h3 class="sec-h3">適格条件と前治療</h3>
+<ul class="points">
+<li><strong>対象</strong>　日本、中国、香港、シンガポール、台湾の84施設で、根治照射の適応がないⅢB・Ⅳ期の<span class="nowrap">20歳</span>以上を登録した。測定可能病変は必須とせず、胸水のみの患者は除外した。</li>
+<li><strong>経口摂取と腎機能</strong>　内服可能で、クレアチニンクリアランス（CCr）が実測値またはCockcroft–Gault式で<span class="nowrap">60 mL/min</span>以上の患者を対象とした。<span class="nowrap">Grade 2以上</span>の下痢がある患者は除外した。</li>
+<li><strong>レジメン数</strong>　前治療は原則2レジメンまで、<span class="nowrap">EGFR-TKI</span>使用例では3レジメンまでとした。術後補助療法終了後1年以内、または術前治療を受けて手術後1年以内の再発では、周術期治療を1レジメンと数えた。</li>
+<li><strong>薬剤歴</strong>　DOCまたはフッ化ピリミジン系薬の既治療例は除外した。ただし、術後補助療法のUFT終了から1年を超えて再発した患者は登録できた。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="efficacy"><span aria-hidden="true">02</span> OS・PFS・奏効</h2>
+<p>主解析はDOC群の同意撤回<span class="nowrap">6例</span>と書類不備<span class="nowrap">1例</span>を除く最大の解析対象集団（FAS）で行った。画像評価は<span class="nowrap">6週</span>ごとに行い、ORRの分母は測定可能病変を有する患者とした。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref3" aria-label="参考文献3">［3］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="FASの生存期間と測定可能病変がある患者の奏効"><table class="comp-table"><thead><tr><th scope="col">有効性</th><th scope="col"><span class="nowrap">S-1</span><small><span class="nowrap">577例</span></small></th><th scope="col">DOC<small><span class="nowrap">570例</span></small></th></tr></thead>
+<tbody>
+<tr><th scope="row">死亡</th><td><span class="nowrap">479例</span></td><td><span class="nowrap">487例</span></td></tr>
+<tr><th scope="row">OS中央値</th><td><span class="nowrap">12.75か月</span></td><td><span class="nowrap">12.52か月</span></td></tr>
+<tr class="estimate"><th scope="row">HR（<span class="nowrap">95%</span> CI）</th><td colspan="2">0.945（0.833–1.073）</td></tr>
+<tr><th scope="row">PFS中央値</th><td><span class="nowrap">2.86か月</span></td><td><span class="nowrap">2.89か月</span></td></tr>
+<tr class="estimate"><th scope="row">HR（<span class="nowrap">95%</span> CI）</th><td colspan="2"><span>1.033（0.913–1.168）</span><span><span class="nowrap">P＝0.6080</span></span></td></tr>
+<tr class="group"><th scope="row">測定可能病変<wbr><span class="nowrap">あり</span></th><td><span class="nowrap">496例</span></td><td><span class="nowrap">517例</span></td></tr>
+<tr><th scope="row">ORR</th><td><span class="nowrap">8.3%</span><small><span class="nowrap">41例</span></small></td><td><span class="nowrap">9.9%</span><small><span class="nowrap">51例</span></small></td></tr>
+<tr class="estimate"><th scope="row">群間比較</th><td colspan="2"><span class="nowrap">P＝0.3761</span></td></tr>
+</tbody></table></div>
+<h3 class="sec-h3">OSの非劣性マージン</h3>
+<p>TAX317でDOCが支持療法に対して示した生存利益の少なくとも<span class="nowrap">60%</span>を保つことを目標に、非劣性マージンを<span class="nowrap">HR 1.20</span>とした。片側有意水準<span class="nowrap">2.5%</span>、検出力<span class="nowrap">80%</span>で必要とした死亡944件に対し、966件を観察した。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<p>OSのHRの<span class="nowrap">95%</span>信頼区間上限は<strong>1.073</strong>で、1.20を下回った（非劣性の<span class="nowrap">P＝0.0002</span>）。全割付例では<span class="nowrap">HR 0.940</span>（<span class="nowrap">95% CI 0.829–1.067</span>）、試験実施計画書に適合した集団では<span class="nowrap">HR 0.963</span>（<span class="nowrap">95% CI 0.847–1.095</span>）と、解析集団を変えても結論は一致した。OSの優越性は示されていない。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<ul class="points">
+<li><strong>前治療数別のOS</strong>　1レジメン、2レジメン、3レジメンの順にHRは0.887、1.120、1.168だった。交互作用は有意でなく（<span class="nowrap">P＝0.1878</span>）、二次治療とそれ以降で薬剤の優劣が逆転するとはいえない。</li>
+<li><strong>後治療</strong>　<span class="nowrap">S-1</span>群の<span class="nowrap">72.1%</span>、DOC群の<span class="nowrap">69.6%</span>が後治療を受けた。後治療で<span class="nowrap">EGFR-TKI</span>を使用した割合は<span class="nowrap">27.6%</span>対<span class="nowrap">28.8%</span>だった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="safety"><span aria-hidden="true">03</span> 安全性と治療中止</h2>
+<p>少なくとも1回投与を受けた患者を対象に、割付から最終投与30日後までの有害事象を、治療との因果関係を問わず集計した。試験では<span class="nowrap">G-CSF</span>の予防投与を禁止した。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="投与例におけるGrade 3以上の有害事象"><table class="comp-table"><thead><tr><th scope="col"><span class="nowrap">Grade 3以上</span></th><th scope="col"><span class="nowrap">S-1</span><small><span class="nowrap">569例</span></small></th><th scope="col">DOC<small><span class="nowrap">560例</span></small></th></tr></thead>
+<tbody>
+<tr><th scope="row">好中球減少</th><td><span class="nowrap">5.4%</span></td><td><span class="nowrap">47.7%</span></td></tr>
+<tr><th scope="row">発熱性<wbr><span class="nowrap">好中球減少</span></th><td><span class="nowrap">0.9%</span></td><td><span class="nowrap">13.6%</span></td></tr>
+<tr><th scope="row">食欲低下</th><td><span class="nowrap">6.9%</span></td><td><span class="nowrap">2.7%</span></td></tr>
+<tr><th scope="row">下痢</th><td><span class="nowrap">6.3%</span></td><td><span class="nowrap">1.1%</span></td></tr>
+<tr><th scope="row">口内炎</th><td><span class="nowrap">2.5%</span></td><td><span class="nowrap">0.9%</span></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>治療関連死</strong>　<span class="nowrap">S-1</span>群で循環血液量減少性ショック、DOC群で播種性血管内凝固とイレウスを認めた。</li>
+<li><strong>治療中止</strong>　有害事象による中止は<span class="nowrap">49例</span>対<span class="nowrap">94例</span>、病勢進行による中止は<span class="nowrap">436例</span>対<span class="nowrap">360例</span>だった。</li>
+<li><strong>治療失敗までの期間（TTF）</strong>　増悪・死亡に加えて治療中止もイベントとした。中央値は<span class="nowrap">2.66か月</span>対<span class="nowrap">2.56か月</span>（<span class="nowrap">HR 0.886</span>、<span class="nowrap">95% CI 0.788–0.997</span>、<span class="nowrap">P＝0.0436</span>）。<span class="nowrap">S-1</span>群で長かったが、中央値の差は<span class="nowrap">0.10か月</span>で、PFSの延長は認めなかった。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="qol"><span aria-hidden="true">04</span> 患者報告QOL</h2>
+<p>治療中は<span class="nowrap">6週</span>ごとにQOLを評価した。<span class="nowrap">48週</span>までの反復測定で、EORTC QLQ-C30の全般的健康状態は<span class="nowrap">S-1</span>群で良好だった（<span class="nowrap">P＝0.0065</span>）。平均スコアの群間差は臨床的には小さかった。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<ul class="points">
+<li><strong>症状別の違い</strong>　QLQ-LC13では、胸痛、呼吸困難、末梢神経障害、脱毛は<span class="nowrap">S-1</span>群で軽く、嚥下障害はDOC群で軽かった。</li>
+<li><strong>評価例数</strong>　全般的健康状態の評価例は開始時の<span class="nowrap">559例</span>対<span class="nowrap">541例</span>から、<span class="nowrap">48週</span>には<span class="nowrap">27例</span>対<span class="nowrap">16例</span>に減少した。後半の平均値は少数の回答者の経過を反映する。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h2 class="sec-h2" tabindex="-1" id="japan"><span aria-hidden="true">05</span> 日本人と高齢者の成績</h2>
+<h3 class="sec-h3">日本の施設で登録された患者</h3>
+<p>日本では<span class="nowrap">724例</span>を割り付け、<span class="nowrap">720例</span>を有効性解析に含めた。OS中央値は<span class="nowrap">13.4か月</span>対<span class="nowrap">12.6か月</span>（<span class="nowrap">HR 0.92</span>、<span class="nowrap">95% CI 0.79–1.08</span>）。日本と他地域の間でOSに対する治療効果の異質性は認めなかった。DOCの用量は地域ごとに異なり、用量間の無作為比較は行っていない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref3" aria-label="参考文献3">［3］</a></p>
+<ul class="points">
+<li><strong>PEM治療歴</strong>　OSのHRはPEM既治療例で1.01（<span class="nowrap">95% CI 0.81–1.26</span>）、未治療例で0.84（<span class="nowrap">95% CI 0.67–1.05</span>）。PEM治療歴によって<span class="nowrap">S-1</span>とDOCの効果が異なるとは結論できない。</li>
+<li><strong>タキサン治療歴</strong>　OSのHRは既治療例で0.92（<span class="nowrap">95% CI 0.70–1.20</span>）、未治療例で0.93（<span class="nowrap">95% CI 0.76–1.12</span>）。DOC既治療例は含まれない。</li>
+<li><strong>日本人の有害事象</strong>　投与例<span class="nowrap">358例</span>対<span class="nowrap">352例</span>で、<span class="nowrap">Grade 3以上</span>の発熱性好中球減少は<span class="nowrap">1.1%</span>対<span class="nowrap">15.1%</span>、下痢は<span class="nowrap">8.4%</span>対<span class="nowrap">0.9%</span>。有害事象による中止は<span class="nowrap">9.8%</span>対<span class="nowrap">19.0%</span>だった。<a href="#ref3" aria-label="参考文献3">［3］</a></li>
+</ul>
+<h3 class="sec-h3"><span class="nowrap">70歳</span>以上の事後解析</h3>
+<p><span class="nowrap">70歳</span>以上の<span class="nowrap">189例</span>では、OS中央値は<span class="nowrap">14.7か月</span>対<span class="nowrap">12.1か月</span>、調整HRは0.76（<span class="nowrap">95% CI 0.54–1.07</span>）だった。PS 0の割合は<span class="nowrap">48.9%</span>対<span class="nowrap">31.3%</span>と<span class="nowrap">S-1</span>群で高く、高齢者での生存利益を確証する結果ではない。<span class="nowrap">75歳</span>以上は両群で<span class="nowrap">56例</span>にとどまった。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<p>実際に投与を受けた<span class="nowrap">88例</span>対<span class="nowrap">99例</span>で、<span class="nowrap">Grade 3以上</span>の発熱性好中球減少は<span class="nowrap">1.1%</span>対<span class="nowrap">19.2%</span>、下痢は<span class="nowrap">12.5%</span>対<span class="nowrap">2.0%</span>、食欲低下は<span class="nowrap">13.6%</span>対<span class="nowrap">5.1%</span>だった。高齢者でも<span class="nowrap">S-1</span>群では消化器毒性が目立った。<a href="#ref2" aria-label="参考文献2">［2］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="subgroups"><span aria-hidden="true">06</span> 組織型とEGFR変異</h2>
+<p>全体集団のサブグループ解析で、OSには治療群と患者背景の有意な交互作用を認めなかった。一方、PFSでは組織型の分け方によって結果が異なった。表は各集団でDOCを対照とした<span class="nowrap">S-1</span>のHRと<span class="nowrap">95%</span>信頼区間を示す。<a href="#ref1" aria-label="参考文献1">［1］</a></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="組織型別・EGFR変異別のハザード比と95%信頼区間"><table class="comp-table"><thead><tr><th scope="col">対象</th><th scope="col">OS</th><th scope="col">PFS</th></tr></thead>
+<tbody>
+<tr><th scope="row">腺癌<small><span class="nowrap">861例</span></small></th><td>1.008<small>0.870–1.167</small></td><td>1.136<small>0.986–1.309</small></td></tr>
+<tr><th scope="row">扁平上皮癌<small><span class="nowrap">202例</span></small></th><td>0.883<small>0.657–1.186</small></td><td>0.767<small>0.572–1.028</small></td></tr>
+<tr><th scope="row">EGFR変異陽性<small><span class="nowrap">265例</span></small></th><td>1.036<small>0.788–1.361</small></td><td>1.643<small>1.265–2.134</small></td></tr>
+<tr><th scope="row">EGFR変異陰性<small><span class="nowrap">697例</span></small></th><td>0.920<small>0.783–1.080</small></td><td>0.915<small>0.783–1.070</small></td></tr>
+</tbody></table></div>
+<ul class="points">
+<li><strong>組織型</strong>　PFSの交互作用は扁平上皮癌と非扁平上皮癌の二分類では<span class="nowrap">P＝0.024</span>、大細胞癌などを分けた解析では<span class="nowrap">P＝0.1032</span>だった。扁平上皮癌単独の信頼区間は1をまたぐ。</li>
+<li><strong>EGFR変異</strong>　PFSの交互作用は<span class="nowrap">P＝0.0020</span>で、変異陽性例ではDOC群のPFSが長かった。陽性例のうち<span class="nowrap">EGFR-TKI</span>既治療は<span class="nowrap">70.9%</span>だった。性別でもPFSの交互作用を認めたが（<span class="nowrap">P＝0.0154</span>）、いずれも複数の背景因子を検討した探索的な所見である。<a href="#ref1" aria-label="参考文献1">［1］</a></li>
+</ul>
+<h3 class="sec-h3">標的病変数と奏効判定</h3>
+<p>画像評価の事後解析では、RECIST 1.1で臓器ごとに最大2個選ぶ標的病変を、各臓器の最大病変1個に絞った。病変数が減った<span class="nowrap">153例</span>で、両基準による奏効判定の一致度は高かった（κ＝0.940）。この検討は既存の画像データを用いており、主解析のORRはRECIST 1.1に基づく。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref4" aria-label="参考文献4">［4］</a></p>
+<h2 class="sec-h2" tabindex="-1" id="practice"><span aria-hidden="true">07</span> 二次治療以降の位置づけ</h2>
+<ul class="points">
+<li><strong>国内承認</strong>　<span class="nowrap">S-1</span>は国内でNSCLCに対して承認されている。EAST-LCで開始時に用いた28日間内服・14日間休薬は電子添文のA法に相当する。<a href="#ref5" aria-label="参考文献5">［5］</a></li>
+<li><strong>国内ガイドライン</strong>　日本肺癌学会の2026年版ガイドラインは、<span class="nowrap">PS 0～2</span>のⅣ期NSCLCの二次治療以降に用いる細胞傷害性抗癌薬の一つに<span class="nowrap">S-1</span>単剤を挙げている。EAST-LCのFASでPS 2は<span class="nowrap">25例</span>に限られ、CCr <span class="nowrap">60 mL/min</span>未満の患者は登録対象外だった。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref6" aria-label="参考文献6">［6］</a></li>
+<li><strong>ICI治療後</strong>　登録期間は2010～2014年で、免疫チェックポイント阻害薬（ICI）が普及する前だった。白金製剤とICIの併用後に限った治療効果や、<span class="nowrap">DOC＋RAM</span>、<span class="nowrap">nab-PTX</span>との優劣は検証していない。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref2" aria-label="参考文献2">［2］</a><a href="#ref3" aria-label="参考文献3">［3］</a></li>
+<li><strong>腎機能と安全性</strong>　<span class="nowrap">S-1</span>群で好中球減少が少なかったのは、腎機能に登録条件を設けた集団での結果である。電子添文では、腎障害があると<span class="nowrap">5-FU</span>の血中濃度上昇により骨髄抑制などが強まるおそれがあり、重篤な腎障害は禁忌とされる。<a href="#ref1" aria-label="参考文献1">［1］</a><a href="#ref5" aria-label="参考文献5">［5］</a></li>
+</ul>
+<details class="ref-section">
+<summary><h2 class="sec-h2" id="references"><span aria-hidden="true">08</span> 参考文献</h2></summary>
+<ol class="refs">
+<li id="ref1">Nokihara H, Lu S, Mok TSK, et al. Randomized controlled trial of <span class="nowrap">S-1</span> versus docetaxel in patients with non-small-cell lung cancer previously treated with platinum-based chemotherapy (East Asia <span class="nowrap">S-1</span> Trial in Lung Cancer). <em>Ann Oncol. 2017;28:2698–2706.</em> <a href="https://doi.org/10.1093/annonc/mdx419">DOI 10.1093/annonc/mdx419</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29045553/">PMID 29045553</a></li>
+<li id="ref2">Yang JCH, Mok TSK, Lu S, et al. Efficacy and Safety of <span class="nowrap">S-1</span> Compared With Docetaxel in Elderly Patients With Advanced NSCLC Previously Treated With Platinum-Based Chemotherapy: A Subgroup Analysis of the EAST-LC Trial. <em>JTO Clin Res Rep. 2021;2:100142.</em> <a href="https://doi.org/10.1016/j.jtocrr.2021.100142">DOI 10.1016/j.jtocrr.2021.100142</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/34590001/">PMID 34590001</a></li>
+<li id="ref3">Sugawara S, Nakagawa K, Yamamoto N, et al. Japanese subgroup analysis of a phase III study of <span class="nowrap">S-1</span> versus docetaxel in non-small cell lung cancer patients after platinum-based treatment: EAST-LC. <em>Int J Clin Oncol. 2019;24:485–493.</em> <a href="https://doi.org/10.1007/s10147-019-01396-z">DOI 10.1007/s10147-019-01396-z</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/30830659/">PMID 30830659</a></li>
+<li id="ref4">Chen Q, Huang W, Chen G, et al. Evaluating the tumor response assessment of modified-RECIST 1.1 in advance non-small cell lung cancer: a post-hoc analysis of 1,147 patients from the EAST-LC trial. <em>Transl Lung Cancer Res. 2025;14:1688–1698.</em> <a href="https://doi.org/10.21037/tlcr-24-809">DOI 10.21037/tlcr-24-809</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/40535076/">PMID 40535076</a></li>
+<li id="ref5">大鵬薬品工業株式会社．ティーエスワン配合カプセルT20・T25／配合顆粒T20・T25．電子添文．2025年1月改訂（第4版）．<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/400107_4229101D1025_1_14">医薬品医療機器総合機構</a></li>
+<li id="ref6">日本肺癌学会編．肺癌診療ガイドライン2026年版．<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html#cq69">Ⅳ期非小細胞肺癌の二次治療以降</a>．</li>
+</ol>
+</details>
+<p class="fine">最終更新　2026年12月30日</p>
+<nav class="next" aria-label="関連する解説"><a href="nsclc-overview.html#prior-therapy">前治療と増悪後の選択肢</a><a href="pharmacotherapy.html#trials">臨床試験索引</a></nav>
+</main></div>
+<script>
+(() => {
+ const items = [...document.querySelectorAll('.sidebar .sb-item')];
+ const sections = items.map(a => document.getElementById(a.hash.slice(1)));
+ function chapter() {
+   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+   const current = sections.findLastIndex(s => s.getBoundingClientRect().top <= 120);
+   const last = sections.length - 1;
+   const onPractice = location.hash === '#practice' && sections[last - 1].getBoundingClientRect().top >= 80;
+   const active = atEnd ? (refs.open && !onPractice ? last : last - 1) : Math.max(0,current);
+   items.forEach((a,i) => {
+     a.classList.toggle('active',i === active);
+     if (i === active) a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ const toc = document.querySelector('.toc');
+ toc.addEventListener('click', e => {
+   const a = e.target.closest('a[href^="#"]');
+   if (!a) return;
+   toc.open = false;
+   const target = document.getElementById(a.hash.slice(1));
+   (target.closest('summary') || target).focus({preventScroll:true});
+ });
+ const refs = document.querySelector('.ref-section');
+ function revealReference(hash) {
+   const target = document.getElementById(hash.slice(1));
+   if (target && refs.contains(target)) refs.open = true;
+ }
+ document.addEventListener('click', e => {
+   const link = e.target.closest('a[href^="#ref"]');
+   if (link && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) revealReference(link.hash);
+ });
+ addEventListener('hashchange', () => {
+   revealReference(location.hash);
+   requestAnimationFrame(chapter);
+ });
+ revealReference(location.hash);
+ refs.addEventListener('toggle', chapter);
+ let closed = [];
+ addEventListener('beforeprint', () => {
+   closed = [...document.querySelectorAll('.ref-section:not([open])')];
+   closed.forEach(d => d.open = true);
+ });
+ addEventListener('afterprint', () => closed.forEach(d => d.open = false));
+ addEventListener('scroll',chapter,{passive:true});
+ addEventListener('resize',chapter);
+ addEventListener('load',chapter);
+ chapter();
+})();
+</script>
+</body></html>
