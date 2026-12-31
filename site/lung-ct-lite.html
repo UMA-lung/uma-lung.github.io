@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<title>肺の立体解剖とCT（通常版） ︱ LungAtlas</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri; form-action">
+<title>肺区域の3D解剖とCT｜気管支・肺動脈・肺静脈｜LungAtlas</title>
+<meta name="description" content="肺区域・亜区域の解剖を、回転・拡大できる3Dモデルと胸部CTで学べます。気管支・肺動脈・肺静脈の分岐や走行を、横断像・冠状断像・矢状断像と連動させて確認できる医学教育用アトラスです。">
+<link rel="canonical" href="https://uma-lung.github.io/lungatlas/lung-ct-lite.html">
 <style>
 #lungatlas-nav {
   background: #fff;
@@ -307,6 +309,8 @@ section.volume{background:radial-gradient(ellipse at 48% 44%,#254556 0%,#172f3e 
  #lungatlas-nav{padding:0 16px;height:46px}#lungatlas-nav .nav-links{display:none}#lungatlas-nav .nav-hamburger{display:flex;margin-left:auto;flex-direction:column;gap:4px;border:none;background:transparent;padding:9px}#lungatlas-nav .nav-hamburger span{width:21px;height:2px;background:#183e30}
  #lungatlas-nav .nav-links.is-open{display:flex;position:absolute;left:0;right:0;top:100%;background:white;padding:8px 12px;flex-direction:column;overflow:auto;max-height:75vh}
  #lungatlas-nav .nav-dropdown .dropdown-menu{display:none!important}#lungatlas-nav .nav-right{display:none}
+ #lungatlas-nav #nav-anatomy + .dropdown-menu{display:block!important;position:static;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none}
+ #lungatlas-nav #nav-anatomy + .dropdown-menu a{white-space:normal}
  .head{margin-bottom:12px}.private{font-size:11px}.crumb{font-size:11px}.brand span{display:block}#modes{width:100%;order:3}#modes button{flex:auto;padding:5px;font-size:13px}.viewer{border-radius:13px}
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(320px,43dvh,480px) clamp(362px,49dvh,550px)}main>section{grid-template-rows:42px minmax(0,1fr) 36px}
  .volume{border-bottom:var(--edge)}.tools{margin:0}.vessels{gap:8px}#controls{gap:12px;font-size:13px}
@@ -420,6 +424,7 @@ main,main>section{scroll-margin-top:58px}
     <div class="nav-dropdown">
       <a id="nav-anatomy" href="https://uma-lung.github.io/lungatlas/index.html#anatomy">胸腔内解剖</a>
       <div class="dropdown-menu">
+        <a id="nav-lung-ct" href="lung-ct-lite.html">肺区域の3D解剖とCT</a>
         <a id="nav-astra" href="https://uma-lung.github.io/lungatlas/thoracic-atlas.html">胸部3D解剖アトラス</a>
         <a id="nav-pericardium" href="https://uma-lung.github.io/lungatlas/pericardium.html">心嚢内の解剖</a>
         <a id="nav-anatomy-page" href="https://uma-lung.github.io/lungatlas/anatomy.html">肺の外科解剖</a>
@@ -500,7 +505,7 @@ main,main>section{scroll-margin-top:58px}
 </nav>
 <div class="wrap">
 <header class="head"><div><div class="crumb"><a href="https://uma-lung.github.io/lungatlas/index.html#anatomy">胸腔内解剖</a>　/　<a href="https://uma-lung.github.io/lungatlas/thoracic-atlas.html">胸部3D解剖アトラス</a></div>
-<h1>肺の立体解剖とCT</h1></div><div class="editions"><span><strong>通常版</strong>・135枚・約2.8 mm間隔</span><a id="edition" href="lung-ct.html">薄切版へ →</a></div></header>
+<h1>肺区域の3D解剖とCT</h1></div><div class="editions"><span><strong>通常版</strong>・135枚・約2.8 mm間隔</span><a id="edition" href="lung-ct.html">薄切版へ →</a></div></header>
 <div class="viewer">
 <noscript>表示にはJavaScriptが必要です。</noscript><div id="preview" role="status">肺の3DとCTを準備しています…</div>
 <fieldset id="work" disabled>
@@ -551,6 +556,7 @@ main,main>section{scroll-margin-top:58px}
 </div>
 <div class="notes">
 <div class="case-intro">
+<p>「区域」「亜区域」を切り替えると、肺区域と亜区域の広がりを3Dモデルと胸部CTの横断像・冠状断像・矢状断像で見比べられます。「気管支・肺血管」では、気管支・肺動脈・肺静脈の枝を選び、中枢から末梢へたどれます。</p>
 <p>LungAtlasが公開CTと注釈をもとに3Dを作成し、気管支・肺血管の走行と周囲のCT画像を一部修正しました。区域・亜区域の境界は推定です。</p>
 <p class="caution">臨床診断や手術計画には使用できません。参加者の特定や接触は禁止されています。</p>
 </div>
@@ -585,7 +591,7 @@ main,main>section{scroll-margin-top:58px}
 </div>
 </div>
 
-<p style="text-align:center;font-size:13px">最終更新　2026年12月30日</p>
+<p style="text-align:center;font-size:13px">最終更新　2026年12月31日</p>
 <div class="disclaimer-footer">
   <strong>医療従事者向け免責事項：</strong>本サイトの情報は教育・学習目的であり、個別の診療判断の根拠として使用しないでください。最新のガイドラインおよび原著論文を必ず参照してください。<br>
   <strong>AI使用ポリシー：</strong>本サイトのコンテンツはAIを用いて作成・整理されています。誤りが含まれる可能性があります。
