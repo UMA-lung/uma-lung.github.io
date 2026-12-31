@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; script-src 'self' 'sha256-bLsJ3btytcc5IqW+jCj8TZZgQujhSD1JPAaQMMn20GE=' 'sha256-kEvZeXzjSYdKpY3NOre0AkpsG2t2YBKvGSO9mpzJNTo=' 'sha256-pw0iJyCi5lWZGVJEcziCv5dnHbEc7gDgIBH0va700Fg=' 'sha256-lDbszsN2VL1MOdxJrA2Z2FQcBkpWTxb7C0OGck85aDs=' 'sha256-L86o2WBij6BJXkk/0/i7J784UL2skiRtaoYgWj/st1Y='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; script-src 'self' 'sha256-bLsJ3btytcc5IqW+jCj8TZZgQujhSD1JPAaQMMn20GE=' 'sha256-kEvZeXzjSYdKpY3NOre0AkpsG2t2YBKvGSO9mpzJNTo=' 'sha256-pw0iJyCi5lWZGVJEcziCv5dnHbEc7gDgIBH0va700Fg=' 'sha256-lDbszsN2VL1MOdxJrA2Z2FQcBkpWTxb7C0OGck85aDs=' 'sha256-ULaDXjazbsvLhnwNDs2OPCzBqY4UCqf9KBJ94dSQ5cs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
@@ -330,7 +330,7 @@ body.atlas{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-ser
 <link rel="modulepreload" href="assets/atlas-3d/airways-e267314410f6.js">
 <link rel="modulepreload" href="assets/atlas-3d/arteries-184d148f6add.js">
 <link rel="modulepreload" href="assets/atlas-3d/veins-c63bfa6d96de.js">
-<link rel="modulepreload" href="assets/atlas-3d/mediastinum-033a0df1a44b.js">
+<link rel="modulepreload" href="assets/atlas-3d/mediastinum-3291e79b184a.js">
 </head>
 <body class="atlas">
 <div id="nav-placeholder"></div>
@@ -385,12 +385,16 @@ if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(
   });
 }
 </script>
-<p class="origin">公開CTと注釈データをもとに、GPTを用いて3Dモデルを再構成しました。リンパ節や神経などは模式図です。教育用で、診断・手術計画には使用できません。</p>
+<p class="origin">公開CTと注釈データをもとに、GPTを用いて3Dモデルを再構成しました。気道壁の凹凸と膜様部の範囲、リンパ節や神経などは模式図です。教育用で、診断・手術計画には使用できません。</p>
 <details class="info" id="usage"><summary>使い方と主な参考文献</summary>
 <div class="notes">
 <p>ドラッグで回転、ホイールやピンチで拡大・縮小できます。構造を選ぶと名称が表示されます。</p>
 <p>視点を保ったまま「全体解剖」と「リンパ節マップ」を切り替えられます。リンパ節にカーソルを合わせると領域ガイドが表示され、クリックやタップで固定できます。</p>
+<p>気管と肺外気管支では、軟骨輪の両端の間にある膜様部を赤みのある平坦な後壁で示しています。肺内の不規則な軟骨板は浅い凹凸と濃淡で表しました。軟骨の数や位置はこの症例の実測値ではありません。</p>
 <h2>主な参考文献</h2>
+<p>荒井他嘉司・塩沢正俊『肺切除術―局所解剖と手術手技―』改訂新版、朝倉書店、1992年。</p>
+<p>日本呼吸器内視鏡学会編『気管支鏡テキスト』第3版、医学書院、2019年。</p>
+<p>栗本典昭・森田克彦『末梢病変を捉える 気管支鏡“枝読み”術』医学書院、2015年。</p>
 <p>日本肺癌学会編『臨床・病理 肺癌取扱い規約』第9版、金原出版、2025年。</p>
 <p class="links"><a href="astra-iab-fixed.html">右上葉の立体解剖</a><a href="pericardium.html">心嚢内の解剖</a></p>
 </div></details>
@@ -458,7 +462,7 @@ if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(
 import {B as shapeB,R as shapeR,L as shapeL,ligaments,nodeGeometry} from './assets/atlas-3d/airways-e267314410f6.js';
 import {A as shapeA} from './assets/atlas-3d/arteries-184d148f6add.js';
 import {V as shapeV} from './assets/atlas-3d/veins-c63bfa6d96de.js';
-import {surfaces} from './assets/atlas-3d/mediastinum-033a0df1a44b.js';
+import {surfaces} from './assets/atlas-3d/mediastinum-3291e79b184a.js';
 import {fittedWall,atrialDistance} from 'wall';
 
 import * as THREE from 'three';
@@ -1239,25 +1243,23 @@ const airwayShader=shared+`
    float a=noise(p*3.3),b=noise(p*14.+1.3*a),c=noise(p*38.+b);
    float cloud=.52*a+.35*b+.13*c-.5;
    float membrane=smoothstep(.1,.87,ridges.z);
-   float arc=sin(ridges.x+.42*a+.15*sin(4.*p.x+2.*p.y));
-   float ring=ridges.y*(1.-membrane)*smoothstep(-.86,.77,arc);
-   float seam=membrane*(1.-membrane)*4.;
-   float strand=smoothstep(.03,.82,ridges.y);
-   float fiber=ridges.w*2.7+1.54*a+.38*b;
-   float wrinkle=membrane*strand*(.64*sin(fiber)+.26*sin(2.11*fiber)+.10*sin(5.2*fiber));
-   float bump=.0105*ring+.00076*wrinkle-.0035*seam+.0011*b+.00045*c;
+   // Endpoint attenuation is carried on the surface, including shared forks.
+   float ring=min(ridges.x,ridges.y)*(1.-membrane);
+   float plate=ridges.w*(1.-membrane);
+   float seam=4.*membrane*(1.-membrane);
+   float bump=.0022*ring+.00065*plate-.0008*seam+.00055*b+.00023*c;
    vec3 dx=dFdx(eye),dy=dFdy(eye),U=cross(dy,n),W=cross(n,dx);
    float det=dot(dx,U);
    vec3 grad=(U*dFdx(bump)+W*dFdy(bump))*sign(det)/max(abs(det),1.e-8);
    n=normalize(n-grad*min(1.,.21/(length(grad)+.001)));
    vec3 key=normalize(vec3(-.65,.85,.65)),fill=normalize(vec3(.94,.38,-.18));
    float wrap=clamp((dot(n,key)+.43)/1.43,0.,1.);
-   vec3 pale=mix(vec3(.78,.425,.352),vec3(1.,.855,.715),.54+cloud*.73+.32*ring);
-   pale=mix(pale,vec3(.805,.415,.365)+cloud*.19+.043*wrinkle-.089*seam,membrane);
+   vec3 pale=mix(vec3(.78,.425,.352),vec3(1.,.855,.715),.54+cloud*.73+.355*ring+.118*plate);
+   pale=mix(pale,vec3(.795,.422,.363)+cloud*.21-.042*seam,membrane);
    vec3 color=mix(pale,vec3(1.,.692,.225),emphasis);
    vec3 lit=color*(vec3(.35,.29,.31)+vec3(.79,.79,.74)*wrap+vec3(.14,.215,.27)*max(0.,dot(n,fill)));
    lit+=color*vec3(.14,.067,.049)*max(0.,-n.y);
-   lit+=(.155-.087*membrane)*vec3(1.,.94,.89)*(highlight(n,v,key,24.)+.50*highlight(n,v,key,99.));
+   lit+=(.082-.042*membrane)*vec3(1.,.94,.89)*(highlight(n,v,key,24.)+.50*highlight(n,v,key,99.));
    lit+=vec3(.32,.50,.65)*(.52*pow(1.-facing,2.8)+.42*pow(max(0.,dot(n,fill)),7.));
    lit*=mix(vec3(.28,.16,.18),vec3(1.),ao);
    lit*=.87+.13*smoothstep(.08,.38,facing);
@@ -1348,15 +1350,15 @@ function exactGeometry(key){
   }
  }
  if(key==='B'){
-  const ap=new Float32Array(tipMap.airWall.buffer,0,n);
-  if(tipMap.airWall.byteLength!==20*n)throw Error('気道壁の頂点数が一致しません');
-  for(let j=0;j<n;j++)pos[j*3+2]=ap[j];
+  const ap=new Float32Array(tipMap.airWall.buffer,0,3*n);
+  if(tipMap.airWall.byteLength!==28*n)throw Error('気道壁の頂点数が一致しません');
+  pos.set(ap);
  }
  const g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  g.setAttribute('span0',new THREE.BufferAttribute(distance,1));
  g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
- const owners=new Uint16Array(n),bands=key==='B'?new Float32Array(tipMap.airWall.buffer,n*4,n*4):null;
+ const owners=new Uint16Array(n),bands=key==='B'?new Float32Array(tipMap.airWall.buffer,n*12,n*4):null;
  for(let j=0;j<n;j++){
   const id=code[j],owner=labels[id][0];
   if(key==='B'){
