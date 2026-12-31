@@ -46,7 +46,61 @@
     <loc>https://uma-lung.github.io/lungatlas/adjuvant.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/adriatic.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-adc.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-chemotherapy.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-cinv.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-cipn.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-crs.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-diarrhea.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-egfr.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-fn.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-ild.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/ae-management.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-renal.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-skin.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-targeted.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-tki.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/ae-vegf.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/aegean.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/alneo.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/alta-1l.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/anatomy.html</loc>
@@ -58,10 +112,22 @@
     <loc>https://uma-lung.github.io/lungatlas/astra-iab.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/caspian.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/chemoradiation.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/cm816.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/codebreak-200.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/convert.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/dellphi-305.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/dll3-300.html</loc>
@@ -83,6 +149,15 @@
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/driver-positive.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/drug-search.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/east-lc.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/egfr-development.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/egfr-firstline.html</loc>
@@ -127,6 +202,12 @@
     <loc>https://uma-lung.github.io/lungatlas/flaura.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/flaura2.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/geometry-mono-1.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/harmoni-2.html</loc>
   </url>
   <url>
@@ -157,13 +238,67 @@
     <loc>https://uma-lung.github.io/lungatlas/her2.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/heron-lung01.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/imforte.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/impower010.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/impower130.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/impower133.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-colitis.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-endocrine.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-hematology.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-hepatobiliary.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-joint-eye-pancreas.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-myocarditis-overlap.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-nephritis.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-neurology.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-pneumonitis.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-skin.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/irae-steroids.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/irae.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/j-axel.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/keynote-024.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/keynote-042.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/keynote-091.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/keynote-189.html</loc>
@@ -173,6 +308,12 @@
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/kn671.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/laura.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/libretto-432.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/lung-ct-lite.html</loc>
@@ -250,10 +391,22 @@
     <loc>https://uma-lung.github.io/lungatlas/necitumumab.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/neoadaura.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/nsclc-overview.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/optitrop-lung06.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/or-nurse-lung-surgery.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/panku-lung01.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/papillon.html</loc>
   </url>
   <url>
     <loc>https://uma-lung.github.io/lungatlas/pericardium.html</loc>
@@ -274,6 +427,12 @@
     <loc>https://uma-lung.github.io/lungatlas/preop-pulmonary.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/revel.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/saffron.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/sclc-ed.html</loc>
   </url>
   <url>
@@ -292,6 +451,15 @@
     <loc>https://uma-lung.github.io/lungatlas/tnm-staging.html</loc>
   </url>
   <url>
+    <loc>https://uma-lung.github.io/lungatlas/trident-1.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/trust-i-ii.html</loc>
+  </url>
+  <url>
     <loc>https://uma-lung.github.io/lungatlas/virtual-bronchoscopy.html</loc>
+  </url>
+  <url>
+    <loc>https://uma-lung.github.io/lungatlas/vision.html</loc>
   </url>
 </urlset>
