@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>非小細胞肺癌 治療マップ｜LungAtlas</title>
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="nsclc-treatment-map/flow.css">
+</head>
+<body>
+<div class="wrap">
+<div id="nav-placeholder">
+<nav id="lungatlas-nav" aria-label="メインナビゲーション">
+  <a class="nav-logo" href="index.html">LungAtlas</a>
+  <a href="pharmacotherapy.html">薬物療法</a>
+</nav>
+</div>
+<main>
+<header class="mast">
+<div class="crumb"><a href="nsclc-overview.html">非小細胞肺癌 総論</a><span>／</span>治療マップ</div>
+<h1>非小細胞肺癌 治療マップ</h1>
+<p>国内での治療選択肢と、その根拠・検証中の治療を分けて掲載しています。掲載順は推奨順位を示しません。</p>
+</header>
+<nav class="views" aria-label="表示の切替">
+<a id="alllink" href="#all">全体図</a><a id="flowlink" href="#tnm">治療場面から</a><a id="triallink" href="#trials/all">試験・薬剤</a>
+<a id="figurelink" href="#figure/egfr/all">作用機序</a>
+<a id="sourceLink" href="#source">出典・範囲</a>
+</nav>
+<noscript>分岐の表示にはJavaScriptが必要です。<a href="nsclc-overview.html#treatment-map">病期別の治療体系</a>を参照してください。</noscript>
+<div id="announce" class="sr" role="status"></div>
+<div id="flow" hidden>
+<svg id="wires" aria-hidden="true"></svg>
+<section class="rail"><h2><i>01</i>治療場面</h2><div id="stages"></div><select id="stageSelect" aria-label="治療場面"></select></section>
+<section class="rail"><h2><i>02</i>検討項目</h2><div id="topics"></div><select id="topicSelect" aria-label="検討項目"></select></section>
+<section id="result">
+<h2><i>03</i>治療と根拠</h2>
+<div id="detail">
+<h3 id="title" tabindex="-1"></h3>
+<div id="choices" aria-label="詳細な条件"></div>
+<div id="links"></div>
+<div id="related"></div>
+<div id="location"></div>
+</div>
+</section>
+</div>
+<section id="overview" hidden aria-label="治療場面の全体図"></section>
+<dialog id="chartDialog" aria-labelledby="chartContext title">
+<div class="chartBar"><span id="chartContext"></span><button id="chartClose" type="button" autofocus>閉じる <span aria-hidden="true">×</span></button></div>
+<div id="chartBody"></div>
+<div class="chartBottom"><a id="chartFull" href="#postosi">治療場面で開く →</a></div>
+</dialog>
+<section id="figures" hidden aria-label="作用機序の図解"></section>
+<section id="lookup" hidden>
+<div class="search"><label for="search">試験索引</label><input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="試験名・薬剤名・略語・治療場面"><span id="count" role="status"></span></div>
+<div id="filters" aria-label="試験の分類" role="group"><button data-type="all" aria-pressed="true">すべて</button><button data-type="evidence" aria-pressed="false">治療の根拠</button><button data-type="research" aria-pressed="false">新たな治療戦略・検証試験</button></div>
+<p class="index-hint">一般名・略語・販売名を空白や「＋」で絞り込めます。対照群も検索するため、同じ試験で見つかった薬剤が同じ治療群とは限りません。</p>
+<div id="drugRoutes" hidden></div>
+<div id="rows"></div>
+</section>
+<div class="resources">
+<strong>関連資料</strong><a href="mechanisms/index.html">作用機序の図解集</a><a href="tnm-staging.html#stage-finder">病期早見表</a><a href="pharmacotherapy.html#trials">臨床試験索引</a><a href="drug-search.html">薬剤検索</a><a href="ae-management.html">副作用管理</a><a href="irae.html">irAE</a>
+</div>
+<details id="source">
+<summary>出典・収載範囲と国内適応の確認方法</summary>
+<p>2027年1月1日確認。国内の効能・効果と投与条件はPMDAの電子添文、治療場面ごとの位置づけは日本肺癌学会編『肺癌診療ガイドライン2026年版』を参照しました。各場面の「電子添文・ガイドライン」から確認した版と該当の設問を開けます。</p>
+<p>薬物療法の欄には関連する選択肢を抜粋しています。承認の範囲と学会が推奨する範囲には差があります。適応の判断には電子添文の効能・効果、関連する注意、用法・用量、臨床成績の各項をご確認ください。保険給付の可否、個別症例の治療選択は扱いません。</p>
+<p>試験索引の薬剤検索は、主な治療薬と比較対照を対象とします。検索結果には別の群で使った薬剤も含まれ、併用の可否や国内適応を示すものではありません。前治療、支持療法、各規格・後発品の全販売名は網羅していません。作用機序の図は各電子添文の第18項に基づき、標的と結合部位を模式化しています。</p>
+<p>試験の区分はこの場面で検討した投与法・解析に基づきます。承認された薬剤の新しい使い方、主要評価項目未達の試験、部分集団での検討も「新たな治療戦略・検証試験」に含みます。国内未承認は当該治療について<a href="https://www.pmda.go.jp/review-services/drug-reviews/review-information/p-drugs/0010.html">PMDAの新医薬品承認品目一覧</a>（2026年12月分まで）などで確認した範囲です。</p>
+<p>分野別の原文　日本肺癌学会『肺癌診療ガイドライン2026年版』非小細胞肺癌　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102010100.html">外科治療</a>　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102040100.html">周術期</a>　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102050100.html">Ⅰ・Ⅱ期の放射線治療</a>　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102060100.html">Ⅲ期</a>　<a href="https://www.haigan.gr.jp/publication/guideline/examination/2026/1/2/260102070100.html">Ⅳ期</a></p>
+<p>治療場面の整理には National Comprehensive Cancer Network. <cite>NCCN Clinical Practice Guidelines in Oncology: Non-Small Cell Lung Cancer.</cite> Version 2.2027, December 4, 2026 を参照しました。試験の分類と収載範囲はLungAtlasの編集によるものです。</p>
+</details>
+</main>
+<footer><div class="stamp">最終更新　2027年1月2日</div>
+<div class="disclaimer-footer">
+  <strong>医療従事者向け免責事項：</strong>本サイトの情報は教育・学習目的であり、個別の診療判断の根拠として使用しないでください。最新のガイドラインおよび原著論文を必ず参照してください。<br>
+  <strong>AI使用ポリシー：</strong>本サイトのコンテンツはAIを用いて作成・整理されています。誤りが含まれる可能性があります。
+</div>
+</footer>
+</div>
+<script>
+if (location.protocol !== 'file:') {
+  fetch('nav.html').then(response => {
+    if (!response.ok) throw new Error('ナビゲーションを読み込めませんでした');
+    return response.text();
+  }).then(html => {
+    const nav = document.getElementById('nav-placeholder');
+    nav.innerHTML = html;
+    nav.querySelector('.disclaimer-footer')?.remove();
+    const mobile = document.createElement('script');
+    mobile.src = 'mobile.js';
+    document.body.append(mobile);
+  }).catch(() => { /* 基本のリンクは単独でも利用できます。 */ });
+}
+</script>
+<script src="nsclc-treatment-map/paths.js"></script>
+<script src="nsclc-treatment-map/trial-search.js"></script>
+<script src="nsclc-treatment-map/targets.js"></script>
+<script src="nsclc-treatment-map/flow.js"></script>
+</body>
+</html>
