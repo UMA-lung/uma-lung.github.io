@@ -240,7 +240,19 @@ footer.note {
   </div></header>
 
   <!-- 出典: 『気管支鏡テキスト』図Ⅲ-1-1、肺外気管支。断面の扁平度・色は模式値。 -->
-  <div class="stage viewer-frame">
+  <div class="stage viewer-frame lobe">
+  <div id="viewport">
+    <div id="build-state" role="status">気管支と肺血管の連続曲面を計算中…</div>
+    <script>
+    setTimeout(()=>{
+      const status=document.getElementById('build-state');
+      if(!status.hidden) status.textContent='読み込み中です。表示されない場合は通信とWebGLの設定をご確認ください。';
+    },15000);
+    </script>
+    <div id="tooltip"></div>
+  </div>
+
+  <div class="lobe-tools">
   <div class="lookbar">
     <span class="brand"><svg viewBox="0 0 42 34" width="36" height="31" aria-hidden="true">
       <path d="M21 3v10l-7 6m7-6 7 6" stroke="#9cd2c2" fill="none" stroke-width="3" stroke-linecap="round"/>
@@ -265,34 +277,24 @@ footer.note {
     <button type="button" data-layer="mediastinum" aria-pressed="false">右縦隔</button>
     <label class="density">肺の濃さ<input type="range" min="0" max="100" value="30" id="opacity"><output for="opacity" id="amount">30%</output></label>
   </div>
-  <div id="viewport">
-    <div id="build-state" role="status">気管支と肺血管の連続曲面を計算中…</div>
-    <script>
-    setTimeout(()=>{
-      const status=document.getElementById('build-state');
-      if(!status.hidden) status.textContent='読み込み中です。表示されない場合は通信とWebGLの設定をご確認ください。';
-    },15000);
-    </script>
-    <div id="legend">
-      <div class="legend-title">Segments</div>
-      <div class="legend-row" data-region="S1">
+    <div id="legend" role="group" aria-label="区域と構造の選択">
+      <div class="legend-title">区域</div>
+      <button type="button" class="legend-row" data-region="S1" aria-pressed="false">
         <span class="chip" style="background:var(--s1)"></span>
         <span class="legend-name"><b>S<sup>1</sup></b> 尖区 <span class="sub">apical</span></span>
-      </div>
-      <div class="legend-row" data-region="S2">
+      </button>
+      <button type="button" class="legend-row" data-region="S2" aria-pressed="false">
         <span class="chip" style="background:var(--s2)"></span>
         <span class="legend-name"><b>S<sup>2</sup></b> 後区 <span class="sub">posterior</span></span>
-      </div>
-      <div class="legend-row" data-region="S3">
+      </button>
+      <button type="button" class="legend-row" data-region="S3" aria-pressed="false">
         <span class="chip" style="background:var(--s3)"></span>
         <span class="legend-name"><b>S<sup>3</sup></b> 前区 <span class="sub">anterior</span></span>
-      </div>
+      </button>
 
     </div>
-    <div id="tooltip"></div>
   </div>
-
-  </div><div class="hint">ドラッグ＝回転 ／ ホイール＝ズーム ／ 右ドラッグ＝パン ／ クリック＝区域・亜区域を選択</div>
+  </div><div class="hint">ドラッグ・矢印キーで回転 ／ ホイール・＋・−で拡大縮小 ／ 右ドラッグ・Shift＋矢印キーで移動 ／ Homeで全体に戻す ／ クリック＝区域・亜区域を選択</div>
 
   <footer class="note">教育用の模式図です。手術計画には使用できません。
     <details><summary>参考文献</summary>
@@ -2770,7 +2772,7 @@ function setSelected(region,sub=null) {
     arteryMat[k].depthWrite = on;
   });
   document.querySelectorAll('#legend .legend-row[data-region]').forEach(row => {
-    row.classList.toggle('dim', region !== null && row.dataset.region !== region);
+    row.setAttribute('aria-pressed', String(row.dataset.region === region));
   });
 }
 
@@ -3714,13 +3716,14 @@ function resize() {
   const w = viewport.clientWidth;
   const h = viewport.clientHeight;
   if (w === 0 || h === 0) return;
-  renderer.setSize(w, h);        // canvas の CSS サイズも viewport に合わせる
+  if (renderer.domElement.style.width === w + "px" && renderer.domElement.style.height === h + "px") return;
+  renderer.setSize(w, h);
   camera.aspect = w / h;
-  if(camera.far===190)camera.zoom=82.8427/Math.max(11.4,9.9/camera.aspect);
+  if(camera.far===190)camera.zoom=82.8427/Math.max(13.1,11.2/camera.aspect);
   camera.updateProjectionMatrix();
 }
-window.addEventListener('resize', resize);
 resize();
+window.bindOrbitKeys(renderer.domElement, camera, controls, THREE, '右上葉の3D', () => document.getElementById('reset-view').click());
 
 // ---------------------------------------------------------------------------
 // アニメーションループ（起動後10秒間の平均FPSを1度だけ出力＝検証7）
@@ -4078,11 +4081,17 @@ controls.target.set(-1.54,.16,.12);
 camera.position.copy(controls.target);
 camera.position.add(new THREE.Vector3(-.76,.09,.65).normalize().multiplyScalar(100));
 camera.near=.1;camera.far=190;
-camera.zoom=82.8427/Math.max(11.4,9.9/camera.aspect);
+camera.zoom=82.8427/Math.max(13.1,11.2/camera.aspect);
 camera.updateProjectionMatrix();controls.update();
 }
 initialView();
 document.querySelector('#inspect [data-layer="mediastinum"]').click();
+// 描画面の寸法が変わったフレームで、消去されたバッファを描き直す。
+new ResizeObserver(() => {
+  resize();
+  updateLabels();
+  studio.draw();
+}).observe(viewport);
 function animate() {
   requestAnimationFrame(animate);
   controls.update();

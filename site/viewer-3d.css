@@ -122,3 +122,175 @@ body.viewer-page {
 @media(max-width:360px){
   .viewer-page .viewer-frame #modes button {font-size:12px}
 }
+
+/* 肺門・縦隔と同じ操作寸法。ラベルを含む操作領域を確保する。 */
+.viewer-page .viewer-frame {--tap:44px}
+.viewer-page .viewer-frame :is(button,select,summary,input[type=range],label:has(input:is([type=radio],[type=checkbox]))),
+.viewer-page .viewer-frame :is(#modes,.planes,#branches,#inspect,.row,#trail,.bar) button,
+.viewer-page #app :is(#trail,.bar,#looks,.tools) button {
+  min-width:var(--tap);min-height:var(--tap);box-sizing:border-box;
+}
+.viewer-page .viewer-frame select,
+.viewer-page #app #target #goal,
+.viewer-page .lobe :is(#views,.lookbar) select,
+.viewer-page.atlas .stage .nodeFilter select {
+  height:var(--tap);min-height:var(--tap);
+  appearance:none;-webkit-appearance:none;padding-inline-end:26px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right 14px center,right 9px center;background-repeat:no-repeat;background-size:5px 5px;
+}
+.viewer-page .viewer-frame :is(summary,.switches label) {line-height:1.55}
+.viewer-page .viewer-frame summary {padding-block:11px;cursor:pointer}
+.viewer-page .viewer-frame .switches label {display:inline-flex;align-items:center}
+.viewer-page .viewer-frame fieldset input[type=radio] + span {
+  min-height:var(--tap);display:flex;align-items:center;justify-content:center;
+}
+.viewer-page .viewer-frame :is(button,select,summary,canvas,input):focus-visible,
+.viewer-page .viewer-frame fieldset input[type=radio]:focus-visible + span,
+.viewer-page .viewer-frame .side-switch label:has(:focus-visible) {
+  outline:3px solid #ffe298;outline-offset:-3px;box-shadow:inset 0 0 0 5px #153f46;
+}
+.viewer-page .viewer-frame :is(input[type=checkbox],input[type=range]):focus-visible {
+  outline-offset:2px;box-shadow:none;
+}
+.viewer-page .viewer-frame :is(#modes,.planes,#looks,#branches,.row) button,
+.viewer-page .viewer-frame fieldset input[type=radio]+span {position:relative}
+.viewer-page .viewer-frame :is(#modes,.planes,#looks,#branches,.row) button[aria-pressed=true],
+.viewer-page .viewer-frame fieldset input[type=radio]:checked+span {
+  color:#0e3131;background:var(--mint);font-weight:650;
+}
+/* 狭い断面切替でも選択によるボタン幅の変化を防ぐ */
+.viewer-page .viewer-frame :is(#modes,.planes,#looks,#branches,.row) button[aria-pressed=true]::before,
+.viewer-page .viewer-frame fieldset input[type=radio]:checked+span::before {
+  content:"";position:absolute;left:6px;top:4px;width:4px;height:8px;
+  transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;
+}
+.viewer-page .viewer-frame :is(#modes,.planes,#looks,#branches,.row) button {padding-block:10px 5px}
+.viewer-page .viewer-frame :is(button,select,summary,canvas,input) {scroll-margin-block:64px 12px}
+
+/* 肺区域とCT */
+.viewer-page .viewer main>section {grid-template-rows:54px minmax(0,1fr) 48px}
+.viewer-page .viewer .heading {gap:4px}
+.viewer-page .viewer .planes button {padding-inline:7px}
+.viewer-page .viewer #controls label {display:inline-flex;align-items:center}
+.viewer-page .viewer .topbar .right {gap:5px}
+.viewer-page .viewer .vessels {padding-block:3px;row-gap:0}
+.viewer-page .viewer .tools :is(select,input) {max-width:100%}
+.viewer-page .viewer :is(#opts,#routes) summary {padding-block:11px}
+.viewer-page .viewer .after {row-gap:4px}
+.viewer-page .viewer .slice {gap:6px}
+@media(max-width:768px){
+  .viewer-page .viewer #work {display:flex;flex-direction:column;min-width:0}
+  .viewer-page .viewer #work .topbar {display:contents}
+  .viewer-page .viewer #work .brand {display:none}
+  .viewer-page .viewer #work #modes {order:-2;width:auto;margin:7px 8px}
+  .viewer-page .viewer #work .right {order:1;justify-content:flex-end;margin:6px 10px}
+  .viewer-page .viewer #work :is(.after,#routes) {order:3}
+  .viewer-page .viewer #work main {order:0}
+  .viewer-page .viewer #work #vessels {order:1}
+  .viewer-page .viewer #modes button {padding-inline:3px}
+}
+@media(max-width:360px){
+  .viewer-page .viewer #work #modes {gap:1px;margin-inline:4px}
+  .viewer-page .viewer #work #modes button {padding-inline:2px;font-size:12px}
+}
+@media(max-width:768px) and (orientation:portrait), (max-width:768px) and (min-height:541px) {
+  .viewer-page .viewer #work main:not(:has(.big)) {display:contents}
+  .viewer-page .viewer #work main:not(:has(.big)) .volume {height:clamp(320px,43dvh,480px)}
+  .viewer-page .viewer #work main:not(:has(.big)) section:not(.volume) {order:2;height:clamp(362px,49dvh,550px)}
+}
+/* 気管支鏡 */
+.viewer-page #app .side .bar {gap:5px;padding-inline:7px}
+.viewer-page #app .side .bar button {padding-inline:4px}
+.viewer-page #app #looks {min-width:0}
+.viewer-page #app #looks button {padding-inline:3px}
+@media(max-width:380px){
+  .viewer-page #app #looks {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+  .viewer-page #app #looks button {grid-column:span 2;font-size:13px}
+  .viewer-page #app #looks button:nth-child(-n+2) {grid-column:span 3}
+}
+/* 右上葉。凡例も実際に押せる操作欄にまとめる */
+.viewer-page .lobe {display:grid;grid-template-columns:minmax(0,1fr) minmax(338px,30%);align-items:start}
+.viewer-page .lobe #viewport {aspect-ratio:auto;min-height:0;height:clamp(500px,70dvh,820px)}
+.viewer-page .lobe #viewport canvas {position:absolute;inset:0}
+.viewer-page .lobe-tools {min-width:0;background:var(--panel);align-self:stretch}
+.viewer-page .lobe .lookbar {padding:10px;gap:6px;flex-wrap:wrap}
+.viewer-page .lobe #views {min-width:0;gap:6px;flex:auto;justify-content:flex-end}
+.viewer-page .lobe #views:has(select) {order:3;width:100%}
+.viewer-page .lobe #views select {min-width:0;flex:1}
+.viewer-page .lobe #views button {white-space:nowrap}
+.viewer-page .lobe .brand {font-size:16px;gap:5px}
+.viewer-page .lobe :is(#branches,#inspect) {padding:10px;gap:6px}
+.viewer-page .lobe #branches {display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.viewer-page .lobe #branches :is(strong,output) {grid-column:1/-1}
+.viewer-page .lobe #branches button {padding-inline:2px}
+.viewer-page .lobe #inspect {border-block:var(--edge)}
+.viewer-page .lobe #inspect button {flex:1 1 84px}
+.viewer-page .lobe #inspect .density {flex-basis:100%}
+.viewer-page .lobe #legend {
+  position:static;transform:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:none;grid-auto-flow:row;padding:10px;gap:6px;border:none;
+  background:transparent;backdrop-filter:none;--text:var(--milk);--text3:var(--dim);
+}
+.viewer-page .lobe #legend .legend-title {
+  display:block;color:var(--dim);grid-column:1/-1;font:600 13px/1.5 var(--font);letter-spacing:normal;
+}
+.viewer-page .lobe #legend .legend-row {
+  grid-column:auto;grid-row:auto;display:flex;align-items:center;justify-content:center;
+  gap:4px;font:500 13px/1.3 var(--font);color:var(--milk);background:var(--button);
+  border:1px solid #ffffff30;border-radius:8px;padding:4px 2px;opacity:1;
+}
+.viewer-page .lobe #legend .legend-name {color:inherit}
+.viewer-page .lobe #legend .legend-row .sub {display:block;font-size:11px;color:inherit}
+.viewer-page .lobe #legend .chip {border:1px solid #152c3c60;flex:none}
+.viewer-page .lobe #legend .legend-row[aria-pressed=true] {background:var(--mint);color:#0e3131}
+.viewer-page .lobe #legend .legend-row[aria-pressed=true]::before {content:"✓"}
+.viewer-page .lobe #legend .legend-row:hover {border-color:var(--mint)}
+@media(max-width:890px){
+  .viewer-page .lobe {grid-template-columns:minmax(0,1fr)}
+  .viewer-page .lobe #viewport {height:clamp(300px,min(108vw,53dvh),580px)}
+}
+@media(max-width:370px){
+  .viewer-page .lobe .brand small {display:none}
+  .viewer-page .lobe .lookbar {padding:6px}
+  .viewer-page .lobe #legend .legend-row {font-size:12px}
+}
+/* 高さの限られた横向き端末では、上下の操作欄で描画面を覆わない。 */
+@media screen and (orientation:landscape) and (max-height:540px) {
+  .viewer-page .viewer-wrap {padding:5px 10px 14px}
+  .viewer-page .viewer-wrap .head {margin-bottom:5px;gap:0 12px;align-items:center}
+  .viewer-page .head h1 {margin:0;font-size:18px}
+  .viewer-page .head .crumb {font-size:11px}
+  .viewer-page .head .lead {margin:0;font-size:12px}
+  .viewer-page .head .editions {width:auto}
+  .viewer-page .viewer #work {display:flex;flex-direction:column;min-width:0}
+  .viewer-page .viewer #work main {order:-3;grid-template-rows:clamp(282px,calc(100dvh - 106px),430px)}
+  .viewer-page .viewer #work .heading {padding-inline:6px}
+  .viewer-page .viewer #work .slice {padding-inline:6px;gap:4px}
+  .viewer-page .viewer #work .volumefoot {padding-inline:6px}
+  .viewer-page .viewer #caption30 {display:none}
+  .viewer-page .viewer #work .topbar {padding:5px 10px}
+  .viewer-page .viewer #work .topbar .right {margin-left:auto}
+  .viewer-page #app:not([hidden]) {display:flex;flex-direction:column}
+  .viewer-page #app .screen {display:contents}
+  .viewer-page #primary {order:-2;display:grid;grid-template-columns:48% minmax(0,1fr);align-items:center}
+  .viewer-page #primary .canvasWrap {grid-column:1;grid-row:1/7;width:min(97%,clamp(208px,calc(100dvh - 114px),392px))}
+  .viewer-page #primary > :not(.canvasWrap) {grid-column:2;min-width:0}
+  .viewer-page #primary .bar {flex-wrap:wrap;gap:0 10px;padding-inline:8px}
+  .viewer-page #primary .tools {gap:4px;padding:5px}
+  .viewer-page #primary .controls button {padding-inline:5px}
+  .viewer-page #primary .controls {gap:4px;padding-inline:3px}
+  .viewer-page #primary #play {min-width:50px}
+  .viewer-page #primary .tools button {padding-inline:7px}
+  .viewer-page #app .side {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+  .viewer-page #app .side aside {height:min(48vw,396px);min-height:0}
+  .viewer-page .lobe #viewport,.viewer-page #scene,.viewer-page.atlas .stage #view {height:clamp(206px,calc(100dvh - 127px),412px);min-height:0}
+  .viewer-page .lobe {grid-template-columns:minmax(0,1fr) clamp(260px,40vw,380px)}
+  .viewer-page .lobe .lobe-tools {max-height:max(206px,calc(100dvh - 127px));overflow:auto}
+  .viewer-page .lobe .brand small {display:none}
+  .viewer-page .lobe .lookbar {padding:6px}
+  .viewer-page .lobe .brand {font-size:0;gap:0}
+  .viewer-page .lobe #legend {grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+  .viewer-page.atlas .stage .mode-choice {order:1}
+  .viewer-page .viewer-frame .viewport {height:clamp(200px,calc(100dvh - 125px),400px)}
+}

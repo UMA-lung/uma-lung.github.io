@@ -48,7 +48,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 40px; height: 40px;
+  width: 44px; height: 44px;
   background: none;
   border: none;
   cursor: pointer;
@@ -56,6 +56,10 @@
   margin-left: auto;
   border-radius: 6px;
 }
+#lungatlas-nav #nav-hamburger {
+  min-width:44px; min-height:44px; align-items:center; flex-shrink:0;
+}
+#lungatlas-nav #nav-hamburger:focus-visible { outline:2px solid currentColor; outline-offset:-3px }
 .nav-hamburger:hover { background: rgba(255,255,255,0.1); }
 .nav-hamburger span {
   display: block;
