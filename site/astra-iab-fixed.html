@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja" class="journal">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- 試作時もタイトルと見出しは「右上葉のモデル」に固定。腹側・背側の視点ボタンは追加しない。 -->
 <title>右上葉のモデル</title>
 <meta name="description" content="右上葉（RUL）の区域気管支 B1/B2/B3 と右肺門〜A6/A4+5レベルの気管支・肺動脈・上肺静脈を回転・ズームできる教育用3D模式モデル。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
 <!--
   ============================================================================
   右上葉 3D解剖モデル（区域気管支）
@@ -23,7 +20,7 @@
   分岐や区域 S1/S2/S3 の広がりには個人差があります。静脈の形状は検討中。要確認。
   ============================================================================
 -->
-<link rel="stylesheet" href="article-journal.css">
+
 <style>
 :root {
   --bg: #faf9f6;          /* 生成り・紙色 */
@@ -48,35 +45,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
-
-body {
-  font-family: var(--font);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 14px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-.wrap {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 28px 20px 40px;
-}
-
-header.page-head { margin-bottom: 16px; }
-
-header.page-head h1 {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.3;
-  color: var(--ink);
-  letter-spacing: 0.01em;
-}
-
-header.page-head p.lead {
+header.head p.lead {
   margin-top: 6px;
   color: var(--text2);
   font-size: 14px;
@@ -218,20 +187,15 @@ footer.note {
 }
 #views{display:flex;gap:8px;align-items:center;margin-left:auto}
 .lookbar select,#views button{font:500 14px var(--font);padding:8px 10px;border:1px solid #426070;border-radius:8px;cursor:pointer;color:#edf8f7;background:#1a3444;color-scheme:dark}
-#views button{background:#d6f3e8;color:#134333;border-color:transparent}
-#views button:hover{background:#bdebdc}
 .lookbar select:focus-visible,#views button:focus-visible{outline:2px solid #81e6d8;outline-offset:2px}
 .lookbar{gap:10px;flex-wrap:wrap}
 @media(max-width:640px){#views button{white-space:nowrap}}
 #build-state{position:absolute;bottom:14px;left:16px;color:var(--accent);font-size:14px}
 @media(max-width:620px){
-  .wrap{padding:16px 10px}
   #views button{font-size:12px;padding:6px 8px}
   #viewport{min-height:440px}
   #legend{transform:scale(.72);transform-origin:top right;right:4px;top:4px}
 }
- .wrap{max-width:1190px}
-.stage{border:1px solid #233c49;border-radius:18px;overflow:hidden;background:#102330}
 .lookbar,.brand,.looks{display:flex;align-items:center}
 .lookbar{justify-content:space-between;padding:12px 18px;border-bottom:1px solid #ffffff17}
 .brand{color:#ecf6f3;font-size:19px;font-weight:600;gap:9px;letter-spacing:.03em}
@@ -246,9 +210,8 @@ footer.note {
 @media(max-width:640px){.lookbar{padding:8px}.looks button{padding:6px 8px;font-size:12px}.brand{gap:4px;font-size:16px}#legend{top:6px;right:6px;transform:scale(.64);padding:10px}#viewport{min-height:465px}}
 @media(max-width:640px){.brand small{display:none}#legend{top:auto;bottom:4px;transform-origin:bottom right;transform:scale(.66);display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:12px}#legend .legend-row[data-layer=bronchus]{grid-column:2;grid-row:1}#legend .legend-title{display:none}#legend .legend-row{padding:2px 3px}}
 
-#branches{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 14px;background:#eef5f1;color:#154633;font-size:13px}
+#branches{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px 14px;background:var(--panel);color:var(--milk);font-size:13px}
 #branches button{font:600 14px Inter,sans-serif;min-height:36px;padding:6px 10px;color:#165440;background:white;border:1px solid #aac9ba;border-radius:7px;cursor:pointer}
-#branches button[aria-pressed=true]{background:#0d5c3a;color:white}
 #branches button:disabled{opacity:.45;cursor:default}
 #branches output{flex:1 0 100%;line-height:1.6}
 #inspect{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 14px;background:#133341;color:#e7f4f1;font-size:13px}
@@ -257,46 +220,27 @@ footer.note {
 .density input{flex:1;min-width:80px;accent-color:#a4e6cf}
 .density output{width:4ch;text-align:right;font-variant-numeric:tabular-nums}
 #inspect button{flex:1 0 60px;white-space:nowrap;max-width:140px;font-weight:600;padding:6px 3px}
-#inspect button[aria-pressed=true]{background:#a4e6cf;color:#123933}
 #inspect button[aria-pressed=true]::before{content:"✓ "; }
 #inspect button:focus-visible{outline:2px solid white;outline-offset:2px}
 </style>
-  <link rel="stylesheet" href="mobile.css">
-
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="viewer-3d.css">
+<script defer src="viewer-3d.js"></script>
 </head>
-<body>
-<div id="nav-placeholder"></div>
-<script>
-if(location.protocol!=='file:'){
-  fetch('nav.html',{cache:'no-cache'}).then(r=>{
-    if(!r.ok)throw new Error('nav');
-    return r.text();
-  }).then(markup=>{
-    const host=document.getElementById('nav-placeholder');
-    host.innerHTML=markup;
-    const base=new URL('.',location.href);
-    for(const a of host.querySelectorAll('a[href^="/lungatlas/"]')){
-      a.href=new URL(a.getAttribute('href').slice('/lungatlas/'.length),base);
-    }
-    const notice=host.querySelector('.disclaimer-footer');
-    if(notice)document.body.append(notice);
-    const script=document.createElement('script');
-    script.src='mobile.js';document.body.appendChild(script);
-  }).catch(()=>console.warn('ナビゲーションを取得できませんでした'));
-}
-</script>
+<body class="viewer-page">
+<div id="nav-placeholder" data-source="nav.html"><a href="index.html">LungAtlas</a><a href="index.html#anatomy">胸腔内解剖</a></div>
 <!-- 参考：『肺切除術』。接触範囲・奥行きは要確認。 -->
 
-<div class="wrap">
-  <header class="page-head">
-    <a href="thoracic-atlas.html" style="display:inline-block;margin-bottom:8px;color:#0d5c3a;font-size:13px;text-underline-offset:3px">← 胸部全体に戻る</a>
+<div class="wrap viewer-wrap">
+  <header class="head"><div>
+    <div class="crumb"><a href="index.html#anatomy">胸腔内解剖</a>　/　<a href="thoracic-atlas.html">肺門・縦隔の3D解剖とリンパ節マップ</a></div>
     <h1>右上葉のモデル</h1>
     <!-- 出典: 『肺切除術』図55 左上 -->
     <p class="lead">右上葉肺静脈　<strong>Iab型（肺尖・中心静脈型）</strong></p>
-  </header>
+  </div></header>
 
   <!-- 出典: 『気管支鏡テキスト』図Ⅲ-1-1、肺外気管支。断面の扁平度・色は模式値。 -->
-  <div class="stage">
+  <div class="stage viewer-frame">
   <div class="lookbar">
     <span class="brand"><svg viewBox="0 0 42 34" width="36" height="31" aria-hidden="true">
       <path d="M21 3v10l-7 6m7-6 7 6" stroke="#9cd2c2" fill="none" stroke-width="3" stroke-linecap="round"/>

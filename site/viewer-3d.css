@@ -1,0 +1,124 @@
+/* 肺区域の3D解剖とCTを基準とする共通誌面 */
+body.viewer-page {
+  --ink:#1a302a; --green-dark:#183e30; --rule:#d3d8ce; --cream:#f7f3e9;
+  --night:#102632; --dim:#aec5ce; --milk:#f3f6f4; --mint:#b6edda;
+  --font:Inter,"Hiragino Sans","Yu Gothic",sans-serif;
+  --edge:1px solid #ffffff20;
+  --panel:#112b39; --button:#1b3745; --track:#091d28;
+  margin:0; background:var(--cream); color:var(--ink); font:14px/1.6 var(--font);
+}
+.viewer-page .viewer-wrap {max-width:1550px;margin:auto;padding:19px clamp(16px,4vw,68px) 28px}
+.viewer-page .viewer-wrap .head {
+  display:flex;flex-flow:row wrap;justify-content:space-between;align-items:flex-end;
+  gap:8px 18px;margin:0 0 16px;padding:0;
+}
+.viewer-page .head .crumb {font:400 12px/1.6 var(--font);color:#69786d;letter-spacing:.06em}
+.viewer-page .head .crumb a {color:var(--green-dark);text-decoration:none}
+.viewer-page .head .crumb a:hover {text-decoration:underline}
+.viewer-page .head h1 {
+  color:var(--ink);margin:6px 0 0;letter-spacing:.05em;
+  font:600 clamp(24px,3vw,34px)/1.35 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+}
+.viewer-page .head h1:has(wbr) {word-break:keep-all;overflow-wrap:anywhere}
+.viewer-page .head :is(.related a,.ct-entry,.editions a,.viewer-link) {
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0;
+  color:#145940;background:none;border:0;font:600 13px/1.6 var(--font);
+  text-decoration:underline;text-underline-offset:4px;
+}
+.viewer-page .head :is(.related a,.ct-entry,.editions a,.viewer-link):hover {color:var(--ink);background:none}
+.viewer-page .head .related {gap:4px 16px;justify-content:flex-start}
+.viewer-page .head a span[aria-hidden] {font:inherit}
+.viewer-page .viewer-wrap .viewer-frame {
+  background:var(--night);color:var(--milk);border:0;border-radius:18px;
+  overflow:hidden;box-shadow:0 14px 32px #192e2310;color-scheme:dark;
+}
+.viewer-page .viewer-frame :where(button,select,input){font-family:var(--font);accent-color:var(--mint)}
+.viewer-page .viewer-frame :focus-visible {outline:2px solid #ffe298;outline-offset:2px}
+.viewer-page .viewer-frame canvas:focus-visible {outline-offset:-3px}
+.viewer-page .viewer-frame :is(.topbar,.lookbar,#routebar,.bar,.tools) {background:var(--night)}
+.viewer-page .viewer-frame :is(#modes,.planes,.mode-choice,#looks,fieldset[aria-label="表示モード"]) {
+  background:var(--track);border:0;border-radius:10px;
+}
+.viewer-page .viewer-frame :is(#modes,.planes,.mode-choice,#looks) button,
+.viewer-page #app #looks button {
+  border:0;border-radius:8px;color:#c7dade;font-weight:500;font-size:13px;
+}
+.viewer-page .viewer-frame :is(#modes,.planes,.mode-choice,#looks) button:hover {background:#ffffff14;color:white}
+.viewer-page .viewer-frame :is(#modes,.planes,.mode-choice,#looks,#branches,#inspect,#version) button[aria-pressed=true],
+.viewer-page .viewer-frame fieldset input:checked + span,
+.viewer-page .viewer-frame .side-switch label:has(:checked),
+.viewer-page #app #looks button[aria-pressed=true] {
+  background:var(--mint);color:#0e3131;border-color:transparent;font-weight:650;box-shadow:none;
+}
+.viewer-page .viewer-frame :is(#branches,#inspect,.nodebar,.ctrl,.vessels) {background:var(--panel);color:var(--milk)}
+.viewer-page .viewer-frame :is(#branches,#inspect,#views,.lookbar,#target) :is(button,select) {
+  background:var(--button);border:1px solid #ffffff30;color:var(--milk);border-radius:8px;font:500 13px var(--font);
+}
+.viewer-page .viewer-frame :is(#branches,#inspect,#views,.lookbar,#target) :is(button:enabled,select):hover {background:#305160}
+.viewer-page .viewer-frame :is(#branches,#inspect) button[aria-pressed=true]:hover {background:var(--mint);color:#0e3131}
+.viewer-page .viewer-frame .planes button {font-size:12px}
+.viewer-page .viewer-frame #opts:not([open]) .settings {display:none}
+.viewer-page :is(.hint,footer.note,#foot,.notes) {color:#52675c}
+.viewer-page footer.note {border-color:var(--rule);line-height:1.8}
+.viewer-page .head .lead {color:#52675c;font-size:13px}
+/* 医学記事の上部ナビ（journal alt）。読み込み中も同じ高さと罫線を保つ。 */
+.viewer-page :is(#nav-placeholder,#lungatlas-nav) {
+  --nav-gutter:clamp(18px,4.3vw,52px);
+  --nav-paper:#fbf9f2;
+  --nav-rule:#d4d4c8;
+  display:flex;align-items:center;justify-content:space-between;height:52px;
+  padding-inline:max(var(--nav-gutter),calc((100% - 1200px) / 2));
+  background:var(--nav-paper);border-bottom:3px double var(--green-dark);
+  font:15px/1.82 Inter,"Hiragino Sans",sans-serif;
+}
+.viewer-page #nav-placeholder a {text-decoration:none;color:var(--green-dark)}
+.viewer-page #nav-placeholder a:first-child,.viewer-page #lungatlas-nav .nav-logo {
+  color:var(--green-dark);letter-spacing:-.065em;text-transform:lowercase;
+  font:600 27px/1 "Source Serif 4","Noto Serif JP","Hiragino Mincho ProN",Georgia,serif;
+}
+.viewer-page #lungatlas-nav .nav-logo span {color:inherit}
+.viewer-page #lungatlas-nav a {border-radius:2px}
+.viewer-page #lungatlas-nav .nav-links a {color:#293a33;padding-inline:8px}
+.viewer-page #lungatlas-nav .nav-links a:hover {background:#efeee5;color:var(--green-dark);text-decoration:underline}
+.viewer-page #lungatlas-nav .nav-links a.active {color:var(--green-dark);background:#e1e9df}
+.viewer-page #lungatlas-nav :is(.dropdown-soon,.lang-btn) {color:#54594c}
+.viewer-page #lungatlas-nav .nav-dropdown > a::after {color:#54594c}
+.viewer-page #lungatlas-nav .dropdown-menu {
+  top:100%;border-color:var(--nav-rule);border-radius:2px;background:var(--nav-paper);
+}
+.viewer-page #lungatlas-nav #nav-surgery + .dropdown-menu {inset-inline:auto 0}
+.viewer-page #lungatlas-nav :focus-visible {outline:2px solid var(--green-dark);outline-offset:2px}
+@media(min-width:769px) and (max-width:1060px){
+  .viewer-page #lungatlas-nav :is(.nav-links,.nav-dropdown) > a {padding-inline:4px}
+}
+@media(max-width:920px){
+  .viewer-page .viewer-wrap {padding:14px}
+}
+@media(max-width:768px){
+  .viewer-page #lungatlas-nav .nav-right {display:none}
+  .viewer-page #lungatlas-nav .nav-links {
+    align-items:stretch;max-height:min(72vh,calc(100dvh - 60px));overflow-y:auto;
+    background:var(--nav-paper);border-bottom:1px solid var(--nav-rule);box-shadow:none;
+  }
+  .viewer-page #lungatlas-nav .nav-dropdown,
+  .viewer-page #lungatlas-nav .dropdown-menu {background:transparent;border:0;min-width:0;box-shadow:none}
+  .viewer-page #lungatlas-nav .nav-links a {white-space:normal}
+  .viewer-page #lungatlas-nav .nav-links > a,
+  .viewer-page #lungatlas-nav .nav-dropdown > a {padding-inline:var(--nav-gutter);border-color:var(--nav-rule)}
+  .viewer-page #lungatlas-nav .nav-dropdown > a::after {content:none}
+  .viewer-page #lungatlas-nav .dropdown-menu :is(a,.dropdown-soon) {padding-inline:calc(var(--nav-gutter) + 12px)}
+  .viewer-page .viewer-wrap .head {gap:0 12px;margin-bottom:7px}
+  .viewer-page .head .crumb {font-size:11px}
+  .viewer-page .head h1 {font-size:clamp(18px,5.1vw,25px);letter-spacing:.01em}
+  .viewer-page .head :is(.related a,.ct-entry,.editions a,.viewer-link) {font-size:12px}
+  .viewer-page .viewer-wrap .viewer-frame {border-radius:13px}
+}
+@media(max-width:420px){
+  .viewer-page .viewer-wrap {padding:10px 8px}
+}
+@media(max-width:380px){
+  .viewer-page #app #looks button {font-size:11.5px}
+}
+@media(max-width:360px){
+  .viewer-page .viewer-frame #modes button {font-size:12px}
+}

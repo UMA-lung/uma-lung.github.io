@@ -1,20 +1,10 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心嚢内の解剖 ｜ LungAtlas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:wght@400;600&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mobile.css">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心嚢内の解剖 ｜ LungAtlas</title>
+
 <style>
-:root{--ink:#1a302a;--green-dark:#183e30;--rule:#d3d8ce;--cream:#f7f3e9;--night:#102632;--dim:#a8bdc5;--milk:#f3f6f4;--mint:#b6edda;--font:Inter,"Hiragino Sans","Yu Gothic",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.6 var(--font)}
-main{max-width:1390px;margin:auto;padding:24px 4vw 48px}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px}
-.crumb{color:#69786d;font-size:12px;letter-spacing:.06em}
 a{color:var(--green-dark)}
 .crumb a{text-decoration:none}
-h1{font:600 clamp(24px,3vw,34px)/1.35 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.05em;margin:6px 0 0}
 .head>a{font-size:13px;text-decoration:none;border-bottom:1px solid #9bada0;white-space:nowrap}
-.stage{background:var(--night);color:var(--milk);border-radius:18px;overflow:hidden;box-shadow:0 14px 32px #192e2310}
 
 .head{color:var(--green-dark)}
 .panel{display:grid;grid-template-columns:minmax(0,1fr) 324px}
@@ -94,23 +84,15 @@ aside article{border-top:1px solid #ffffff24;padding-top:16px}
 fieldset span{font-size:14px;padding:10px 0}
 @media(max-width:760px){aside{gap:14px}}
 </style>
-<style>.switches{flex-wrap:wrap;gap:8px 16px}aside{gap:14px}</style><body><div id="nav-placeholder"><header><b>LungAtlas</b><span>THORACIC ANATOMY　 /　 3D</span></header></div>
-<script>
-if(location.protocol!=='file:')fetch('nav.html').then(r=>r.ok?r.text():'').then(markup=>{
- if(!markup)return
- const nav=document.getElementById('nav-placeholder')
- nav.innerHTML=markup
- const note=nav.querySelector('.disclaimer-footer')
- if(note)document.body.append(note)
- const mobile=document.createElement('script')
- mobile.src='mobile.js'
- document.body.append(mobile)
-}).catch(()=>{})
-</script>
-<main>
+<style>.switches{flex-wrap:wrap;gap:8px 16px}aside{gap:14px}</style>
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="viewer-3d.css">
+<script defer src="viewer-3d.js"></script>
+</head><body class="viewer-page"><div id="nav-placeholder" data-source="nav.html"><a href="index.html">LungAtlas</a><a href="index.html#anatomy">胸腔内解剖</a></div>
+<main class="viewer-wrap">
 <header class="head"><div><div class="crumb"><a href="index.html#anatomy">胸腔内解剖</a>　/　心膜と大血管</div><h1>心嚢内の解剖</h1></div>
-<a href="thoracic-atlas.html">胸部3D解剖アトラスへ　→</a></header>
-<div class="stage"><div class="panel"><section id="scene"><canvas tabindex="0" aria-label="心臓と心膜。矢印キーで回転、プラスとマイナスで拡大縮小、Homeで初期位置"></canvas><span id="info"></span><svg aria-hidden="true"></svg><div id="labels"></div><div id="orientation"></div><footer>ドラッグで360°回転　·　ピンチ／ホイールで拡大縮小</footer></section>
+<a class="viewer-link" href="thoracic-atlas.html">肺門・縦隔の3D解剖とリンパ節マップ →</a></header>
+<div class="stage viewer-frame"><div class="panel"><section id="scene"><canvas tabindex="0" aria-label="心臓と心膜。矢印キーで回転、プラスとマイナスで拡大縮小、Homeで初期位置"></canvas><span id="info"></span><svg aria-hidden="true"></svg><div id="labels"></div><div id="orientation"></div><footer>ドラッグで360°回転　·　ピンチ／ホイールで拡大縮小</footer></section>
 <aside><div><h2>表示モード</h2>
 <fieldset aria-label="表示モード">
 <label><input type="radio" name="layer" value="2"><span>心嚢閉鎖</span></label>

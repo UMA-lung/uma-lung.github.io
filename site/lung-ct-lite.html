@@ -2,258 +2,15 @@
 <html lang="ja"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src; script-src 'self'; style-src 'unsafe-inline'; img-src data:; base-uri; form-action">
+<meta http-equiv="Content-Security-Policy" content="default-src; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri; form-action">
 <title>肺区域の3D解剖とCT｜気管支・肺動脈・肺静脈｜LungAtlas</title>
 <meta name="description" content="肺区域・亜区域の解剖を、回転・拡大できる3Dモデルと胸部CTで学べます。気管支・肺動脈・肺静脈の分岐や走行を、横断像・冠状断像・矢状断像と連動させて確認できる医学教育用アトラスです。">
 <link rel="canonical" href="https://uma-lung.github.io/lungatlas/lung-ct-lite.html">
 <style>
-#lungatlas-nav {
-  background: #fff;
-  border-bottom: 1px solid #e3e1da;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 28px;
-  height: 52px;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  font-family: 'Inter', sans-serif;
-}
-#lungatlas-nav .nav-logo {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1a1a18;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-#lungatlas-nav .nav-logo span { color: #0d5c3a; }
-#lungatlas-nav .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-#lungatlas-nav .nav-links a {
-  font-size: 12.5px;
-  color: #8a8880;
-  text-decoration: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  transition: all .15s;
-  white-space: nowrap;
-}
-#lungatlas-nav .nav-links a:hover {
-  background: #f4f2ec;
-  color: #0d5c3a;
-}
-#lungatlas-nav .nav-links a.active {
-  color: #0d5c3a;
-  font-weight: 500;
-  background: #eef4ef;
-}
-
-
-#lungatlas-nav .nav-dropdown {
-  position: relative;
-}
-#lungatlas-nav .nav-dropdown > a {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-}
-#lungatlas-nav .nav-dropdown > a::after {
-  content: '▾';
-  font-size: 10px;
-  color: #8a8880;
-}
-#lungatlas-nav .dropdown-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  background: #fff;
-  border: 1px solid #e3e1da;
-  border-radius: 10px;
-  padding: 6px;
-  min-width: 200px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.08);
-  z-index: 2000;
-}
-#lungatlas-nav .nav-dropdown:hover .dropdown-menu,
-#lungatlas-nav .nav-dropdown:focus-within .dropdown-menu {
-  display: block;
-}
-#lungatlas-nav .dropdown-menu a {
-  display: block;
-  padding: 8px 12px;
-  font-size: 12.5px;
-  color: #57564f;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: background .12s;
-  white-space: nowrap;
-}
-#lungatlas-nav .dropdown-menu a:hover {
-  background: #f4f2ec;
-  color: #0d5c3a;
-}
-#lungatlas-nav .dropdown-menu a.active {
-  color: #0d5c3a;
-  font-weight: 500;
-  background: #eef4ef;
-}
-#lungatlas-nav .dropdown-divider {
-  height: 1px;
-  background: #e3e1da;
-  margin: 4px 6px;
-}
-#lungatlas-nav .dropdown-soon {
-  display: block;
-  padding: 8px 12px;
-  font-size: 12px;
-  color: #64665f;
-  cursor: default;
-}
-#lungatlas-nav .dropdown-soon span {
-  font-size: 10px;
-  background: #fdf0d8;
-  color: #6b3d00;
-  padding: 1px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-  font-weight: 500;
-}
-#lungatlas-nav .nav-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-}
-#lungatlas-nav .lang-btn {
-  font-size: 11px;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid #e3e1da;
-  background: #fff;
-  color: #8a8880;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all .15s;
-  font-family: 'Inter', sans-serif;
-}
-#lungatlas-nav .lang-btn:hover {
-  border-color: #0d5c3a;
-  color: #0d5c3a;
-}
-#lungatlas-nav .lang-btn.active {
-  background: #eef4ef;
-  color: #0d5c3a;
-  border-color: #b8d9c5;
-}
-
-
-.nav-hamburger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 6px;
-  margin-left: auto;
-  border-radius: 6px;
-}
-.nav-hamburger:hover { background: rgba(255,255,255,0.1); }
-.nav-hamburger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: #1a1a18;
-  border-radius: 2px;
-  transition: transform 0.25s, opacity 0.25s;
-}
-
-.nav-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-hamburger.is-open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-
-@media (max-width: 768px) {
-  
-  #lungatlas-nav .nav-links.is-open { max-height: min(75vh, calc(100dvh - 60px)); overflow-y:auto; flex-wrap:nowrap; align-items:stretch; }
-  #lungatlas-nav .nav-links.is-open > * { flex-shrink:0; }
-  #lungatlas-nav .nav-dropdown {
-    position: static;
-    display: block;
-    background: rgba(0,0,0,0.2);
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-  }
-  #lungatlas-nav .nav-dropdown a { padding: 10px 20px 10px 36px; font-size: 14px; }
-}
-
-
-.table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-bottom: 1.25rem;
-  border-radius: 4px;
-}
-@media (max-width: 768px) {
-  .table-scroll {
-    border: 1px solid #e0e0e0;
-  }
-}
-
-
-@media (max-width: 768px) {
-  .comp-table td,
-  .comp-table th,
-  .surgery-table td,
-  .surgery-table th {
-    font-size: max(12px, 0.75rem) !important;
-  }
-  .tc-label { font-size: 11px !important; }
-  .sb-head  { font-size: 11px !important; }
-
-  
-  .step-img img { max-width: 100% !important; }
-}
-
-.disclaimer-footer {
-  background: var(--amber-light, #fdf0d8);
-  border-top: 1px solid #e8c87a;
-  padding: 12px 28px;
-  font-size: 11px;
-  color: var(--amber-dark, #6b3d00);
-  line-height: 1.7;
-}
-@media (min-width:769px) and (max-width:1060px) {
-  #lungatlas-nav { padding-inline: 10px; }
-  #lungatlas-nav .nav-links > a, #lungatlas-nav .nav-dropdown > a { padding-inline: 5px; font-size: 12px; }
-  html.journal #lungatlas-nav .nav-links > a, html.journal #lungatlas-nav .nav-dropdown > a { padding-inline: 4px; }
-}
-@media (min-width:769px) {
-  #lungatlas-nav #nav-chemo + .dropdown-menu { top:100%; max-height:calc(100dvh - 110px); overflow-y:auto; }
-  #lungatlas-nav #nav-chemo + .dropdown-menu, #lungatlas-nav #nav-ae + .dropdown-menu { left:auto; right:0; }
-}
-
-:root{--ink:#1a302a;--green-dark:#183e30;--rule:#d3d8ce;--cream:#f7f3e9;--night:#102632;--dim:#aec5ce;--milk:#f3f6f4;--mint:#b6edda;--font:Inter,"Hiragino Sans","Yu Gothic",sans-serif;--edge:1px solid #ffffff20}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.6 var(--font)}
-.wrap{max-width:1550px;margin:auto;padding:19px clamp(16px,4vw,68px) 28px}
 .head,.topbar,.heading,.vessels,.after,.volumefoot,.right,.brand,#controls,.legend,.tools,.routeBox,#track,.notes,.settings,.selected,.meter,.slice,.planes{display:flex;align-items:center;gap:12px}
 .head,.topbar,.heading,.after,.vessels,.volumefoot,.notes{justify-content:space-between}
-.head{margin-bottom:16px;align-items:flex-end}.crumb{color:#69786d;font-size:12px;letter-spacing:.06em}.crumb a{color:var(--green-dark);text-decoration:none}.crumb a:hover{text-decoration:underline}
-h1{font:600 clamp(24px,3vw,34px)/1.35 "Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.05em;margin:6px 0 0}
 .private{font-size:12px;color:#556c61;white-space:nowrap}
-.viewer{background:var(--night);color:var(--milk);border-radius:18px;overflow:hidden;box-shadow:0 14px 32px #192e2310;color-scheme:dark}
 #preview{color:var(--mint);padding:14px 22px;border-bottom:var(--edge)}
 fieldset{padding:0;border:none;margin:0;min-width:0}
 button,select,input{font:inherit;cursor:pointer;accent-color:var(--mint);max-width:100%;min-width:0}
@@ -264,10 +21,9 @@ summary{cursor:pointer}input[type=range]{min-height:22px;margin:0;vertical-align
 .topbar{padding:12px 20px;border-bottom:var(--edge);flex-wrap:wrap}
 .brand span,.micro{font:600 12px/1.45 "JetBrains Mono",monospace;letter-spacing:.11em;color:var(--mint)}
 .brand{gap:9px}.right{gap:6px}#reset{background:transparent}
-#modes,.planes{display:flex;gap:3px;background:#091d28;border-radius:10px;padding:3px}
+#modes,.planes{display:flex;gap:3px;padding:3px}
 #modes button,.planes button{border:0;background:transparent;color:#c7dade;min-height:32px;padding-inline:17px}
 #modes button:hover,.planes button:hover,#reset:hover,.viewer .expand:hover,#expand:hover{color:white;background:#ffffff14}
-#modes button[aria-pressed=true],.planes button[aria-pressed=true]{color:#0e3131;background:var(--mint);font-weight:650}
 .vessels{padding:9px 22px;border-bottom:var(--edge);flex-wrap:wrap;background:#112b39}
 label,.legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 #controls{gap:20px;font-weight:600;flex-wrap:wrap}#controls label{cursor:pointer}#controls input{width:16px;height:16px;margin:0;accent-color:currentColor;color:inherit}
@@ -303,20 +59,14 @@ section.volume{background:radial-gradient(ellipse at 48% 44%,#254556 0%,#172f3e 
 #routes{border-top:var(--edge);padding:12px 20px;font-size:13px;color:var(--mint)}
 .routeBox,.settings{padding:10px 0 2px}.settings{gap:12px}#opts[open]{width:100%}.tools:has(#opts[open]){width:100%}
 #list{max-width:min(100%,320px)}.notes{flex-wrap:wrap;margin-top:16px;color:#52675c;font-size:12px}.notes details[open]{width:100%;font-size:14px}.notes summary{font-weight:600;color:var(--green-dark)}
-#lungatlas-nav .nav-hamburger{display:none}#lungatlas-nav .nav-dropdown:focus-within .dropdown-menu{display:block}
-@media(max-width:920px){.wrap{padding:14px}.topbar{gap:8px;padding:10px 13px}.brand span{display:none}.right{margin-left:auto}#modes button{padding-inline:10px}.heading,.volumefoot,.slice{padding-inline:12px}.after,.vessels{padding:10px 12px}#caption30{display:none}}
+@media(max-width:920px){.topbar{gap:8px;padding:10px 13px}.brand span{display:none}.right{margin-left:auto}#modes button{padding-inline:10px}.heading,.volumefoot,.slice{padding-inline:12px}.after,.vessels{padding:10px 12px}#caption30{display:none}}
 @media(max-width:768px){
- #lungatlas-nav{padding:0 16px;height:46px}#lungatlas-nav .nav-links{display:none}#lungatlas-nav .nav-hamburger{display:flex;margin-left:auto;flex-direction:column;gap:4px;border:none;background:transparent;padding:9px}#lungatlas-nav .nav-hamburger span{width:21px;height:2px;background:#183e30}
- #lungatlas-nav .nav-links.is-open{display:flex;position:absolute;left:0;right:0;top:100%;background:white;padding:8px 12px;flex-direction:column;overflow:auto;max-height:75vh}
- #lungatlas-nav .nav-dropdown .dropdown-menu{display:none!important}#lungatlas-nav .nav-right{display:none}
- #lungatlas-nav #nav-anatomy + .dropdown-menu{display:block!important;position:static;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none}
- #lungatlas-nav #nav-anatomy + .dropdown-menu a{white-space:normal}
- .head{margin-bottom:12px}.private{font-size:11px}.crumb{font-size:11px}.brand span{display:block}#modes{width:100%;order:3}#modes button{flex:auto;padding:5px;font-size:13px}.viewer{border-radius:13px}
+ .private{font-size:11px}.brand span{display:block}#modes{width:100%;order:3}#modes button{flex:auto;padding:5px;font-size:13px}
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(320px,43dvh,480px) clamp(362px,49dvh,550px)}main>section{grid-template-rows:42px minmax(0,1fr) 36px}
  .volume{border-bottom:var(--edge)}.tools{margin:0}.vessels{gap:8px}#controls{gap:12px;font-size:13px}
  .meter{width:100%}#reach{flex:1}.legend{font-size:12px;gap:6px 10px}.notes{gap:7px}.slice{gap:7px}
 }
-@media(max-width:420px){.wrap{padding:10px 8px}.topbar{padding:8px}h1{font-size:22px}.private{font-size:10px}.brand svg{width:28px}.planes button{padding-inline:8px}.tools input{width:82px}}
+@media(max-width:420px){.topbar{padding:8px}.private{font-size:10px}.brand svg{width:28px}.planes button{padding-inline:8px}.tools input{width:82px}}
 
 .lung31{position:absolute;pointer-events:none;z-index:3;transform:translate(-50%,-50%);color:#edf7fc;font-size:13px;white-space:nowrap;letter-spacing:.055em;padding:1px 6px;border-radius:5px;background:#091c27a1;text-shadow:0 1px 2px #11232f}
 .lung31 b{color:var(--mint);margin-right:6px;font:600 13px monospace}
@@ -329,7 +79,6 @@ section.volume{background:radial-gradient(ellipse at 48% 44%,#254556 0%,#172f3e 
 .topbar button:focus-visible,.viewer select:focus-visible,.viewer input:focus-visible{outline:2px solid #58dfd0;outline-offset:3px}
 </style><style>
 @media print{
- #lungatlas-nav,.viewer,#preview,.crumb,.notes>details:not(.credits),footer{display:none!important}
  body,.wrap,.notes,.credits{background:#fff!important;color:#111!important;display:block!important;padding:0!important;margin:0!important}
  .head{display:block}.credits p,.notes p{color:#111!important}
  .credits a{color:inherit}.notes h2{break-after:avoid}
@@ -358,7 +107,6 @@ section.volume{background:radial-gradient(ellipse at 48% 44%,#254556 0%,#172f3e 
 
 
 
-.head{flex-wrap:wrap;gap:8px 18px}
 .editions{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:#385349;line-height:1.6}
 .editions a{display:inline-flex;min-height:36px;align-items:center;text-decoration:underline;text-underline-offset:4px;color:#145940;font-weight:600}
 .editions strong{font-weight:600}
@@ -378,8 +126,6 @@ section.volume{background:radial-gradient(ellipse at 48% 44%,#254556 0%,#172f3e 
 }
 @media(max-width:768px){
  .editions{width:100%;justify-content:space-between;gap:4px;font-size:12px}
- .head{gap:0;margin-bottom:7px}
- .head h1{font-size:clamp(18px,5.1vw,25px);letter-spacing:.01em}
  .viewer .volumefoot{font-size:11px}
  #where{font-size:12px}
  .viewer .heading,.viewer .volumefoot,.viewer .slice{padding-inline:12px}
@@ -409,104 +155,16 @@ main,main>section{scroll-margin-top:58px}
 .case-intro p{margin:0 0 4px}
 .case-intro .caution{color:#43594e;font-size:13px}
 @media(max-width:420px){.case-intro{font-size:13px}}
-</style></head>
-<body>
-<nav data-source="nav.html" id="lungatlas-nav" aria-label="メインナビゲーション">
-  <a class="nav-logo" href="https://uma-lung.github.io/lungatlas/index.html"><span>lung</span>atlas</a>
-
-  <button class="nav-hamburger" id="nav-hamburger" aria-label="メニューを開く" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-
-  <div class="nav-links">
-
-    
-    <div class="nav-dropdown">
-      <a id="nav-anatomy" href="https://uma-lung.github.io/lungatlas/index.html#anatomy">胸腔内解剖</a>
-      <div class="dropdown-menu">
-        <a id="nav-lung-ct" href="lung-ct-lite.html">肺区域の3D解剖とCT</a>
-        <a id="nav-astra" href="https://uma-lung.github.io/lungatlas/thoracic-atlas.html">胸部3D解剖アトラス</a>
-        <a id="nav-pericardium" href="https://uma-lung.github.io/lungatlas/pericardium.html">心嚢内の解剖</a>
-        <a id="nav-anatomy-page" href="https://uma-lung.github.io/lungatlas/anatomy.html">肺の外科解剖</a>
-        <span class="dropdown-soon">CT画像診断<span>準備中</span></span>
-      </div>
-    </div>
-
-    
-    <div class="nav-dropdown">
-      <a id="nav-basics" href="https://uma-lung.github.io/lungatlas/index.html#basics">疫学・病期分類</a>
-      <div class="dropdown-menu">
-        <a id="nav-tnm-staging" href="https://uma-lung.github.io/lungatlas/tnm-staging.html">TNM分類 第9版</a>
-        <span class="dropdown-soon">EGFR/ALK 疫学<span>準備中</span></span>
-        <a id="nav-epidemiology" href="https://uma-lung.github.io/lungatlas/epidemiology.html">肺癌 疫学（総論）</a>
-      </div>
-    </div>
-
-    
-    <div class="nav-dropdown">
-      <a id="nav-surgery" href="https://uma-lung.github.io/lungatlas/index.html#surgery">外科治療</a>
-      <div class="dropdown-menu">
-        <a id="nav-surgery-overview" href="https://uma-lung.github.io/lungatlas/lung-surgery.html">肺癌外科手術（総論）</a>
-        <a id="nav-preop-pulm" href="https://uma-lung.github.io/lungatlas/preop-pulmonary.html">術前呼吸機能評価</a>
-        <a id="nav-lymph-nodes" href="https://uma-lung.github.io/lungatlas/lymph-nodes.html">IASLCリンパ節マップ</a>
-        <div class="dropdown-divider"></div>
-        <span class="dropdown-soon">VATS 肺葉切除術<span>準備中</span></span>
-        <span class="dropdown-soon">肺区域切除術<span>準備中</span></span>
-        <span class="dropdown-soon">縦隔郭清<span>準備中</span></span>
-        <div class="dropdown-divider"></div>
-        <a id="nav-or-nurse" href="https://uma-lung.github.io/lungatlas/or-nurse-lung-surgery.html">肺手術ナビ for OR Nurses</a>
-      </div>
-    </div>
-
-    
-    <div class="nav-dropdown">
-      <a id="nav-chemo" href="https://uma-lung.github.io/lungatlas/pharmacotherapy.html">薬物療法</a>
-      <div class="dropdown-menu">
-        <a href="https://uma-lung.github.io/lungatlas/pharmacotherapy.html">薬物療法ポータル</a>
-        <div class="dropdown-divider"></div>
-        <a id="nav-nsclc-overview" href="https://uma-lung.github.io/lungatlas/nsclc-overview.html">NSCLC 総論</a>
-        <a id="nav-driver-neg" href="https://uma-lung.github.io/lungatlas/driver-negative.html" style="padding-left:28px">└ ドライバー陰性 NSCLC</a>
-        <a id="nav-driver-pos" href="https://uma-lung.github.io/lungatlas/driver-positive.html" style="padding-left:28px">└ ドライバー陽性 NSCLC</a>
-        <a id="nav-egfr" href="https://uma-lung.github.io/lungatlas/egfr-firstline.html" style="padding-left:44px">└ EGFR一次治療</a>
-        <a id="nav-resistance" href="https://uma-lung.github.io/lungatlas/egfr-resistance.html" style="padding-left:44px">└ EGFR-TKI耐性後治療</a>
-        <div class="dropdown-divider"></div>
-        <a id="nav-sclc-overview" href="https://uma-lung.github.io/lungatlas/sclc-overview.html">SCLC 総論</a>
-        <a id="nav-sclc-ld" href="https://uma-lung.github.io/lungatlas/sclc-ld.html" style="padding-left:28px">└ 限局型（LD-SCLC）</a>
-        <a id="nav-sclc-ed" href="https://uma-lung.github.io/lungatlas/sclc-ed.html" style="padding-left:28px">└ 進展型（ED-SCLC）</a>
-        <a href="https://uma-lung.github.io/lungatlas/pharmacotherapy.html#local">周術期・局所進行</a>
-        <div class="dropdown-divider"></div>
-        <a href="https://uma-lung.github.io/lungatlas/pharmacotherapy.html#mechanisms">薬剤・作用機序</a>
-        <a id="nav-mechanisms" href="https://uma-lung.github.io/lungatlas/mechanisms/index.html">作用機序（かんたん）</a>
-        <a href="https://uma-lung.github.io/lungatlas/pharmacotherapy.html#trials">臨床試験索引</a>
-      </div>
-    </div>
-
-    
-    <div class="nav-dropdown">
-      <a id="nav-ae" href="https://uma-lung.github.io/lungatlas/index.html#ae">副作用・合併症</a>
-      <div class="dropdown-menu">
-        <a id="nav-ae-management" href="https://uma-lung.github.io/lungatlas/ae-management.html">レジメン別 AE管理</a>
-        <a id="nav-irae" href="https://uma-lung.github.io/lungatlas/irae.html">免疫関連有害事象（irAE）</a>
-        <span class="dropdown-soon">間質性肺炎合併肺癌<span>準備中</span></span>
-      </div>
-    </div>
-
-    
-    <a id="nav-about" href="https://uma-lung.github.io/lungatlas/about.html">About</a>
-
-    
-    <a id="nav-scraps" href="https://uma-lung.github.io/lungatlas/scraps/index.html">Scraps</a>
-
-  </div>
-
-  <div class="nav-right" id="nav-lang-switch">
-    
-  </div>
-</nav>
-<div class="wrap">
-<header class="head"><div><div class="crumb"><a href="https://uma-lung.github.io/lungatlas/index.html#anatomy">胸腔内解剖</a>　/　<a href="https://uma-lung.github.io/lungatlas/thoracic-atlas.html">胸部3D解剖アトラス</a></div>
+</style><link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="viewer-3d.css">
+<script defer src="viewer-3d.js"></script>
+</head>
+<body class="viewer-page">
+<div id="nav-placeholder" data-source="nav.html"><a href="index.html">LungAtlas</a><a href="index.html#anatomy">胸腔内解剖</a></div>
+<div class="wrap viewer-wrap">
+<header class="head"><div><div class="crumb"><a href="index.html#anatomy">胸腔内解剖</a>　/　<a href="thoracic-atlas.html">肺門・縦隔の3D解剖とリンパ節マップ</a></div>
 <h1>肺区域の3D解剖とCT</h1></div><div class="editions"><span><strong>通常版</strong>・135枚・約2.8 mm間隔</span><a id="edition" href="lung-ct.html">薄切版へ →</a></div></header>
-<div class="viewer">
+<div class="viewer viewer-frame">
 <noscript>表示にはJavaScriptが必要です。</noscript><div id="preview" role="status">肺の3DとCTを準備しています…</div>
 <fieldset id="work" disabled>
 
@@ -598,6 +256,6 @@ main,main>section{scroll-margin-top:58px}
 </div>
 
 
-<script src="lung-ct-lite/viewer.js?v=3d55907b76dd"></script>
+<script src="lung-ct-lite/viewer.js?v=4274aece0f1c"></script>
 
 </body></html>

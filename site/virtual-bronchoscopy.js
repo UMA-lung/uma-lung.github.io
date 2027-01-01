@@ -1089,8 +1089,4 @@ async function start(){
  $('loading').hidden=true;$('app').hidden=false;
  paint();
 }
-$('nav-hamburger').onclick=e=>{
- const on=document.querySelector('.nav-links').classList.toggle('is-open');
- e.currentTarget.setAttribute('aria-expanded',String(on));e.currentTarget.classList.toggle('is-open',on);
-};
 start().catch(err=>{$('loading').hidden=false;$('loading').textContent='読み込みに失敗しました。最新のブラウザで開いてください。';console.error(err)});

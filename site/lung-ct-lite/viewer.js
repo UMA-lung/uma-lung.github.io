@@ -1235,10 +1235,4 @@ async function start(){
  matchMedia('(pointer:coarse)').addEventListener?.('change',where28)
  $('work').disabled=false;$('preview').hidden=true
 }
-const nav30=$('nav-hamburger')
-nav30.onclick=()=>{
- const on=nav30.getAttribute('aria-expanded')!=='true'
- nav30.setAttribute('aria-expanded',String(on));nav30.setAttribute('aria-label',on?'メニューを閉じる':'メニューを開く')
- document.querySelector('#lungatlas-nav .nav-links').classList.toggle('is-open',on)
-}
 start().catch(e=>{$('preview').hidden=false;$('preview').textContent='読み込みに失敗しました。ページを再読み込みしてください。'})
